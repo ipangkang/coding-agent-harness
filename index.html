@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Agent Harness Efficiency Benchmark: Why the Same Model Costs 2.3× More Tokens</title>
+  <meta name="description" content="Eight mainstream coding agent harnesses—MiniMax Code, Claude Code, OpenAI Codex CLI, OpenCode, oh-my-pi, DeepSeek Harness, Pi, and Hermes—evaluated on the exact same MiniMax M4 checkpoint across 230 multi-domain tasks, plus a five-part mechanism deep-dive series." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Coding Agent Harness Efficiency Benchmark: Why the Same Model Costs 2.3× More Tokens" />
+  <meta property="og:description" content="Across 230 multi-domain tasks on a shared MiniMax M4 checkpoint, the top six coding agent harnesses score within 1.31 percentage points while varying 2.33× in raw tokens and 2.23× in cache-weighted cost." />
+  <meta property="og:image" content="assets/fig-pareto-frontier.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Coding Agent Harness Efficiency Benchmark: Why the Same Model Costs 2.3× More Tokens" />
+  <meta name="twitter:description" content="8 coding harnesses, 1 shared MiniMax M4 checkpoint, 230 hard tasks: why the same model costs 2.3× more tokens, plus 5 focused mechanism deep dives." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Coding Agent Harness Efficiency Benchmark: Why the Same Model Costs 2.3× More Tokens",
+        "description": "An empirical benchmark of eight coding agent harnesses—MiniMax Code, Claude Code, OpenAI Codex CLI, OpenCode, oh-my-pi, DeepSeek Harness, Pi, and Hermes—running the same MiniMax M4 checkpoint across 230 multi-domain tasks, paired with controlled ablations on five context-efficiency mechanisms and asymmetric coordinator-worker model routing.",
+        "datePublished": "2026-12-08",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "keywords": [
+          "coding agent harness",
+          "LLM token efficiency",
+          "MiniMax Code",
+          "Claude Code",
+          "OpenAI Codex CLI",
+          "OpenCode",
+          "oh-my-pi",
+          "DeepSeek Harness",
+          "Pi",
+          "Hermes",
+          "prompt caching",
+          "MCP tool search",
+          "programmatic tool calling",
+          "context compaction"
+        ],
+        "codeRepository": "https://github.com/MiniMax-AI/minimax-code"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can two coding agents running the same LLM differ by 2.3× in token usage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every turn in a coding agent replays the full system prompt, active tool schemas, and accumulated conversation history, so total input grows roughly with the square of the turn count. Across 230 multi-domain tasks on the same MiniMax M4 checkpoint, Claude Code uses 48.23M raw tokens per task while MiniMax Code uses 20.68M—a 2.33× gap driven by prompt footprint, tool-schema bloat, verbose observations, and extra round trips rather than model weights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does prompt caching eliminate the cost difference between coding agent harnesses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Across all eight harnesses on MiniMax M4, gateway cache-read rates already sit between 94.5% and 97.7%. Even with Claude Code hitting 97.7% cache reads, pricing cached reads at 0.2× and output at 4.0× still leaves a 2.23× cost gap versus MiniMax Code: 11.16M vs. 5.01M cache-weighted tokens per task (−55.1%)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which coding agent harness optimizations remain useful when upgrading to a newer model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mechanisms that bound context size transfer cleanly across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4: MCP Tool Search cuts tokens by 1.85×–2.02×, compact browser perception cuts WA60 raw tokens by 2.37×–3.58×, and compaction-window prefix freezing cuts post-change uncached input by 94.7%–95.9%. By contrast, syntax-repair shims such as argument-type repair fade out as stronger models already hit the 0.41%–0.45% error floor on their own."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can asymmetric coordinator–worker model routing save without losing task quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because sub-agent workers account for roughly 90% of token volume while the coordinator accounts for about 10%, keeping MiniMax M4 High on the coordinator and routing workers to a faster model cuts API spend sharply on a 111-task benchmark. Pairing with MiniMax M3.1-Flash High cuts spend by 55% (CNY 12.87 to CNY 5.73 per task; score 0.700 to 0.689), and pairing with DeepSeek-V4.1-Flash-1017 High cuts spend by 72% (CNY 3.63 per task; score 0.688)—or 77% (CNY 2.97 per task; score 0.681) using MiniMax M4 Medium on the coordinator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">Harness Efficiency Series</a>
+      <div class="topbar-links">
+        <a class="active" href="index.html">Overview</a>
+        <a href="part-1-programmatic-tool-calling.html">1. PTC</a>
+        <a href="part-2-mcp-tool-search-deferral.html">2. MCP Search</a>
+        <a href="part-3-prefix-freezing-compaction.html">3. Prefix &amp; Compact</a>
+        <a href="part-4-compact-perception.html">4. Perception</a>
+        <a href="part-5-model-routing-durability.html">5. Routing</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="article-header">
+      <div class="eyebrow">Series Overview · Empirical Engineering Benchmark</div>
+      <h1>Coding Agent Harness Efficiency Benchmark: Why the Same Model Costs 2.3× More Tokens</h1>
+      <div class="meta">
+        <span>8 Harnesses · 1 Shared MiniMax M4 Checkpoint · 230 Multi-Domain Tasks</span>
+        <span>Reference harness: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a> (MIT)</span>
+      </div>
+    </header>
+
+    <section class="series-box" aria-label="Series Index">
+      <div class="series-box-title">6-Part Harness Efficiency Series (3-Minute Mechanism Deep Dives)</div>
+      <div class="series-grid">
+        <a class="series-card current" href="index.html">
+          <div class="series-card-kicker">Overview · You Are Here</div>
+          <div class="series-card-name">8 Harnesses on One Model</div>
+          <div class="series-card-desc">230-task ledger, caching math, and the Pareto frontier.</div>
+        </a>
+        <a class="series-card" href="part-1-programmatic-tool-calling.html">
+          <div class="series-card-kicker">Part 1 · 3 min</div>
+          <div class="series-card-name">Programmatic Tool Calling</div>
+          <div class="series-card-desc">Batching tool calls (−23% to −44% tokens) and timeout budgets.</div>
+        </a>
+        <a class="series-card" href="part-2-mcp-tool-search-deferral.html">
+          <div class="series-card-kicker">Part 2 · 3 min</div>
+          <div class="series-card-name">MCP Tool Search Deferral</div>
+          <div class="series-card-desc">Cutting 46,168-token static schemas down to −43.8% cost.</div>
+        </a>
+        <a class="series-card" href="part-3-prefix-freezing-compaction.html">
+          <div class="series-card-kicker">Part 3 · 3 min</div>
+          <div class="series-card-name">Prefix Freezing &amp; Compaction</div>
+          <div class="series-card-desc">Zero KV-cache wipes (−95.9% uncached) and 60% compaction.</div>
+        </a>
+        <a class="series-card" href="part-4-compact-perception.html">
+          <div class="series-card-kicker">Part 4 · 3 min</div>
+          <div class="series-card-name">Compact Perception</div>
+          <div class="series-card-desc">10× smaller DOM snapshots, −40% to −51% tokens, higher scores.</div>
+        </a>
+        <a class="series-card" href="part-5-model-routing-durability.html">
+          <div class="series-card-kicker">Part 5 · 3 min</div>
+          <div class="series-card-name">Asymmetric Routing &amp; Upgrades</div>
+          <div class="series-card-desc">Cut API spend 55%–77% and see what survives model upgrades.</div>
+        </a>
+      </div>
+    </section>
+
+    <p>
+      Most coding-agent benchmarks hold the scaffold fixed and swap the model. In real engineering, you never run a bare checkpoint—you run a harness that decides what enters the prompt, how tool outputs get stored, and how many round trips a task takes.
+    </p>
+
+    <p>
+      To measure that wrapper tax directly, eight mainstream coding agent harnesses—<strong>MiniMax Code</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex CLI</strong>, <strong>OpenCode</strong>, <strong>oh-my-pi</strong>, <strong>DeepSeek Harness</strong>, <strong>Pi</strong>, and <strong>Hermes</strong>—were run on the exact same <strong>MiniMax M4</strong> checkpoint across <strong>230 hard, multi-domain tasks</strong>. Paired with controlled ablations on five context-management mechanisms and a 111-task coordinator–worker routing study, the numbers show where agent token bills actually come from.
+    </p>
+
+    <section class="tldr-box">
+      <h2>TL;DR</h2>
+      <ul>
+        <li><strong>Same model, 2.33× token gap at parity quality:</strong> On 230 hard tasks with MiniMax M4, the top six harnesses score within <strong>1.31 percentage points</strong> (56.87%–58.18%). Yet raw tokens per task jump from <strong>20.68M</strong> on MiniMax Code to <strong>48.23M</strong> on Claude Code—a <strong>57.1%</strong> reduction.</li>
+        <li><strong>Prompt caching does not erase the bill:</strong> Every harness already hits <strong>94.5%–97.7%</strong> cache reads. Even at Claude Code's 97.7% hit rate, cache-weighted cost still differs by <strong>2.23×</strong> (5.01M vs. 11.16M weighted tokens per task, −55.1%).</li>
+        <li><strong>Stripping too much costs accuracy:</strong> Pi uses 16.1% fewer raw tokens than MiniMax Code (17.35M/task), but drops <strong>3.40 points</strong> (54.19% vs. 57.59%). No harness beats MiniMax Code's score on fewer tokens.</li>
+        <li><strong>Five mechanisms drive the savings:</strong> <a href="part-2-mcp-tool-search-deferral.html">MCP Tool Search deferral</a> (−43.8% weighted cost), <a href="part-1-programmatic-tool-calling.html">Programmatic Tool Calling</a> (−23% to −44% tokens), <a href="part-3-prefix-freezing-compaction.html">prefix freezing &amp; earlier compaction</a> (−95.9% post-change uncached input; −28% main-request cost), and <a href="part-4-compact-perception.html">compact browser/desktop perception</a> (−40% to −51% tokens).</li>
+        <li><strong>Context-bounding survives model upgrades; error shims do not:</strong> <a href="part-5-model-routing-durability.html">Routing 90% worker tokens to faster models</a> cuts API spend by <strong>55%–77%</strong>, while context-bounding wins transfer cleanly across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4.</li>
+      </ul>
+    </section>
+
+    <h2 id="benchmark">How Much Does a Coding Agent Harness Affect Token Cost?</h2>
+
+    <p>
+      The model writes roughly the same amount of code inside every harness. The real cost gap comes from how much context each harness forces the model to re-read on every turn.
+    </p>
+
+    <p>
+      Take <strong>MiniMax Code</strong> across all 230 tasks: it processes <strong>4.755B</strong> total tokens, yet <strong>4.582B</strong> of those are cached prefix reads (96.4%), <strong>152.73M</strong> are uncached input, and only <strong>20.75M</strong>—less than <strong>0.5%</strong>—are actual generated output tokens. Across the top six harnesses on the same <strong>MiniMax M4</strong> checkpoint, accuracy sits inside a tight <strong>1.31-point</strong> band (56.87%–58.18%), while raw token usage varies by <strong>2.33×</strong>: <strong>20.68M</strong> tokens per task on MiniMax Code versus <strong>48.23M</strong> on <strong>Claude Code</strong> (−57.1%).
+    </p>
+
+    <p>
+      The 0.59-point score difference between Claude Code (58.18%) and MiniMax Code (57.59%) sits well within run-to-run noise. Every harness ran in its native default configuration against the same MiniMax M4 endpoint with a 1M context window (Pi declares 1.5M) and concurrency 250.
+    </p>
+
+    <figure>
+      <img src="assets/anim-eight-harnesses.gif" alt="Animated bar chart comparing raw tokens per task across eight coding agent harnesses on MiniMax M4" loading="eager" />
+      <figcaption>Raw tokens per task across all eight harnesses running the same MiniMax M4 checkpoint over 230 multi-domain tasks. The top six harnesses cluster tightly in quality (56.87%–58.18%) despite a 2.33× spread in raw token usage.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Harness (Pinned CLI Version)</th>
+            <th class="num">Score</th>
+            <th class="num">Total Raw</th>
+            <th class="num">Raw / Task</th>
+            <th class="num">Cache-Weighted / Task</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude Code (<code>claude-code 2.1.280</code>)</td>
+            <td class="num">58.18%</td>
+            <td class="num">11.092B</td>
+            <td class="num">48.23M</td>
+            <td class="num">11.16M</td>
+          </tr>
+          <tr>
+            <td>oh-my-pi (<code>omp 18.2.7</code>)</td>
+            <td class="num">57.64%</td>
+            <td class="num">5.478B</td>
+            <td class="num">23.82M</td>
+            <td class="num">6.14M</td>
+          </tr>
+          <tr class="highlight">
+            <td>MiniMax Code (<code>minimax-code 0.8.0</code>)</td>
+            <td class="num">57.59%</td>
+            <td class="num">4.755B</td>
+            <td class="num">20.68M</td>
+            <td class="num">5.01M</td>
+          </tr>
+          <tr>
+            <td>OpenCode (<code>opencode 1.18.32</code>)</td>
+            <td class="num">56.96%</td>
+            <td class="num">5.911B</td>
+            <td class="num">25.70M</td>
+            <td class="num">6.04M</td>
+          </tr>
+          <tr>
+            <td>OpenAI Codex CLI (<code>codex 0.153.4</code>)</td>
+            <td class="num">56.90%</td>
+            <td class="num">4.901B</td>
+            <td class="num">21.31M</td>
+            <td class="num">5.03M</td>
+          </tr>
+          <tr>
+            <td>DeepSeek Harness (<code>deepseek-harness 0.2.0-rc.2</code>)</td>
+            <td class="num">56.87%</td>
+            <td class="num">5.522B</td>
+            <td class="num">24.01M</td>
+            <td class="num">6.03M</td>
+          </tr>
+          <tr>
+            <td>Pi (<code>pi 0.80.7</code>)</td>
+            <td class="num">54.19%</td>
+            <td class="num">3.991B</td>
+            <td class="num">17.35M</td>
+            <td class="num">4.21M</td>
+          </tr>
+          <tr>
+            <td>Hermes (<code>hermes 0.18.2</code>)</td>
+            <td class="num">53.89%</td>
+            <td class="num">5.433B</td>
+            <td class="num">23.62M</td>
+            <td class="num">5.62M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Plotting score against cache-weighted cost makes the trade-off obvious. <strong>OpenAI Codex CLI</strong> tracks close to MiniMax Code in weighted cost (5.03M vs. 5.01M) at 0.69 points lower score (56.90%). <strong>Pi</strong> pushes spend down to 17.35M raw and 4.21M weighted tokens per task (16.1% fewer raw tokens than MiniMax Code), but gives up 3.40 points in accuracy (54.19%). <strong>Hermes</strong> lands behind the frontier on both axes at 53.89% and 5.62M weighted tokens.
+    </p>
+
+    <figure>
+      <img src="assets/fig-pareto-frontier.png" alt="Scatter plot of task score versus cache-weighted tokens per task showing the Pareto frontier across eight coding agent harnesses" loading="lazy" />
+      <figcaption>Quality–cost Pareto frontier on the 230-task MiniMax M4 benchmark. MiniMax Code (57.59% at 5.01M weighted tokens/task) and Claude Code (58.18% at 11.16M) anchor the high-accuracy frontier, while Pi (54.19% at 4.21M) occupies the low-cost corner.</figcaption>
+    </figure>
+
+    <h2 id="caching">Why Prompt Caching Does Not Eliminate Harness Token Overhead</h2>
+
+    <p>
+      A common assumption is that prompt caching makes harness bloat cheap enough to ignore. The ledger proves otherwise: every harness already sits between <strong>94.5%</strong> (oh-my-pi) and <strong>97.7%</strong> (Claude Code) gateway cache hits, yet the cost gap barely shrinks—from <strong>2.33×</strong> in raw tokens to <strong>2.23×</strong> in cache-weighted tokens.
+    </p>
+
+    <div class="formula-card">
+      <div class="formula-label">How the cache-weighted token bill is calculated</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <mtext>Weighted Cost</mtext>
+            <mo>=</mo>
+            <mi>u</mi>
+            <mo>+</mo>
+            <mn>0.2</mn><mspace width="0.16em"></mspace><mi>c</mi>
+            <mo>+</mo>
+            <mn>4.0</mn><mspace width="0.16em"></mspace><mi>o</mi>
+          </mrow>
+        </math>
+      </div>
+      <ul class="formula-legend">
+        <li><span class="var">u</span> Uncached input tokens billed at <strong>1.0×</strong> base price.</li>
+        <li><span class="var">c</span> Cached prefix reads billed at a <strong>0.2×</strong> cache-read price.</li>
+        <li><span class="var">o</span> Generated output tokens billed at <strong>4.0×</strong> output price.</li>
+      </ul>
+      <div class="formula-example">
+        <strong>Real single-task math:</strong> Even at Claude Code's <strong>97.7%</strong> cache hit rate, replaying <strong>48.23M</strong> raw tokens per task still multiplies by 0.2× into ~9.4M weighted tokens of cache reads alone—landing at <strong>11.16M</strong> weighted tokens/task once uncached input and 4.0× output are added. MiniMax Code replays <strong>20.68M</strong> raw tokens (<strong>96.4%</strong> cached) and finishes at <strong>5.01M</strong> weighted tokens/task—<strong>55.1% less</strong> (a 2.23× gap).
+      </div>
+    </div>
+
+    <p>
+      Caching discounts each re-read by 80%, not 100%. Because an agent replays its entire conversation prefix on every API call, extra turns and noisy tool outputs compound quadratically over a long session.
+    </p>
+
+    <div class="formula-card">
+      <div class="formula-label">Why extra turns make token spend grow quadratically</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <munderover>
+              <mo>∑</mo>
+              <mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow>
+              <mi>N</mi>
+            </munderover>
+            <msub><mi>L</mi><mi>j</mi></msub>
+            <mo>≈</mo>
+            <mi>N</mi>
+            <mo>(</mo>
+            <mi>S</mi>
+            <mo>+</mo>
+            <mover><mi>D</mi><mo>¯</mo></mover>
+            <mo>+</mo>
+            <mover><mi>u</mi><mo>¯</mo></mover>
+            <mo>)</mo>
+            <mo>+</mo>
+            <mi>g</mi>
+            <mspace width="0.16em"></mspace>
+            <mfrac>
+              <mrow><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+              <mn>2</mn>
+            </mfrac>
+          </mrow>
+        </math>
+      </div>
+      <div class="formula-split">
+        <div class="formula-term">
+          <div class="formula-term-title teal">Fixed prefix tax — N(S + D̄ + ū)</div>
+          The system prompt (<em>S</em>), active tool schemas (<em>D̄</em>), and initial task prompt (<em>ū</em>) get re-sent on every API call. Bloated prompts pay a <strong>linear tax</strong> on every turn <em>N</em>.
+        </div>
+        <div class="formula-term">
+          <div class="formula-term-title accent">Compounding history tax — g · N(N − 1) / 2</div>
+          Every file dump, shell log, or DOM tree appended per turn (<em>g</em>) gets replayed on every remaining turn. Large observations and extra round trips snowball <strong>quadratically</strong>.
+        </div>
+      </div>
+    </div>
+
+    <figure>
+      <img src="assets/anim-cache-weighted.gif" alt="Animated bar chart comparing cache-weighted token cost per task across eight coding agent harnesses" loading="lazy" />
+      <figcaption>Cache-weighted cost per task across all eight harnesses on MiniMax M4. Even with 94.5%–97.7% cache hit rates, the 2.23× gap between MiniMax Code (5.01M) and Claude Code (11.16M) persists.</figcaption>
+    </figure>
+
+    <h2 id="mechanisms">Five Harness Mechanisms That Cut Agent Token Usage</h2>
+
+    <p>
+      Controlled ablations isolate five specific mechanisms that shrink the fixed prefix, lower per-turn context growth, cut round-trip count, and prevent cache resets. Each mechanism has its own focused 3-minute breakdown in this series:
+    </p>
+
+    <figure>
+      <img src="assets/fig-mechanisms-impact.png" alt="Summary chart of token reduction and quality delta across five harness engineering mechanisms" loading="lazy" />
+      <figcaption>Controlled ablation results across five harness mechanisms: MCP Tool Search deferral, Programmatic Tool Calling (PTC), compaction-window prefix freezing, earlier compaction with retrieval, and compact browser/desktop perception.</figcaption>
+    </figure>
+
+    <ul>
+      <li><strong><a href="part-1-programmatic-tool-calling.html">Part 1 — Programmatic Tool Calling (PTC)</a>:</strong> Batches multi-step tool calls inside a sandboxed script, cutting tokens by <strong>23%</strong> on coding tasks (8.08M → 6.24M, +2.0 pt) and <strong>44%</strong> on GDPval (14.92M → 8.36M, with a −1.7 pt timeout trade-off).</li>
+      <li><strong><a href="part-2-mcp-tool-search-deferral.html">Part 2 — MCP Tool Search Deferral</a>:</strong> Replaces 46,168 tokens of static MCP tool schemas with a compact catalog under 2,000 tokens, cutting cache-weighted cost by <strong>43.8%</strong> and raising pass rate by <strong>+4.5 points</strong> (88.5% → 93.0%).</li>
+      <li><strong><a href="part-3-prefix-freezing-compaction.html">Part 3 — Prefix Freezing &amp; Earlier Context Compaction</a>:</strong> Eliminates mid-session KV-cache wipes (<strong>−95.9%</strong> post-change uncached input) and compacts at <strong>60%</strong> instead of 95% with on-demand retrieval (<strong>−28%</strong> main-request cost).</li>
+      <li><strong><a href="part-4-compact-perception.html">Part 4 — Compact Browser &amp; Desktop Perception</a>:</strong> Shrinks raw DOM inspect payloads nearly 10× (40.5k → 4.2k chars), cutting tokens by <strong>40%</strong> on WebArena Verified (+1.9 pt) and <strong>51%</strong> on OSWorld 2.1 (+6.4 pt).</li>
+      <li><strong><a href="part-5-model-routing-durability.html">Part 5 — Asymmetric Routing &amp; Upgrade Durability</a>:</strong> Routes 90% worker tokens to faster models to cut API spend by <strong>55%–77%</strong> (CNY 12.87 → CNY 5.73 / CNY 3.63 / CNY 2.97), and shows why context-bounding mechanisms survive model upgrades while syntax shims fade out.</li>
+    </ul>
+
+    <h2 id="limits">Methodological Boundaries</h2>
+
+    <ul>
+      <li><strong>Single checkpoint and native defaults:</strong> All eight harnesses ran on one shared MiniMax M4 checkpoint using their native default settings. Harnesses tuned tightly around other model families may behave differently on their native checkpoints.</li>
+      <li><strong>Single version snapshot and auxiliary routing:</strong> Numbers reflect the pinned CLI versions listed in the first table from a single evaluation snapshot, and primary token ledgers exclude non-M4 auxiliary helper calls where a harness routes secondary tasks elsewhere.</li>
+      <li><strong>PTC timeout sensitivity:</strong> On GDPval, Programmatic Tool Calling saves 44% tokens but drops 1.7 points due to 4 zero-score timeouts versus 2 without PTC—so production deployments need explicit script timeouts and retry fallbacks.</li>
+    </ul>
+
+    <p class="stat-note">
+      <em>Statistical note:</em> 95% confidence intervals for key paired deltas are [−3.65, +2.46] points for MiniMax Code vs. Claude Code score (−0.59 pt), [−64.3%, −25.8%] for MCP Tool Search weighted-cost reduction (−43.8%), and [−4.6, +0.7] points for PTC score delta on GDPval (−1.7 pt).
+    </p>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Why can two coding agents running the same LLM differ by 2.3× in token usage?</h3>
+        <p>Every turn in a coding agent replays the full system prompt, active tool schemas, and accumulated conversation history, so total input grows roughly with the square of the turn count. Across 230 multi-domain tasks on the same MiniMax M4 checkpoint, Claude Code uses 48.23M raw tokens per task while MiniMax Code uses 20.68M—a 2.33× gap driven by prompt footprint, tool-schema bloat, verbose observations, and extra round trips rather than model weights.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Does prompt caching eliminate the cost difference between coding agent harnesses?</h3>
+        <p>No. Across all eight harnesses on MiniMax M4, gateway cache-read rates already sit between 94.5% and 97.7%. Even with Claude Code hitting 97.7% cache reads, pricing cached reads at 0.2× and output at 4.0× still leaves a 2.23× cost gap versus MiniMax Code: 11.16M vs. 5.01M cache-weighted tokens per task (−55.1%).</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Which coding agent harness optimizations remain useful when upgrading to a newer model?</h3>
+        <p>Mechanisms that bound context size transfer cleanly across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4: MCP Tool Search cuts tokens by 1.85×–2.02×, compact browser perception cuts WA60 raw tokens by 2.37×–3.58×, and compaction-window prefix freezing cuts post-change uncached input by 94.7%–95.9%. By contrast, syntax-repair shims such as argument-type repair fade out as stronger models already hit the 0.41%–0.45% error floor on their own.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>How much can asymmetric coordinator–worker model routing save without losing task quality?</h3>
+        <p>Because sub-agent workers account for roughly 90% of token volume while the coordinator accounts for about 10%, keeping MiniMax M4 High on the coordinator and routing workers to a faster model cuts API spend sharply on a 111-task benchmark. Pairing with MiniMax M3.1-Flash High cuts spend by 55% (CNY 12.87 to CNY 5.73 per task; score 0.700 to 0.689), and pairing with DeepSeek-V4.1-Flash-1017 High cuts spend by 72% (CNY 3.63 per task; score 0.688)—or 77% (CNY 2.97 per task; score 0.681) using MiniMax M4 Medium on the coordinator.</p>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="Series navigation">
+      <div></div>
+      <a class="next" href="part-1-programmatic-tool-calling.html">
+        <div class="pager-dir">Next in Series →</div>
+        <div class="pager-title">Part 1: Programmatic Tool Calling (PTC)</div>
+      </a>
+    </nav>
+
+    <footer class="article-footer">
+      Open-source MIT reference implementation: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">github.com/MiniMax-AI/minimax-code</a>. All benchmark figures reflect pinned CLI versions evaluated on shared checkpoints under controlled token ledgers.
+    </footer>
+  </main>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programmatic Tool Calling (PTC): Cutting Agent Round Trips &amp; Token Spend by 23%–44%</title>
+  <meta name="description" content="How sandboxed programmatic tool calling replaces sequential single-tool round trips, cutting tokens 23%–44% and requests 28%–36% on MiniMax M4—plus how to handle script timeouts." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Programmatic Tool Calling (PTC): Cutting Agent Round Trips &amp; Token Spend by 23%–44%" />
+  <meta property="og:description" content="Batched sandbox tool orchestration cuts coding tokens by 23% (+2.0 pt) and GDPval tokens by 44% (with a timeout caveat). Full mechanism breakdown and production guardrails." />
+  <meta property="og:image" content="assets/fig-part1-ptc.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Programmatic Tool Calling (PTC): Cutting Agent Round Trips & Token Spend by 23%–44%",
+        "description": "How batched sandbox tool execution reduces API round trips and intermediate context bloat in coding agents, evaluated across 150 internal coding tasks and 63 GDPval tasks on MiniMax M4.",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "keywords": ["programmatic tool calling", "PTC", "coding agent harness", "LLM token efficiency", "MiniMax M4"],
+        "codeRepository": "https://github.com/MiniMax-AI/minimax-code"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Programmatic Tool Calling reduce coding agent token spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On MiniMax M4 (max effort, 3 runs per task), Programmatic Tool Calling cuts token usage by 23% on a 150-task internal coding benchmark (8.08M to 6.24M tokens, +2.0 points) and by 44% on the 63-task GDPval benchmark (14.92M to 8.36M tokens), while cutting API requests by 28% to 36%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did GDPval score dip by 1.7 points with Programmatic Tool Calling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On GDPval, average score moved from 81.9 to 80.2 (−1.7 points) because batched execution produced 4 zero-score timeouts compared to 2 without PTC. Setting explicit per-script execution budgets and falling back to single-tool calls prevents runaway scripts from zeroing out a task."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">Harness Efficiency Series</a>
+      <div class="topbar-links">
+        <a href="index.html">Overview</a>
+        <a class="active" href="part-1-programmatic-tool-calling.html">1. PTC</a>
+        <a href="part-2-mcp-tool-search-deferral.html">2. MCP Search</a>
+        <a href="part-3-prefix-freezing-compaction.html">3. Prefix &amp; Compact</a>
+        <a href="part-4-compact-perception.html">4. Perception</a>
+        <a href="part-5-model-routing-durability.html">5. Routing</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="article-header">
+      <div class="eyebrow">Part 1 of 5 · Execution Architecture · 3-Minute Read</div>
+      <h1>Programmatic Tool Calling: Cutting Agent Round Trips &amp; Token Spend by 23%–44%</h1>
+      <div class="meta">
+        <span>Mechanism: Batched Sandbox Orchestration</span>
+        <span>Evaluated on: MiniMax M4 (150 Coding + 63 GDPval Tasks)</span>
+      </div>
+    </header>
+
+    <p>
+      When a coding agent needs to inspect ten files, filter matching lines, and check a build log, traditional tool calling turns that simple workflow into ten separate API round trips. Every single turn replays the full conversation history and permanently appends raw intermediate outputs to context.
+    </p>
+
+    <p>
+      <strong>Programmatic Tool Calling (PTC)</strong> flips that loop. Instead of calling one tool per model turn, the agent writes a short orchestration script inside an isolated sandbox, runs the batch in one pass, and returns only the distilled result to the conversation. On <strong>MiniMax M4</strong>, that single architectural shift cuts token spend by <strong>23% to 44%</strong> and cuts API requests by <strong>28% to 36%</strong>.
+    </p>
+
+    <h2>How Batched Sandbox Orchestration Works</h2>
+
+    <div class="flow-grid">
+      <div class="flow-card bad">
+        <div class="flow-tag">Before · Sequential Tool Loop</div>
+        <h3>One Tool per Model Turn</h3>
+        <ol class="flow-steps">
+          <li>Model requests File 1 → full file enters context.</li>
+          <li>Model replays entire history to request File 2.</li>
+          <li>Repeat 10×: every intermediate search and log stays in history.</li>
+          <li>Turn count and replayed context both grow fast.</li>
+        </ol>
+      </div>
+      <div class="flow-card good">
+        <div class="flow-tag">After · Programmatic Tool Calling</div>
+        <h3>Batched Sandbox Execution</h3>
+        <ol class="flow-steps">
+          <li>Model submits one short orchestration script.</li>
+          <li>Sandbox executes independent reads and searches in parallel.</li>
+          <li>Script filters, aggregates, and discards noisy intermediate data.</li>
+          <li>Only one compact summary returns to the model context.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula-label">Why batching attacks the quadratic cost term</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <mtext>History Replay Cost</mtext>
+            <mo>∝</mo>
+            <mi>g</mi>
+            <mspace width="0.16em"></mspace>
+            <mfrac>
+              <mrow><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+              <mn>2</mn>
+            </mfrac>
+          </mrow>
+        </math>
+      </div>
+      <ul class="formula-legend">
+        <li><span class="var">N</span> Total API round trips—PTC shrinks this by <strong>28%–36%</strong>.</li>
+        <li><span class="var">g</span> Average tokens appended per turn—filtering inside the sandbox keeps raw dumps out of history.</li>
+      </ul>
+    </div>
+
+    <h2>Benchmark Results: Coding vs. GDPval</h2>
+
+    <p>
+      Controlled evaluations on <strong>MiniMax M4</strong> (max effort, 3 runs per task) show strong token and latency savings on both coding and general multi-step workloads—plus one sharp operational trade-off on long-running tasks.
+    </p>
+
+    <figure>
+      <img src="assets/fig-part1-ptc.png" alt="Bar chart comparing token usage, API requests, and score delta with and without Programmatic Tool Calling across 150 coding tasks and 63 GDPval tasks" loading="eager" />
+      <figcaption>Controlled PTC ablation on MiniMax M4 across 150 internal coding tasks and 63 GDPval tasks. Both workloads cut tokens and requests sharply, while GDPval exposes a timeout-driven score trade-off.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Benchmark (MiniMax M4)</th>
+            <th class="num">Tokens / Task</th>
+            <th class="num">API Requests</th>
+            <th class="num">Score</th>
+            <th>Key Observation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>Internal Coding (150 tasks)</td>
+            <td class="num">8.08M → 6.24M (−23%)</td>
+            <td class="num">73.4 → 52.8 (−28%)</td>
+            <td class="num">49.1 → 51.1 (+2.0 pt)</td>
+            <td>Cleaner context improves accuracy</td>
+          </tr>
+          <tr>
+            <td>GDPval (63 tasks)</td>
+            <td class="num">14.92M → 8.36M (−44%)</td>
+            <td class="num">93.9 → 59.7 (−36%)</td>
+            <td class="num">81.9 → 80.2 (−1.7 pt)</td>
+            <td>4 timeouts with PTC vs. 2 without</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The Production Guardrail: Script Timeouts &amp; Fallbacks</h2>
+
+    <p>
+      On the 150-task coding suite, keeping intermediate noise out of context lifts accuracy by <strong>+2.0 points</strong> while saving <strong>23%</strong> of tokens. On the 63-task GDPval suite, PTC slashes tokens by <strong>44%</strong>, yet average score drops <strong>1.7 points</strong> (81.9 → 80.2).
+    </p>
+
+    <div class="callout">
+      <strong>Root cause &amp; design rule:</strong> The GDPval drop came from <strong>4 zero-score timeouts</strong> with PTC versus <strong>2</strong> without—not worse reasoning. When an agent packs too much work into one script, a single stall forfeits the whole turn. In production, enforce a strict per-script time budget, cap loop volume, and fall back to incremental single-tool calls whenever a batch hits its timeout.
+    </div>
+
+    <h2>Quick Answers</h2>
+
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>When does Programmatic Tool Calling pay off most?</h3>
+        <p>It pays off most on read-heavy exploration, multi-file search, log filtering, and batch verification—any step where many raw tool outputs would otherwise pollute conversation history across dozens of turns.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do you avoid the GDPval timeout penalty?</h3>
+        <p>Keep batched scripts bounded with an explicit per-script execution budget, return compact structured summaries instead of full dumps, and let the harness degrade gracefully to single-tool steps if a script times out.</p>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="Series navigation">
+      <a href="index.html">
+        <div class="pager-dir">← Previous</div>
+        <div class="pager-title">Overview: 8 Harnesses on One Model</div>
+      </a>
+      <a class="next" href="part-2-mcp-tool-search-deferral.html">
+        <div class="pager-dir">Next in Series →</div>
+        <div class="pager-title">Part 2: MCP Tool Search Deferral</div>
+      </a>
+    </nav>
+
+    <footer class="article-footer">
+      Part of the <a href="index.html">Coding Agent Harness Efficiency Series</a> · Reference harness: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a> (MIT).
+    </footer>
+  </main>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>

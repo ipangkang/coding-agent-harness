@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prefix Freezing &amp; Earlier Context Compaction: Stopping Silent KV-Cache Wipes</title>
+  <meta name="description" content="Why editing one byte of a system prompt over 150k tokens wastes ~120k weighted tokens, how prefix freezing cuts post-change uncached input by 95.9%, and why compacting at 60% requires on-demand retrieval." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Prefix Freezing &amp; Earlier Context Compaction: Stopping Silent KV-Cache Wipes" />
+  <meta property="og:description" content="Locking the prompt prefix for the compaction window cuts post-change uncached input by 95.9%, while compacting at 60% with retrieval cuts main-request cost by 28%." />
+  <meta property="og:image" content="assets/fig-part3-prefix-compaction.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Prefix Freezing & Earlier Context Compaction: Stopping Silent KV-Cache Wipes",
+        "description": "How compaction-window prefix freezing prevents 120k-token KV-cache invalidation spikes (−95.9% post-change uncached input) and why lowering compaction from 95% to 60% cuts main-request cost by 28% when paired with on-demand retrieval.",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "keywords": ["prompt caching", "KV cache invalidation", "prefix freezing", "context compaction", "coding agent harness"],
+        "codeRepository": "https://github.com/MiniMax-AI/minimax-code"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a mid-session system prompt edit cost over a 150k-token history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mutating the system prompt or tool definitions near the top of a 150k-token session invalidates the KV cache and forces a full-price re-read, costing roughly 120k extra weighted tokens at a 0.2× cache-read price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is on-demand retrieval mandatory when compacting context at 60%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On an adapted 1M-tier BEAM benchmark (MiniMax M3.1-Flash), compacting at 60% instead of 95% cuts main-request cost by 28% and lifts accuracy from 0.62 to 0.65—but turning off on-demand retrieval over compacted history drops accuracy sharply to 0.47."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">Harness Efficiency Series</a>
+      <div class="topbar-links">
+        <a href="index.html">Overview</a>
+        <a href="part-1-programmatic-tool-calling.html">1. PTC</a>
+        <a href="part-2-mcp-tool-search-deferral.html">2. MCP Search</a>
+        <a class="active" href="part-3-prefix-freezing-compaction.html">3. Prefix &amp; Compact</a>
+        <a href="part-4-compact-perception.html">4. Perception</a>
+        <a href="part-5-model-routing-durability.html">5. Routing</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="article-header">
+      <div class="eyebrow">Part 3 of 5 · KV-Cache &amp; Memory Lifecycle · 3-Minute Read</div>
+      <h1>Prefix Freezing &amp; Earlier Context Compaction: Stopping Silent KV-Cache Wipes</h1>
+      <div class="meta">
+        <span>Mechanisms: Compaction-Window Prefix Freezing + 60% Compaction With Retrieval</span>
+        <span>Evaluated on: MiniMax M4 &amp; Adapted 1M-Tier BEAM</span>
+      </div>
+    </header>
+
+    <p>
+      Two subtle context-lifecycle mistakes quietly double coding-agent bills. The first is mutating a system prompt or tool list mid-session, which invalidates the entire KV cache. The second is waiting until the context window is 95% full before compacting, forcing dozens of turns to carry an oversized history.
+    </p>
+
+    <p>
+      Locking the prefix inside each compaction window cuts post-change uncached input by <strong>95.9%</strong> on <strong>MiniMax M4</strong>. Pairing that discipline with earlier compaction at <strong>60%</strong>—backed by on-demand history retrieval—cuts main-request cost by another <strong>28%</strong> while raising accuracy.
+    </p>
+
+    <h2>1. Prefix Freezing: Never Mutate the Top Mid-Window</h2>
+
+    <div class="formula-card">
+      <div class="formula-label">What one mid-session prefix edit costs on a 150k history</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <mtext>Cache-Miss Penalty</mtext>
+            <mo>=</mo>
+            <mo>(</mo><mn>1.0</mn><mo>−</mo><mn>0.2</mn><mo>)</mo>
+            <mo>·</mo>
+            <mn>150</mn><mtext>k</mtext>
+            <mo>=</mo>
+            <mn>120</mn><mtext>k weighted tokens</mtext>
+          </mrow>
+        </math>
+      </div>
+      <ul class="formula-legend">
+        <li><span class="var">Unfrozen</span> Changing one byte near the top wipes cached prefix reads, forcing full 1.0× pricing instead of 0.2×.</li>
+        <li><span class="var">Frozen</span> Appending a <strong>140–296 token</strong> delta note at the tail keeps byte-identical prefix continuity at <strong>100%</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-card bad">
+        <div class="flow-tag">Before · In-Place Prefix Edit</div>
+        <h3>0% Byte Continuity After a Change</h3>
+        <ol class="flow-steps">
+          <li>A tool or instruction changes halfway through a 150k session.</li>
+          <li>Harness edits the system prompt or tool list in place.</li>
+          <li>Gateway KV cache misses from byte 1 onward (~120k weighted penalty).</li>
+        </ol>
+      </div>
+      <div class="flow-card good">
+        <div class="flow-tag">After · Compaction-Window Freezing</div>
+        <h3>100% Continuity + Tail Delta Note</h3>
+        <ol class="flow-steps">
+          <li>System prompt and tool list stay frozen until compaction.</li>
+          <li>Mid-session changes append as a <strong>140–296 token</strong> tail message.</li>
+          <li>Structural updates apply cleanly at the next compaction boundary.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p>
+      Across all three tested models, prefix freezing eliminates the spike almost completely: post-change uncached input drops <strong>95.9%</strong> on <strong>MiniMax M4</strong>, <strong>95.9%</strong> on <strong>DeepSeek-V4.1-Flash-1017</strong>, and <strong>94.7%</strong> on <strong>MiniMax M3.1-Flash</strong>.
+    </p>
+
+    <h2>2. Earlier Compaction at 60%—Only With Retrieval</h2>
+
+    <p>
+      A 1M context window tempts teams to postpone compaction until <strong>95%</strong> capacity. That forces every intermediate turn to pay for replaying a massive prefix. Moving the compaction trigger down to <strong>60%</strong> of the window keeps the working prefix short—cutting main-request cost by <strong>28%</strong> (1.03× → 0.74×, or <strong>−23%</strong> including background summarization) on an adapted 1M-tier BEAM benchmark (8 long conversations, 144 questions, <strong>MiniMax M3.1-Flash</strong>), while lifting accuracy from <strong>0.62 to 0.65</strong>.
+    </p>
+
+    <figure>
+      <img src="assets/fig-part3-prefix-compaction.png" alt="Two-panel chart showing prefix freezing savings on 150k history and BEAM accuracy across 95%, 60% with retrieval, and 60% without retrieval" loading="eager" />
+      <figcaption>Left: Freezing the prefix replaces a ~120k weighted KV-cache wipe with a 140–296 token tail note. Right: Compacting at 60% saves 28% main-request cost and lifts accuracy to 0.65, whereas turning off retrieval drops accuracy to 0.47.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Compaction Policy (Adapted 1M-Tier BEAM)</th>
+            <th class="num">Main-Request Cost</th>
+            <th class="num">Accuracy</th>
+            <th>Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Compact at 95% of context window (Default)</td>
+            <td class="num">1.03×</td>
+            <td class="num">0.62</td>
+            <td>Replays bloated history too long</td>
+          </tr>
+          <tr class="highlight">
+            <td>Compact at 60% + On-Demand Retrieval</td>
+            <td class="num">0.74× (−28%)</td>
+            <td class="num">0.65</td>
+            <td>−23% incl. background summary</td>
+          </tr>
+          <tr>
+            <td>Compact at 60% without Retrieval</td>
+            <td class="num">—</td>
+            <td class="num">0.47</td>
+            <td>Severe detail loss (−0.18 drop)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Non-negotiable boundary:</strong> Earlier compaction is only safe when paired with on-demand retrieval over compacted history. Summaries compress working tokens, while retrieval restores exact file paths, errors, or identifiers whenever the model needs them.
+    </div>
+
+    <h2>Quick Answers</h2>
+
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>When should structural prompt updates actually happen?</h3>
+        <p>Queue them as tiny 140–296 token tail notifications during the active window, then fold them into the frozen system prefix at the next compaction boundary when the KV cache resets anyway.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Does compacting earlier hurt long-horizon recall?</h3>
+        <p>Only if you discard history permanently. With on-demand retrieval enabled, compacting at 60% actually improves BEAM accuracy from 0.62 to 0.65 while cutting main-request cost by 28%.</p>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="Series navigation">
+      <a href="part-2-mcp-tool-search-deferral.html">
+        <div class="pager-dir">← Previous</div>
+        <div class="pager-title">Part 2: MCP Tool Search Deferral</div>
+      </a>
+      <a class="next" href="part-4-compact-perception.html">
+        <div class="pager-dir">Next in Series →</div>
+        <div class="pager-title">Part 4: Compact Browser &amp; Desktop Perception</div>
+      </a>
+    </nav>
+
+    <footer class="article-footer">
+      Part of the <a href="index.html">Coding Agent Harness Efficiency Series</a> · Reference harness: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a> (MIT).
+    </footer>
+  </main>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>

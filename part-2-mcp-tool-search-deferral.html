@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCP Tool Search Deferral: Cutting 46k-Token Static Tool Prefixes by 43.8%</title>
+  <meta name="description" content="Why inlining 162 MCP tool schemas burns 46,168 tokens every turn, and how deferred catalog search cuts weighted cost by 43.8% while lifting pass rate by +4.5 points on MiniMax M4." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="MCP Tool Search Deferral: Cutting 46k-Token Static Tool Prefixes by 43.8%" />
+  <meta property="og:description" content="Replacing 46,168 tokens of static MCP tool schemas with a compact <2,000-token catalog cuts input tokens by 46.4%, cuts weighted cost by 43.8%, and raises pass rate +4.5 points." />
+  <meta property="og:image" content="assets/fig-part2-mcp-tool-search.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "MCP Tool Search Deferral: Cutting 46k-Token Static Tool Prefixes by 43.8%",
+        "description": "How automatic MCP tool schema deferral behind a compact catalog eliminates static prefix bloat across 32 MCP servers (162 tools), reducing cache-weighted cost by 43.8% and lifting pass rate from 88.5% to 93.0%.",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "keywords": ["MCP tool search", "Model Context Protocol", "tool schema deferral", "coding agent harness", "MiniMax M4"],
+        "codeRepository": "https://github.com/MiniMax-AI/minimax-code"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does MCP Tool Search Deferral save in large multi-server setups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Across 32 MCP servers (162 tools) where inlining schemas consumes 46,168 tokens per turn, deferring schemas behind a catalog under 2,000 tokens cuts average input tokens by 46.4% (1,016k to 545k), cuts cache-weighted cost by 43.8%, and lifts pass rate from 88.5% to 93.0% (+4.5 points) on MiniMax M4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is a compact tool catalog necessary alongside tool search?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without a lightweight catalog visible in the prompt, the model has to guess English tool identifiers blind. On cross-lingual Chinese queries without a catalog, Recall@5 drops to just 11.1% (0.111)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">Harness Efficiency Series</a>
+      <div class="topbar-links">
+        <a href="index.html">Overview</a>
+        <a href="part-1-programmatic-tool-calling.html">1. PTC</a>
+        <a class="active" href="part-2-mcp-tool-search-deferral.html">2. MCP Search</a>
+        <a href="part-3-prefix-freezing-compaction.html">3. Prefix &amp; Compact</a>
+        <a href="part-4-compact-perception.html">4. Perception</a>
+        <a href="part-5-model-routing-durability.html">5. Routing</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="article-header">
+      <div class="eyebrow">Part 2 of 5 · Prompt Prefix Slimming · 3-Minute Read</div>
+      <h1>MCP Tool Search Deferral: Cutting 46k-Token Static Tool Prefixes by 43.8%</h1>
+      <div class="meta">
+        <span>Mechanism: Threshold-Based Deferred Tool Loading</span>
+        <span>Evaluated on: 32 MCP Servers · 162 Tools</span>
+      </div>
+    </header>
+
+    <p>
+      Connect 32 Model Context Protocol (MCP) servers—162 tools in total—to a coding agent, and inlining every JSON schema burns <strong>46,168 tokens</strong> on every single API turn before the model reads one line of your repository.
+    </p>
+
+    <p>
+      <strong>MCP Tool Search Deferral</strong> removes that upfront tax. Once active tool schemas cross <strong>27.5k tokens</strong> or <strong>64 tools</strong>, the harness replaces raw schemas with a compact catalog under <strong>2,000 tokens</strong> and loads full schemas on demand. On <strong>MiniMax M4</strong>, paying 3.5 extra lookup requests cuts average input by <strong>46.4%</strong>, cuts cache-weighted cost by <strong>43.8%</strong>, and lifts pass rate by <strong>+4.5 points</strong>.
+    </p>
+
+    <h2>How Threshold-Triggered Deferral Works</h2>
+
+    <div class="flow-grid">
+      <div class="flow-card bad">
+        <div class="flow-tag">Before · Eager Schema Inlining</div>
+        <h3>46,168 Tokens Sent Every Turn</h3>
+        <ol class="flow-steps">
+          <li>All 162 full JSON schemas sit in the prompt on Turn 1.</li>
+          <li>Every follow-up turn pays to replay all 162 schemas again.</li>
+          <li>Over 95% of loaded tools are never invoked during the task.</li>
+          <li>Long schema lists also dilute model tool-selection accuracy.</li>
+        </ol>
+      </div>
+      <div class="flow-card good">
+        <div class="flow-tag">After · Deferred Search + Catalog</div>
+        <h3>≤ 2,000-Token Catalog + On-Demand Fetch</h3>
+        <ol class="flow-steps">
+          <li>Auto-triggers above <strong>27.5k tokens</strong> or <strong>64 tools</strong>.</li>
+          <li>Prompt carries only a compact ≤ 2,000-token index of names and capabilities.</li>
+          <li>Agent queries the search tool to hydrate only the 2–5 schemas it needs.</li>
+          <li>Every subsequent turn stays lean and focused.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula-label">Why 3.5 extra lookups still win by a landslide</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <mtext>Fixed Prefix Tax</mtext>
+            <mo>=</mo>
+            <mi>N</mi>
+            <mo>·</mo>
+            <mover><mi>D</mi><mo>¯</mo></mover>
+          </mrow>
+        </math>
+      </div>
+      <ul class="formula-legend">
+        <li><span class="var">D̄</span> Average active tool-schema footprint—drops from <strong>46,168</strong> tokens to <strong>≤ 2,000</strong> plus a few hydrated tools.</li>
+        <li><span class="var">N</span> Requests per task—rises modestly from <strong>13.3</strong> to <strong>16.8</strong> (+3.5 lookups), far outweighed by cutting ~44k tokens per turn.</li>
+      </ul>
+    </div>
+
+    <h2>Measured Impact on 32 MCP Servers (162 Tools)</h2>
+
+    <figure>
+      <img src="assets/fig-part2-mcp-tool-search.png" alt="Two-panel chart showing static tool prefix reduction from 46,168 to under 2,000 tokens and end-to-end MiniMax M4 ablation results" loading="eager" />
+      <figcaption>Left: Per-turn static schema prefix drops by more than 95%. Right: End-to-end impact on MiniMax M4 across 32 MCP servers (162 tools), showing lower cost and higher pass rate.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric (MiniMax M4 · 162 MCP Tools)</th>
+            <th class="num">Inline All Schemas</th>
+            <th class="num">Deferred Search + Catalog</th>
+            <th class="num">Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Static schema prefix per turn</td>
+            <td class="num">46,168 tokens</td>
+            <td class="num">≤ 2,000 tokens</td>
+            <td class="num">−95.7%</td>
+          </tr>
+          <tr class="highlight">
+            <td>Average input tokens per task</td>
+            <td class="num">1,016k</td>
+            <td class="num">545k</td>
+            <td class="num">−46.4%</td>
+          </tr>
+          <tr class="highlight">
+            <td>Cache-weighted cost</td>
+            <td class="num">Baseline</td>
+            <td class="num">Deferred</td>
+            <td class="num">−43.8%</td>
+          </tr>
+          <tr>
+            <td>API requests per task</td>
+            <td class="num">13.3</td>
+            <td class="num">16.8</td>
+            <td class="num">+3.5 lookups</td>
+          </tr>
+          <tr>
+            <td>Task pass rate</td>
+            <td class="num">88.5%</td>
+            <td class="num">93.0%</td>
+            <td class="num">+4.5 pt</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The token reduction is not tied to one model checkpoint: across three distinct models, Tool Search deferral cuts total tokens by <strong>2.02×</strong> on <strong>MiniMax M3.1-Flash</strong>, <strong>1.85×</strong> on <strong>DeepSeek-V4.1-Flash-1017</strong>, and <strong>1.87×</strong> on <strong>MiniMax M4</strong>.
+    </p>
+
+    <h2>Why You Cannot Skip the Compact Catalog</h2>
+
+    <div class="callout">
+      <strong>Cross-lingual failure mode:</strong> Hiding tools completely without a lightweight catalog breaks search discovery. When developers prompt in Chinese while MCP tool identifiers are written in English, blind search without a catalog sees <strong>Recall@5 collapse to 11.1% (0.111)</strong>. Spending under 2,000 tokens on a compact catalog gives the model enough vocabulary to query accurately in any language.
+    </div>
+
+    <h2>Quick Answers</h2>
+
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>When should a harness turn on MCP Tool Search Deferral?</h3>
+        <p>Keep tools inline for small setups where lookup latency outweighs schema size, and trigger deferral automatically once active schemas exceed 27.5k tokens or 64 tools.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Why does deferring schemas also improve pass rate (+4.5 points)?</h3>
+        <p>Removing 150+ irrelevant tool definitions cuts distraction in the prompt, so the model spends its attention on the few schemas actually relevant to the user's task. This efficiency gain also transfers cleanly across model tiers, saving 1.85×–2.02× weighted tokens across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4.</p>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="Series navigation">
+      <a href="part-1-programmatic-tool-calling.html">
+        <div class="pager-dir">← Previous</div>
+        <div class="pager-title">Part 1: Programmatic Tool Calling (PTC)</div>
+      </a>
+      <a class="next" href="part-3-prefix-freezing-compaction.html">
+        <div class="pager-dir">Next in Series →</div>
+        <div class="pager-title">Part 3: Prefix Freezing &amp; Earlier Compaction</div>
+      </a>
+    </nav>
+
+    <footer class="article-footer">
+      Part of the <a href="index.html">Coding Agent Harness Efficiency Series</a> · Reference harness: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a> (MIT).
+    </footer>
+  </main>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>

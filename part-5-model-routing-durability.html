@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asymmetric Coordinator–Worker Routing &amp; Harness Upgrade Durability</title>
+  <meta name="description" content="How routing 90% worker tokens to faster models cuts API spend by 55%–77% on a 111-task benchmark, and which harness optimizations survive model upgrades across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Asymmetric Coordinator–Worker Routing &amp; Harness Upgrade Durability" />
+  <meta property="og:description" content="Keeping a frontier model on the 10% coordinator while routing 90% worker tokens to faster models cuts spend by 55%–77% with minimal quality loss." />
+  <meta property="og:image" content="assets/fig-part5-routing-durability.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Asymmetric Coordinator–Worker Routing & Harness Upgrade Durability",
+        "description": "Why routing ~90% worker tokens to faster models cuts multi-agent API spend by 55%–77% (CNY 12.87 down to CNY 2.97–5.73 per task) and why context-bounding mechanisms survive model upgrades while syntax shims fade out.",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en",
+        "proficiencyLevel": "Expert",
+        "keywords": ["multi-agent routing", "coordinator worker pattern", "LLM cost optimization", "harness upgrade durability", "coding agent harness"],
+        "codeRepository": "https://github.com/MiniMax-AI/minimax-code"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does asymmetric coordinator–worker routing save on a 111-task multi-agent benchmark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because sub-agent workers consume roughly 90% of total tokens while the coordinator consumes about 10%, keeping MiniMax M4 High on the coordinator and routing workers to MiniMax M3.1-Flash High cuts API spend by 55% (CNY 12.87 to CNY 5.73 per task, score 0.700 to 0.689). Routing workers to DeepSeek-V4.1-Flash-1017 High cuts spend by 72% (CNY 3.63, score 0.688), or 77% (CNY 2.97, score 0.681) with MiniMax M4 Medium on the coordinator."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which coding agent harness optimizations survive when upgrading to a stronger model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Context-bounding mechanisms survive across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4: MCP Tool Search saves 1.85×–2.02× weighted tokens, prefix freezing cuts post-change uncached input by 94.7%–95.9%, and compact browser perception cuts WA60 raw tokens by 2.37×–3.58×. By contrast, argument-type repair shims fade out once newer models already sit near the 0.41%–0.45% error floor."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">Harness Efficiency Series</a>
+      <div class="topbar-links">
+        <a href="index.html">Overview</a>
+        <a href="part-1-programmatic-tool-calling.html">1. PTC</a>
+        <a href="part-2-mcp-tool-search-deferral.html">2. MCP Search</a>
+        <a href="part-3-prefix-freezing-compaction.html">3. Prefix &amp; Compact</a>
+        <a href="part-4-compact-perception.html">4. Perception</a>
+        <a class="active" href="part-5-model-routing-durability.html">5. Routing</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="article-header">
+      <div class="eyebrow">Part 5 of 5 · Cost Routing &amp; Longevity · 3-Minute Read</div>
+      <h1>Asymmetric Coordinator–Worker Routing &amp; Harness Upgrade Durability</h1>
+      <div class="meta">
+        <span>Mechanisms: Coordinator–Worker Model Routing + Cross-Generation Audit</span>
+        <span>Evaluated on: 111-Task Multi-Agent Suite &amp; 3 Model Tiers</span>
+      </div>
+    </header>
+
+    <p>
+      Once a single-agent harness has trimmed its prompt, deferred unused tool schemas, and compressed observations, two strategic questions remain: how to price multi-agent workloads, and which harness engineering investments will still pay off after the next frontier model arrives.
+    </p>
+
+    <p>
+      Because sub-agent workers consume roughly <strong>90%</strong> of multi-agent tokens while the top-level coordinator consumes only <strong>~10%</strong>, keeping a frontier model on the coordinator and routing workers to faster models cuts API spend by <strong>55%–77%</strong> on a 111-task benchmark with minimal quality loss. Meanwhile, cross-model ablations reveal a clear durability law: mechanisms that bound context survive upgrades, while syntax-repair patches fade out.
+    </p>
+
+    <h2>1. Asymmetric Coordinator–Worker Routing</h2>
+
+    <div class="formula-card">
+      <div class="formula-label">Why worker pricing dominates the multi-agent bill</div>
+      <div class="formula-math">
+        <math display="block">
+          <mrow>
+            <mtext>Blended Multi-Agent Cost</mtext>
+            <mo>≈</mo>
+            <mn>0.10</mn><mo>·</mo><mtext>Coordinator Rate</mtext>
+            <mo>+</mo>
+            <mn>0.90</mn><mo>·</mo><mtext>Worker Rate</mtext>
+          </mrow>
+        </math>
+      </div>
+      <ul class="formula-legend">
+        <li><span class="var">Coordinator (~10%)</span> Plans the task, delegates sub-goals, and checks final outputs—small token volume, high leverage on task quality.</li>
+        <li><span class="var">Workers (~90%)</span> Execute repetitive file searches, edits, and tool loops—dominant token volume, ideal for faster, lower-cost models.</li>
+      </ul>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-card bad">
+        <div class="flow-tag">Before · Frontier Model Everywhere</div>
+        <h3>CNY 12.87 / Task (Score 0.700)</h3>
+        <ol class="flow-steps">
+          <li>MiniMax M4 High coordinates the plan (~10% of tokens).</li>
+          <li>MiniMax M4 Medium runs every worker sub-task (~90% of tokens).</li>
+          <li>You pay frontier rates on routine grep, read, and edit loops.</li>
+        </ol>
+      </div>
+      <div class="flow-card good">
+        <div class="flow-tag">After · Asymmetric Routing</div>
+        <h3>CNY 2.97–5.73 / Task (−55% to −77%)</h3>
+        <ol class="flow-steps">
+          <li>Keep MiniMax M4 High (or Medium) on the high-leverage coordinator.</li>
+          <li>Route worker loops to MiniMax M3.1-Flash High or DeepSeek-V4.1-Flash-1017 High.</li>
+          <li>Retain <strong>0.681–0.689</strong> score while cutting spend by more than half.</li>
+        </ol>
+      </div>
+    </div>
+
+    <figure>
+      <img src="assets/fig-part5-routing-durability.png" alt="Two-panel chart showing asymmetric coordinator-worker API cost versus score across 6 pairings and cross-model upgrade durability" loading="eager" />
+      <figcaption>Left: API cost per task (CNY) vs. quality score across six coordinator–worker pairings on 111 multi-agent tasks. Right: Cross-model transfer across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Coordinator</th>
+            <th>Worker</th>
+            <th class="num">Rel. Cost</th>
+            <th class="num">CNY / Task</th>
+            <th class="num">Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MiniMax M4 High</td>
+            <td>MiniMax M4 Medium</td>
+            <td class="num">1.00×</td>
+            <td class="num">12.87</td>
+            <td class="num">0.700</td>
+          </tr>
+          <tr class="highlight">
+            <td>MiniMax M4 High</td>
+            <td>MiniMax M3.1-Flash High</td>
+            <td class="num">0.45× (−55%)</td>
+            <td class="num">5.73</td>
+            <td class="num">0.689</td>
+          </tr>
+          <tr class="highlight">
+            <td>MiniMax M4 High</td>
+            <td>DeepSeek-V4.1-Flash-1017 High</td>
+            <td class="num">0.28× (−72%)</td>
+            <td class="num">3.63</td>
+            <td class="num">0.688</td>
+          </tr>
+          <tr>
+            <td>MiniMax M4 Medium</td>
+            <td>DeepSeek-V4.1-Flash-1017 High</td>
+            <td class="num">0.23× (−77%)</td>
+            <td class="num">2.97</td>
+            <td class="num">0.681</td>
+          </tr>
+          <tr>
+            <td>DeepSeek-V4.1-Flash-1017 High</td>
+            <td>DeepSeek-V4.1-Flash-1017 High</td>
+            <td class="num">0.18× (−82%)</td>
+            <td class="num">2.28</td>
+            <td class="num">0.658</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. The Upgrade Durability Law</h2>
+
+    <p>
+      Testing harness mechanisms across <strong>MiniMax M3.1-Flash</strong>, <strong>DeepSeek-V4.1-Flash-1017</strong>, and <strong>MiniMax M4</strong> separates durable infrastructure from temporary model workarounds:
+    </p>
+
+    <div class="callout">
+      <strong>Invest in context bounds, not syntax shims:</strong> Across all three models, <strong>MCP Tool Search</strong> cuts weighted tokens <strong>1.85×–2.02×</strong>, <strong>prefix freezing</strong> cuts post-change uncached input <strong>94.7%–95.9%</strong>, and <strong>compact browser perception</strong> cuts WA60 raw tokens <strong>2.37×–3.58×</strong>. By contrast, <strong>argument-type repair</strong> drops call errors from <strong>3.15% → 0.46%</strong> on M3.1-Flash, but adds no statistically significant gain on DeepSeek-V4.1-Flash-1017 (0.45% → 0.51%) or MiniMax M4 (0.41% → 0.31%), because newer models already format tool arguments cleanly.
+    </div>
+
+    <h2>Quick Answers</h2>
+
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Why not downgrade the coordinator too for maximum savings?</h3>
+        <p>Downgrading both roles to DeepSeek-V4.1-Flash-1017 High saves 82% (CNY 2.28), but drops score from 0.700 to 0.658. Keeping MiniMax M4 High on the ~10% coordinator recovers almost all of that quality (0.688) for only CNY 1.35 more per task.</p>
+      </article>
+      <article class="faq-item">
+        <h3>What is the single rule for deciding whether a harness feature is worth maintaining?</h3>
+        <p>Ask whether the feature reduces token geometry (smaller prefix, fewer turns, preserved KV cache) or patches model mistakes. Token-geometry wins transfer across every model generation; mistake patches become dead code as models improve.</p>
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="Series navigation">
+      <a href="part-4-compact-perception.html">
+        <div class="pager-dir">← Previous</div>
+        <div class="pager-title">Part 4: Compact Browser &amp; Desktop Perception</div>
+      </a>
+      <a class="next" href="index.html">
+        <div class="pager-dir">Back to Overview →</div>
+        <div class="pager-title">Series Overview: 8-Harness Benchmark</div>
+      </a>
+    </nav>
+
+    <footer class="article-footer">
+      Part of the <a href="index.html">Coding Agent Harness Efficiency Series</a> · Reference harness: <a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a> (MIT).
+    </footer>
+  </main>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>
