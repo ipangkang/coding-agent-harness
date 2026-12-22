@@ -1,14 +1,14 @@
 # Coding Agent Harness Efficiency Series
 
-Live site: https://ipangkang.github.io/coding-agent-harness/
+Live site: https://harnesscode.bar/
 
 Empirical engineering benchmarks and mechanism deep-dives explaining why the same LLM costs 2.3x more tokens across different coding agent harnesses, and which context-bounding architectures cut token spend without sacrificing accuracy.
 
 ## Articles (HTML & Markdown)
 
-- [Overview: Coding Agent Harness Efficiency Benchmark](https://ipangkang.github.io/coding-agent-harness/) ([Markdown](coding-agent-harness-efficiency-benchmark.md)) — Eight coding harnesses on one shared MiniMax M4 checkpoint across 230 multi-domain tasks.
-- [Part 1: Programmatic Tool Calling (PTC)](https://ipangkang.github.io/coding-agent-harness/part-1-programmatic-tool-calling.html) ([Markdown](part-1-programmatic-tool-calling.md)) — Batched sandbox orchestration, 23%–44% token savings, and script timeout budgets.
-- [Part 2: MCP Tool Search Deferral](https://ipangkang.github.io/coding-agent-harness/part-2-mcp-tool-search-deferral.html) ([Markdown](part-2-mcp-tool-search-deferral.md)) — Replacing 46,168-token static MCP schemas with a compact catalog for 43.8% lower weighted cost.
-- [Part 3: Prefix Freezing & Earlier Context Compaction](https://ipangkang.github.io/coding-agent-harness/part-3-prefix-freezing-compaction.html) ([Markdown](part-3-prefix-freezing-compaction.md)) — Protecting KV cache continuity (−95.9% post-change uncached input) and compacting at 60% with on-demand retrieval.
-- [Part 4: Compact Browser & Desktop Perception](https://ipangkang.github.io/coding-agent-harness/part-4-compact-perception.html) ([Markdown](part-4-compact-perception.md)) — Shrinking DOM and accessibility payloads nearly 10x to cut tokens 40%–51% on WebArena and OSWorld.
-- [Part 5: Asymmetric Coordinator–Worker Routing & Upgrade Durability](https://ipangkang.github.io/coding-agent-harness/part-5-model-routing-durability.html) ([Markdown](part-5-model-routing-durability.md)) — Cutting API spend 55%–77% by routing 90% worker tokens to faster models, plus which harness optimizations survive model upgrades.
+- [Overview: Coding Agent Harness Efficiency Benchmark](https://harnesscode.bar/) ([Markdown](coding-agent-harness-efficiency-benchmark.md)) — Eight coding harnesses on one shared MiniMax M4 checkpoint across 230 multi-domain tasks.
+- [Part 1: Programmatic Tool Calling (PTC)](https://harnesscode.bar/part-1-programmatic-tool-calling.html) ([Markdown](part-1-programmatic-tool-calling.md)) — Batched sandbox orchestration, 23%–44% token savings, and script timeout budgets.
+- [Part 2: MCP Tool Search Deferral](https://harnesscode.bar/part-2-mcp-tool-search-deferral.html) ([Markdown](part-2-mcp-tool-search-deferral.md)) — Replacing 46,168-token static MCP schemas with a compact catalog for 43.8% lower weighted cost.
+- [Part 3: Prefix Freezing & Earlier Context Compaction](https://harnesscode.bar/part-3-prefix-freezing-compaction.html) ([Markdown](part-3-prefix-freezing-compaction.md)) — Protecting KV cache continuity (−95.9% post-change uncached input) and compacting at 60% with on-demand retrieval.
+- [Part 4: Compact Browser & Desktop Perception](https://harnesscode.bar/part-4-compact-perception.html) ([Markdown](part-4-compact-perception.md)) — Shrinking DOM and accessibility payloads nearly 10x to cut tokens 40%–51% on WebArena and OSWorld.
+- [Part 5: Asymmetric Coordinator–Worker Routing & Upgrade Durability](https://harnesscode.bar/part-5-model-routing-durability.html) ([Markdown](part-5-model-routing-durability.md)) — Cutting API spend 55%–77% by routing 90% worker tokens to faster models, plus which harness optimizations survive model upgrades.
