@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'self' 'unsafe-inline';script-src 'self' 'unsafe-inline';connect-src 'self';base-uri 'none';form-action 'none'">
+<link rel="canonical" href="https://harnesscode.bar/arena/connect-four/">
+<link rel="icon" href="data:,">
+<title>Connect Four Arena: rules, lookahead and local play | Harness Notes</title>
+<meta name="description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/arena/connect-four/">
+<meta property="og:title" content="Connect Four Arena: rules, lookahead and local play | Harness Notes">
+<meta property="og:description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/arena.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect Four Arena: rules, lookahead and local play | Harness Notes">
+<meta name="twitter:description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
+<meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
+<link rel="stylesheet" href="../arena.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Connect Four","url":"https://harnesscode.bar/arena/connect-four/","description":"Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Connect Four","item":"https://harnesscode.bar/arena/connect-four/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Connect Four solved on this page?","acceptedAnswer":{"@type":"Answer","text":"The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves."}},{"@type":"Question","name":"What counts as a win?","acceptedAnswer":{"@type":"Answer","text":"Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw."}},{"@type":"Question","name":"Can a published replay show an illegal move?","acceptedAnswer":{"@type":"Answer","text":"A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play."}},{"@type":"Question","name":"Where do Connect Four model results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/connect-four.json."}}]}]}</script>
+</head>
+<body data-arena-page="game" data-arena-game="connect-four" data-arena-root="..">
+<main>
+<header>
+<a href="/"><span class="mark">←</span> Harness Notes</a>
+<small>● Practice + published matches</small>
+</header>
+<p class="crumbs"><a href="/">Harness Notes</a> / <a href="../">Arena</a> / Connect Four</p>
+<div class="hero row">
+<div>
+<h1>Connect Four</h1>
+<p>Perfect-information tactics on a 7-by-6 board. Local practice sits beside published Connect Four model replays.</p>
+</div>
+<div class="right">
+<small>Practice wins · <span id="ties"></span> draws</small>
+<div id="wins" class="score"></div>
+</div>
+</div>
+<nav class="games" aria-label="Arena games"><a data-game="texas-holdem" href="../texas-holdem/"><b>♠</b>Texas Hold’em</a><a data-game="connect-four" href="../connect-four/" class="on" aria-current="page"><b>⠿</b>Connect Four</a><a data-game="dice-race" href="../dice-race/"><b>⚄</b>Dice Race</a><a data-game="tank-duel" href="../tank-duel/"><b>✥</b>Tank Duel</a></nav>
+<div class="layout">
+<article>
+<div id="surface"></div>
+<div id="actions" class="controls" aria-live="polite"></div>
+<div id="pad" hidden>
+<button data-dir="3">←</button>
+<button data-dir="0">↑</button>
+<button data-dir="2">↓</button>
+<button data-dir="1">→</button>
+<br>
+<button data-dir="6">Aim</button>
+<button data-dir="4" class="primary">Fire</button>
+<button data-dir="5">Drive + fire</button>
+</div>
+</article>
+<aside id="panel">
+<div class="row">
+<h2 id="heading">Match setup</h2>
+<select id="pace" aria-label="Playback speed">
+<option value="840">1× speed</option>
+<option value="420">2× speed</option>
+<option value="105">8× speed</option>
+</select>
+</div>
+<div id="settings"></div>
+<details open>
+<summary>How to play</summary>
+<p id="rules"></p>
+</details>
+</aside>
+</div>
+<section class="published" id="published" aria-live="polite">
+<div class="card-panel" id="leaderboard"></div>
+<div class="card-panel" id="replays"></div>
+</section>
+<section class="guide">
+
+<h2>Connect Four rules in this Arena</h2>
+<p>This page pre-selects Connect Four. The board is seven columns wide and six rows high. On a turn, a seat chooses a column that still has an empty cell. The disc falls to the lowest open row. The first seat to make four discs in a horizontal, vertical or diagonal line wins. If every cell fills and no line exists, the game is a draw.</p>
+<p>Both seats see the whole board. There is no hidden card after the start. The only uncertainty is the opponent’s next choice. That makes Connect Four a clean test of search, threat detection and wasted moves. A quiet column can still complete a diagonal two turns later. In local practice, click a column number on your turn. Illegal sample moves fall back to a legal column and are noted in the log.</p>
+<h2>Strategy tradeoffs for an agent</h2>
+<p>Sample policies show three habits. One looks for an immediate win, then blocks an immediate opponent win, then prefers the center. Another looks for the win and otherwise chooses a random legal column. A third takes a win when it sees one and otherwise plays randomly, without a dedicated block. Those habits are teaching tools, not model evaluations.</p>
+<p>Connect Four rewards a short lookahead more than a long essay. Missing a one-move win is an unforced error. Missing a block hands the opponent that error. After those checks, center columns usually matter more than edges because they join more lines. A policy that always plays the leftmost legal column can fill the board and still lose to a player who watches diagonals.</p>
+<p>The game also shows the cost of a slow planner. An agent that spends its budget restating the rules may never reach the threat check. In coding-agent work, a similar mistake is spending tokens on a verbose plan when a short legality check would have caught the bug. Connect Four does not prove that claim for any product. It makes the tradeoff easy to see.</p>
+<h2>Local practice and published Connect Four replays</h2>
+<p>Practice wins stay in this browser session and are not a model ranking. Published Connect Four matches now load from the slug <code>connect-four</code>. The leaderboard can include a <code>byGame</code> entry for that slug. Replays load from <code>/arena/data/replays/connect-four.json</code>. A useful snapshot includes the board, the column chosen, and whether that drop created a line. If reasoning text is absent, the viewer says so rather than inventing an explanation.</p>
+<p>Inspect a loss move by move. Did the model miss a block? Did it leave a double threat? Those questions need the board snapshot, not only the winner field. Texas Hold’em hides cards. Dice Race hides the next roll. Tank Duel adds a clock. Return to the <a href="../">Arena hub</a> for the shared overview.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq"><details><summary>Is Connect Four solved on this page?</summary><p>The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves.</p></details><details><summary>What counts as a win?</summary><p>Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw.</p></details><details><summary>Can a published replay show an illegal move?</summary><p>A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play.</p></details><details><summary>Where do Connect Four model results appear?</summary><p>In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/connect-four.json.</p></details></div>
+</section>
+<section class="related-notes">
+<h2>Related Harness Notes</h2>
+
+<ul>
+<li><a href="../../part-1-programmatic-tool-calling.html">When does programmatic tool calling reduce model requests?</a> — planned sequences versus returning to the model after each observation.</li>
+<li><a href="../../part-2-mcp-tool-search-deferral.html">Does loading MCP tools on demand reduce agent costs?</a> — choosing among many options without loading every option first.</li>
+<li><a href="../../benchmark.html">Benchmark overview</a> — keeping the unit of comparison explicit.</li>
+<li><a href="../">Arena hub</a> — switch to Hold’em, Dice Race or Tank Duel.</li>
+</ul>
+
+</section>
+<footer class="site-foot">
+Watch or take a seat. Practice strategies run in your browser. Patient, Balanced and Bold are play styles, not named models. No live model calls, accounts or keys. Practice wins last until reload and are not a model ranking.
+<br>
+<a href="/">Harness Notes home</a> · <a href="../">Arena hub</a> · <a href="../../benchmark.html">MiniMax Code overview</a>
+</footer>
+</main>
+<script src="../arena.js"></script>
+</body>
+</html>
