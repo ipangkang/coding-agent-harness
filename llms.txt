@@ -1,14 +1,24 @@
-# Coding Agent Harness Efficiency Series
+# Harness Notes
 
-Live site: https://harnesscode.bar/
+> Independent technical analysis by product. [Home](https://harnesscode.bar/)
 
-Empirical engineering benchmarks and mechanism deep-dives explaining why the same LLM costs 2.3x more tokens across different coding agent harnesses, and which context-bounding architectures cut token spend without sacrificing accuracy.
+## MiniMax Code
 
-## Articles (HTML & Markdown)
+Benchmark data: MiniMax Code team, [Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801).
 
-- [Overview: Coding Agent Harness Efficiency Benchmark](https://harnesscode.bar/) ([Markdown](coding-agent-harness-efficiency-benchmark.md)) — Eight coding harnesses on one shared MiniMax M4 checkpoint across 230 multi-domain tasks.
-- [Part 1: Programmatic Tool Calling (PTC)](https://harnesscode.bar/part-1-programmatic-tool-calling.html) ([Markdown](part-1-programmatic-tool-calling.md)) — Batched sandbox orchestration, 23%–44% token savings, and script timeout budgets.
-- [Part 2: MCP Tool Search Deferral](https://harnesscode.bar/part-2-mcp-tool-search-deferral.html) ([Markdown](part-2-mcp-tool-search-deferral.md)) — Replacing 46,168-token static MCP schemas with a compact catalog for 43.8% lower weighted cost.
-- [Part 3: Prefix Freezing & Earlier Context Compaction](https://harnesscode.bar/part-3-prefix-freezing-compaction.html) ([Markdown](part-3-prefix-freezing-compaction.md)) — Protecting KV cache continuity (−95.9% post-change uncached input) and compacting at 60% with on-demand retrieval.
-- [Part 4: Compact Browser & Desktop Perception](https://harnesscode.bar/part-4-compact-perception.html) ([Markdown](part-4-compact-perception.md)) — Shrinking DOM and accessibility payloads nearly 10x to cut tokens 40%–51% on WebArena and OSWorld.
-- [Part 5: Asymmetric Coordinator–Worker Routing & Upgrade Durability](https://harnesscode.bar/part-5-model-routing-durability.html) ([Markdown](part-5-model-routing-durability.md)) — Cutting API spend 55%–77% by routing 90% worker tokens to faster models, plus which harness optimizations survive model upgrades.
+- [Does a coding agent that uses twice as many tokens cost twice as much?](https://harnesscode.bar/benchmark.html)
+- [When does programmatic tool calling reduce model requests?](https://harnesscode.bar/part-1-programmatic-tool-calling.html)
+- [Does loading MCP tools on demand reduce agent costs?](https://harnesscode.bar/part-2-mcp-tool-search-deferral.html)
+- [Should an agent compact context at 60% or 95%?](https://harnesscode.bar/part-3-prefix-freezing-compaction.html)
+- [Can browser agents use fewer tokens per successful task?](https://harnesscode.bar/part-4-compact-perception.html)
+- [How much can cheaper worker models save in a multi-agent system?](https://harnesscode.bar/part-5-model-routing-durability.html)
+
+## Kimi Code
+
+Product source: Moonshot AI. Worked example: Django. Timing analysis: Harness Notes.
+
+- [When does delegating regression tests speed up a bug fix in Kimi Code?](https://harnesscode.bar/kimi-code-k3-2-flash.html)
+
+## Interactive demo
+
+- [Arena · Sample strategies](https://harnesscode.bar/arena/): Local sample strategies only. No model performance data.

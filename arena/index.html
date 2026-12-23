@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><link rel="canonical" href="https://harnesscode.bar/arena/"><link rel="icon" href="data:,"><title>Arena · Sample strategies | Harness Notes</title><meta name="description" content="Play or watch four games with local sample strategies. No named models or model rankings.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#182420;font:15px/1.45 system-ui,sans-serif}main{width:min(1100px,94%);margin:auto}header,.row,nav,.cards,.seat,.controls,.tag,.names,.setup,.score{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #ccd1c9;font:600 14px monospace}.mark{display:inline-block;padding:5px 7px;background:#162822;color:#ceff75;border-radius:5px;margin-right:6px}.label,small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#596760}.hero{padding:28px 0}h1{font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.065em;margin:0 0 10px}p{margin:0;color:#55615b}.score{gap:22px}.score b{display:block;font:700 24px monospace}.score span{text-align:center;font-size:13px}.score i,.names i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--color);margin-right:5px}.right{text-align:right}.right small{display:block;margin-bottom:6px}button,select{font:600 14px system-ui;color:inherit;background:white;border:1px solid #cbd1cb;padding:0 16px;border-radius:9px;min-height:44px;cursor:pointer;touch-action:manipulation}button:enabled:hover,select:hover{filter:brightness(.93)}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #ff985b}nav{gap:4px;margin-bottom:14px}nav button{background:transparent;border-color:transparent}button.on{background:#192b24;color:white}nav b{font:20px Georgia;margin-right:8px;vertical-align:middle}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}article,aside{border-radius:19px;overflow:hidden}article{background:#102b26;color:white;display:flex;flex-direction:column}#surface{position:relative;flex:1;background:radial-gradient(ellipse,#21684f,#123e34 78%,#11352f);display:grid;align-content:center;justify-items:center;min-height:414px;padding:18px 6px;gap:15px}.felt:before{content:'';position:absolute;inset:12% 5%;border:1px solid #96d8b449;border-radius:999px;box-shadow:0 0 0 8px #ffffff05,0 0 0 9px #96d8b42b;pointer-events:none}#surface>*{z-index:1}.names,.cards,.seat,.controls{justify-content:center}.names{gap:clamp(10px,5vw,68px)}.seat{font-size:14px;font-weight:700;gap:8px;background:#102b26;border:1px solid #ffffff29;border-radius:12px;padding:8px 12px}.active{outline:2px solid #ccfc7d}.dim{opacity:.58}.seat em{display:block;color:#c2d6cd;font:12px/1.6 monospace}.cards{gap:7px}.card{background:#fffef7;width:clamp(44px,5.2vw,66px);aspect-ratio: .72;border-radius:7px;box-shadow:0 4px 0 #071f2133;color:#162620;display:flex;flex-direction:column;padding:6px;font:700 23px/1 Arial;text-align:left}.card b{font:36px/1 Georgia;text-align:center}.red{color:#cc4335}.seat .cards{gap:3px}.seat .card{width:36px;font-size:16px;padding:4px;border-radius:4px}.seat .card b{font-size:21px}.back{background:repeating-linear-gradient(45deg,#314989 0 3px,#6984bd 3px 4px);border:2px solid #dce7ff;box-shadow:inset 0 0 0 2px #314989}.slot{background:#092e253d;border:1px dashed #c3efcc66;box-shadow:none}.center{text-align:center}.center .cards{margin:12px 0}.tag{justify-content:center;font:600 14px monospace;color:#f7e8bc}.chip{width:19px;height:19px;background:#e67950;border:3px dashed #ffebbe;border-radius:50%;box-shadow:0 2px #8c452d,0 4px #e67950}.center small,#surface small{color:#b4d6c9}.controls{padding:15px;min-height:85px;flex-wrap:wrap}.controls button{color:#182420}.primary{background:#caff76;border-color:#caff76}.controls div{margin-right:auto;font-weight:650}.controls em{display:block;font:12px/1.6 monospace;color:#c3d6cd}aside{background:#fff;border:1px solid #d8dbd4;padding:22px}h2{font-size:20px;letter-spacing:-.5px;margin:0}aside p,footer,details{font-size:13px;line-height:1.6}.setup{background:#edefe9;padding:4px;border-radius:11px;margin:17px 0;gap:3px}.setup button{flex:1;border:0;background:none;padding:0 5px}.setup .chosen{background:white;box-shadow:0 1px 4px #12262020}.pick{margin:9px 0}.pick select{flex:1;min-width:0;width:100%;padding:0 10px}.icon{background:var(--color);display:grid;place-items:center;border-radius:9px;width:40px;height:40px;color:#182420;font-size:20px}details{border-top:1px solid #d8dbd4;padding:12px 0;margin-top:16px}summary{font-weight:650;cursor:pointer}details p{margin-top:8px}footer{padding:20px 0;color:#55615b}.log{max-height:230px;overflow:auto;font:13px/1.8 monospace;margin-top:14px}.grid{display:flex;width:min(350px,98%);padding:5px;border-radius:12px;background:#0c302b}.grid button{flex:1;padding:0 3px;border:none;background:transparent;font:13px monospace;color:white}.grid button:enabled:hover{background:#ffffff30}.grid span{display:block;border-radius:50%;aspect-ratio:1;background:var(--color,#205448);margin:6px 0;box-shadow:inset 0 3px 0 #0002}.grid .win{outline:3px solid white;outline-offset:-4px}.die{font:120px/1 system-ui;color:#fff9dd}.huge{font:700 40px monospace}#pace{padding:0 7px;font-size:13px}.muted{color:#627069}#cancel{border:none;background:none;padding:0;font-size:13px;text-decoration:underline}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{padding:16px}.hero{padding:18px 0}.score{gap:12px}#surface{min-height:364px}.card{width:54px}.setup{margin:9px 0}.layout{gap:10px}aside:not(.live) #picks{display:flex;gap:6px}.pick{flex:1;min-width:0}.icon{display:none}.pick select{font-size:13px;padding:0 4px}.pick{gap:3px}}
+@media(max-width:620px){header{padding:11px 0;font-size:12px}header small{font-size:10px}.hero{align-items:start}.hero p{display:none}h1{font-size:30px;margin:0}.score{gap:7px}.score span{font-size:11px}.score b{font-size:16px}.score i{display:none}.right small{font-size:9px;margin-bottom:1px}.hero{padding:15px 0;gap:3px}nav{justify-content:space-between;margin-bottom:8px}nav button{padding:0 7px;font-size:13px}nav b{display:none}.names{gap:8px}.seat{font-size:12px;padding:6px;gap:5px}.seat em{font-size:10px}.seat .card{width:27px;padding:2px;font-size:14px}.seat .card b{font-size:17px}.card{width:min(14vw,54px);font-size:19px;padding:4px}.card b{font-size:28px}#surface{min-height:310px;gap:10px}.controls{padding:10px;gap:6px;min-height:68px}.controls button{padding:0 10px;font-size:13px}.controls div{font-size:13px}.controls em{font-size:11px}.pick small{display:none}.pick select{font-size:12px}aside{padding:12px}h2{font-size:17px}.names i{width:7px;height:7px;margin-right:2px}.seat .cards{gap:1px}.seat .back{border-width:1px}.cards{gap:4px}.controls:has(button+button) div{width:100%;text-align:center}}@media(max-width:370px){.seat{flex-direction:column;text-align:center}.hero h1{font-size:24px}.score span{font-size:10px}nav button{font-size:12px}.pick select{font-size:11px}}
+#pad{padding:10px;text-align:center;touch-action:none;user-select:none}#pad button{color:#13231b;font-size:18px;min-width:45px;padding:0 10px;touch-action:none;margin:2px}#pad button:active{background:#caff76}.field{width:min(98%,540px);display:grid;grid-template-columns:repeat(15,1fr);border:4px solid #102b26;border-radius:6px;background:#849550}.field div{aspect-ratio:1;position:relative;border:1px solid #172f201a}.rock{background:#68685e;box-shadow:inset 2px 3px #a6a699,inset -2px -4px #43473f}.water{background:repeating-linear-gradient(#458cb1 0 6px,#74b5c6 6px 8px)}.vehicle{position:absolute;inset:6%;background:var(--color);border-inline:solid #223034;border-radius:16%;box-shadow:0 0 0 1px #121}.vehicle:before,.vehicle:after,.bullet{content:'';position:absolute;inset:22% 12%;background:var(--color);border:1px solid #172b25;border-radius:50%}.vehicle:after{inset:-22% 38% 50%;border-radius:2px}.bullet{inset:30%;background:#ffffb6;box-shadow:0 0 6px orange}nav{flex-wrap:wrap}@media(max-width:620px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{min-height:36px;background:#e9ece5}.layout>*{min-width:0}}@media(min-width:881px) and (max-height:820px){header{padding:10px 0}.hero{padding:12px 0}h1{font-size:40px;margin-bottom:4px}nav{margin-bottom:9px}aside{padding:15px}.setup{margin:10px 0}#surface{min-height:345px;gap:10px}.controls{min-height:70px;padding:10px}details{margin-top:10px;padding:8px 0}.field{max-width:466px}}.seat em{overflow-wrap:anywhere}.running #surface{flex:0 0 auto}.running article{justify-content:center}.running .log{max-height:165px}@media(max-width:620px){.seat{max-width:46%}.names{width:100%}.seat:only-child{max-width:90%}.running .hero{padding:10px 0}.running nav{display:none}.running #surface{min-height:280px}.running #pad{padding:5px}.running #pad button{min-height:48px}.running #settings button{font-size:14px}nav button{min-height:40px}}</style></head><body>
+<main><header><a href="/" style="text-decoration:none;color:inherit"><span class="mark">←</span> Harness Notes</a><small>● Local demo</small></header>
+<div class="hero row"><div><h1>Arena</h1><p><strong>Sample strategies only.</strong> No named models or model rankings.</p></div><div class="right"><small>Practice wins · <span id="ties"></span> draws</small><div id="wins" class="score"></div></div></div>
+<nav><button data-game="poker"><b>♠</b>Texas Hold’em</button><button data-game="four"><b>⠿</b>Connect Four</button><button data-game="dice"><b>⚄</b>Dice Race</button><button data-game="tank"><b>✥</b>Tank Duel</button></nav>
+<div class="layout"><article><div id="surface"></div><div id="actions" class="controls" aria-live="polite"></div><div id="pad" hidden><button data-dir="3">←</button><button data-dir="0">↑</button><button data-dir="2">↓</button><button data-dir="1">→</button><br><button data-dir="6">Aim</button><button data-dir="4" class="primary">Fire</button><button data-dir="5">Drive + fire</button></div></article><aside id="panel"><div class="row"><h2 id="heading">Match setup</h2><select id="pace" aria-label="Playback speed"><option value="840">1× speed</option><option value="420">2× speed</option><option value="105">8× speed</option></select></div><div id="settings"></div><details open><summary>How to play</summary><p id="rules"></p></details></aside></div>
+<footer>Watch or take a seat. All practice strategies run in your browser.<br>Practice only: Patient, Balanced and Bold are play styles, not named models. No live model calls, accounts or keys. Wins count only for this game until reload, not as a model ranking.</footer></main>
+<script>
+'use strict';(()=>{
+
+const ranks='23456789TJQKA', suits='cdhs', hands=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+function rand(n){let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=2**32-2**32%n);return x%n}
+function shuffle(){let a=[...ranks].flatMap(r=>[...suits].map(s=>r+s));for(let i=51;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function best(cards){
+ if(cards.length>5)return Math.max(...cards.map((_,i)=>best(cards.filter((_,j)=>i!==j))));
+ let v=cards.map(c=>ranks.indexOf(c[0])+2).sort((a,b)=>b-a), count=x=>v.filter(y=>x===y).length;
+ let u=[...new Set(v)], f=cards.every(c=>c[1]===cards[0][1]), s=u.length===5&&(v[0]-v[4]===4?v[0]:v.join()==='14,5,4,3,2'?5:0);
+ u.sort((a,b)=>count(b)-count(a)||b-a);let a=count(u[0]),b=count(u[1]);
+ let k=f&&s?8:a===4?7:a===3&&b===2?6:f?5:s?4:a===3?3:b===2?2:a===2?1:0;
+ return (s?[s]:u).reduce((n,x,i)=>n+x*15**(4-i),k*15**5)
+}
+const kind=cards=>hands[Math.floor(best(cards)/15**5)];
+function line(board,c,p){let r=board.findLastIndex(row=>row[c]===null);if(r<0)return [];
+ for(let [x,y] of [[1,0],[0,1],[1,1],[1,-1]]){let cells=[r*7+c];for(let d of [-1,1])for(let i=d;board[r+i*y]?.[c+i*x]===p;i+=d)cells.push((r+i*y)*7+c+i*x);if(cells.length>=4)return cells}return []}
+// STRATEGIES: trusted, reviewed functions only. No access to the match closure.
+function sample(level){return v=>{
+ if(v.game==='tank')return pilot(v,level);let {legal:l,me}=v;
+ if(v.game==='dice')return v.pending+v.scores[me]>=30||v.pending>=[8,14,20][level]?'bank':'roll';
+ if(v.game==='four'){
+  let win=p=>l.find(c=>line(v.board,c,p).length);
+  return win(me)??(level!==2?win(1-me):undefined)??(level===1?[3,2,4,1,5,0,6].find(c=>l.includes(c)):l[Math.floor(Math.random()*l.length)])
+ }
+ let [x,y]=v.hole.map(c=>ranks.indexOf(c[0])+2), strength=v.board.length?Math.floor(best(v.hole.concat(v.board))/15**5):x===y?2:Math.max(x,y)>=12||v.hole[0][1]===v.hole[1][1]?1:0;
+ if(l.includes('raise')&&(strength>=2||Math.random()<[0,.12,.52][level]))return 'raise';
+ if(!v.toCall)return 'check';
+ return !strength&&v.toCall>=v.unit&&Math.random()<[.8,.35,.05][level]?'fold':'call'
+}}
+
+const bots={Patient:sample(0),Balanced:sample(1),Bold:sample(2)};
+function match(game,ids,first,finish){
+ const n=ids.length,next=i=>(i+1)%n, poker=game==='poker',four=game==='four';
+ const deck=poker?shuffle():[],holes=ids.map(()=>deck.splice(0,2)), players=ids.map(()=>({stack:100,bet:0,folded:false,action:''}));
+ let turn=first, stage=0, increases=0, target=0, todo=new Set(), pot=0, pending=0, die=0, scores=ids.map(()=>0),board=four?Array.from({length:6},()=>Array(7).fill(null)):[],result=null,log=[],marked=[],shown=false;
+ const street=()=>['Pre-flop','Flop','Turn','River'][stage],unit=()=>stage<2?2:4,alive=()=>ids.map((_,i)=>i).filter(i=>!players[i].folded);
+ function pay(i,c){let p=players[i];p.stack-=c;p.bet+=c;pot+=c}
+ if(poker){let sb=n===2?first:next(first),bb=next(sb);pay(sb,1);pay(bb,2);players[sb].action='SB';players[bb].action='BB';target=2;turn=next(bb);todo=new Set(alive());log.push(`${ids[sb]} posts 1 · ${ids[bb]} posts 2`)}
+ function end(winners,why){if(result)return;
+  if(poker){let order=winners.slice().sort((a,b)=>(a-first+n-1)%n-(b-first+n-1)%n);order.forEach((i,j)=>players[i].stack+=Math.floor(pot/order.length)+(j<pot%order.length?1:0))}
+  result={winners,why};finish(winners.map(i=>ids[i]))
+ }
+ function view(){let v={game,me:turn,seats:n,first};
+  if(four)return {...v,board:board.map(r=>r.slice()),legal:board[0].flatMap((x,i)=>x===null?[i]:[])};
+  if(!poker)return {...v,scores:scores.slice(),pending,die,legal:pending?['roll','bank']:['roll']};
+  let toCall=target-players[turn].bet;
+  return {...v,hole:holes[turn].slice(),board:board.slice(),street:street(),players:players.map(p=>({...p})),pot,toCall,unit:unit(),increases,legal:[...(toCall?['call','fold']:['check']),...(increases<2?['raise']:[])]}
+ }
+ function move(a){if(result)return;let v=view(),i=turn,name=ids[i];if(!v.legal.includes(a))return;
+  if(four){marked=line(board,a,i);board[board.findLastIndex(row=>row[a]===null)][a]=i;log.push(`${name} drops in column ${a+1}`);if(marked.length)return end([i],'Four in a row');if(!board[0].includes(null))return end([],'Board full');turn=next(i);return}
+  if(!poker){if(a==='roll'){die=rand(6)+1;log.push(`${name} rolls ${die}`+(die===1?` · loses ${pending}`:''));if(die!==1){pending+=die;return}}
+   else{scores[i]+=pending;log.push(`${name} banks ${pending}`);pending=0;if(scores[i]>=30)return end([i],'Reached 30 points')}
+   pending=0;turn=next(i);return}
+  let p=players[i];todo.delete(i);p.action=a==='raise'?`${target?'Raise':'Bet'} to ${target+unit()}`:a==='call'?`Call ${v.toCall}`:a==='fold'?'Fold':'Check';log.push(`${street()} · ${name}: ${p.action}`);
+  if(a==='fold')p.folded=true;else{if(a==='raise'){target+=unit();increases++;todo=new Set(alive().filter(j=>j!==i))}pay(i,target-p.bet)}
+  if(alive().length===1)return end(alive(),'Everyone else folded');
+  if(!todo.size){if(stage===3){shown=true;let values=alive().map(j=>best([...holes[j],...board])),top=Math.max(...values);return end(alive().filter((j,k)=>values[k]===top),hands[Math.floor(top/15**5)])}
+   board.push(...deck.splice(0,stage?1:3));stage++;target=increases=0;players.forEach(p=>{p.bet=0;if(!p.folded)p.action=''});todo=new Set(alive());turn=first}
+  do{turn=next(turn)}while(!todo.has(turn))
+ }
+ function auto(){if(result||ids[turn]==='You')return;let v=view(),fallback=v.legal[0],a;try{a=bots[ids[turn]](v)}catch{}if(!view().legal.includes(a)){log.push('Invalid move · using default');a=fallback}move(a)}
+ function display(){let v=view();delete v.hole;return {...v,ids:ids.slice(),result,log:log.slice(),marked,shown,cards:holes.map((h,i)=>ids[i]==='You'||shown&&!players[i].folded?h.slice():[])}}
+ return {display,auto,play:a=>{if(ids[turn]==='You')move(a)}}
+}
+
+const maps={Delta:['...............','...##..~..##...','.......~.......','..~..#...#..~..','..~....#....~..','..~..#...#..~..','.......~.......','...##..~..##...','...............'],Quarry:['.....#...#.....','.##....~....##.','....#..~..#....','....#.....#....','...~~~...~~~...','....#.....#....','....#..~..#....','.##....~....##.','.....#...#.....']};
+const dx=[0,1,0,-1],dy=[-1,0,1,0],same=(a,b)=>a.x===b.x&&a.y===b.y,step=(a,d)=>({x:a.x+dx[d],y:a.y+dy[d]});
+function pilot({map,tanks,me},level){let a=tanks[me],b=tanks[1-me];
+ let q=[a],seen=new Set();for(let z of q){let key=z.y*15+z.x;if(seen.has(key))continue;seen.add(key);
+ for(let d of [1,3,0,2]){let p=step(z,d);if(map[p.y]?.[p.x]==='.')q.push({...p,via:z.via??d});
+ while('.~'.includes(map[p.y]?.[p.x]||'!')){if(same(p,b)){
+ if(z===a){if(!a.cool||Math.random()>[.2,.5,.1][level])return {dir:d,fire:true};let side=(d+(Math.random()<.5?1:3))%4;return {dir:side,move:true}}
+ return {dir:z.via,move:true,fire:level===2}}
+ p=step(p,d)}}}return {}}
+// Direction, trigger and movement are sampled together once per tick.
+function tankInput(keys){
+ const dir=keys.filter(k=>k<4).at(-1),fire=keys.includes(4)||keys.includes(5);
+ const stationary=keys.includes(4)||keys.includes(6);
+ return {dir,move:dir!==undefined&&!stationary,fire};
+}
+function battle(ids,terrain,finish){let map=maps[terrain],tick=0,result=null,shots=[],log=[],tanks=[1,13].map((x,i)=>({x,y:4,dir:i?3:1,hp:3,cool:0}));
+ const view=me=>({game:'tank',me,seats:2,tick,map:map.slice(),tanks:tanks.map(a=>({...a})),shots:shots.map(a=>({...a}))});
+ function advance(input){if(result)return;
+ let moves=ids.map((id,i)=>{try{let a=id==='You'?input:bots[id](view(i));return {dir:[0,1,2,3].includes(a.dir)?a.dir:tanks[i].dir,move:a.move===true,fire:a.fire===true}}catch{return {dir:tanks[i].dir}}});
+ let dest=tanks.map((a,i)=>{let m=moves[i],p=step(a,m.dir);return m.move&&map[p.y]?.[p.x]==='.'&&!same(p,tanks[1-i])?p:a});
+ tanks.forEach((a,i)=>{if(!same(...dest))Object.assign(a,dest[i]);a.dir=moves[i].dir;if(moves[i].fire&&!a.cool){shots.push({x:a.x,y:a.y,dir:a.dir,owner:i});a.cool=2}if(a.cool)a.cool--});
+ for(let j=0;j<3;j++)shots=shots.filter(s=>{if(j)Object.assign(s,step(s,s.dir));if(!'.~'.includes(map[s.y]?.[s.x]||'!'))return false;let a=tanks[1-s.owner];if(!same(a,s))return true;a.hp=Math.max(0,a.hp-1);log.push(`${ids[s.owner]} hits · ${a.hp} HP left`);return false});
+ tick++;if(tick>=120||tanks.some(a=>!a.hp)){let [a,b]=tanks.map(t=>t.hp),winners=a===b?[]:[a>b?0:1];result={winners,why:!a||!b?a===b?'Double knockout':'Knockout':a===b?'Equal health':'More health at time'};finish(winners.map(i=>ids[i]))}}
+ return {advance,display:()=>({...view(0),ids:ids.slice(),result,log:log.slice()})}}
+
+const $=id=>document.getElementById(id), colors=['#cbfa78','#ff946e','#a3c5ff'], style=i=>`style="--color:${colors[i]}"`, keys=Object.keys(bots), stats={},rules={poker:'100 virtual chips each hand. Blinds 1/2. Check, call, fold or raise. Up to two increases per street: 2 pre-flop and flop, 4 on turn and river. Best five of seven wins. Ties split the pot, not a win.',four:'Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board without a line is a draw.',dice:'Bank 30 points to win. Roll 2–6 to build your turn total. A 1 loses unbanked points and passes play. Bank to keep points and end your turn.',tank:'Move up to 4 tiles/s and fire up to 2 shells/s per tank. Water blocks tanks only. Stone blocks both. Three hits to knock out; higher HP wins after 30 seconds. Arrows or WASD drive. Hold Space (Fire) and choose a direction to turn and shoot in place. Hold Shift (Aim) to turn without firing, or F (Drive + fire) to shoot while moving. On touch, hold the action button first, then press a direction.'};
+let game='poker',seats=['Balanced','Bold','Patient'],human=false,terrain='Delta',current,timer,paused=false,first=0,held=new Map(),tap=[];
+const ids=()=>seats.filter(Boolean),tank=()=>game==='tank',score=()=>stats[game]??={draws:0};
+function finish(names){if(!ids().every(id=>id==='You'||keys.includes(id)))return;let s=score();if(names.length===1)s[names[0]]=(s[names[0]]||0)+1;else s.draws++}
+const cards=a=>`<div class="cards">${a.map(c=>!c?'<span class="card slot"></span>':c==='?'?'<span class="card back"></span>':`<span class="card ${'dh'.includes(c[1])?'red':''}">${c[0]==='T'?'10':c[0]}<b>${'♣♦♥♠'[suits.indexOf(c[1])]}</b></span>`).join('')}</div>`;
+function field(v){return `<div class="field">${v.map.map((r,y)=>[...r].map((c,x)=>{let i=v.tanks.findIndex(t=>same(t,{x,y})),t=v.tanks[i];return `<div class="${c==='#'?'rock':c==='~'?'water':''}">${t?.hp?`<i class="vehicle" style="--color:${colors[i]};transform:rotate(${t.dir*90}deg)"></i>`:v.shots.some(s=>same(s,{x,y}))?'<i class="bullet"></i>':''}</div>`}).join('')).join('')}</div>`}
+function setup(){clearTimeout(timer);current=null;paused=false;held.clear();tap=[];$('panel').className='';$('heading').textContent='Match setup';$('pace').hidden=tank();$('rules').textContent=rules[game];
+ document.querySelectorAll('nav button').forEach(b=>{b.className=b.dataset.game===game?'on':'';b.disabled=false});
+ $('settings').innerHTML=`<div class="setup"><button data-mode="watch" class="${human?'':'chosen'}">Watch</button><button data-mode="play" class="${human?'chosen':''}">Take a seat</button></div><div id="picks">${seats.map((id,i)=>`<div class="row pick"><span class="icon" ${style(i)}>${['◆','▲','●'][i]}</span><select aria-label="Seat ${i+1}" data-seat="${i}" ${human&&!i?'disabled':''}>${(human&&!i?['You']:[...keys,...(i===2?['']:[])]).map(k=>`<option value="${k}" ${id===k?'selected':''}>${k||'Empty'}</option>`).join('')}</select></div>`).join('')}</div>${tank()?`<label class="row">Map<select id="terrain">${Object.keys(maps).map(m=>`<option ${terrain===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}<p>Example strategies · Practice only</p>`;render()}
+function render(){document.body.classList.toggle('running',!!current);let names=ids(),v=current?.display()||(tank()?battle(names,terrain,finish).display():{}),end=v.result,live=current&&!end,my=live&&names[v.me]==='You',poker=game==='poker';
+ $('ties').textContent=score().draws;$('wins').innerHTML=names.map((id,i)=>`<span><i ${style(i)}></i>${id}<b>${score()[id]||0}</b></span>`).join('');
+ let seat=(id,i)=>{let p=v.players?.[i],sub=poker?`${p?.stack??100} chips${p?.action?' · '+p.action:''}`:tank()?`${v.tanks[i].hp} HP`:game==='dice'?`${v.scores?.[i]||0} pts`:'';
+ return `<div class="seat ${p?.folded?'dim':''} ${(end?end.winners.includes(i):live&&!tank()&&v.me===i)?'active':''}">${poker?cards(v.cards?.[i]?.length?v.cards[i]:['?','?']):''}<div><i ${style(i)}></i>${id}${poker&&current&&i===v.first?' Ⓓ':''}<em>${sub}</em>${poker&&v.shown&&!p.folded?`<em>${kind([...v.cards[i],...v.board])}</em>`:''}</div></div>`};
+ let top=`<div class="names">${names.map(seat).slice(poker?1:0).join('')}</div>`,content='';
+ if(poker)content=`<div class="center"><div class="tag"><span class="chip"></span>${current?`${end?'Final pot':'Pot'} · ${v.pot}`:'Texas Hold’em'}</div>${cards(current?[...v.board,...Array(5-v.board.length).fill(null)]:['As','Th','7c',null,null])}<small>${!current?'Sample flop · Blinds 1/2':v.street+(human&&v.board.length&&!v.players[0].folded?' · '+kind([...v.cards[0],...v.board]):'')}</small></div><div class="names">${seat(names[0],0)}</div>`;
+ if(game==='four')content=`<div class="grid">${Array.from({length:7},(_,c)=>`<button aria-label="Column ${c+1}" data-col="${c}" ${my&&v.legal.includes(c)?'':'disabled'}>${c+1}${Array.from({length:6},(_,r)=>`<span class="${v.marked?.includes(r*7+c)?'win':''}" style="--color:${colors[v.board?.[r][c]]||'#205448'}"></span>`).join('')}</button>`).join('')}</div>`;
+ if(game==='dice')content=`<div class="center"><small>${v.die?'Last roll':'First to 30'}</small><div class="die">${'⚀⚁⚂⚃⚄⚅'[(v.die||5)-1]}</div><div class="huge">+${v.pending||0}</div><small>Unbanked</small></div>`;
+ if(tank())content=field(v)+`<small>${terrain} · ${Math.ceil(30-v.tick/4)}s · 4 tiles/s · 2 shots/s</small>`;
+ $('surface').className=poker?'felt':'';$('surface').innerHTML=top+content;
+ let title=!current?(human?'Ready to play':'Ready to watch'):end?(end.winners.length===1?names[end.winners[0]]+(names[end.winners[0]]==='You'?' win!':' wins!'):end.winners.length?'Split pot · Draw':'Draw'):paused?'Paused':tank()?human?'Drive & fire':'In battle':my?'Your turn':names[v.me]+' to move';
+ let note=!current?(poker?'Fresh deal · 100 chips each':tank()?'Shells cross water':'Practice match'):end?end.why:game==='four'&&my?'Pick a column':v.log.at(-1)||'Match started';
+ let buttons=!live?`<button id="start" class="primary">${current?'Play again':poker?'Deal cards':'Start match'} →</button>`:my&&!tank()?game==='four'?'':v.legal.map(a=>`<button data-action="${a}" class="${['call','check','roll'].includes(a)?'primary':''}">${({call:`Call ${v.toCall}`,raise:`${v.players?.[v.me].bet+v.toCall?'Raise':'Bet'} +${v.unit}`,fold:'Fold',check:'Check',roll:'Roll',bank:'Bank '+v.pending})[a]}</button>`).join(''):`<button id="pause">${paused?'Resume':'Pause'}</button>`;
+ $('actions').innerHTML=`<div>${title}<em>${note}</em></div>${end?'<button id="change">Setup</button>':''}${buttons}`;$('pad').hidden=!(tank()&&my&&!paused);
+ if(current){$('heading').textContent=end?'Result':'Match log';$('settings').innerHTML=`<button id="cancel">${end?'Change seats or game':'Leave without scoring'}</button><div class="log">${[...v.log].reverse().map(x=>`<div>${x}</div>`).join('')}</div>`;if(end)document.querySelectorAll('nav button').forEach(b=>b.disabled=false)}
+ document.documentElement.dataset.game=JSON.stringify({game,live:!!live,me:v.me,result:end,legal:v.legal,board:v.board,tanks:v.tanks,shots:v.shots,tick:v.tick,scores:v.scores,wins:score()});
+ clearTimeout(timer);if(live&&!paused&&(tank()||!my))timer=setTimeout(()=>{if(tank()){let command=tankInput([...held.values(),...tap]);tap=[];current.advance(command)}else current.auto();render()},tank()?250:+$('pace').value)
+}
+
+
+function resetSeats(){seats=[human?'You':'Balanced','Bold'];if(!tank()&&game!=='four')seats.push('Patient');first=0;setup()}
+document.addEventListener('change',e=>{let b=e.target,i=Number(b.dataset.seat);if(b.id==='terrain'){terrain=b.value;setup()}else if(Number.isInteger(i)){
+ let j=seats.indexOf(b.value);if(j>=0&&j!==i)seats[j]=seats[i]||keys.find(k=>!seats.includes(k));seats[i]=b.value;setup()}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;let d=b.dataset;
+ if(d.game){game=d.game;resetSeats()}else if(d.mode){human=d.mode==='play';resetSeats()}
+ else if(['cancel','change'].includes(b.id))setup();
+ else if(b.id==='start'){held.clear();tap=[];paused=false;current=tank()?battle(ids(),terrain,finish):match(game,ids(),first%ids().length,finish);first++;$('panel').className='live';document.querySelectorAll('nav button').forEach(x=>x.disabled=true);render()}
+ else if(b.id==='pause'){paused=!paused;held.clear();tap=[];render()}
+ else if(d.action||d.col!==undefined){current.play(d.action||Number(d.col));render()}
+});
+const drive=(id,n)=>{if(!held.has(id)){held.set(id,n);tap.push(n)}};
+$('pad').onpointerdown=e=>{let b=e.target;if(b.dataset.dir!==undefined){e.preventDefault();b.setPointerCapture(e.pointerId);drive(e.pointerId,+b.dataset.dir)}};
+window.onpointerup=window.onpointercancel=e=>held.delete(e.pointerId);
+window.onkeydown=e=>{if($('pad').hidden)return;let d={KeyW:0,KeyD:1,KeyS:2,KeyA:3,ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,Space:4,KeyF:5,ShiftLeft:6,ShiftRight:6}[e.code];if(d!==undefined){e.preventDefault();drive(e.code,d)}};
+window.onkeyup=e=>held.delete(e.code);window.onblur=()=>{held.clear();tap=[]};setup();})();
+</script></body></html>

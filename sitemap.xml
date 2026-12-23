@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://harnesscode.bar/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://harnesscode.bar/part-1-programmatic-tool-calling.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://harnesscode.bar/part-2-mcp-tool-search-deferral.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://harnesscode.bar/part-3-prefix-freezing-compaction.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://harnesscode.bar/part-4-compact-perception.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://harnesscode.bar/part-5-model-routing-durability.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://harnesscode.bar/</loc></url>
+  <url><loc>https://harnesscode.bar/benchmark.html</loc></url>
+  <url><loc>https://harnesscode.bar/part-1-programmatic-tool-calling.html</loc></url>
+  <url><loc>https://harnesscode.bar/part-2-mcp-tool-search-deferral.html</loc></url>
+  <url><loc>https://harnesscode.bar/part-3-prefix-freezing-compaction.html</loc></url>
+  <url><loc>https://harnesscode.bar/part-4-compact-perception.html</loc></url>
+  <url><loc>https://harnesscode.bar/part-5-model-routing-durability.html</loc></url>
+  <url><loc>https://harnesscode.bar/kimi-code-k3-2-flash.html</loc></url>
+  <url><loc>https://harnesscode.bar/arena/</loc></url>
 </urlset>

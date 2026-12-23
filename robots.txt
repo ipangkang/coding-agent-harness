@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harnesscode.bar/sitemap.xml
