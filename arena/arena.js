@@ -164,7 +164,7 @@ function renderLeaderboard(data){
   const src=g||m.overall||{};
   return `<tr><td>${esc(m.name||m.id)}</td><td>${esc(m.provider||'')}</td><td>${src.wins??'—'}</td><td>${src.losses??'—'}</td><td>${src.draws??'—'}</td><td>${src.matches??'—'}</td><td>${g?fmtRate({...g,winRate:g.matches?(g.wins||0)/g.matches:undefined}):fmtRate(m.overall)}</td></tr>`
  }).join('');
- box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
+ box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers 40 matches across 4 games via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
 }
 function renderReplays(payloads){
  const box=$('replays'); if(!box)return;

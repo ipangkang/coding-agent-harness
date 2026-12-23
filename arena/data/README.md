@@ -2,7 +2,7 @@
 
 These files let a separate match-generation track publish real LLM results without changing the Arena frontend. Drop in valid JSON and the hub plus each game page will render a leaderboard and a turn-by-turn replay viewer. Empty arrays keep the honest local-practice state.
 
-Do not invent model scores. The current files contain the first published OpenRouter round-robin batch. Empty arrays remain valid if a later file is unpublished.
+Do not invent model scores. The current files contain the published OpenRouter round-robin batch. Empty arrays remain valid if a later file is unpublished.
 
 ## `leaderboard.json`
 
