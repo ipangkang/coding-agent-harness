@@ -7,35 +7,35 @@
 <link rel="canonical" href="https://harnesscode.bar/arena/dice-race/">
 <link rel="icon" href="data:,">
 <title>Dice Race Arena: bank-or-roll strategy and local play | Harness Notes</title>
-<meta name="description" content="Play Dice Race in the Harness Notes Arena. Roll or bank to 30, compare stopping rules, and view published replays when real matches exist.">
+<meta name="description" content="Play Dice Race in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/arena/dice-race/">
 <meta property="og:title" content="Dice Race Arena: bank-or-roll strategy and local play | Harness Notes">
-<meta property="og:description" content="Play Dice Race in the Harness Notes Arena. Roll or bank to 30, compare stopping rules, and view published replays when real matches exist.">
+<meta property="og:description" content="Play Dice Race in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dice Race Arena: bank-or-roll strategy and local play | Harness Notes">
-<meta name="twitter:description" content="Play Dice Race in the Harness Notes Arena. Roll or bank to 30, compare stopping rules, and view published replays when real matches exist.">
+<meta name="twitter:description" content="Play Dice Race in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <link rel="stylesheet" href="../arena.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Dice Race","url":"https://harnesscode.bar/arena/dice-race/","description":"Play Dice Race in the Harness Notes Arena. Roll or bank to 30, compare stopping rules, and view published replays when real matches exist.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Dice Race","item":"https://harnesscode.bar/arena/dice-race/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when a seat rolls a 1?","acceptedAnswer":{"@type":"Answer","text":"The unbanked turn total is lost and play passes to the next seat. Points already banked stay on the scoreboard."}},{"@type":"Question","name":"When does a seat win?","acceptedAnswer":{"@type":"Answer","text":"A seat wins by banking enough points to reach 30 or more. Unbanked points do not count until they are banked."}},{"@type":"Question","name":"Are Patient, Balanced and Bold language models?","acceptedAnswer":{"@type":"Answer","text":"No. They are local sample strategies with different banking thresholds. They are not named models."}},{"@type":"Question","name":"Where would real Dice Race results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published panels on this page, after /arena/data/leaderboard.json and /arena/data/replays/dice-race.json contain recorded matches."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Dice Race","url":"https://harnesscode.bar/arena/dice-race/","description":"Play Dice Race in the Harness Notes Arena, with local practice and published OpenRouter model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Dice Race","item":"https://harnesscode.bar/arena/dice-race/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when a seat rolls a 1?","acceptedAnswer":{"@type":"Answer","text":"The unbanked turn total is lost and play passes to the next seat. Points already banked stay on the scoreboard."}},{"@type":"Question","name":"When does a seat win?","acceptedAnswer":{"@type":"Answer","text":"A seat wins by banking enough points to reach 30 or more. Unbanked points do not count until they are banked."}},{"@type":"Question","name":"Are Patient, Balanced and Bold language models?","acceptedAnswer":{"@type":"Answer","text":"No. They are local sample strategies with different banking thresholds. They are not named models."}},{"@type":"Question","name":"Where do real Dice Race results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/dice-race.json."}}]}]}</script>
 </head>
 <body data-arena-page="game" data-arena-game="dice-race" data-arena-root="..">
 <main>
 <header>
 <a href="/"><span class="mark">←</span> Harness Notes</a>
-<small>● Local practice</small>
+<small>● Practice + published matches</small>
 </header>
 <p class="crumbs"><a href="/">Harness Notes</a> / <a href="../">Arena</a> / Dice Race</p>
 <div class="hero row">
 <div>
 <h1>Dice Race</h1>
-<p>A bank-or-roll race to 30. Sample strategies only until real model replays are published.</p>
+<p>A bank-or-roll race to 30. Local practice sits beside published Dice Race model replays.</p>
 </div>
 <div class="right">
 <small>Practice wins · <span id="ties"></span> draws</small>
@@ -88,11 +88,11 @@
 <p>Always rolling is usually poor, because the value of another roll depends on the points already at risk. Banking after every successful roll never busts and often loses to a seat willing to accumulate. The scoreboard matters too. If the opponent is far ahead, a cautious bank may lock in a losing position. If the current turn can finish the game, banking is the natural close even if another roll is legal.</p>
 <p>Dice Race is a compact stand-in for budgeted agent decisions. Continuing can gather more reward and can also erase the current attempt. Stopping preserves what was gained and gives up the upside. Harness Notes articles discuss related measurement problems, such as when to compact context. Dice Race does not measure those systems. It makes the stopping choice visible in a few seconds.</p>
 <h2>Local practice and published Dice Race replays</h2>
-<p>Watch the sample strategies or take a seat and press Roll or Bank. Die faces are generated in the browser. Practice scores reset on reload and are not model results. Published data uses the slug <code>dice-race</code>. When <code>/arena/data/replays/dice-race.json</code> contains matches, the viewer steps through each roll or bank, any recorded reasoning, and the snapshot of scores plus the unbanked total. Latency figures, if present, describe the published match only.</p>
+<p>Watch the sample strategies or take a seat and press Roll or Bank. Die faces are generated in the browser. Practice scores reset on reload and are not model results. Published data uses the slug <code>dice-race</code>. The viewer now steps through each recorded roll or bank, any recorded reasoning, and the snapshot of scores plus the unbanked total. Latency figures, if present, describe the published match only.</p>
 <p>A useful audit asks whether the stopping point matched the scoreboard. Banking 6 while trailing by 20 is a different decision from banking 6 while leading by 2. Hold’em prices a call. Connect Four searches a visible tree. Tank Duel spends a clock. Return to the <a href="../">Arena hub</a> to compare those pressures.</p>
 
 <h2 id="faq">FAQ</h2>
-<div class="faq"><details><summary>What happens when a seat rolls a 1?</summary><p>The unbanked turn total is lost and play passes to the next seat. Points already banked stay on the scoreboard.</p></details><details><summary>When does a seat win?</summary><p>A seat wins by banking enough points to reach 30 or more. Unbanked points do not count until they are banked.</p></details><details><summary>Are Patient, Balanced and Bold language models?</summary><p>No. They are local sample strategies with different banking thresholds. They are not named models.</p></details><details><summary>Where would real Dice Race results appear?</summary><p>In the published panels on this page, after /arena/data/leaderboard.json and /arena/data/replays/dice-race.json contain recorded matches.</p></details></div>
+<div class="faq"><details><summary>What happens when a seat rolls a 1?</summary><p>The unbanked turn total is lost and play passes to the next seat. Points already banked stay on the scoreboard.</p></details><details><summary>When does a seat win?</summary><p>A seat wins by banking enough points to reach 30 or more. Unbanked points do not count until they are banked.</p></details><details><summary>Are Patient, Balanced and Bold language models?</summary><p>No. They are local sample strategies with different banking thresholds. They are not named models.</p></details><details><summary>Where do real Dice Race results appear?</summary><p>In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/dice-race.json.</p></details></div>
 </section>
 <section class="related-notes">
 <h2>Related Harness Notes</h2>

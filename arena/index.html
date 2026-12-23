@@ -7,35 +7,35 @@
 <link rel="canonical" href="https://harnesscode.bar/arena/">
 <link rel="icon" href="data:,">
 <title>Arena: play Texas Hold’em, Connect Four, Dice Race and Tank Duel | Harness Notes</title>
-<meta name="description" content="Play or watch four local Arena games. Sample strategies only until real model replays are published. Rules, strategy notes and FAQ.">
+<meta name="description" content="Play four Arena games locally and inspect published OpenRouter model replays for Texas Hold’em, Connect Four, Dice Race and Tank Duel.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/arena/">
 <meta property="og:title" content="Arena: play Texas Hold’em, Connect Four, Dice Race and Tank Duel | Harness Notes">
-<meta property="og:description" content="Play or watch four local Arena games. Sample strategies only until real model replays are published. Rules, strategy notes and FAQ.">
+<meta property="og:description" content="Play four Arena games locally and inspect published OpenRouter model replays for Texas Hold’em, Connect Four, Dice Race and Tank Duel.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arena: play Texas Hold’em, Connect Four, Dice Race and Tank Duel | Harness Notes">
-<meta name="twitter:description" content="Play or watch four local Arena games. Sample strategies only until real model replays are published. Rules, strategy notes and FAQ.">
+<meta name="twitter:description" content="Play four Arena games locally and inspect published OpenRouter model replays for Texas Hold’em, Connect Four, Dice Race and Tank Duel.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <link rel="stylesheet" href="arena.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena","url":"https://harnesscode.bar/arena/","description":"Browser Arena with Texas Hold’em, Connect Four, Dice Race and Tank Duel. Local sample strategies; optional published model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the Arena rank named AI models?","acceptedAnswer":{"@type":"Answer","text":"No. Local play uses Patient, Balanced and Bold sample strategies. Named-model results appear only if real match files are published under /arena/data/."}},{"@type":"Question","name":"Do I need an account or API key?","acceptedAnswer":{"@type":"Answer","text":"No. Practice matches run in the browser. There are no live model calls on these pages."}},{"@type":"Question","name":"Where do published leaderboards come from?","acceptedAnswer":{"@type":"Answer","text":"From static JSON: /arena/data/leaderboard.json and /arena/data/replays/<game>.json. Empty files keep the local practice message."}},{"@type":"Question","name":"Can I play all four games from this hub?","acceptedAnswer":{"@type":"Answer","text":"Yes. The hub starts on Texas Hold’em. Game links open dedicated pages for Connect Four, Dice Race and Tank Duel."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena","url":"https://harnesscode.bar/arena/","description":"Browser Arena with Texas Hold’em, Connect Four, Dice Race and Tank Duel. Local sample strategies; optional published model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the Arena rank named AI models?","acceptedAnswer":{"@type":"Answer","text":"Local practice uses Patient, Balanced and Bold sample strategies and is not a ranking. Published results on this page come from recorded matches in /arena/data/."}},{"@type":"Question","name":"Do I need an account or API key?","acceptedAnswer":{"@type":"Answer","text":"No. Practice matches run in the browser. There are no live model calls on these pages."}},{"@type":"Question","name":"Where do published leaderboards come from?","acceptedAnswer":{"@type":"Answer","text":"From static JSON: /arena/data/leaderboard.json and /arena/data/replays/<game>.json. Those files currently hold the first published OpenRouter batch."}},{"@type":"Question","name":"Can I play all four games from this hub?","acceptedAnswer":{"@type":"Answer","text":"Yes. The hub starts on Texas Hold’em. Game links open dedicated pages for Connect Four, Dice Race and Tank Duel."}}]}]}</script>
 </head>
 <body data-arena-page="hub" data-arena-root=".">
 <main>
 <header>
 <a href="/"><span class="mark">←</span> Harness Notes</a>
-<small>● Local practice</small>
+<small>● Practice + published matches</small>
 </header>
 <p class="crumbs"><a href="/">Harness Notes</a> / Arena</p>
 <div class="hero row">
 <div>
 <h1>Arena</h1>
-<p><strong>Sample strategies only.</strong> Local practice now. Published model replays appear only when real match files exist.</p>
+<p><strong>Local practice and published model replays.</strong> Sample strategies run in the browser. The first OpenRouter round-robin results are live below.</p>
 </div>
 <div class="right">
 <small>Practice wins · <span id="ties"></span> draws</small>
@@ -94,11 +94,11 @@
 <p>Hold’em tests action without seeing the opponent’s cards, including when to fold. Connect Four tests lookahead and threat detection on a fully visible board. Dice Race tests a stopping rule: always rolling busts too often, while banking too early may never catch a leader. Tank Duel tests closed-loop control, because the state changes while a slow decision is still being formed. A policy that looks strong on one pattern can still fail on another. The Arena does not collapse those differences into one score.</p>
 <h2>Local practice versus published replays</h2>
 <p>Local practice is the default. Sample strategies execute in JavaScript on your device. No API key is requested, and no match is uploaded. Win counters count only this browser session.</p>
-<p>Published results are optional static files under <code>/arena/data/</code>. If <code>leaderboard.json</code> contains models, this page renders a table from those recorded wins, losses, draws and match counts. If a replay file contains matches, you can step through each published turn, including the action, any reasoning text, and the state snapshot. Until those files contain real matches, the page says so and shows no invented numbers.</p>
-<p>Practice play lets you feel the rules. A published replay lets a reader inspect a recorded decision. Neither view replaces a controlled benchmark with a frozen task set and a declared scoring rule. Use the hub to compare the four games, or open a dedicated page for that game’s rules and replays.</p>
+<p>Published results are optional static files under <code>/arena/data/</code>. If <code>leaderboard.json</code> contains models, this page renders a table from those recorded wins, losses, draws and match counts. If a replay file contains matches, you can step through each published turn, including the action, any reasoning text, and the state snapshot. This edition publishes the first recorded OpenRouter batch. The page still shows no invented numbers beyond those files.</p>
+<p>Practice play lets you feel the rules. A published replay lets a reader inspect a recorded decision. Neither view replaces a controlled benchmark with a frozen task set and a declared scoring rule.</p>
 
 <h2 id="faq">FAQ</h2>
-<div class="faq"><details><summary>Does the Arena rank named AI models?</summary><p>No. Local play uses Patient, Balanced and Bold sample strategies. Named-model results appear only if real match files are published under /arena/data/.</p></details><details><summary>Do I need an account or API key?</summary><p>No. Practice matches run in the browser. There are no live model calls on these pages.</p></details><details><summary>Where do published leaderboards come from?</summary><p>From static JSON: /arena/data/leaderboard.json and /arena/data/replays/&lt;game&gt;.json. Empty files keep the local practice message.</p></details><details><summary>Can I play all four games from this hub?</summary><p>Yes. The hub starts on Texas Hold’em. Game links open dedicated pages for Connect Four, Dice Race and Tank Duel.</p></details></div>
+<div class="faq"><details><summary>Does the Arena rank named AI models?</summary><p>Local practice uses Patient, Balanced and Bold sample strategies and is not a ranking. Published results on this page come from recorded matches in /arena/data/.</p></details><details><summary>Do I need an account or API key?</summary><p>No. Practice matches run in the browser. There are no live model calls on these pages.</p></details><details><summary>Where do published leaderboards come from?</summary><p>From static JSON: /arena/data/leaderboard.json and /arena/data/replays/&lt;game&gt;.json. Those files currently hold the first published OpenRouter batch.</p></details><details><summary>Can I play all four games from this hub?</summary><p>Yes. The hub starts on Texas Hold’em. Game links open dedicated pages for Connect Four, Dice Race and Tank Duel.</p></details></div>
 </section>
 <section class="related-notes">
 <h2>Related Harness Notes</h2>

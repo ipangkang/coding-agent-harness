@@ -1,5 +1,2450 @@
 {
   "game": "texas-holdem",
-  "updatedAt": null,
-  "matches": []
+  "updatedAt": "2026-12-23T06:36:11.459Z",
+  "matches": [
+    {
+      "id": "texas-holdem-c8c13bee72",
+      "playedAt": "2026-12-23T06:35:55.006Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "deepseek-v4.1-flash",
+          "modelName": "DeepSeek V4.1 Flash"
+        },
+        {
+          "seat": 1,
+          "modelId": "llama-4-maverick",
+          "modelName": "Llama 4 Maverick"
+        }
+      ],
+      "winner": 1,
+      "summary": "Llama 4 Maverick (seat 1) beat DeepSeek V4.1 Flash: Everyone else folded. Final stacks 99-101, board []. Invalid replies: DeepSeek V4.1 Flash 0, Llama 4 Maverick 0.",
+      "metrics": {
+        "totalTurns": 1,
+        "avgLatencyMs": 479
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "fold",
+          "reasoning": "5-3 offsuit is the weakest starting hand; folding avoids wasting chips out of position.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 3,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "5d",
+                "3c"
+              ],
+              [
+                "5s",
+                "Qd"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 99,
+                "bet": 1,
+                "folded": true,
+                "action": "Fold"
+              },
+              {
+                "stack": 101,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": {
+              "winners": [
+                1
+              ],
+              "why": "Everyone else folded"
+            }
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.006Z",
+                "latencyMs": 479,
+                "raw": "{\"action\": \"fold\", \"reasoning\": \"5-3 offsuit is the weakest starting hand; folding avoids wasting chips out of position.\"}",
+                "usage": {
+                  "prompt_tokens": 258,
+                  "completion_tokens": 33,
+                  "total_tokens": 291,
+                  "cost": 1.764e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 1.764e-05,
+                    "upstream_inference_prompt_cost": 7.74e-06,
+                    "upstream_inference_completions_cost": 9.9e-06
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 44,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "5d",
+              "3c"
+            ],
+            [
+              "5s",
+              "Qd"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · DeepSeek V4.1 Flash: Fold"
+        ],
+        "modelCalls": [
+          1,
+          0
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    },
+    {
+      "id": "texas-holdem-1a25d5bb02",
+      "playedAt": "2026-12-23T06:35:55.007Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "minimax-m3",
+          "modelName": "MiniMax M3"
+        },
+        {
+          "seat": 1,
+          "modelId": "grok-4.3",
+          "modelName": "Grok 4.3"
+        }
+      ],
+      "winner": 0,
+      "summary": "MiniMax M3 (seat 0) beat Grok 4.3: Everyone else folded. Final stacks 102-98, board []. Invalid replies: MiniMax M3 0, Grok 4.3 0.",
+      "metrics": {
+        "totalTurns": 2,
+        "avgLatencyMs": 1157
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "raise",
+          "reasoning": "ATo from the small blind is a strong hand heads-up. I should raise to build the pot and try to take it down pre-flop or play a big pot in position post-flop with a hand that has good equity.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "Ah",
+                "Td"
+              ],
+              [
+                "5c",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 96,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.007Z",
+                "latencyMs": 1238,
+                "raw": "{\"action\": \"raise\", \"reasoning\": \"ATo from the small blind is a strong hand heads-up. I should raise to build the pot and try to take it down pre-flop or play a big pot in position post-flop with a hand that has good equity.\"}",
+                "usage": {
+                  "prompt_tokens": 402,
+                  "completion_tokens": 58,
+                  "total_tokens": 460,
+                  "cost": 0.00015948,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00015948,
+                    "upstream_inference_prompt_cost": 8.988e-05,
+                    "upstream_inference_completions_cost": 6.96e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 2,
+          "seat": 1,
+          "action": "fold",
+          "reasoning": "5-2 offsuit is a weak hand facing a raise",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "Ah",
+                "Td"
+              ],
+              [
+                "5c",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 102,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": true,
+                "action": "Fold"
+              }
+            ],
+            "shown": false,
+            "result": {
+              "winners": [
+                0
+              ],
+              "why": "Everyone else folded"
+            }
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:56.246Z",
+                "latencyMs": 1076,
+                "raw": "{\"action\": \"fold\", \"reasoning\": \"5-2 offsuit is a weak hand facing a raise\"}",
+                "usage": {
+                  "prompt_tokens": 436,
+                  "completion_tokens": 24,
+                  "total_tokens": 460,
+                  "cost": 0.0004706,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.0004706,
+                    "upstream_inference_prompt_cost": 0.0004106,
+                    "upstream_inference_completions_cost": 6e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 45,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "Ah",
+              "Td"
+            ],
+            [
+              "5c",
+              "2s"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · MiniMax M3: Raise to 4",
+          "Pre-flop · Grok 4.3: Fold"
+        ],
+        "modelCalls": [
+          1,
+          1
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    },
+    {
+      "id": "texas-holdem-a15ac69e2f",
+      "playedAt": "2026-12-23T06:35:55.005Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "deepseek-v4.1-flash",
+          "modelName": "DeepSeek V4.1 Flash"
+        },
+        {
+          "seat": 1,
+          "modelId": "grok-4.3",
+          "modelName": "Grok 4.3"
+        }
+      ],
+      "winner": 1,
+      "summary": "Grok 4.3 (seat 1) beat DeepSeek V4.1 Flash: Everyone else folded. Final stacks 98-102, board []. Invalid replies: DeepSeek V4.1 Flash 0, Grok 4.3 0.",
+      "metrics": {
+        "totalTurns": 3,
+        "avgLatencyMs": 956
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "call",
+          "reasoning": "Cheap completion with a marginal hand; 5-8 offsuit has some play in position, and calling 1 chip into 3 gives acceptable odds.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "5h",
+                "8c"
+              ],
+              [
+                "Qs",
+                "Ah"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.005Z",
+                "latencyMs": 1156,
+                "raw": "{\"action\": \"call\", \"reasoning\": \"Cheap completion with a marginal hand; 5-8 offsuit has some play in position, and calling 1 chip into 3 gives acceptable odds.\"}",
+                "usage": {
+                  "prompt_tokens": 258,
+                  "completion_tokens": 46,
+                  "total_tokens": 304,
+                  "cost": 6.068e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 6.068e-05,
+                    "upstream_inference_prompt_cost": 3.354e-05,
+                    "upstream_inference_completions_cost": 2.714e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 2,
+          "seat": 1,
+          "action": "raise",
+          "reasoning": "Premium hand AQ, raise for value pre-flop",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "5h",
+                "8c"
+              ],
+              [
+                "Qs",
+                "Ah"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 96,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:56.162Z",
+                "latencyMs": 1097,
+                "raw": "{\"action\": \"raise\", \"reasoning\": \"Premium hand AQ, raise for value pre-flop\"}",
+                "usage": {
+                  "prompt_tokens": 430,
+                  "completion_tokens": 21,
+                  "total_tokens": 451,
+                  "cost": 0.0004556,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.0004556,
+                    "upstream_inference_prompt_cost": 0.0004031,
+                    "upstream_inference_completions_cost": 5.25e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 0,
+          "action": "fold",
+          "reasoning": "Weak offsuit hand facing a raise, out of position; fold to minimize losses.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "5h",
+                "8c"
+              ],
+              [
+                "Qs",
+                "Ah"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": true,
+                "action": "Fold"
+              },
+              {
+                "stack": 102,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              }
+            ],
+            "shown": false,
+            "result": {
+              "winners": [
+                1
+              ],
+              "why": "Everyone else folded"
+            }
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:57.260Z",
+                "latencyMs": 615,
+                "raw": "{\"action\": \"fold\", \"reasoning\": \"Weak offsuit hand facing a raise, out of position; fold to minimize losses.\"}",
+                "usage": {
+                  "prompt_tokens": 261,
+                  "completion_tokens": 31,
+                  "total_tokens": 292,
+                  "cost": 1.713e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 1.713e-05,
+                    "upstream_inference_prompt_cost": 7.83e-06,
+                    "upstream_inference_completions_cost": 9.3e-06
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 43,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "5h",
+              "8c"
+            ],
+            [
+              "Qs",
+              "Ah"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · DeepSeek V4.1 Flash: Call 1",
+          "Pre-flop · Grok 4.3: Raise to 4",
+          "Pre-flop · DeepSeek V4.1 Flash: Fold"
+        ],
+        "modelCalls": [
+          2,
+          1
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    },
+    {
+      "id": "texas-holdem-212f03679d",
+      "playedAt": "2026-12-23T06:35:57.324Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "grok-4.3",
+          "modelName": "Grok 4.3"
+        },
+        {
+          "seat": 1,
+          "modelId": "llama-4-maverick",
+          "modelName": "Llama 4 Maverick"
+        }
+      ],
+      "winner": 1,
+      "summary": "Llama 4 Maverick (seat 1) beat Grok 4.3: Everyone else folded. Final stacks 98-102, board []. Invalid replies: Grok 4.3 0, Llama 4 Maverick 0.",
+      "metrics": {
+        "totalTurns": 3,
+        "avgLatencyMs": 1148
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "call",
+          "reasoning": "Suited connectors have good implied odds; cheap to see flop.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "4c",
+                "5s"
+              ],
+              [
+                "7s",
+                "9s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:57.324Z",
+                "latencyMs": 1275,
+                "raw": "{\"action\": \"call\", \"reasoning\": \"Suited connectors have good implied odds; cheap to see flop.\"}",
+                "usage": {
+                  "prompt_tokens": 432,
+                  "completion_tokens": 25,
+                  "total_tokens": 457,
+                  "cost": 0.0004681,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.0004681,
+                    "upstream_inference_prompt_cost": 0.0004056,
+                    "upstream_inference_completions_cost": 6.25e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 2,
+          "seat": 1,
+          "action": "raise",
+          "reasoning": "suited connector, raise to build pot",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "4c",
+                "5s"
+              ],
+              [
+                "7s",
+                "9s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 96,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:58.600Z",
+                "latencyMs": 745,
+                "raw": "{\"action\": \"raise\", \"reasoning\": \"suited connector, raise to build pot\"}",
+                "usage": {
+                  "prompt_tokens": 265,
+                  "completion_tokens": 21,
+                  "total_tokens": 286,
+                  "cost": 9.071e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 9.071e-05,
+                    "upstream_inference_prompt_cost": 6.971e-05,
+                    "upstream_inference_completions_cost": 2.1e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 0,
+          "action": "fold",
+          "reasoning": "4-5 offsuit has poor equity vs a raise",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 6,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "4c",
+                "5s"
+              ],
+              [
+                "7s",
+                "9s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": true,
+                "action": "Fold"
+              },
+              {
+                "stack": 102,
+                "bet": 4,
+                "folded": false,
+                "action": "Raise to 4"
+              }
+            ],
+            "shown": false,
+            "result": {
+              "winners": [
+                1
+              ],
+              "why": "Everyone else folded"
+            }
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:59.346Z",
+                "latencyMs": 1423,
+                "raw": "{\"action\": \"fold\", \"reasoning\": \"4-5 offsuit has poor equity vs a raise\"}",
+                "usage": {
+                  "prompt_tokens": 435,
+                  "completion_tokens": 23,
+                  "total_tokens": 458,
+                  "cost": 0.00046685,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00046685,
+                    "upstream_inference_prompt_cost": 0.00040935,
+                    "upstream_inference_completions_cost": 5.75e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 47,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "4c",
+              "5s"
+            ],
+            [
+              "7s",
+              "9s"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · Grok 4.3: Call 1",
+          "Pre-flop · Llama 4 Maverick: Raise to 4",
+          "Pre-flop · Grok 4.3: Fold"
+        ],
+        "modelCalls": [
+          2,
+          1
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    },
+    {
+      "id": "texas-holdem-f5955e9346",
+      "playedAt": "2026-12-23T06:35:55.003Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "deepseek-v4.1-flash",
+          "modelName": "DeepSeek V4.1 Flash"
+        },
+        {
+          "seat": 1,
+          "modelId": "minimax-m3",
+          "modelName": "MiniMax M3"
+        }
+      ],
+      "winner": 0,
+      "summary": "DeepSeek V4.1 Flash (seat 0) beat MiniMax M3: Two pair. Final stacks 102-98, board ['7d', 'Jh', '6c', 'Js', '6s']. Invalid replies: DeepSeek V4.1 Flash 0, MiniMax M3 0.",
+      "metrics": {
+        "totalTurns": 8,
+        "avgLatencyMs": 1757
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "call",
+          "reasoning": "Low 4-7 offsuit is weak, but with only 1 chip to call (getting 3:1) and position pre-flop, calling is fine; folding would be too tight for such a cheap price, and raising would bloat the pot with a speculative hand.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.003Z",
+                "latencyMs": 880,
+                "raw": "{\"action\": \"call\", \"reasoning\": \"Low 4-7 offsuit is weak, but with only 1 chip to call (getting 3:1) and position pre-flop, calling is fine; folding would be too tight for such a cheap price, and raising would bloat the pot with a speculative hand.\"}",
+                "usage": {
+                  "prompt_tokens": 258,
+                  "completion_tokens": 72,
+                  "total_tokens": 330,
+                  "cost": 5.31e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 5.31e-05,
+                    "upstream_inference_prompt_cost": 3.87e-05,
+                    "upstream_inference_completions_cost": 1.44e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 2,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "8d2s offsuit is a terrible hand. I have no raise equity and should see a free flop rather than commit more chips.",
+          "stateSnapshot": {
+            "street": "Flop",
+            "board": [
+              "7d",
+              "Jh",
+              "6c"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.884Z",
+                "latencyMs": 1069,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"8d2s offsuit is a terrible hand. I have no raise equity and should see a free flop rather than commit more chips.\"}",
+                "usage": {
+                  "prompt_tokens": 404,
+                  "completion_tokens": 41,
+                  "total_tokens": 445,
+                  "cost": 0.00010896,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 256,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00010896,
+                    "upstream_inference_prompt_cost": 5.976e-05,
+                    "upstream_inference_completions_cost": 4.92e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "I have a weak hand (8d 2s) with no draw on a 7-J-6 board. Checking is the obvious play - I can see the turn for free and reassess.",
+          "stateSnapshot": {
+            "street": "Flop",
+            "board": [
+              "7d",
+              "Jh",
+              "6c"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:56.954Z",
+                "latencyMs": 1116,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"I have a weak hand (8d 2s) with no draw on a 7-J-6 board. Checking is the obvious play - I can see the turn for free and reassess.\"}",
+                "usage": {
+                  "prompt_tokens": 410,
+                  "completion_tokens": 54,
+                  "total_tokens": 464,
+                  "cost": 0.00012636,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 256,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00012636,
+                    "upstream_inference_prompt_cost": 6.156e-05,
+                    "upstream_inference_completions_cost": 6.48e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "action": "check",
+          "reasoning": "Middle pair with weak kicker and backdoor straight possibilities; checking keeps pot small and controls risk in a limped blind battle.",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "7d",
+              "Jh",
+              "6c",
+              "Js"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:58.072Z",
+                "latencyMs": 550,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"Middle pair with weak kicker and backdoor straight possibilities; checking keeps pot small and controls risk in a limped blind battle.\"}",
+                "usage": {
+                  "prompt_tokens": 264,
+                  "completion_tokens": 39,
+                  "total_tokens": 303,
+                  "cost": 4.74e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 4.74e-05,
+                    "upstream_inference_prompt_cost": 3.96e-05,
+                    "upstream_inference_completions_cost": 7.8e-06
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "My hand (8d2s) has minimal value on this board (Jh 7d 6c Js). I'm playing out of position post-flop with a weak hand. Checking is free and allows me to see the river cheaply. Raising would be a pure bluff with poor equity, and a check back from opponent likely gets me to showdown cheaply.",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "7d",
+              "Jh",
+              "6c",
+              "Js"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:58.623Z",
+                "latencyMs": 7820,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"My hand (8d2s) has minimal value on this board (Jh 7d 6c Js). I'm playing out of position post-flop with a weak hand. Checking is free and allows me to see the river cheaply. Raising would be a pure bluff with poor equity, and a check back from opponent likely gets me to showdown cheaply.\"}",
+                "usage": {
+                  "prompt_tokens": 412,
+                  "completion_tokens": 85,
+                  "total_tokens": 497,
+                  "cost": 0.00015332,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00015332,
+                    "upstream_inference_prompt_cost": 7.172e-05,
+                    "upstream_inference_completions_cost": 8.16e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "action": "check",
+          "reasoning": "You have a weak pair of 7s with a board that pairs jacks and has a straight draw. Opponent checked, showing no strength, but your hand is marginal and raising risks getting called or raised by better hands like any jack. Checking keeps the pot small and lets you see the river cheaply.",
+          "stateSnapshot": {
+            "street": "River",
+            "board": [
+              "7d",
+              "Jh",
+              "6c",
+              "Js",
+              "6s"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:06.444Z",
+                "latencyMs": 763,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"You have a weak pair of 7s with a board that pairs jacks and has a straight draw. Opponent checked, showing no strength, but your hand is marginal and raising risks getting called or raised by better hands like any jack. Checking keeps the pot small and lets you see the river cheaply.\"}",
+                "usage": {
+                  "prompt_tokens": 266,
+                  "completion_tokens": 76,
+                  "total_tokens": 342,
+                  "cost": 3.078e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 3.078e-05,
+                    "upstream_inference_prompt_cost": 7.98e-06,
+                    "upstream_inference_completions_cost": 2.28e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "Board pairs Js and 6s with a 7; opponent could easily have a J or better. My 8d2s is only a weak pair of 6s on the river with no improvement. No value in raising, and checking is free.",
+          "stateSnapshot": {
+            "street": "River",
+            "board": [
+              "7d",
+              "Jh",
+              "6c",
+              "Js",
+              "6s"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:07.208Z",
+                "latencyMs": 1296,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"Board pairs Js and 6s with a 7; opponent could easily have a J or better. My 8d2s is only a weak pair of 6s on the river with no improvement. No value in raising, and checking is free.\"}",
+                "usage": {
+                  "prompt_tokens": 417,
+                  "completion_tokens": 66,
+                  "total_tokens": 483,
+                  "cost": 0.0002043,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.0002043,
+                    "upstream_inference_prompt_cost": 0.0001251,
+                    "upstream_inference_completions_cost": 7.92e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "action": "check",
+          "reasoning": "Board pairs give opponent possible full house or trips; my two pair (Js and 7s with 6s kicker) is marginal, so checking to avoid a raise is best.",
+          "stateSnapshot": {
+            "street": "River",
+            "board": [
+              "7d",
+              "Jh",
+              "6c",
+              "Js",
+              "6s"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "4d",
+                "7s"
+              ],
+              [
+                "8d",
+                "2s"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 102,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": true,
+            "result": {
+              "winners": [
+                0
+              ],
+              "why": "Two pair"
+            }
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:08.505Z",
+                "latencyMs": 560,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"Board pairs give opponent possible full house or trips; my two pair (Js and 7s with 6s kicker) is marginal, so checking to avoid a raise is best.\"}",
+                "usage": {
+                  "prompt_tokens": 270,
+                  "completion_tokens": 51,
+                  "total_tokens": 321,
+                  "cost": 2.34e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 2.34e-05,
+                    "upstream_inference_prompt_cost": 8.1e-06,
+                    "upstream_inference_completions_cost": 1.53e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 42,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "4d",
+              "7s"
+            ],
+            [
+              "8d",
+              "2s"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · DeepSeek V4.1 Flash: Call 1",
+          "Pre-flop · MiniMax M3: Check",
+          "Flop · MiniMax M3: Check",
+          "Flop · DeepSeek V4.1 Flash: Check",
+          "Turn · MiniMax M3: Check",
+          "Turn · DeepSeek V4.1 Flash: Check",
+          "River · MiniMax M3: Check",
+          "River · DeepSeek V4.1 Flash: Check"
+        ],
+        "modelCalls": [
+          4,
+          4
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    },
+    {
+      "id": "texas-holdem-b90411781a",
+      "playedAt": "2026-12-23T06:35:55.487Z",
+      "players": [
+        {
+          "seat": 0,
+          "modelId": "minimax-m3",
+          "modelName": "MiniMax M3"
+        },
+        {
+          "seat": 1,
+          "modelId": "llama-4-maverick",
+          "modelName": "Llama 4 Maverick"
+        }
+      ],
+      "winner": 0,
+      "summary": "MiniMax M3 (seat 0) beat Llama 4 Maverick: Everyone else folded. Final stacks 102-98, board ['Qh', 'Kc', 'Ah', '6c']. Invalid replies: MiniMax M3 0, Llama 4 Maverick 0.",
+      "metrics": {
+        "totalTurns": 7,
+        "avgLatencyMs": 2280
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "seat": 0,
+          "action": "call",
+          "reasoning": "QTo is a decent hand to call from the small blind for 1 more chip. Folding for a single chip into a 3 chip pot gives bad odds, and raising out of position with QTo is risky. Calling lets me see a flop cheaply with a hand that can make strong top pairs.",
+          "stateSnapshot": {
+            "street": "Pre-flop",
+            "board": [],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "Call 1"
+              },
+              {
+                "stack": 98,
+                "bet": 2,
+                "folded": false,
+                "action": "BB"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:55.487Z",
+                "latencyMs": 1434,
+                "raw": "{\"action\": \"call\", \"reasoning\": \"QTo is a decent hand to call from the small blind for 1 more chip. Folding for a single chip into a 3 chip pot gives bad odds, and raising out of position with QTo is risky. Calling lets me see a flop cheaply with a hand that can make strong top pairs.\"}",
+                "usage": {
+                  "prompt_tokens": 403,
+                  "completion_tokens": 75,
+                  "total_tokens": 478,
+                  "cost": 0.00014946,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 256,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00014946,
+                    "upstream_inference_prompt_cost": 5.946e-05,
+                    "upstream_inference_completions_cost": 9e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 2,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "weak hand, no need to invest more",
+          "stateSnapshot": {
+            "street": "Flop",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:56.923Z",
+                "latencyMs": 868,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"weak hand, no need to invest more\"}",
+                "usage": {
+                  "prompt_tokens": 265,
+                  "completion_tokens": 21,
+                  "total_tokens": 286,
+                  "cost": 0.00011375,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00011375,
+                    "upstream_inference_prompt_cost": 9.275e-05,
+                    "upstream_inference_completions_cost": 2.1e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "no strong hand, observe opponent",
+          "stateSnapshot": {
+            "street": "Flop",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:57.793Z",
+                "latencyMs": 717,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"no strong hand, observe opponent\"}",
+                "usage": {
+                  "prompt_tokens": 271,
+                  "completion_tokens": 19,
+                  "total_tokens": 290,
+                  "cost": 9.081e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 9.081e-05,
+                    "upstream_inference_prompt_cost": 7.181e-05,
+                    "upstream_inference_completions_cost": 1.9e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "action": "check",
+          "reasoning": "I have a gutshot straight draw (need J), but also need to consider that any opponent with a heart has a flush draw beating me. The board is K-A-Q with two hearts, making it very dangerous. Checking allows me to see the turn cheaply and potentially hit my straight or a queen for top pair. Raising here is risky as I'd be building a pot with a marginal hand against a likely strong holding.",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah",
+              "6c"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:35:58.511Z",
+                "latencyMs": 7954,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"I have a gutshot straight draw (need J), but also need to consider that any opponent with a heart has a flush draw beating me. The board is K-A-Q with two hearts, making it very dangerous. Checking allows me to see the turn cheaply and potentially hit my straight or a queen for top pair. Raising here is risky as I'd be building a pot with a marginal hand against a likely strong holding.\"}",
+                "usage": {
+                  "prompt_tokens": 408,
+                  "completion_tokens": 97,
+                  "total_tokens": 505,
+                  "cost": 0.00018696,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00018696,
+                    "upstream_inference_prompt_cost": 9.384e-05,
+                    "upstream_inference_completions_cost": 9.312e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "action": "check",
+          "reasoning": "no strong hand, observe opponent",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah",
+              "6c"
+            ],
+            "pot": 4,
+            "button": 0,
+            "nextToAct": 0,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": ""
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:06.466Z",
+                "latencyMs": 749,
+                "raw": "{\"action\": \"check\", \"reasoning\": \"no strong hand, observe opponent\"}",
+                "usage": {
+                  "prompt_tokens": 274,
+                  "completion_tokens": 19,
+                  "total_tokens": 293,
+                  "cost": 9.186e-05,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 9.186e-05,
+                    "upstream_inference_prompt_cost": 7.286e-05,
+                    "upstream_inference_completions_cost": 1.9e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "action": "raise",
+          "reasoning": "I have top pair (Queens) with a Ten kicker on a K-A-Q board, giving me two pair (Queens and Tens) effectively with the board's Kings and Aces. Opponent checked, so I should bet for value and protection. Raising 4 to build the pot and charge any draws (flush with two clubs, or straight draws like JT).",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah",
+              "6c"
+            ],
+            "pot": 8,
+            "button": 0,
+            "nextToAct": 1,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 94,
+                "bet": 4,
+                "folded": false,
+                "action": "Bet to 4"
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": false,
+                "action": "Check"
+              }
+            ],
+            "shown": false,
+            "result": null
+          },
+          "meta": {
+            "legal": [
+              "check",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:07.215Z",
+                "latencyMs": 3448,
+                "raw": "{\"action\": \"raise\", \"reasoning\": \"I have top pair (Queens) with a Ten kicker on a K-A-Q board, giving me two pair (Queens and Tens) effectively with the board's Kings and Aces. Opponent checked, so I should bet for value and protection. Raising 4 to build the pot and charge any draws (flush with two clubs, or straight draws like JT).\"}",
+                "usage": {
+                  "prompt_tokens": 411,
+                  "completion_tokens": 87,
+                  "total_tokens": 498,
+                  "cost": 0.00015501,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00015501,
+                    "upstream_inference_prompt_cost": 7.149e-05,
+                    "upstream_inference_completions_cost": 8.352e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "action": "fold",
+          "reasoning": "No strong hand, opponent bet, likely has a strong hand",
+          "stateSnapshot": {
+            "street": "Turn",
+            "board": [
+              "Qh",
+              "Kc",
+              "Ah",
+              "6c"
+            ],
+            "pot": 8,
+            "button": 0,
+            "nextToAct": null,
+            "holes": [
+              [
+                "Qd",
+                "Tc"
+              ],
+              [
+                "2c",
+                "3h"
+              ]
+            ],
+            "players": [
+              {
+                "stack": 102,
+                "bet": 4,
+                "folded": false,
+                "action": "Bet to 4"
+              },
+              {
+                "stack": 98,
+                "bet": 0,
+                "folded": true,
+                "action": "Fold"
+              }
+            ],
+            "shown": false,
+            "result": {
+              "winners": [
+                0
+              ],
+              "why": "Everyone else folded"
+            }
+          },
+          "meta": {
+            "legal": [
+              "call",
+              "fold",
+              "raise"
+            ],
+            "attempts": [
+              {
+                "startedAt": "2026-12-23T06:36:10.664Z",
+                "latencyMs": 793,
+                "raw": "{\"action\": \"fold\", \"reasoning\": \"No strong hand, opponent bet, likely has a strong hand\"}",
+                "usage": {
+                  "prompt_tokens": 281,
+                  "completion_tokens": 25,
+                  "total_tokens": 306,
+                  "cost": 0.00010031,
+                  "is_byok": false,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 128,
+                    "cache_write_tokens": 0,
+                    "audio_tokens": 0,
+                    "video_tokens": 0
+                  },
+                  "cost_details": {
+                    "upstream_inference_cost": 0.00010031,
+                    "upstream_inference_prompt_cost": 7.531e-05,
+                    "upstream_inference_completions_cost": 2.5e-05
+                  },
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "image_tokens": 0,
+                    "audio_tokens": 0
+                  }
+                },
+                "valid": true
+              }
+            ],
+            "fallback": false
+          }
+        }
+      ],
+      "meta": {
+        "seed": 46,
+        "first": 0,
+        "terrain": null,
+        "tankDecisionEveryTicks": null,
+        "initialState": {
+          "street": "Pre-flop",
+          "board": [],
+          "pot": 3,
+          "button": 0,
+          "nextToAct": 0,
+          "holes": [
+            [
+              "Qd",
+              "Tc"
+            ],
+            [
+              "2c",
+              "3h"
+            ]
+          ],
+          "players": [
+            {
+              "stack": 99,
+              "bet": 1,
+              "folded": false,
+              "action": "SB"
+            },
+            {
+              "stack": 98,
+              "bet": 2,
+              "folded": false,
+              "action": "BB"
+            }
+          ],
+          "shown": false,
+          "result": null
+        },
+        "log": [
+          "Pre-flop · MiniMax M3: Call 1",
+          "Pre-flop · Llama 4 Maverick: Check",
+          "Flop · Llama 4 Maverick: Check",
+          "Flop · MiniMax M3: Check",
+          "Turn · Llama 4 Maverick: Check",
+          "Turn · MiniMax M3: Bet to 4",
+          "Turn · Llama 4 Maverick: Fold"
+        ],
+        "modelCalls": [
+          3,
+          4
+        ],
+        "invalidReplies": [
+          0,
+          0
+        ],
+        "defaultFallbacks": [
+          0,
+          0
+        ],
+        "source": "real model API calls"
+      }
+    }
+  ]
 }

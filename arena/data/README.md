@@ -2,7 +2,7 @@
 
 These files let a separate match-generation track publish real LLM results without changing the Arena frontend. Drop in valid JSON and the hub plus each game page will render a leaderboard and a turn-by-turn replay viewer. Empty arrays keep the honest local-practice state.
 
-Do not invent model scores. Leave `models` and `matches` empty until recorded matches exist.
+Do not invent model scores. The current files contain the first published OpenRouter round-robin batch. Empty arrays remain valid if a later file is unpublished.
 
 ## `leaderboard.json`
 
@@ -28,10 +28,10 @@ Path: `/arena/data/leaderboard.json`
 
 - `updatedAt`: ISO-8601 timestamp, or `null` while unpublished.
 - `games`: canonical game slugs used by the site.
-- `models`: empty array until real results exist.
+- `models`: empty array when no results are published.
 - `winRate`: optional. If omitted, the page computes `wins / matches` when `matches > 0`.
 
-The placeholder shipped with the site uses `"models": []`.
+An unpublished leaderboard uses `"models": []`. The current file contains recorded results.
 
 ## `replays/<game>.json`
 
@@ -72,8 +72,8 @@ Paths:
 ```
 
 - `game` must match the filename slug.
-- `winner` is a model id, or `null` for a draw.
+- `winner` is a seat index, a model id, or `null` for a draw. The viewer resolves seat indexes to the published model name.
 - `turns[].action` may be a string or a small object.
 - `turns[].stateSnapshot` is any JSON value the publisher wants to show.
 
-Placeholders ship with `"matches": []`. The Arena pages fetch these files at runtime. If a file is missing or empty, the page stays in local practice mode.
+The Arena pages fetch these files at runtime. If a file is missing or empty, the page stays in local practice mode. The current replay files contain recorded matches.

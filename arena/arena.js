@@ -145,6 +145,15 @@ window.onkeyup=e=>held.delete(e.code);window.onblur=()=>{held.clear();tap=[]};
 
 let replayState={matches:[],index:0,turn:0};
 function fmtRate(m){if(!m||!m.matches)return '—';const r=typeof m.winRate==='number'?m.winRate:(m.wins||0)/m.matches;return (r*100).toFixed(1)+'%'}
+function winnerLabel(match){
+ if(match.winner==null||match.winner==='')return 'draw';
+ const players=match.players||[];
+ const bySeat=players.find(p=>String(p.seat)===String(match.winner));
+ if(bySeat)return bySeat.modelName||bySeat.modelId||('seat '+match.winner);
+ const byId=players.find(p=>p.modelId===match.winner);
+ if(byId)return byId.modelName||byId.modelId;
+ return String(match.winner)
+}
 function renderLeaderboard(data){
  const box=$('leaderboard'); if(!box)return;
  const models=Array.isArray(data?.models)?data.models:[];
@@ -163,7 +172,7 @@ function renderReplays(payloads){
  replayState={matches,index:0,turn:0};
  if(!matches.length){box.innerHTML=`<h2>Match replays</h2><div class="empty-state">Local practice mode active — real model replays will appear here as matches are published.</div>`;return}
  const opts=matches.map((m,i)=>`<option value="${i}">${esc(m.id||('Match '+(i+1)))} · ${esc((m.players||[]).map(p=>p.modelName||p.modelId).join(' vs '))} · ${esc(m.game||'')}</option>`).join('');
- box.innerHTML=`<h2>Match replays</h2><p class="note">${matches.length} published match${matches.length===1?'':'es'} loaded from static JSON.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label><button type="button" id="replay-prev">Previous turn</button><button type="button" id="replay-next">Next turn</button></div><div id="replay-view"></div>`;
+ box.innerHTML=`<h2>Match replays</h2><p class="note">${matches.length} published match${matches.length===1?'':'es'} loaded from static JSON. Local practice remains available on the board above.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label><button type="button" id="replay-prev">Previous turn</button><button type="button" id="replay-next">Next turn</button></div><div id="replay-view"></div>`;
  showMatch(0)
 }
 function showMatch(i){replayState.index=i;replayState.turn=0;paintReplay()}
@@ -172,15 +181,16 @@ function paintReplay(){
  const view=$('replay-view'); const m=replayState.matches[replayState.index]; if(!view||!m)return;
  const turns=m.turns||[]; const t=turns[replayState.turn];
  const players=(m.players||[]).map(p=>`Seat ${esc(p.seat)}: ${esc(p.modelName||p.modelId)}`).join(' · ');
- view.innerHTML=`<div class="turn-card"><strong>${esc(m.summary||m.id||'Published match')}</strong><div>${players}</div><div>Winner: ${esc(m.winner??'draw or unpublished')} · Turns: ${esc(m.metrics?.totalTurns??turns.length)} · Avg latency: ${m.metrics?.avgLatencyMs!=null?esc(m.metrics.avgLatencyMs)+' ms':'—'}</div>${t?`<p>Turn ${esc(t.turn)} · seat ${esc(t.seat)} · action <code>${esc(typeof t.action==='string'?t.action:JSON.stringify(t.action))}</code></p><p>${esc(t.reasoning||'No reasoning text published for this turn.')}</p><pre>${esc(JSON.stringify(t.stateSnapshot??{},null,2))}</pre><p class="note">Turn ${replayState.turn+1} of ${turns.length||0}</p>`:'<p>This match has no published turns.</p>'}</div>`
+ view.innerHTML=`<div class="turn-card"><strong>${esc(m.summary||m.id||'Published match')}</strong><div>${players}</div><div>Winner: ${esc(winnerLabel(m))} · Turns: ${esc(m.metrics?.totalTurns??turns.length)} · Avg latency: ${m.metrics?.avgLatencyMs!=null?esc(m.metrics.avgLatencyMs)+' ms':'—'}</div>${t?`<p>Turn ${esc(t.turn)} · seat ${esc(t.seat)} · action <code>${esc(typeof t.action==='string'?t.action:JSON.stringify(t.action))}</code></p><p>${esc(t.reasoning||'No reasoning text published for this turn.')}</p><pre>${esc(JSON.stringify(t.stateSnapshot??{},null,2))}</pre><p class="note">Turn ${replayState.turn+1} of ${turns.length||0}</p>`:'<p>This match has no published turns.</p>'}</div>`
 }
 async function loadJson(path){try{const r=await fetch(path,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch{return null}}
 async function loadPublished(){
+ if($('leaderboard'))$('leaderboard').innerHTML='<h2>Published model results</h2><div class="empty-state">Loading published results…</div>';
+ if($('replays'))$('replays').innerHTML='<h2>Match replays</h2><div class="empty-state">Loading published replays…</div>';
  const lb=await loadJson(`${ROOT}/data/leaderboard.json`);
  renderLeaderboard(lb||{models:[]});
  const slugs=LOCKED?[document.body.dataset.arenaGame]:['texas-holdem','connect-four','dice-race','tank-duel'];
- const payloads=[];
- for(const slug of slugs){const data=await loadJson(`${ROOT}/data/replays/${slug}.json`); if(data)payloads.push(data)}
+ const payloads=(await Promise.all(slugs.map(slug=>loadJson(`${ROOT}/data/replays/${slug}.json`)))).filter(Boolean);
  renderReplays(payloads)
 }
 

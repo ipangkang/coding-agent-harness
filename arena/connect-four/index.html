@@ -7,35 +7,35 @@
 <link rel="canonical" href="https://harnesscode.bar/arena/connect-four/">
 <link rel="icon" href="data:,">
 <title>Connect Four Arena: rules, lookahead and local play | Harness Notes</title>
-<meta name="description" content="Play Connect Four in the Harness Notes Arena. Drop discs, block lines, and inspect published replays only when real match files exist.">
+<meta name="description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/arena/connect-four/">
 <meta property="og:title" content="Connect Four Arena: rules, lookahead and local play | Harness Notes">
-<meta property="og:description" content="Play Connect Four in the Harness Notes Arena. Drop discs, block lines, and inspect published replays only when real match files exist.">
+<meta property="og:description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Connect Four Arena: rules, lookahead and local play | Harness Notes">
-<meta name="twitter:description" content="Play Connect Four in the Harness Notes Arena. Drop discs, block lines, and inspect published replays only when real match files exist.">
+<meta name="twitter:description" content="Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <link rel="stylesheet" href="../arena.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Connect Four","url":"https://harnesscode.bar/arena/connect-four/","description":"Play Connect Four in the Harness Notes Arena. Drop discs, block lines, and inspect published replays only when real match files exist.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Connect Four","item":"https://harnesscode.bar/arena/connect-four/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Connect Four solved on this page?","acceptedAnswer":{"@type":"Answer","text":"The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves."}},{"@type":"Question","name":"What counts as a win?","acceptedAnswer":{"@type":"Answer","text":"Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw."}},{"@type":"Question","name":"Can a published replay show an illegal move?","acceptedAnswer":{"@type":"Answer","text":"A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play."}},{"@type":"Question","name":"Where do Connect Four model results appear?","acceptedAnswer":{"@type":"Answer","text":"Only after real data is added to /arena/data/leaderboard.json and /arena/data/replays/connect-four.json. Empty files show the local practice message."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Connect Four","url":"https://harnesscode.bar/arena/connect-four/","description":"Play Connect Four in the Harness Notes Arena, with local practice and published OpenRouter model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Connect Four","item":"https://harnesscode.bar/arena/connect-four/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Connect Four solved on this page?","acceptedAnswer":{"@type":"Answer","text":"The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves."}},{"@type":"Question","name":"What counts as a win?","acceptedAnswer":{"@type":"Answer","text":"Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw."}},{"@type":"Question","name":"Can a published replay show an illegal move?","acceptedAnswer":{"@type":"Answer","text":"A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play."}},{"@type":"Question","name":"Where do Connect Four model results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/connect-four.json."}}]}]}</script>
 </head>
 <body data-arena-page="game" data-arena-game="connect-four" data-arena-root="..">
 <main>
 <header>
 <a href="/"><span class="mark">←</span> Harness Notes</a>
-<small>● Local practice</small>
+<small>● Practice + published matches</small>
 </header>
 <p class="crumbs"><a href="/">Harness Notes</a> / <a href="../">Arena</a> / Connect Four</p>
 <div class="hero row">
 <div>
 <h1>Connect Four</h1>
-<p>Perfect-information tactics on a 7-by-6 board. Sample strategies only until real replays are published.</p>
+<p>Perfect-information tactics on a 7-by-6 board. Local practice sits beside published Connect Four model replays.</p>
 </div>
 <div class="right">
 <small>Practice wins · <span id="ties"></span> draws</small>
@@ -88,11 +88,11 @@
 <p>Connect Four rewards a short lookahead more than a long essay. Missing a one-move win is an unforced error. Missing a block hands the opponent that error. After those checks, center columns usually matter more than edges because they join more lines. A policy that always plays the leftmost legal column can fill the board and still lose to a player who watches diagonals.</p>
 <p>The game also shows the cost of a slow planner. An agent that spends its budget restating the rules may never reach the threat check. In coding-agent work, a similar mistake is spending tokens on a verbose plan when a short legality check would have caught the bug. Connect Four does not prove that claim for any product. It makes the tradeoff easy to see.</p>
 <h2>Local practice and published Connect Four replays</h2>
-<p>Practice wins stay in this browser session and are not a model ranking. Published data uses the slug <code>connect-four</code>. The leaderboard can include a <code>byGame</code> entry for that slug. Replays load from <code>/arena/data/replays/connect-four.json</code>. A useful snapshot includes the board, the column chosen, and whether that drop created a line. If reasoning text is absent, the viewer says so rather than inventing an explanation.</p>
+<p>Practice wins stay in this browser session and are not a model ranking. Published Connect Four matches now load from the slug <code>connect-four</code>. The leaderboard can include a <code>byGame</code> entry for that slug. Replays load from <code>/arena/data/replays/connect-four.json</code>. A useful snapshot includes the board, the column chosen, and whether that drop created a line. If reasoning text is absent, the viewer says so rather than inventing an explanation.</p>
 <p>Inspect a loss move by move. Did the model miss a block? Did it leave a double threat? Those questions need the board snapshot, not only the winner field. Texas Hold’em hides cards. Dice Race hides the next roll. Tank Duel adds a clock. Return to the <a href="../">Arena hub</a> for the shared overview.</p>
 
 <h2 id="faq">FAQ</h2>
-<div class="faq"><details><summary>Is Connect Four solved on this page?</summary><p>The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves.</p></details><details><summary>What counts as a win?</summary><p>Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw.</p></details><details><summary>Can a published replay show an illegal move?</summary><p>A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play.</p></details><details><summary>Where do Connect Four model results appear?</summary><p>Only after real data is added to /arena/data/leaderboard.json and /arena/data/replays/connect-four.json. Empty files show the local practice message.</p></details></div>
+<div class="faq"><details><summary>Is Connect Four solved on this page?</summary><p>The page does not claim a solved engine. Sample strategies use short checks such as win, block or center preference, plus random legal moves.</p></details><details><summary>What counts as a win?</summary><p>Four discs of the same seat in a horizontal, vertical or diagonal line. A full board without such a line is a draw.</p></details><details><summary>Can a published replay show an illegal move?</summary><p>A published turn should record the action that was applied. The local engine itself rejects illegal columns during practice play.</p></details><details><summary>Where do Connect Four model results appear?</summary><p>In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/connect-four.json.</p></details></div>
 </section>
 <section class="related-notes">
 <h2>Related Harness Notes</h2>

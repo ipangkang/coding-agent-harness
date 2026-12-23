@@ -1,5 +1,163 @@
 {
-  "updatedAt": null,
-  "games": ["texas-holdem", "connect-four", "dice-race", "tank-duel"],
-  "models": []
+  "updatedAt": "2026-12-23T06:39:04.005Z",
+  "games": [
+    "texas-holdem",
+    "connect-four",
+    "dice-race",
+    "tank-duel"
+  ],
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek via OpenRouter",
+      "overall": {
+        "wins": 7,
+        "losses": 4,
+        "draws": 1,
+        "matches": 12,
+        "winRate": 0.5833
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 0,
+          "matches": 3
+        },
+        "connect-four": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 0,
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "tank-duel": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 1,
+          "matches": 3
+        }
+      }
+    },
+    {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "provider": "xAI via OpenRouter",
+      "overall": {
+        "wins": 5,
+        "losses": 5,
+        "draws": 2,
+        "matches": 12,
+        "winRate": 0.4167
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 0,
+          "matches": 3
+        },
+        "connect-four": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 0,
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "tank-duel": {
+          "wins": 1,
+          "losses": 0,
+          "draws": 2,
+          "matches": 3
+        }
+      }
+    },
+    {
+      "id": "llama-4-maverick",
+      "name": "Llama 4 Maverick",
+      "provider": "Meta via OpenRouter",
+      "overall": {
+        "wins": 5,
+        "losses": 6,
+        "draws": 1,
+        "matches": 12,
+        "winRate": 0.4167
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "connect-four": {
+          "wins": 0,
+          "losses": 3,
+          "draws": 0,
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "tank-duel": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 1,
+          "matches": 3
+        }
+      }
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3",
+      "provider": "MiniMax via OpenRouter",
+      "overall": {
+        "wins": 4,
+        "losses": 6,
+        "draws": 2,
+        "matches": 12,
+        "winRate": 0.3333
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "connect-four": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 0,
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 0,
+          "losses": 3,
+          "draws": 0,
+          "matches": 3
+        },
+        "tank-duel": {
+          "wins": 0,
+          "losses": 1,
+          "draws": 2,
+          "matches": 3
+        }
+      }
+    }
+  ]
 }
