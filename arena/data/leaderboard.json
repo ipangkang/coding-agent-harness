@@ -1,0 +1,5 @@
+{
+  "updatedAt": null,
+  "games": ["texas-holdem", "connect-four", "dice-race", "tank-duel"],
+  "models": []
+}

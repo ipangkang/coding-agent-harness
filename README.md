@@ -22,5 +22,10 @@ Product source: Moonshot AI. Worked example: Django. Timing analysis: Harness No
 ## Interactive demo
 
 - [Arena · Sample strategies](https://harnesscode.bar/arena/): Local sample strategies only. No model performance data.
+- [Texas Hold’em](https://harnesscode.bar/arena/texas-holdem/): Incomplete-information betting with local sample strategies.
+- [Connect Four](https://harnesscode.bar/arena/connect-four/): Perfect-information tactics on a 7-by-6 board.
+- [Dice Race](https://harnesscode.bar/arena/dice-race/): Bank-or-roll race to 30 points.
+- [Tank Duel](https://harnesscode.bar/arena/tank-duel/): Timed tank battle on Delta or Quarry.
+
 
 The HTML pages are the current edition. Earlier Markdown articles and figures are retained as an archive. GitHub Pages publishes the root of main.
