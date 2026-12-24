@@ -166,7 +166,22 @@ nav a:first-child {
   padding: 0 0 14px;
 }
 article { min-width: 0; }
-article h1 { font-size: clamp(30px, 4vw, 44px); }
+article h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
+.published {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font: 15px/1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.published time { font-variant-numeric: tabular-nums; }
+.feature h3 + .published { margin: 0 0 10px; }
+.row .published {
+  display: block;
+  margin-top: 6px;
+  font: 13px/1.4 var(--sans);
+  font-weight: 500;
+}
 .prose { font: 18px/1.7 var(--sans); }
 .prose p { margin: 16px 0; }
 .prose h2 { margin: 36px 0 12px; line-height: 1.2; scroll-margin: 24px; }
@@ -459,9 +474,10 @@ footer {
   nav { display: flex; flex-wrap: wrap; gap: 0 14px; margin-bottom: 18px; }
   nav a:first-child { padding: 8px 0; border: 0; margin: 0; }
   .row { grid-template-columns: 32px 1fr 24px; gap: 8px; }
-  .row small:nth-of-type(2) { grid-column: 2; }
+  .row small:first-child { grid-column: 1; grid-row: 1; }
+  .row small:nth-of-type(2) { grid-column: 2; grid-row: 1; }
   .row i { grid-column: 3; grid-row: 1 / 3; }
-  .row span { grid-row: 2; font-size: 20px; }
+  .row span { grid-column: 2; grid-row: 2; font-size: 20px; }
   .home-replays { grid-template-columns: 1fr 1fr; }
   .mini-seats { grid-template-columns: 1fr 1fr; }
   h1 { font-size: 34px; }
