@@ -183,9 +183,11 @@
     card.innerHTML = cardInner(game, match, featured);
   }
 
+  const DATA_VERSION = '20261224-max23';
+
   async function loadJson(path) {
     try {
-      const r = await fetch(path, { cache: 'no-store' });
+      const r = await fetch(`${path}?v=${DATA_VERSION}`, { cache: 'no-store' });
       if (!r.ok) return null;
       return await r.json();
     } catch {
