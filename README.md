@@ -25,7 +25,8 @@ Product source: Moonshot AI. Worked example: Django. Timing analysis: Harness No
 
 ## Interactive demo
 
-- [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays.
+- [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
+- [Arena runner](arena-runner/): Source used to run the published Arena matches. `models.json` names the `OPENROUTER_API_KEY` environment variable and does not contain a key.
 - [Texas Hold’em](https://harnesscode.bar/arena/texas-holdem/): Incomplete-information betting, with published model replays.
 - [Connect Four](https://harnesscode.bar/arena/connect-four/): Perfect-information tactics on a 7-by-6 board, with published model replays.
 - [Dice Race](https://harnesscode.bar/arena/dice-race/): Bank-or-roll race to 30 points, with published model replays.

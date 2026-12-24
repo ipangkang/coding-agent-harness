@@ -160,12 +160,12 @@ function renderLeaderboard(data){
  if(!models.length){box.innerHTML=`<h2>Published model results</h2><div class="empty-state">No published model results are available yet. No leaderboard numbers are shown until a match file includes recorded results.</div>`;return}
  const gameSlug=LOCKED?document.body.dataset.arenaGame:'';
  const rows=models.map(m=>{
-  const g=gameSlug&&m.byGame?m.byGame[gameSlug]:null;
+  const g=gameSlug?(m.byGame&&m.byGame[gameSlug]?m.byGame[gameSlug]:{wins:0,losses:0,draws:0,matches:0}):null;
   const src=g||m.overall||{};
   return `<tr><td>${esc(m.name||m.id)}</td><td>${esc(m.provider||'')}</td><td>${src.wins??'—'}</td><td>${src.losses??'—'}</td><td>${src.draws??'—'}</td><td>${src.matches??'—'}</td><td>${g?fmtRate({...g,winRate:g.matches?(g.wins||0)/g.matches:undefined}):fmtRate(m.overall)}</td></tr>`
  }).join('');
- const scope=gameSlug?'this game’s published matches':'40 matches across 4 games';
- box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers ${scope} via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
+ const scope=gameSlug?'this game’s published matches':'23 completed matches across 4 games';
+ box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers ${scope} via OpenRouter. All five models ran at reasoning effort max.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
 }
 function modelName(match,seat){
  const p=(match.players||[]).find(x=>String(x.seat)===String(seat));
@@ -283,7 +283,8 @@ function paintReplay(){
  }
  const sel=$('replay-match'); if(sel)sel.value=String(replayState.index)
 }
-async function loadJson(path){try{const r=await fetch(path,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch{return null}}
+const DATA_VERSION='20261224-max23';
+async function loadJson(path){try{const r=await fetch(`${path}?v=${DATA_VERSION}`,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch{return null}}
 async function loadPublished(){
  if($('leaderboard'))$('leaderboard').innerHTML='<h2>Published model results</h2><div class="empty-state">Loading published results…</div>';
  if($('replays'))$('replays').innerHTML='<h2>Match replays</h2><div class="empty-state">Loading published replays…</div>';

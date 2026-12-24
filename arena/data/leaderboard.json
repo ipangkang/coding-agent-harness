@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:54:58.635Z",
+  "updatedAt": "2026-12-24T05:53:16.369Z",
   "games": [
     "texas-holdem",
     "connect-four",
@@ -8,91 +8,15 @@
   ],
   "models": [
     {
-      "id": "minimax-m4",
-      "name": "MiniMax M4",
-      "provider": "MiniMax",
-      "overall": {
-        "wins": 12,
-        "losses": 3,
-        "draws": 1,
-        "matches": 16,
-        "winRate": 0.75
-      },
-      "byGame": {
-        "texas-holdem": {
-          "wins": 1,
-          "losses": 3,
-          "draws": 0,
-          "matches": 4
-        },
-        "connect-four": {
-          "wins": 4,
-          "losses": 0,
-          "draws": 0,
-          "matches": 4
-        },
-        "dice-race": {
-          "wins": 4,
-          "losses": 0,
-          "draws": 0,
-          "matches": 4
-        },
-        "tank-duel": {
-          "wins": 3,
-          "losses": 0,
-          "draws": 1,
-          "matches": 4
-        }
-      }
-    },
-    {
-      "id": "minimax-m3.1-flash",
-      "name": "MiniMax M3.1 Flash",
-      "provider": "MiniMax",
-      "overall": {
-        "wins": 10,
-        "losses": 6,
-        "draws": 0,
-        "matches": 16,
-        "winRate": 0.625
-      },
-      "byGame": {
-        "texas-holdem": {
-          "wins": 1,
-          "losses": 3,
-          "draws": 0,
-          "matches": 4
-        },
-        "connect-four": {
-          "wins": 3,
-          "losses": 1,
-          "draws": 0,
-          "matches": 4
-        },
-        "dice-race": {
-          "wins": 3,
-          "losses": 1,
-          "draws": 0,
-          "matches": 4
-        },
-        "tank-duel": {
-          "wins": 3,
-          "losses": 1,
-          "draws": 0,
-          "matches": 4
-        }
-      }
-    },
-    {
       "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "provider": "DeepSeek",
       "overall": {
         "wins": 8,
-        "losses": 6,
-        "draws": 2,
-        "matches": 16,
-        "winRate": 0.5
+        "losses": 2,
+        "draws": 1,
+        "matches": 11,
+        "winRate": 0.7273
       },
       "byGame": {
         "texas-holdem": {
@@ -103,21 +27,21 @@
         },
         "connect-four": {
           "wins": 2,
-          "losses": 2,
+          "losses": 1,
           "draws": 0,
-          "matches": 4
+          "matches": 3
         },
         "dice-race": {
-          "wins": 2,
-          "losses": 2,
+          "wins": 3,
+          "losses": 0,
           "draws": 0,
-          "matches": 4
+          "matches": 3
         },
         "tank-duel": {
-          "wins": 2,
-          "losses": 1,
-          "draws": 1,
-          "matches": 4
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "matches": 1
         }
       }
     },
@@ -126,11 +50,11 @@
       "name": "Kimi K3.1 Pro",
       "provider": "MoonshotAI",
       "overall": {
-        "wins": 5,
-        "losses": 10,
+        "wins": 3,
+        "losses": 1,
         "draws": 1,
-        "matches": 16,
-        "winRate": 0.3125
+        "matches": 5,
+        "winRate": 0.6
       },
       "byGame": {
         "texas-holdem": {
@@ -140,22 +64,42 @@
           "matches": 4
         },
         "connect-four": {
-          "wins": 1,
-          "losses": 3,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "matches": 1
+        }
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "MiniMax",
+      "overall": {
+        "wins": 5,
+        "losses": 4,
+        "draws": 0,
+        "matches": 9,
+        "winRate": 0.5556
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 2,
+          "losses": 2,
           "draws": 0,
           "matches": 4
+        },
+        "connect-four": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 0,
+          "matches": 2
         },
         "dice-race": {
-          "wins": 0,
-          "losses": 4,
+          "wins": 2,
+          "losses": 1,
           "draws": 0,
-          "matches": 4
-        },
-        "tank-duel": {
-          "wins": 1,
-          "losses": 3,
-          "draws": 0,
-          "matches": 4
+          "matches": 3
         }
       }
     },
@@ -164,11 +108,43 @@
       "name": "DeepSeek V4.1 Flash 1214",
       "provider": "DeepSeek",
       "overall": {
-        "wins": 3,
-        "losses": 13,
+        "wins": 4,
+        "losses": 6,
         "draws": 0,
-        "matches": 16,
-        "winRate": 0.1875
+        "matches": 10,
+        "winRate": 0.4
+      },
+      "byGame": {
+        "texas-holdem": {
+          "wins": 0,
+          "losses": 4,
+          "draws": 0,
+          "matches": 4
+        },
+        "connect-four": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 0,
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 0,
+          "matches": 3
+        }
+      }
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "provider": "MiniMax",
+      "overall": {
+        "wins": 2,
+        "losses": 9,
+        "draws": 0,
+        "matches": 11,
+        "winRate": 0.1818
       },
       "byGame": {
         "texas-holdem": {
@@ -179,21 +155,21 @@
         },
         "connect-four": {
           "wins": 0,
-          "losses": 4,
-          "draws": 0,
-          "matches": 4
-        },
-        "dice-race": {
-          "wins": 1,
           "losses": 3,
           "draws": 0,
-          "matches": 4
+          "matches": 3
+        },
+        "dice-race": {
+          "wins": 0,
+          "losses": 3,
+          "draws": 0,
+          "matches": 3
         },
         "tank-duel": {
           "wins": 0,
-          "losses": 4,
+          "losses": 1,
           "draws": 0,
-          "matches": 4
+          "matches": 1
         }
       }
     }
