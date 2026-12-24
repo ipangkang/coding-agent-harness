@@ -102,7 +102,7 @@ const cards=a=>`<div class="cards">${a.map(c=>!c?'<span class="card slot"></span
 function field(v){return `<div class="field">${v.map.map((r,y)=>[...r].map((c,x)=>{let i=v.tanks.findIndex(t=>same(t,{x,y})),t=v.tanks[i];return `<div class="${c==='#'?'rock':c==='~'?'water':''}">${t?.hp?`<i class="vehicle" style="--color:${colors[i]};transform:rotate(${t.dir*90}deg)"></i>`:v.shots.some(s=>same(s,{x,y}))?'<i class="bullet"></i>':''}</div>`}).join('')).join('')}</div>`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function gameHref(slug){return PAGE==='hub'?`${slug}/`:`../${slug}/`}
-function markNav(){document.querySelectorAll('nav.games a').forEach(a=>{const on=a.dataset.game===SLUG[game];a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function markNav(){document.querySelectorAll('nav.games a').forEach(a=>{const on=PAGE!=='hub'&&a.dataset.game===SLUG[game];a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function setup(){clearTimeout(timer);current=null;paused=false;held.clear();tap=[];$('panel').className='';$('heading').textContent='Match setup';$('pace').hidden=tank();$('rules').textContent=rules[game];
  markNav();
  $('settings').innerHTML=`<div class="setup"><button data-mode="watch" class="${human?'':'chosen'}">Watch</button><button data-mode="play" class="${human?'chosen':''}">Take a seat</button></div><div id="picks">${seats.map((id,i)=>`<div class="row pick"><span class="icon" ${style(i)}>${['◆','▲','●'][i]}</span><select aria-label="Seat ${i+1}" data-seat="${i}" ${human&&!i?'disabled':''}>${(human&&!i?['You']:[...keys,...(i===2?['']:[])]).map(k=>`<option value="${k}" ${id===k?'selected':''}>${k||'Empty'}</option>`).join('')}</select></div>`).join('')}</div>${tank()?`<label class="row">Map<select id="terrain">${Object.keys(maps).map(m=>`<option ${terrain===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}<p>Optional practice · local sample strategies, not named models</p>`;render()}
@@ -164,7 +164,8 @@ function renderLeaderboard(data){
   const src=g||m.overall||{};
   return `<tr><td>${esc(m.name||m.id)}</td><td>${esc(m.provider||'')}</td><td>${src.wins??'—'}</td><td>${src.losses??'—'}</td><td>${src.draws??'—'}</td><td>${src.matches??'—'}</td><td>${g?fmtRate({...g,winRate:g.matches?(g.wins||0)/g.matches:undefined}):fmtRate(m.overall)}</td></tr>`
  }).join('');
- box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers 40 matches across 4 games via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
+ const scope=gameSlug?'this game’s published matches':'40 matches across 4 games';
+ box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers ${scope} via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
 }
 function modelName(match,seat){
  const p=(match.players||[]).find(x=>String(x.seat)===String(seat));
@@ -263,8 +264,9 @@ function renderReplays(payloads){
  if(box)box.innerHTML=`<h2>Choose a published match</h2><p class="note">${matches.length} recorded match${matches.length===1?'':'es'} from static JSON. The board above shows the model, the action, and the result.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label></div>`;
  showMatch(0)
 }
-function showMatch(i){replayState.index=i;replayState.turn=0;paintReplay()}
-function stepReplay(d){const m=replayState.matches[replayState.index];if(!m)return;const n=(m.turns||[]).length;replayState.turn=Math.max(0,Math.min(n? n-1:0, replayState.turn+d));paintReplay()}
+function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+function showMatch(i){keepScroll(()=>{replayState.index=i;replayState.turn=0;paintReplay()})}
+function stepReplay(d){const m=replayState.matches[replayState.index];if(!m)return;const n=(m.turns||[]).length;keepScroll(()=>{replayState.turn=Math.max(0,Math.min(n? n-1:0, replayState.turn+d));paintReplay()})}
 function paintReplay(){
  const m=replayState.matches[replayState.index]; if(!m)return;
  const turns=m.turns||[]; const t=turns[replayState.turn];

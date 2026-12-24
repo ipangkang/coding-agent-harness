@@ -17,7 +17,7 @@ body {
   color: var(--ink);
   font: 15px/1.5 var(--sans);
 }
-main { width: min(1120px, 94%); margin: auto; }
+main { width: min(1120px, 94%); margin: auto; overflow-x: clip; }
 header, .row, nav, .cards, .seat, .controls, .tag, .names, .setup, .score {
   display: flex;
   align-items: center;
@@ -262,13 +262,18 @@ header a { text-decoration: none; color: inherit; }
 }
 .guide ul, .guide ol, .related-notes ul { padding-left: 1.2em; margin: 0 0 14px; }
 .guide a, .related-notes a, .site-foot a { color: #0847c7; text-decoration: underline; text-underline-offset: 3px; }
-.published { display: grid; gap: 16px; }
+.published { display: grid; gap: 16px; min-width: 0; }
 .card-panel {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 20px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
 }
+.note, code { overflow-wrap: anywhere; }
+.lb { min-width: 520px; }
 .empty-state {
   background: var(--soft);
   border-radius: 10px;
@@ -304,15 +309,19 @@ header a { text-decoration: none; color: inherit; }
   color: #fff;
   border-radius: 14px;
   padding: 16px;
+  max-width: 100%;
+  overflow: hidden;
 }
 .match-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 16px;
   align-items: stretch;
 }
 .board-play {
   min-height: 280px;
+  min-width: 0;
+  max-width: 100%;
   display: grid;
   align-content: center;
   justify-items: center;
@@ -320,12 +329,18 @@ header a { text-decoration: none; color: inherit; }
   background: #1c2c3d;
   border-radius: 12px;
   padding: 16px 10px;
+  overflow: hidden;
 }
+.board-play .names { flex-wrap: wrap; width: 100%; }
+.board-play .field { width: min(100%, 540px); }
+.board-play .cards { flex-wrap: wrap; }
 .board-facts {
   background: #fff;
   color: #0f1720;
   border-radius: 12px;
   padding: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 .board-facts .fact-kicker {
   margin: 0 0 12px;
@@ -368,6 +383,9 @@ header a { text-decoration: none; color: inherit; }
 @media (max-width: 880px) {
   .match-layout { grid-template-columns: 1fr; }
   .board-facts strong { font-size: 18px; }
+  .board-play .seat { max-width: 100%; }
+  .board-play .card { width: 40px; }
+  .board-play .seat .card { width: 28px; }
 }
 .practice > summary {
   font: 700 16px/1.4 var(--sans);
