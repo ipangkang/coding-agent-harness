@@ -470,7 +470,7 @@ footer {
 }
 @media (max-width: 720px) {
   header { height: auto; flex-wrap: wrap; }
-  .brand { flex: 1 1 auto; }
+  .brand { margin-right: auto; }
   .github-sources { order: 2; }
   .products { order: 3; width: 100%; gap: 12px; font-size: 14px; }
 }
