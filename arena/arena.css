@@ -29,6 +29,20 @@ header {
   border-bottom: 1px solid var(--line);
   font: 650 14px var(--sans);
 }
+.header-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+  min-width: 0;
+}
+.github-sources {
+  flex: 0 0 auto;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--accent);
+}
 .mark {
   display: inline-block;
   width: 16px;
@@ -242,6 +256,11 @@ footer { padding: 20px 0; color: var(--muted); }
 .bullet { inset: 30%; background: #ffffb6; }
 a { color: inherit; }
 header a { text-decoration: none; color: inherit; }
+header a.github-sources { color: var(--accent); }
+header a.github-sources:hover, header a.github-sources:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .crumbs {
   font: 650 12px/1.5 var(--mono);
   letter-spacing: 0.03em;
@@ -403,7 +422,9 @@ header a { text-decoration: none; color: inherit; }
   #surface { min-height: 340px; }
 }
 @media (max-width: 620px) {
-  header { padding: 12px 0; font-size: 13px; }
+  header { padding: 12px 0; font-size: 13px; flex-wrap: wrap; }
+  header small { display: none; }
+  .header-end { gap: 10px; }
   h1 { font-size: 30px; }
   nav.games { display: grid; grid-template-columns: 1fr 1fr; }
   nav.games a { min-height: 40px; }
