@@ -19,8 +19,9 @@ Benchmark data: MiniMax Code team, [Harness Engineering for Agent Efficiency](ht
 
 ## Kimi Code
 
-Product source: Moonshot AI. Worked example: Django. Timing analysis: Harness Notes.
+Product source: Moonshot AI. Independent evaluation: Artificial Analysis. Worked example: Django. Analysis: Harness Notes.
 
+- [What does the Kimi K3.2 Flash report show?](https://harnesscode.bar/kimi-k3-2-flash-report.html)
 - [When does delegating regression tests speed up a bug fix in Kimi Code?](https://harnesscode.bar/kimi-code-k3-2-flash.html)
 
 ## Interactive demo
