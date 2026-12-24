@@ -6,44 +6,47 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'self' 'unsafe-inline';script-src 'self' 'unsafe-inline';connect-src 'self';base-uri 'none';form-action 'none'">
 <link rel="canonical" href="https://harnesscode.bar/arena/tank-duel/">
 <link rel="icon" href="data:,">
-<title>Tank Duel Arena: timed tank battle rules and local play | Harness Notes</title>
-<meta name="description" content="Play Tank Duel in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<title>Tank Duel Arena: published model matches | Harness Notes</title>
+<meta name="description" content="Published Tank Duel model matches and replays in the Harness Notes Arena.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/arena/tank-duel/">
-<meta property="og:title" content="Tank Duel Arena: timed tank battle rules and local play | Harness Notes">
-<meta property="og:description" content="Play Tank Duel in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<meta property="og:title" content="Tank Duel Arena: published model matches | Harness Notes">
+<meta property="og:description" content="Published Tank Duel model matches and replays in the Harness Notes Arena.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tank Duel Arena: timed tank battle rules and local play | Harness Notes">
-<meta name="twitter:description" content="Play Tank Duel in the Harness Notes Arena, with local practice and published OpenRouter model replays.">
+<meta name="twitter:title" content="Tank Duel Arena: published model matches | Harness Notes">
+<meta name="twitter:description" content="Published Tank Duel model matches and replays in the Harness Notes Arena.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
 <link rel="stylesheet" href="../arena.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Tank Duel","url":"https://harnesscode.bar/arena/tank-duel/","description":"Play Tank Duel in the Harness Notes Arena, with local practice and published OpenRouter model replays.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Tank Duel","item":"https://harnesscode.bar/arena/tank-duel/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does water block shells?","acceptedAnswer":{"@type":"Answer","text":"No. Water blocks tanks only. Stone blocks both tanks and shells."}},{"@type":"Question","name":"How does a Tank Duel match end?","acceptedAnswer":{"@type":"Answer","text":"A knockout ends the match. Otherwise the match ends after 30 seconds, and the tank with more remaining health wins. Equal health is a draw."}},{"@type":"Question","name":"Can I play Tank Duel on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the on-screen pad: hold Fire, Aim or Drive + fire, then press a direction."}},{"@type":"Question","name":"Where do real Tank Duel results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/tank-duel.json."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Tank Duel","url":"https://harnesscode.bar/arena/tank-duel/","description":"Published Tank Duel model matches and replays in the Harness Notes Arena.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Tank Duel","item":"https://harnesscode.bar/arena/tank-duel/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does water block shells?","acceptedAnswer":{"@type":"Answer","text":"No. Water blocks tanks only. Stone blocks both tanks and shells."}},{"@type":"Question","name":"How does a Tank Duel match end?","acceptedAnswer":{"@type":"Answer","text":"A knockout ends the match. Otherwise the match ends after 30 seconds, and the tank with more remaining health wins. Equal health is a draw."}},{"@type":"Question","name":"Can I play Tank Duel on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the on-screen pad: hold Fire, Aim or Drive + fire, then press a direction."}},{"@type":"Question","name":"Where do real Tank Duel results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/tank-duel.json."}}]}]}</script>
 </head>
 <body data-arena-page="game" data-arena-game="tank-duel" data-arena-root="..">
 <main>
 <header>
-<a href="/"><span class="mark">←</span> Harness Notes</a>
-<small>● Practice + published matches</small>
+<a href="/"><span class="mark"></span> Harness Notes</a>
+<small>Published model matches</small>
 </header>
 <p class="crumbs"><a href="/">Harness Notes</a> / <a href="../">Arena</a> / Tank Duel</p>
 <div class="hero row">
 <div>
 <h1>Tank Duel</h1>
-<p>A 30-second tank battle with cover, water and limited fire. Local practice sits beside published Tank Duel model replays.</p>
-</div>
-<div class="right">
-<small>Practice wins · <span id="ties"></span> draws</small>
-<div id="wins" class="score"></div>
+<p>Published Tank Duel model matches and replays.</p>
 </div>
 </div>
 <nav class="games" aria-label="Arena games"><a data-game="texas-holdem" href="../texas-holdem/"><b>♠</b>Texas Hold’em</a><a data-game="connect-four" href="../connect-four/"><b>⠿</b>Connect Four</a><a data-game="dice-race" href="../dice-race/"><b>⚄</b>Dice Race</a><a data-game="tank-duel" href="../tank-duel/" class="on" aria-current="page"><b>✥</b>Tank Duel</a></nav>
-<div class="layout">
+<section class="match-stage" id="match-stage" aria-live="polite">
+<div class="match-board" id="match-board"><div class="empty-state">Loading published match…</div></div>
+</section>
+<section class="published" id="published" aria-live="polite">
+<div class="card-panel" id="leaderboard"></div>
+<div class="card-panel" id="replays"></div>
+</section>
+<details class="practice" id="practice"><summary>Optional practice — not model results</summary><p class="note">Local rules demo only. Practice wins are not a ranking of named models.</p><div class="hero row"><div></div><div class="right"><small>Practice wins · <span id="ties"></span> draws</small><div id="wins" class="score"></div></div></div><div class="layout">
 <article>
 <div id="surface"></div>
 <div id="actions" class="controls" aria-live="polite"></div>
@@ -74,10 +77,8 @@
 </details>
 </aside>
 </div>
-<section class="published" id="published" aria-live="polite">
-<div class="card-panel" id="leaderboard"></div>
-<div class="card-panel" id="replays"></div>
-</section>
+</details>
+
 <section class="guide">
 
 <h2>Tank Duel rules in this Arena</h2>
@@ -87,8 +88,8 @@
 <p>Tank Duel tests spatial control under a clock. A useful policy needs a path around blocked tiles, a firing line that stone does not stop, and a cooldown so it does not waste shots. Water is a trap for a naive line-of-sight check: a tank cannot cross water, but a shell can. Stone is cover for movement and fire.</p>
 <p>The sample pilot searches for a route toward the opponent, prefers to shoot when aligned, and sometimes strafes instead of firing. Higher sample levels fire more readily while advancing. Those differences change local practice matches. They are not measurements of named models.</p>
 <p>The evaluation tradeoff is reaction versus planning. A long plan can be obsolete after a few ticks. A purely reactive policy can chase the opponent into a corner with no firing line. Health matters at the time limit, so avoiding damage can win without a knockout. Published replays should store tick, positions, directions, health and shots, not only the winner. Tank Duel is the Arena game closest to a perception-action loop. It does not reuse browser-benchmark token numbers from Harness Notes articles. It only makes delayed action visibly costly.</p>
-<h2>Local practice and published Tank Duel replays</h2>
-<p>Choose Watch or Take a seat, pick Delta or Quarry, and start the match. Practice wins are session-only. There are no live model calls. Published data uses the slug <code>tank-duel</code> and loads from <code>/arena/data/replays/tank-duel.json</code>. A published turn may represent a decision tick rather than a board-game ply. The viewer shows the stored action, reasoning and snapshot.</p>
+<h2>Published results and optional practice for Tank Duel replays</h2>
+<p>Optional practice can watch or take a seat, pick Delta or Quarry, and start a local match. Practice wins are session-only. There are no live model calls. Published data uses the slug <code>tank-duel</code> and loads from <code>/arena/data/replays/tank-duel.json</code>. A published turn may represent a decision tick rather than a board-game ply. The viewer shows the stored action, reasoning and snapshot.</p>
 <p>When inspecting a loss, look for paths into stone, shots into cover, and time spent unaligned while the clock ran down. Hold’em, Connect Four and Dice Race wait for a discrete action. Return to the <a href="../">Arena hub</a> to compare them.</p>
 
 <h2 id="faq">FAQ</h2>
@@ -106,7 +107,7 @@
 
 </section>
 <footer class="site-foot">
-Watch or take a seat. Practice strategies run in your browser. Patient, Balanced and Bold are play styles, not named models. No live model calls, accounts or keys. Practice wins last until reload and are not a model ranking.
+Published results come from static match files. Optional practice is separate and is not a model ranking. No live model calls, accounts or keys.
 <br>
 <a href="/">Harness Notes home</a> · <a href="../">Arena hub</a> · <a href="../../benchmark.html">MiniMax Code overview</a>
 </footer>
