@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/does-the-harness-matter-same-model.html">
+<link rel="icon" href="data:,">
+<title>Does the harness matter when the model is the same? | MiniMax Code | Harness Notes</title>
+<meta name="description" content="Yes. With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/does-the-harness-matter-same-model.html">
+<meta property="og:title" content="Does the harness matter when the model is the same? | MiniMax Code | Harness Notes">
+<meta property="og:description" content="Yes. With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/does-the-harness-matter-same-model.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Does the harness matter when the model is the same? Top scores cluster; token use spreads by up to 2.8 times.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does the harness matter when the model is the same? | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="Yes. With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/does-the-harness-matter-same-model.png">
+<meta name="twitter:image:alt" content="Does the harness matter when the model is the same? Top scores cluster; token use spreads by up to 2.8 times.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Does the harness matter when the model is the same?","description":"Yes. With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.","articleSection":"MiniMax Code","inLanguage":"en","dateModified":"2026-12-24","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/does-the-harness-matter-same-model.html","mainEntityOfPage":"https://harnesscode.bar/does-the-harness-matter-same-model.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Does the harness matter when the model is the same?","item":"https://harnesscode.bar/does-the-harness-matter-same-model.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the harness matter if every agent uses the same model?","acceptedAnswer":{"@type":"Answer","text":"Yes. In the MiniMax Code team's 230-task comparison, eight harnesses shared one M4 checkpoint. Top scores clustered, but tokens per assigned task ranged from 17.35 million to 48.23 million."}},{"@type":"Question","name":"Did the top harnesses score the same?","acceptedAnswer":{"@type":"Answer","text":"They scored close together, not identically. Claude Code scored 58.18%, oh-my-pi 57.64% and MiniMax Code 57.59%. The paired intervals for MiniMax Code against the other top-tier harnesses span zero, so the score ranking is not statistically settled."}},{"@type":"Question","name":"If scores converge, what still differs?","acceptedAnswer":{"@type":"Answer","text":"Token use. Claude Code used 48.23 million M4 tokens per assigned task and MiniMax Code 20.68 million. Across all eight harnesses the spread reaches 2.8 times."}},{"@type":"Question","name":"Was the model the only thing held fixed?","acceptedAnswer":{"@type":"Answer","text":"The eight harnesses also shared the same 230 tasks, timeouts and frozen verifiers. Each harness still ran in its native default configuration, so tool defaults, compaction settings and routing were not forced to match."}}]}]}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="arena/">Arena</a></div></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#answer">Answer</a><a href="#fixed">What was fixed</a><a href="#table">Scores and tokens</a><a href="#why">Why bills differ</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / Same model, different harness</div>
+<h1>Does the harness matter when the model is the same?</h1>
+<div class="prose">
+
+<p class="lead" id="answer">Yes. The harness still matters when the model is the same. In the MiniMax Code team's December 2026 comparison, one M4 checkpoint ran inside eight coding-agent harnesses on the same 230 tasks. The top six scores sat within 1.31 percentage points of each other, from 56.87% to 58.18%, and the confidence intervals overlap. Token use did not converge: those harnesses spent between 17.35 and 48.23 million M4 tokens per assigned task, a spread of up to 2.8×.</p>
+<p class="credit">All benchmark figures on this page come from the MiniMax Code team's published research, not from tests run by Harness Notes.</p>
+
+<h2 id="fixed">What "the same model" actually held fixed</h2>
+<p>The study compared MiniMax Code 0.8.0 with Claude Code 2.1.280, oh-my-pi 18.2.7, OpenCode 1.18.32, Codex 0.153.4, DeepSeek Harness 0.2.0-rc.2, pi 0.80.7 and Hermes Agent 0.18.2. All eight shared the same M4 checkpoint, the same 230-task specification, the same timeouts and the same frozen verifiers. The 230 tasks were drawn from public suites covering software engineering, terminal and collaborative workflows, computer and artifact use, cybersecurity, deep web search, tool-assisted reasoning and multimodal understanding.</p>
+<p>Holding the model fixed does not freeze the rest of the agent. Each harness ran under its native default configuration. Context windows, output caps, compaction thresholds and subagent routing still differed. Claude Code, MiniMax Code, DeepSeek Harness, Hermes, OpenCode and Codex route their subagents to the M4 checkpoint. Harnesses that route by role leave calls to non-M4 helper models out of the token totals.</p>
+
+<h2 id="table">Scores bunched; tokens did not</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Harness</th><th>Version</th><th class="num">Score (%)</th><th class="num">Raw M4 tokens per task (M)</th><th class="num">Weighted cost τ per task (M)</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>2.1.280</td><td class="num">58.18</td><td class="num">48.23</td><td class="num">11.16</td></tr>
+<tr><td>oh-my-pi (omp)</td><td>18.2.7</td><td class="num">57.64</td><td class="num">23.82</td><td class="num">6.14</td></tr>
+<tr class="hl"><td>MiniMax Code</td><td>0.8.0</td><td class="num">57.59</td><td class="num">20.68</td><td class="num">5.01</td></tr>
+<tr><td>OpenCode</td><td>1.18.32</td><td class="num">56.96</td><td class="num">25.70</td><td class="num">6.04</td></tr>
+<tr><td>Codex</td><td>0.153.4</td><td class="num">56.90</td><td class="num">21.31</td><td class="num">5.03</td></tr>
+<tr><td>DeepSeek Harness</td><td>0.2.0-rc.2</td><td class="num">56.87</td><td class="num">24.01</td><td class="num">6.03</td></tr>
+<tr><td>pi</td><td>0.80.7</td><td class="num">54.19</td><td class="num">17.35</td><td class="num">4.21</td></tr>
+<tr><td>Hermes Agent</td><td>0.18.2</td><td class="num">53.89</td><td class="num">23.62</td><td class="num">5.62</td></tr>
+</tbody></table></div>
+<p class="caption">Source: MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1#S6.T15">Table 15</a>. Single run. Raw tokens are uncached input, cache reads and output recorded at the M4 gateway, divided by all 230 assigned tasks. Weighted cost τ counts an uncached input token as 1, a cache read as 0.2 and an output token as 4. Execution failures score zero.</p>
+<figure class="chart">
+<img src="assets/fig-eight-harnesses.png" width="2400" height="1440" alt="Score versus M4 tokens per assigned task for eight harnesses on the same model. Top scores bunch together while token use spreads from about 17 million to 48 million tokens per task.">
+<figcaption>Same model, same tasks: the top six scores sit within 1.31 points, while token use per task varies by up to 2.8× across the eight harnesses. The dashed line joins the points that no other harness beats on both score and tokens.</figcaption>
+</figure>
+<p>Claude Code had the highest score at 58.18%. MiniMax Code scored 57.59%, a difference of −0.59 points, with a paired 95% interval from −3.65 to +2.46. MiniMax Code's intervals against oh-my-pi, OpenCode, Codex and DeepSeek Harness also span zero. pi scored 54.19% and Hermes Agent 53.89%, below that top group.</p>
+<p>On tokens, Claude Code used 48.23 million M4 tokens per assigned task and MiniMax Code 20.68 million. MiniMax Code used 57.1% fewer raw tokens than Claude Code, 19.6% fewer than OpenCode, 13.9% fewer than DeepSeek Harness, 13.2% fewer than oh-my-pi, 12.5% fewer than Hermes Agent and 3.0% fewer than Codex. Standalone pi used 16.1% fewer raw tokens than MiniMax Code, but trailed it by 3.40 points. No harness in the test scored higher than MiniMax Code while using fewer tokens.</p>
+
+<h2 id="why">Why the same model can still produce different bills</h2>
+<p>A shared checkpoint fixes the model that produces the answers. It does not fix how much input that model receives, how often the same prefix is re-read, which tool schemas occupy the window, or how much intermediate tool output is pasted back into the conversation. The MiniMax Code report treats those choices as harness engineering. Model training sets capability; harness engineering governs what each accepted job costs.</p>
+<p>The report's own token-layer mechanisms show the size of those choices inside one product. With 162 MCP tools on M4, loading tools on demand cut input by 46.4%. Programmatic tool calling cut GDPval tokens per completed run by 44%. Prefix freeze cut uncached input by 95.9% after tool-catalog changes. Those are within-harness experiments, not a decomposition of the eight-harness gap, but they show why two wrappers around one model need not spend the same tokens.</p>
+<p>Cache composition also matters. Cache reads made up 94.5% to 97.7% of recorded tokens across the eight harnesses. After weighting cache reads at 0.2 and output at 4, MiniMax Code's τ was still 55.1% lower than Claude Code's. The cost question is taken up on <a class="link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost?</a> and in <a class="link" href="benchmark.html">the benchmark overview</a>.</p>
+
+<h2 id="snapshot">Snapshot caveats that still apply with a fixed model</h2>
+<p>When the snapshot was taken, one task each in MiniMax Code and pi was still running and was left out of the score, so those scores cover 229 tasks. After both finished, the full 230-task scores were 57.75% for MiniMax Code and 53.99% for pi, and the gap to Claude Code became −0.43 points ([−3.47, +2.61]). The comparison remains a single run, published by the team behind one of the eight harnesses, with no pre-registered non-inferiority margin.</p>
+<p>If you are choosing among harnesses rather than asking whether the harness matters, use the method on <a class="link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness</a>. The full eight-harness write-up is <a class="link" href="best-agentic-harnesses-2026.html">Best Agentic Harnesses 2026</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>Does the harness matter if every agent uses the same model?</h3>
+<p>Yes. In the MiniMax Code team's 230-task comparison, eight harnesses shared one M4 checkpoint. Top scores clustered, but tokens per assigned task ranged from 17.35 million to 48.23 million.</p>
+<h3>Did the top harnesses score the same?</h3>
+<p>They scored close together, not identically. Claude Code scored 58.18%, oh-my-pi 57.64% and MiniMax Code 57.59%. The paired intervals for MiniMax Code against the other top-tier harnesses span zero, so the score ranking is not statistically settled.</p>
+<h3>If scores converge, what still differs?</h3>
+<p>Token use. Claude Code used 48.23 million M4 tokens per assigned task and MiniMax Code 20.68 million. Across all eight harnesses the spread reaches 2.8 times.</p>
+<h3>Was the model the only thing held fixed?</h3>
+<p>The eight harnesses also shared the same 230 tasks, timeouts and frozen verifiers. Each harness still ran in its native default configuration, so tool defaults, compaction settings and routing were not forced to match.</p>
+</div>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One model, one run, native default configurations.</li>
+<li>Token totals count only M4 gateway usage.</li>
+<li>Score intervals that span zero do not prove equal performance; they leave the ranking unsettled.</li>
+<li>The study was carried out and published by the MiniMax Code team.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>MiniMax Code team. <a class="link" href="https://arxiv.org/abs/2612.13801"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Eight-harness comparison: <a class="link" href="https://arxiv.org/html/2612.13801v1#S6.T15">§6.5, Table 15</a>; configuration and completed-task scores: Appendix D.2.</li>
+<li>MiniMax Code team. <a class="link" href="https://code.minimax.io/docs/techblog/coding-agent-eval">Building a Testbed for Coding Agents</a>. 22 September 2026.</li>
+<li>Harness Notes. <a class="link" href="best-agentic-harnesses-2026.html">Best Agentic Harnesses 2026</a>.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
+<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
+<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
+<a class="related link" href="benchmark.html">Does a coding agent that uses twice as many tokens cost twice as much? →</a>
+<a class="related link" href="part-1-programmatic-tool-calling.html">When does programmatic tool calling reduce model requests? →</a>
+<a class="related link" href="part-2-mcp-tool-search-deferral.html">Does loading MCP tools on demand reduce agent costs? →</a>
+<a class="related link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%? →</a>
+<a class="related link" href="part-4-compact-perception.html">Can browser agents use fewer tokens per successful task? →</a>
+<a class="related link" href="part-5-model-routing-durability.html">How much can cheaper worker models save in a multi-agent system? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="best-agentic-harnesses-2026.html">Best harnesses 2026 →</a></footer>
+</body>
+</html>

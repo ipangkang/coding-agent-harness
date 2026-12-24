@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/how-to-choose-coding-agent-harness.html">
+<link rel="icon" href="data:,">
+<title>How to choose a coding-agent harness | MiniMax Code | Harness Notes</title>
+<meta name="description" content="Fix the model, compare score and token cost together, and set a quality bar before looking at results. MiniMax Code sources do not rank harnesses by features or licence.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/how-to-choose-coding-agent-harness.html">
+<meta property="og:title" content="How to choose a coding-agent harness | MiniMax Code | Harness Notes">
+<meta property="og:description" content="Fix the model, compare score and token cost together, and set a quality bar before looking at results. MiniMax Code sources do not rank harnesses by features or licence.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/how-to-choose-coding-agent-harness.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to choose a coding-agent harness: fix the model, then compare score and token cost on the same tasks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to choose a coding-agent harness | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="Fix the model, compare score and token cost together, and set a quality bar before looking at results. MiniMax Code sources do not rank harnesses by features or licence.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/how-to-choose-coding-agent-harness.png">
+<meta name="twitter:image:alt" content="How to choose a coding-agent harness: fix the model, then compare score and token cost on the same tasks.">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to choose a coding-agent harness","description":"Fix the model, compare score and token cost together, and set a quality bar before looking at results. MiniMax Code sources do not rank harnesses by features or licence.","articleSection":"MiniMax Code","inLanguage":"en","dateModified":"2026-12-24","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/how-to-choose-coding-agent-harness.html","mainEntityOfPage":"https://harnesscode.bar/how-to-choose-coding-agent-harness.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"How to choose a coding-agent harness","item":"https://harnesscode.bar/how-to-choose-coding-agent-harness.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should I compare first when choosing a coding-agent harness?","acceptedAnswer":{"@type":"Answer","text":"Fix the model checkpoint, the tasks and the budget, then compare score and token cost together. A score-only comparison on the MiniMax Code team's 230-task test would have hidden most of the difference among the top harnesses."}},{"@type":"Question","name":"Can I pick a harness from a public leaderboard of different models?","acceptedAnswer":{"@type":"Answer","text":"Not if you want to isolate the harness. The MiniMax Code eval notes say a model difference and a harness difference get mixed together unless the checkpoint, tasks and budget stay the same."}},{"@type":"Question","name":"Is the highest-scoring harness always the right choice?","acceptedAnswer":{"@type":"Answer","text":"Not on this evidence. In the eight-harness M4 comparison, the top six scores sat within 1.31 points and the intervals overlapped, while raw token use per task varied by up to 2.8 times."}},{"@type":"Question","name":"Should I choose the harness that uses the fewest tokens?","acceptedAnswer":{"@type":"Answer","text":"No. pi used the fewest raw tokens, 17.35 million per assigned task, but scored 54.19%, 3.40 points below MiniMax Code."}}]}]}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="arena/">Arena</a></div></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#answer">Answer</a><a href="#table">Published snapshot</a><a href="#method">Six steps</a><a href="#features">Cost features</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / Choosing a harness</div>
+<h1>How to choose a coding-agent harness</h1>
+<div class="prose">
+
+<p class="lead" id="answer">Choose a coding-agent harness by holding the model fixed and comparing score and cost on the same tasks. The MiniMax Code team's published sources do not rank harnesses by features, licence or ecosystem. What they do support is a comparison method: pin the checkpoint, look at score and token use together, price tokens by billing type, charge failures to the budget, and write down the quality bar before you look at the results.</p>
+<p class="credit">All benchmark figures on this page come from the MiniMax Code team's published research, not from tests run by Harness Notes.</p>
+
+<h2 id="why">Why a feature list is not enough</h2>
+<p>A coding agent is a model plus a harness. The harness prepares each request, decides which tools the model sees, runs tool calls, manages context and records history. The MiniMax Code report treats efficiency as a property of that pair. On 230 tasks with one M4 checkpoint, the top six harnesses scored within 1.31 points of each other, while raw M4 tokens per assigned task ranged from 17.35 million to 48.23 million. A buyer who ranked those systems by score alone would have treated nearly identical quality as the whole decision and missed a cost gap of up to 2.8×.</p>
+<p>The same report also warns that token savings can move cost onto the developer. An agent that trims machine tokens while leaving a person to restate constraints and relay context across windows has shifted the bill into attention. That is why a harness choice is incomplete if it looks only at a pass rate or only at a token total.</p>
+
+<h2 id="table">What the published eight-harness snapshot can and cannot decide</h2>
+<p>The table below is the MiniMax Code team's single-run comparison. It is useful as a worked example of score-versus-cost, not as a universal ranking. Each harness ran in its native default configuration. The study does not compare licences, pricing plans, editor integrations or supported platforms.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Harness</th><th>Version</th><th class="num">Score (%)</th><th class="num">Raw M4 tokens per task (M)</th><th class="num">Weighted cost τ per task (M)</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>2.1.280</td><td class="num">58.18</td><td class="num">48.23</td><td class="num">11.16</td></tr>
+<tr><td>oh-my-pi (omp)</td><td>18.2.7</td><td class="num">57.64</td><td class="num">23.82</td><td class="num">6.14</td></tr>
+<tr class="hl"><td>MiniMax Code</td><td>0.8.0</td><td class="num">57.59</td><td class="num">20.68</td><td class="num">5.01</td></tr>
+<tr><td>OpenCode</td><td>1.18.32</td><td class="num">56.96</td><td class="num">25.70</td><td class="num">6.04</td></tr>
+<tr><td>Codex</td><td>0.153.4</td><td class="num">56.90</td><td class="num">21.31</td><td class="num">5.03</td></tr>
+<tr><td>DeepSeek Harness</td><td>0.2.0-rc.2</td><td class="num">56.87</td><td class="num">24.01</td><td class="num">6.03</td></tr>
+<tr><td>pi</td><td>0.80.7</td><td class="num">54.19</td><td class="num">17.35</td><td class="num">4.21</td></tr>
+<tr><td>Hermes Agent</td><td>0.18.2</td><td class="num">53.89</td><td class="num">23.62</td><td class="num">5.62</td></tr>
+</tbody></table></div>
+<p class="caption">Source: MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1#S6.T15">Table 15</a>. Single run. Raw tokens are uncached input, cache reads and output recorded at the M4 gateway, divided by all 230 assigned tasks. Weighted cost τ counts an uncached input token as 1, a cache read as 0.2 and an output token as 4. Execution failures score zero.</p>
+<figure class="chart">
+<img src="assets/fig-eight-harnesses.png" width="2400" height="1440" alt="Score versus M4 tokens per assigned task for eight harnesses on the same model. Top scores bunch together while token use spreads from about 17 million to 48 million tokens per task.">
+<figcaption>Same model, same tasks: the top six scores sit within 1.31 points, while token use per task varies by up to 2.8× across the eight harnesses. The dashed line joins the points that no other harness beats on both score and tokens.</figcaption>
+</figure>
+
+<h2 id="method">A six-step comparison you can run yourself</h2>
+<ol>
+<li><strong>Fix the model first.</strong> Run the candidate harnesses with the same model checkpoint, the same tasks and the same budget. The MiniMax Code eval notes treat mixed model-and-harness changes as uninterpretable: if the score moves, you cannot tell which change caused it. See <a class="link" href="https://code.minimax.io/docs/techblog/coding-agent-eval">Building a Testbed for Coding Agents</a>.</li>
+<li><strong>Look at score and cost together.</strong> In the 230-task test, MiniMax Code scored 57.59% against Claude Code's 58.18%. The paired 95% interval for that difference ran from −3.65 to +2.46 points. MiniMax Code used 57.1% fewer raw tokens. A team that cared only about the point-estimate score would have missed the resource gap; a team that cared only about tokens would have missed pi's 3.40-point score gap versus MiniMax Code. The related question is answered on <a class="link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same?</a></li>
+<li><strong>Count tokens by billing type.</strong> Raw totals add uncached input, cache reads and output. Weighted cost τ counts a cache read as 0.2 and an output token as 4. Neither figure is an invoice. Apply your own contract rates. The reconstruction is on <a class="link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost?</a> and <a class="link" href="benchmark.html">the benchmark overview</a>.</li>
+<li><strong>Charge failures to the budget.</strong> Divide total usage, failed attempts included, by assigned tasks or by accepted results. Decide before the run how timeouts and retries count. The eval notes also say that filling missing usage with zero underestimates cost.</li>
+<li><strong>Set the quality bar before you look at results.</strong> Write down how much score loss is acceptable. Only the Tool Search suite in the MiniMax Code report fixed such a margin in advance. The eight-harness comparison reports intervals without a pre-registered verdict.</li>
+<li><strong>Check the harness features that drive cost.</strong> Does the harness keep the prompt prefix stable? Does it load large tool catalogs on demand? Can it batch tool calls? When does it compact, and can the agent retrieve what a summary dropped? Those mechanisms are covered in the MiniMax Code guides on <a class="link" href="part-2-mcp-tool-search-deferral.html">Tool Search</a>, <a class="link" href="part-1-programmatic-tool-calling.html">programmatic tool calling</a>, <a class="link" href="part-3-prefix-freezing-compaction.html">compaction</a> and <a class="link" href="part-4-compact-perception.html">browser programs</a>.</li>
+</ol>
+
+<h2 id="features">Features that change cost without changing the model</h2>
+<p>The MiniMax Code report groups five token-layer mechanisms. Prefix freeze kept prefixes byte-identical across 54 changed-tool pairs and cut uncached input by 95.9% with no change in pass rate. Tool Search, with 162 MCP tools on M4, cut input by 46.4% and estimated weighted cost by 43.8% per session, while requests rose from 13.3 to 16.8. Programmatic tool calling cut GDPval requests by 36% and tokens per completed run by 44%, with mean score moving from 81.9 to 80.2. Compact browser perception cut tokens per successful WebArena Verified task from 2.44 million to 1.44 million. Moving the compaction trigger from 95% to 60% on adapted BEAM, with retrieval, cut estimated main-request cost by about 28%.</p>
+<p>Each of those savings has a cost. Tool Search delayed the first valid tool call. PTC's GDPval interval ran from −4.6 to +0.7 points. Early compaction only paid off when retrieval could recover details the summary dropped. A harness choice should record those trade-offs, not only the headline saving.</p>
+<p>Model pairing inside one harness is a separate lever. With M4 High as coordinator, replacing M4 Medium workers with DeepSeek-V4.1-Flash-1017 High workers lowered estimated cost from 12.87 to 3.63 CNY per task across 111 tasks, while the mean score moved from 0.700 to 0.688. That comparison is about models inside MiniMax Code, not about ranking the eight harnesses. See <a class="link" href="part-5-model-routing-durability.html">the worker routing guide</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>What should I compare first when choosing a coding-agent harness?</h3>
+<p>Fix the model checkpoint, the tasks and the budget, then compare score and token cost together. A score-only comparison on the MiniMax Code team's 230-task test would have hidden most of the difference among the top harnesses.</p>
+<h3>Can I pick a harness from a public leaderboard of different models?</h3>
+<p>Not if you want to isolate the harness. The MiniMax Code eval notes say a model difference and a harness difference get mixed together unless the checkpoint, tasks and budget stay the same.</p>
+<h3>Is the highest-scoring harness always the right choice?</h3>
+<p>Not on this evidence. In the eight-harness M4 comparison, the top six scores sat within 1.31 points and the intervals overlapped, while raw token use per task varied by up to 2.8 times.</p>
+<h3>Should I choose the harness that uses the fewest tokens?</h3>
+<p>No. pi used the fewest raw tokens, 17.35 million per assigned task, but scored 54.19%, 3.40 points below MiniMax Code.</p>
+</div>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The eight-harness numbers are a single run, on one model, in each harness's native default configuration.</li>
+<li>The comparison was carried out and published by the MiniMax Code team.</li>
+<li>Token totals count M4 gateway usage and exclude judge calls and non-M4 helper models.</li>
+<li>This page does not rank licences, prices, editor integrations or platforms, because the cited sources do not.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>MiniMax Code team. <a class="link" href="https://arxiv.org/abs/2612.13801"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Eight-harness comparison: <a class="link" href="https://arxiv.org/html/2612.13801v1#S6.T15">§6.5, Table 15</a>; limitations: §8.2.</li>
+<li>MiniMax Code team. <a class="link" href="https://code.minimax.io/docs/techblog/coding-agent-eval">Building a Testbed for Coding Agents</a>. 22 September 2026.</li>
+<li>MiniMax Code team. <a class="link" href="https://code.minimax.io/docs/techblog/minimax-code-harness">MiniMax Code Is Open Source: Inside the Harness Behind a Coding Agent</a>. 19 September 2026.</li>
+<li>Harness Notes. <a class="link" href="best-agentic-harnesses-2026.html">Best Agentic Harnesses 2026</a> and the <a class="link" href="benchmark.html">MiniMax Code series overview</a>.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
+<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
+<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
+<a class="related link" href="benchmark.html">Does a coding agent that uses twice as many tokens cost twice as much? →</a>
+<a class="related link" href="part-1-programmatic-tool-calling.html">When does programmatic tool calling reduce model requests? →</a>
+<a class="related link" href="part-2-mcp-tool-search-deferral.html">Does loading MCP tools on demand reduce agent costs? →</a>
+<a class="related link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%? →</a>
+<a class="related link" href="part-4-compact-perception.html">Can browser agents use fewer tokens per successful task? →</a>
+<a class="related link" href="part-5-model-routing-durability.html">How much can cheaper worker models save in a multi-agent system? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="best-agentic-harnesses-2026.html">Best harnesses 2026 →</a></footer>
+</body>
+</html>

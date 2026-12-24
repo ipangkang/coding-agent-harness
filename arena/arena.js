@@ -28,7 +28,7 @@ function sample(level){return v=>{
  return !strength&&v.toCall>=v.unit&&Math.random()<[.8,.35,.05][level]?'fold':'call'
 }}
 
-const bots={Patient:sample(0),Balanced:sample(1),Bold:sample(2)};
+const bots={'Sample A':sample(0),'Sample B':sample(1),'Sample C':sample(2)};
 function match(game,ids,first,finish){
  const n=ids.length,next=i=>(i+1)%n, poker=game==='poker',four=game==='four';
  const deck=poker?shuffle():[],holes=ids.map(()=>deck.splice(0,2)), players=ids.map(()=>({stack:100,bet:0,folded:false,action:''}));
@@ -95,17 +95,17 @@ const ENGINE={ 'texas-holdem':'poker','connect-four':'four','dice-race':'dice','
 const ROOT=(document.body.dataset.arenaRoot||'.').replace(/\/$/,'');
 const PAGE=document.body.dataset.arenaPage||'hub';
 const LOCKED=ENGINE[document.body.dataset.arenaGame]||'';
-let game=LOCKED||'poker',seats=['Balanced','Bold','Patient'],human=false,terrain='Delta',current,timer,paused=false,first=0,held=new Map(),tap=[];
+let game=LOCKED||'poker',seats=['Sample B','Sample C','Sample A'],human=false,terrain='Delta',current,timer,paused=false,first=0,held=new Map(),tap=[];
 const ids=()=>seats.filter(Boolean),tank=()=>game==='tank',score=()=>stats[game]??={draws:0};
 function finish(names){if(!ids().every(id=>id==='You'||keys.includes(id)))return;let s=score();if(names.length===1)s[names[0]]=(s[names[0]]||0)+1;else s.draws++}
 const cards=a=>`<div class="cards">${a.map(c=>!c?'<span class="card slot"></span>':c==='?'?'<span class="card back"></span>':`<span class="card ${'dh'.includes(c[1])?'red':''}">${c[0]==='T'?'10':c[0]}<b>${'♣♦♥♠'[suits.indexOf(c[1])]}</b></span>`).join('')}</div>`;
 function field(v){return `<div class="field">${v.map.map((r,y)=>[...r].map((c,x)=>{let i=v.tanks.findIndex(t=>same(t,{x,y})),t=v.tanks[i];return `<div class="${c==='#'?'rock':c==='~'?'water':''}">${t?.hp?`<i class="vehicle" style="--color:${colors[i]};transform:rotate(${t.dir*90}deg)"></i>`:v.shots.some(s=>same(s,{x,y}))?'<i class="bullet"></i>':''}</div>`}).join('')).join('')}</div>`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function gameHref(slug){return PAGE==='hub'?`${slug}/`:`../${slug}/`}
-function markNav(){document.querySelectorAll('nav.games a').forEach(a=>{const on=a.dataset.game===SLUG[game];a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function markNav(){document.querySelectorAll('nav.games a').forEach(a=>{const on=PAGE!=='hub'&&a.dataset.game===SLUG[game];a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function setup(){clearTimeout(timer);current=null;paused=false;held.clear();tap=[];$('panel').className='';$('heading').textContent='Match setup';$('pace').hidden=tank();$('rules').textContent=rules[game];
  markNav();
- $('settings').innerHTML=`<div class="setup"><button data-mode="watch" class="${human?'':'chosen'}">Watch</button><button data-mode="play" class="${human?'chosen':''}">Take a seat</button></div><div id="picks">${seats.map((id,i)=>`<div class="row pick"><span class="icon" ${style(i)}>${['◆','▲','●'][i]}</span><select aria-label="Seat ${i+1}" data-seat="${i}" ${human&&!i?'disabled':''}>${(human&&!i?['You']:[...keys,...(i===2?['']:[])]).map(k=>`<option value="${k}" ${id===k?'selected':''}>${k||'Empty'}</option>`).join('')}</select></div>`).join('')}</div>${tank()?`<label class="row">Map<select id="terrain">${Object.keys(maps).map(m=>`<option ${terrain===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}<p>Example strategies · Practice only</p>`;render()}
+ $('settings').innerHTML=`<div class="setup"><button data-mode="watch" class="${human?'':'chosen'}">Watch</button><button data-mode="play" class="${human?'chosen':''}">Take a seat</button></div><div id="picks">${seats.map((id,i)=>`<div class="row pick"><span class="icon" ${style(i)}>${['◆','▲','●'][i]}</span><select aria-label="Seat ${i+1}" data-seat="${i}" ${human&&!i?'disabled':''}>${(human&&!i?['You']:[...keys,...(i===2?['']:[])]).map(k=>`<option value="${k}" ${id===k?'selected':''}>${k||'Empty'}</option>`).join('')}</select></div>`).join('')}</div>${tank()?`<label class="row">Map<select id="terrain">${Object.keys(maps).map(m=>`<option ${terrain===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}<p>Optional practice · local sample strategies, not named models</p>`;render()}
 function render(){document.body.classList.toggle('running',!!current);let names=ids(),v=current?.display()||(tank()?battle(names,terrain,finish).display():{}),end=v.result,live=current&&!end,my=live&&names[v.me]==='You',poker=game==='poker';
  $('ties').textContent=score().draws;$('wins').innerHTML=names.map((id,i)=>`<span><i ${style(i)}></i>${id}<b>${score()[id]||0}</b></span>`).join('');
  let seat=(id,i)=>{let p=v.players?.[i],sub=poker?`${p?.stack??100} chips${p?.action?' · '+p.action:''}`:tank()?`${v.tanks[i].hp} HP`:game==='dice'?`${v.scores?.[i]||0} pts`:'';
@@ -125,7 +125,7 @@ function render(){document.body.classList.toggle('running',!!current);let names=
  clearTimeout(timer);if(live&&!paused&&(tank()||!my))timer=setTimeout(()=>{if(tank()){let command=tankInput([...held.values(),...tap]);tap=[];current.advance(command)}else current.auto();render()},tank()?250:+$('pace').value)
 }
 
-function resetSeats(){seats=[human?'You':'Balanced','Bold'];if(!tank()&&game!=='four')seats.push('Patient');first=0;setup()}
+function resetSeats(){seats=[human?'You':'Sample B','Sample C'];if(!tank()&&game!=='four')seats.push('Sample A');first=0;setup()}
 document.addEventListener('change',e=>{let b=e.target,i=Number(b.dataset.seat);if(b.id==='terrain'){terrain=b.value;setup()}else if(b.id==='replay-match'){showMatch(+b.value)}else if(Number.isInteger(i)){
  let j=seats.indexOf(b.value);if(j>=0&&j!==i)seats[j]=seats[i]||keys.find(k=>!seats.includes(k));seats[i]=b.value;setup()}});
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;let d=b.dataset;
@@ -157,31 +157,131 @@ function winnerLabel(match){
 function renderLeaderboard(data){
  const box=$('leaderboard'); if(!box)return;
  const models=Array.isArray(data?.models)?data.models:[];
- if(!models.length){box.innerHTML=`<h2>Published model results</h2><div class="empty-state">Local practice mode active — real model replays will appear here as matches are published. No leaderboard numbers are shown until a match file includes recorded results.</div>`;return}
+ if(!models.length){box.innerHTML=`<h2>Published model results</h2><div class="empty-state">No published model results are available yet. No leaderboard numbers are shown until a match file includes recorded results.</div>`;return}
  const gameSlug=LOCKED?document.body.dataset.arenaGame:'';
  const rows=models.map(m=>{
   const g=gameSlug&&m.byGame?m.byGame[gameSlug]:null;
   const src=g||m.overall||{};
   return `<tr><td>${esc(m.name||m.id)}</td><td>${esc(m.provider||'')}</td><td>${src.wins??'—'}</td><td>${src.losses??'—'}</td><td>${src.draws??'—'}</td><td>${src.matches??'—'}</td><td>${g?fmtRate({...g,winRate:g.matches?(g.wins||0)/g.matches:undefined}):fmtRate(m.overall)}</td></tr>`
  }).join('');
- box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers 40 matches across 4 games via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
+ const scope=gameSlug?'this game’s published matches':'40 matches across 4 games';
+ box.innerHTML=`<h2>Published model results</h2><p class="note">Updated ${esc(data.updatedAt||'unknown')}. Figures come only from <code>arena/data/leaderboard.json</code>.</p><p class="note">This leaderboard covers ${scope} via OpenRouter; MiniMax M4 and MiniMax M3.1 Flash ran at mandatory <code>reasoning: low</code>, while DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, and Kimi K3.1 Pro ran at <code>reasoning: none</code>.</p><div style="overflow:auto"><table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table></div>`
+}
+function modelName(match,seat){
+ const p=(match.players||[]).find(x=>String(x.seat)===String(seat));
+ return p?.modelName||p?.modelId||('Seat '+seat)
+}
+function actionLabel(game,turn){
+ const raw=typeof turn.action==='string'?turn.action:JSON.stringify(turn.action??'');
+ if(game==='texas-holdem'){
+  const recorded=turn.stateSnapshot?.players?.[turn.seat]?.action;
+  if(recorded)return recorded;
+  return raw?raw[0].toUpperCase()+raw.slice(1):'No action recorded'
+ }
+ if(game==='connect-four'){
+  const m=String(raw).match(/(\d+)/);
+  return m?`Dropped a disc in column ${Number(m[1])+1}`:raw||'No action recorded'
+ }
+ if(game==='dice-race'){
+  if(raw==='roll')return 'Rolled the die';
+  if(raw==='bank')return 'Banked the turn total';
+  return raw||'No action recorded'
+ }
+ if(game==='tank-duel'){
+  const bits=String(raw).split(/\s+/).filter(Boolean);
+  const dir=bits.find(x=>['up','right','down','left'].includes(x));
+  const parts=[];
+  if(dir)parts.push(`faced ${dir}`);
+  if(bits.includes('move'))parts.push('moved');
+  if(bits.includes('fire'))parts.push('fired');
+  return parts.length?parts.join(', ').replace(/^./,c=>c.toUpperCase()):(raw||'No action recorded')
+ }
+ return raw||'No action recorded'
+}
+function resultLabel(game,match,turn){
+ const snap=turn.stateSnapshot||{};
+ const result=snap.result;
+ if(result){
+  const winners=result.winners||[];
+  if(!winners.length)return `Draw: ${result.why||'no winner'}`;
+  return `${winners.map(i=>modelName(match,i)).join(' and ')} won: ${result.why||'match over'}`
+ }
+ if(game==='texas-holdem'){
+  const next=snap.nextToAct;
+  const nextText=next==null?'No seat left to act':`${modelName(match,next)} is next to act`;
+  return `${snap.street||'Hand in progress'}. Pot is ${snap.pot??'—'} chips. ${nextText}.`
+ }
+ if(game==='connect-four'){
+  const next=snap.nextToAct;
+  return next==null?'The board is waiting for the next recorded turn.':`${modelName(match,next)} is next to act.`
+ }
+ if(game==='dice-race'){
+  const scores=snap.scores||[];
+  const die=snap.die?` Die shows ${snap.die}.`:'';
+  return `Scores ${scores[0]??'—'}–${scores[1]??'—'}. Unbanked total ${snap.pending??0}.${die}`
+ }
+ if(game==='tank-duel'){
+  const tanks=snap.tanks||[];
+  const hp=tanks.map((t,i)=>`${modelName(match,i)} has ${t.hp} HP`).join('. ');
+  return `Tick ${snap.tick??'—'}. ${hp}.`
+ }
+ return 'The published snapshot has no result text.'
+}
+function renderPublishedBoard(match,turn){
+ const game=match.game||document.body.dataset.arenaGame||'';
+ const snap=turn?.stateSnapshot||{};
+ if(game==='texas-holdem'){
+  const holes=snap.holes||[];
+  const seats=(match.players||[]).map((p,i)=>`<div class="seat ${snap.nextToAct===p.seat?'active':''}"><div><i style="--color:${colors[i]}"></i>${esc(p.modelName||p.modelId)}<em>${esc(snap.players?.[i]?.stack??'—')} chips${snap.players?.[i]?.action?' · '+esc(snap.players[i].action):''}</em></div>${cards(holes[i]||['?','?'])}</div>`).join('');
+  return `<div class="board-play felt-plain"><div class="names">${seats}</div><div class="center"><div class="tag">Pot · ${esc(snap.pot??'—')}</div>${cards([...(snap.board||[]),...Array(Math.max(0,5-(snap.board||[]).length)).fill(null)])}<small>${esc(snap.street||'Published hand')}</small></div></div>`
+ }
+ if(game==='connect-four'){
+  const board=snap.board||Array.from({length:6},()=>Array(7).fill(null));
+  const marked=snap.marked||[];
+  return `<div class="board-play"><div class="grid replay-grid">${Array.from({length:7},(_,c)=>`<div class="col">${c+1}${Array.from({length:6},(_,r)=>`<span class="${marked.includes(r*7+c)?'win':''}" style="--color:${board[r]?.[c]==null?'#2a4158':colors[board[r][c]]}"></span>`).join('')}</div>`).join('')}</div></div>`
+ }
+ if(game==='dice-race'){
+  const scores=snap.scores||[0,0];
+  return `<div class="board-play center"><div class="names">${(match.players||[]).map((p,i)=>`<div class="seat ${snap.nextToAct===p.seat?'active':''}"><i style="--color:${colors[i]}"></i>${esc(p.modelName||p.modelId)}<em>${esc(scores[i]??0)} pts</em></div>`).join('')}</div><small>${snap.die?'Last roll':'First to 30'}</small><div class="die">${'⚀⚁⚂⚃⚄⚅'[(snap.die||1)-1]}</div><div class="huge">+${esc(snap.pending??0)}</div><small>Unbanked</small></div>`
+ }
+ if(game==='tank-duel'){
+  const terrain=snap.terrain||'Delta';
+  const view={map:maps[terrain]||maps.Delta,tanks:snap.tanks||[],shots:snap.shots||[]};
+  return `<div class="board-play">${field(view)}<small>${esc(terrain)} · tick ${esc(snap.tick??'—')}</small></div>`
+ }
+ return `<div class="board-play"><p>No board renderer for this game.</p></div>`
 }
 function renderReplays(payloads){
- const box=$('replays'); if(!box)return;
+ const box=$('replays');
  const matches=payloads.flatMap(p=>(p.matches||[]).map(m=>({...m,game:p.game||m.game})));
  replayState={matches,index:0,turn:0};
- if(!matches.length){box.innerHTML=`<h2>Match replays</h2><div class="empty-state">Local practice mode active — real model replays will appear here as matches are published.</div>`;return}
- const opts=matches.map((m,i)=>`<option value="${i}">${esc(m.id||('Match '+(i+1)))} · ${esc((m.players||[]).map(p=>p.modelName||p.modelId).join(' vs '))} · ${esc(m.game||'')}</option>`).join('');
- box.innerHTML=`<h2>Match replays</h2><p class="note">${matches.length} published match${matches.length===1?'':'es'} loaded from static JSON. Local practice remains available on the board above.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label><button type="button" id="replay-prev">Previous turn</button><button type="button" id="replay-next">Next turn</button></div><div id="replay-view"></div>`;
+ if(!matches.length){
+  if($('match-board'))$('match-board').innerHTML='<div class="empty-state">No published model replays are available yet.</div>';
+  if(box)box.innerHTML=`<h2>Match list</h2><div class="empty-state">No published model replays are available yet.</div>`;
+  return
+ }
+ const opts=matches.map((m,i)=>`<option value="${i}">${esc((m.players||[]).map(p=>p.modelName||p.modelId).join(' vs '))} · ${esc(m.game||'')}</option>`).join('');
+ if(box)box.innerHTML=`<h2>Choose a published match</h2><p class="note">${matches.length} recorded match${matches.length===1?'':'es'} from static JSON. The board above shows the model, the action, and the result.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label></div>`;
  showMatch(0)
 }
-function showMatch(i){replayState.index=i;replayState.turn=0;paintReplay()}
-function stepReplay(d){const m=replayState.matches[replayState.index];if(!m)return;const n=(m.turns||[]).length;replayState.turn=Math.max(0,Math.min(n? n-1:0, replayState.turn+d));paintReplay()}
+function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+function showMatch(i){keepScroll(()=>{replayState.index=i;replayState.turn=0;paintReplay()})}
+function stepReplay(d){const m=replayState.matches[replayState.index];if(!m)return;const n=(m.turns||[]).length;keepScroll(()=>{replayState.turn=Math.max(0,Math.min(n? n-1:0, replayState.turn+d));paintReplay()})}
 function paintReplay(){
- const view=$('replay-view'); const m=replayState.matches[replayState.index]; if(!view||!m)return;
+ const m=replayState.matches[replayState.index]; if(!m)return;
  const turns=m.turns||[]; const t=turns[replayState.turn];
- const players=(m.players||[]).map(p=>`Seat ${esc(p.seat)}: ${esc(p.modelName||p.modelId)}`).join(' · ');
- view.innerHTML=`<div class="turn-card"><strong>${esc(m.summary||m.id||'Published match')}</strong><div>${players}</div><div>Winner: ${esc(winnerLabel(m))} · Turns: ${esc(m.metrics?.totalTurns??turns.length)} · Avg latency: ${m.metrics?.avgLatencyMs!=null?esc(m.metrics.avgLatencyMs)+' ms':'—'}</div>${t?`<p>Turn ${esc(t.turn)} · seat ${esc(t.seat)} · action <code>${esc(typeof t.action==='string'?t.action:JSON.stringify(t.action))}</code></p><p>${esc(t.reasoning||'No reasoning text published for this turn.')}</p><pre>${esc(JSON.stringify(t.stateSnapshot??{},null,2))}</pre><p class="note">Turn ${replayState.turn+1} of ${turns.length||0}</p>`:'<p>This match has no published turns.</p>'}</div>`
+ const board=$('match-board');
+ if(board){
+  if(!t){board.innerHTML='<div class="empty-state">This match has no published turns.</div>';return}
+  const model=modelName(m,t.seat);
+  board.innerHTML=`<div class="match-layout">${renderPublishedBoard(m,t)}<aside class="board-facts"><p class="fact-kicker">Published turn ${esc(replayState.turn+1)} of ${esc(turns.length)}</p><p><span>Model</span><strong>${esc(model)}</strong></p><p><span>Action</span><strong>${esc(actionLabel(m.game,t))}</strong></p><p><span>Result</span><strong>${esc(resultLabel(m.game,m,t))}</strong></p><div class="replay-toolbar"><button type="button" id="replay-prev">Previous turn</button><button type="button" id="replay-next">Next turn</button></div></aside></div>`
+ }
+ const view=$('replay-view');
+ if(view){
+  const players=(m.players||[]).map(p=>`Seat ${esc(p.seat)}: ${esc(p.modelName||p.modelId)}`).join(' · ');
+  view.innerHTML=`<div class="turn-card"><strong>${esc(m.summary||m.id||'Published match')}</strong><div>${players}</div><div>Winner: ${esc(winnerLabel(m))}</div></div>`
+ }
+ const sel=$('replay-match'); if(sel)sel.value=String(replayState.index)
 }
 async function loadJson(path){try{const r=await fetch(path,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch{return null}}
 async function loadPublished(){
@@ -194,6 +294,6 @@ async function loadPublished(){
  renderReplays(payloads)
 }
 
-resetSeats();
+if($('surface'))resetSeats();
 loadPublished();
 })();
