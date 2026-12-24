@@ -140,17 +140,14 @@
     return '<p>No board renderer for this game.</p>';
   }
 
-  function featuredTurn(match) {
-    const turns = Array.isArray(match?.turns) ? match.turns : [];
-    for (let i = turns.length - 1; i >= 0; i--) {
-      if (turns[i] && turns[i].stateSnapshot) return { turn: turns[i], index: i, total: turns.length };
-    }
-    return turns.length ? { turn: turns[turns.length - 1], index: turns.length - 1, total: turns.length } : null;
+  function playableTurns(match) {
+    return (Array.isArray(match?.turns) ? match.turns : []).filter((turn) => turn && turn.stateSnapshot);
   }
 
-  function cardInner(game, match, featured) {
+  function cardInner(game, match, featured, matchIndex, matchCount) {
     const turn = featured.turn;
-    return `<div class="home-replay-head"><span>${esc(game.title)}</span><small>Turn ${esc(featured.index + 1)} of ${esc(featured.total)}</small></div><div class="home-replay-board">${renderBoard(game.slug, match, turn)}</div><dl class="home-replay-facts"><div><dt>Model</dt><dd>${esc(modelName(match, turn.seat))}</dd></div><div><dt>Action</dt><dd>${esc(actionLabel(game.slug, turn))}</dd></div><div><dt>Result</dt><dd>${esc(resultLabel(game.slug, match, turn))}</dd></div></dl>`;
+    const matchBit = matchCount > 1 ? `Match ${matchIndex + 1} of ${matchCount} · ` : '';
+    return `<div class="home-replay-head"><span>${esc(game.title)}</span><small>${esc(matchBit)}Turn ${esc(featured.index + 1)} of ${esc(featured.total)}</small></div><div class="home-replay-board">${renderBoard(game.slug, match, turn)}</div><dl class="home-replay-facts"><div><dt>Model</dt><dd>${esc(modelName(match, turn.seat))}</dd></div><div><dt>Action</dt><dd>${esc(actionLabel(game.slug, turn))}</dd></div><div><dt>Result</dt><dd>${esc(resultLabel(game.slug, match, turn))}</dd></div></dl>`;
   }
 
   function renderLeaderboard(data) {
@@ -169,18 +166,63 @@
     box.innerHTML = `<table class="lb"><thead><tr><th>Model</th><th>Provider</th><th>Wins</th><th>Losses</th><th>Draws</th><th>Matches</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  function paintGame(game, payload) {
+  const homePlay = {};
+
+  function turnDelay(game, turnCount, atEnd) {
+    if (atEnd) return 2200;
+    if (game === 'tank-duel' || turnCount > 40) return 320;
+    if (game === 'connect-four') return 900;
+    if (game === 'dice-race') return 1000;
+    return 1400;
+  }
+
+  function currentFeatured(state) {
+    const match = state.matches[state.matchIndex];
+    const turns = playableTurns(match);
+    if (!match || !turns.length) return null;
+    const index = Math.max(0, Math.min(state.turnIndex, turns.length - 1));
+    return { match, turn: turns[index], index, total: turns.length };
+  }
+
+  function paintGame(game) {
     const card = document.querySelector(`.home-replay[data-game="${game.slug}"]`);
     if (!card) return;
-    const match = payload?.matches?.[0];
-    const featured = featuredTurn(match);
-    if (!match || !featured) {
+    const state = homePlay[game.slug];
+    const featured = state ? currentFeatured(state) : null;
+    if (!featured) {
       if (!card.querySelector('.home-replay-board')) {
         card.innerHTML = `<div class="home-replay-head"><span>${esc(game.title)}</span></div><p class="home-replay-empty">No published replay is available for this game yet.</p>`;
       }
       return;
     }
-    card.innerHTML = cardInner(game, match, featured);
+    card.classList.add('is-playing');
+    card.innerHTML = cardInner(game, featured.match, featured, state.matchIndex, state.matches.length);
+  }
+
+  function scheduleGame(game) {
+    const state = homePlay[game.slug];
+    if (!state) return;
+    clearTimeout(state.timer);
+    const featured = currentFeatured(state);
+    if (!featured) return;
+    const atEnd = featured.index >= featured.total - 1;
+    state.timer = setTimeout(() => {
+      if (!atEnd) {
+        state.turnIndex = featured.index + 1;
+      } else {
+        state.matchIndex = (state.matchIndex + 1) % state.matches.length;
+        state.turnIndex = 0;
+      }
+      paintGame(game);
+      scheduleGame(game);
+    }, turnDelay(game.slug, featured.total, atEnd));
+  }
+
+  function startGame(game, payload) {
+    const matches = (payload?.matches || []).filter((match) => playableTurns(match).length);
+    homePlay[game.slug] = { matches, matchIndex: 0, turnIndex: 0, timer: null };
+    paintGame(game);
+    if (matches.length) scheduleGame(game);
   }
 
   const DATA_VERSION = '20261224-max23';
@@ -200,7 +242,7 @@
     if (lb) renderLeaderboard(lb);
     await Promise.all(GAMES.map(async (game) => {
       const payload = await loadJson(`arena/data/replays/${game.slug}.json`);
-      if (payload) paintGame(game, payload);
+      startGame(game, payload);
     }));
   }
 

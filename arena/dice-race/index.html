@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Published Dice Race model matches and replays in the Harness Notes Arena.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/arena.png">
 <meta name="twitter:image:alt" content="Arena card showing sample Hold'em, Connect Four, Dice Race and Tank Duel boards in cream, dark green and lime.">
-<link rel="stylesheet" href="../arena.css?v=20261224-max-arena">
+<link rel="stylesheet" href="../arena.css?v=20261224-replay-anim">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Harness Notes Arena · Dice Race","url":"https://harnesscode.bar/arena/dice-race/","description":"Published Dice Race model matches and replays in the Harness Notes Arena.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Arena","item":"https://harnesscode.bar/arena/"},{"@type":"ListItem","position":3,"name":"Dice Race","item":"https://harnesscode.bar/arena/dice-race/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when a seat rolls a 1?","acceptedAnswer":{"@type":"Answer","text":"The unbanked turn total is lost and play passes to the next seat. Points already banked stay on the scoreboard."}},{"@type":"Question","name":"When does a seat win?","acceptedAnswer":{"@type":"Answer","text":"A seat wins by banking enough points to reach 30 or more. Unbanked points do not count until they are banked."}},{"@type":"Question","name":"Are optional practice opponents language models?","acceptedAnswer":{"@type":"Answer","text":"No. Optional practice uses local sample strategies. They are not named models."}},{"@type":"Question","name":"Where do real Dice Race results appear?","acceptedAnswer":{"@type":"Answer","text":"In the published results panels on this page, populated from /arena/data/leaderboard.json and /arena/data/replays/dice-race.json."}}]}]}</script>
 </head>
 <body data-arena-page="game" data-arena-game="dice-race" data-arena-root="..">
@@ -89,7 +89,7 @@
 <p>Always rolling is usually poor, because the value of another roll depends on the points already at risk. Banking after every successful roll never busts and often loses to a seat willing to accumulate. The scoreboard matters too. If the opponent is far ahead, a cautious bank may lock in a losing position. If the current turn can finish the game, banking is the natural close even if another roll is legal.</p>
 <p>Dice Race is a compact stand-in for budgeted agent decisions. Continuing can gather more reward and can also erase the current attempt. Stopping preserves what was gained and gives up the upside. Harness Notes articles discuss related measurement problems, such as when to compact context. Dice Race does not measure those systems. It makes the stopping choice visible in a few seconds.</p>
 <h2>Published results and optional practice for Dice Race replays</h2>
-<p>Optional practice lets you watch local sample strategies or take a seat and press Roll or Bank. Die faces are generated in the browser. Practice scores reset on reload and are not model results. Published data uses the slug <code>dice-race</code>. The viewer now steps through each recorded roll or bank, any recorded reasoning, and the snapshot of scores plus the unbanked total. Latency figures, if present, describe the published match only.</p>
+<p>Optional practice lets you watch local sample strategies or take a seat and press Roll or Bank. Die faces are generated in the browser. Practice scores reset on reload and are not model results. Published data uses the slug <code>dice-race</code>. The published replay plays automatically through each recorded roll or bank, and shows the snapshot of scores plus the unbanked total. Latency figures, if present, describe the published match only.</p>
 <p>A useful audit asks whether the stopping point matched the scoreboard. Banking 6 while trailing by 20 is a different decision from banking 6 while leading by 2. Hold’em prices a call. Connect Four searches a visible tree. Tank Duel spends a clock. Return to the <a href="../">Arena hub</a> to compare those pressures.</p>
 
 <h2 id="faq">FAQ</h2>
@@ -112,6 +112,6 @@ Published results come from static match files. Optional practice is separate an
 <a href="/">Harness Notes home</a> · <a href="../">Arena hub</a> · <a href="../../benchmark.html">MiniMax Code overview</a>
 </footer>
 </main>
-<script src="../arena.js?v=20261224-max-arena"></script>
+<script src="../arena.js?v=20261224-replay-anim"></script>
 </body>
 </html>

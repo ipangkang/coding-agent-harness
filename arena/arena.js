@@ -134,8 +134,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.
  else if(b.id==='start'){held.clear();tap=[];paused=false;current=tank()?battle(ids(),terrain,finish):match(game,ids(),first%ids().length,finish);first++;$('panel').className='live';render()}
  else if(b.id==='pause'){paused=!paused;held.clear();tap=[];render()}
  else if(d.action||d.col!==undefined){current.play(d.action||Number(d.col));render()}
- else if(b.id==='replay-prev'){stepReplay(-1)}
- else if(b.id==='replay-next'){stepReplay(1)}
+ else if(b.id==='replay-prev-match'){showMatch((replayState.index-1+replayState.matches.length)%replayState.matches.length)}
+ else if(b.id==='replay-next-match'){showMatch((replayState.index+1)%replayState.matches.length)}
 });
 const drive=(id,n)=>{if(!held.has(id)){held.set(id,n);tap.push(n)}};
 $('pad').onpointerdown=e=>{let b=e.target;if(b.dataset.dir!==undefined){e.preventDefault();b.setPointerCapture(e.pointerId);drive(e.pointerId,+b.dataset.dir)}};
@@ -144,6 +144,7 @@ window.onkeydown=e=>{if($('pad').hidden)return;let d={KeyW:0,KeyD:1,KeyS:2,KeyA:
 window.onkeyup=e=>held.delete(e.code);window.onblur=()=>{held.clear();tap=[]};
 
 let replayState={matches:[],index:0,turn:0};
+let replayTimer=null;
 function fmtRate(m){if(!m||!m.matches)return '—';const r=typeof m.winRate==='number'?m.winRate:(m.wins||0)/m.matches;return (r*100).toFixed(1)+'%'}
 function winnerLabel(match){
  if(match.winner==null||match.winner==='')return 'draw';
@@ -252,6 +253,7 @@ function renderPublishedBoard(match,turn){
  return `<div class="board-play"><p>No board renderer for this game.</p></div>`
 }
 function renderReplays(payloads){
+ stopReplayPlayback();
  const box=$('replays');
  const matches=payloads.flatMap(p=>(p.matches||[]).map(m=>({...m,game:p.game||m.game})));
  replayState={matches,index:0,turn:0};
@@ -261,12 +263,37 @@ function renderReplays(payloads){
   return
  }
  const opts=matches.map((m,i)=>`<option value="${i}">${esc((m.players||[]).map(p=>p.modelName||p.modelId).join(' vs '))} · ${esc(m.game||'')}</option>`).join('');
- if(box)box.innerHTML=`<h2>Choose a published match</h2><p class="note">${matches.length} recorded match${matches.length===1?'':'es'} from static JSON. The board above shows the model, the action, and the result.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label></div>`;
+ if(box)box.innerHTML=`<h2>Choose a published match</h2><p class="note">${matches.length} recorded match${matches.length===1?'':'es'} from static JSON. The selected replay plays itself. Switch matches to watch another recorded game. The board above shows the model, the action, and the result.</p><div class="replay-toolbar"><label>Match <select id="replay-match">${opts}</select></label></div>`;
  showMatch(0)
 }
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
-function showMatch(i){keepScroll(()=>{replayState.index=i;replayState.turn=0;paintReplay()})}
-function stepReplay(d){const m=replayState.matches[replayState.index];if(!m)return;const n=(m.turns||[]).length;keepScroll(()=>{replayState.turn=Math.max(0,Math.min(n? n-1:0, replayState.turn+d));paintReplay()})}
+function stopReplayPlayback(){clearTimeout(replayTimer);replayTimer=null}
+function replayDelay(match,atEnd){
+ if(atEnd)return 2400;
+ const n=(match.turns||[]).length;
+ if(match.game==='tank-duel'||n>40)return 320;
+ if(n>20)return 700;
+ if(match.game==='texas-holdem')return 1400;
+ return 1100
+}
+function startReplayPlayback(){
+ stopReplayPlayback();
+ const m=replayState.matches[replayState.index];
+ if(!m)return;
+ const n=(m.turns||[]).length;
+ if(!n)return;
+ const atEnd=replayState.turn>=n-1;
+ replayTimer=setTimeout(()=>{
+  if(atEnd){
+   const next=replayState.matches.length? (replayState.index+1)%replayState.matches.length : 0;
+   showMatch(next);
+   return
+  }
+  keepScroll(()=>{replayState.turn+=1;paintReplay()});
+  startReplayPlayback()
+ },replayDelay(m,atEnd))
+}
+function showMatch(i){stopReplayPlayback();keepScroll(()=>{replayState.index=i;replayState.turn=0;paintReplay()});startReplayPlayback()}
 function paintReplay(){
  const m=replayState.matches[replayState.index]; if(!m)return;
  const turns=m.turns||[]; const t=turns[replayState.turn];
@@ -274,7 +301,8 @@ function paintReplay(){
  if(board){
   if(!t){board.innerHTML='<div class="empty-state">This match has no published turns.</div>';return}
   const model=modelName(m,t.seat);
-  board.innerHTML=`<div class="match-layout">${renderPublishedBoard(m,t)}<aside class="board-facts"><p class="fact-kicker">Published turn ${esc(replayState.turn+1)} of ${esc(turns.length)}</p><p><span>Model</span><strong>${esc(model)}</strong></p><p><span>Action</span><strong>${esc(actionLabel(m.game,t))}</strong></p><p><span>Result</span><strong>${esc(resultLabel(m.game,m,t))}</strong></p><div class="replay-toolbar"><button type="button" id="replay-prev">Previous turn</button><button type="button" id="replay-next">Next turn</button></div></aside></div>`
+  const playing=replayState.turn<turns.length-1?'Playing':'Match complete';
+  board.innerHTML=`<div class="match-layout">${renderPublishedBoard(m,t)}<aside class="board-facts"><p class="fact-kicker">Published turn ${esc(replayState.turn+1)} of ${esc(turns.length)} · ${esc(playing)}</p><p><span>Model</span><strong>${esc(model)}</strong></p><p><span>Action</span><strong>${esc(actionLabel(m.game,t))}</strong></p><p><span>Result</span><strong>${esc(resultLabel(m.game,m,t))}</strong></p><p class="replay-status">This published replay plays automatically. Switch matches to watch another recorded game.</p><div class="replay-toolbar"><button type="button" id="replay-prev-match">Previous match</button><button type="button" id="replay-next-match">Next match</button></div></aside></div>`
  }
  const view=$('replay-view');
  if(view){
