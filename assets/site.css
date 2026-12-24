@@ -276,6 +276,7 @@ math { font-size: 22px; margin: 22px auto; }
 }
 .home-replay-head span { font: 700 15px/1.2 var(--sans); }
 .home-replay-head small { color: var(--muted); }
+.home-replay.is-playing .home-replay-head small { color: var(--accent-ink); }
 .home-replay-board {
   min-height: 148px;
   margin: 6px 8px 0;

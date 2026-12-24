@@ -290,6 +290,7 @@ header a { text-decoration: none; color: inherit; }
   color: var(--muted);
 }
 .replay-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.replay-status { margin: 0 0 4px; color: #3d4b59; font: 650 13px/1.45 var(--sans); }
 .replay-toolbar select { min-width: min(100%, 280px); }
 .turn-card { background: var(--soft); border-radius: 10px; padding: 14px 16px; margin-top: 10px; }
 .turn-card strong { display: block; margin-bottom: 6px; }
