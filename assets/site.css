@@ -166,7 +166,22 @@ nav a:first-child {
   padding: 0 0 14px;
 }
 article { min-width: 0; }
-article h1 { font-size: clamp(30px, 4vw, 44px); }
+article h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
+.published {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font: 15px/1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.published time { font-variant-numeric: tabular-nums; }
+.feature h3 + .published { margin: 0 0 10px; }
+.row .published {
+  display: block;
+  margin-top: 6px;
+  font: 13px/1.4 var(--sans);
+  font-weight: 500;
+}
 .prose { font: 18px/1.7 var(--sans); }
 .prose p { margin: 16px 0; }
 .prose h2 { margin: 36px 0 12px; line-height: 1.2; scroll-margin: 24px; }
