@@ -24,6 +24,12 @@ Product source: Moonshot AI. Independent evaluation: Artificial Analysis. Worked
 - [What does the Kimi K3.2 Flash report show?](https://harnesscode.bar/kimi-k3-2-flash-report.html)
 - [When does delegating regression tests speed up a bug fix in Kimi Code?](https://harnesscode.bar/kimi-code-k3-2-flash.html)
 
+## Agent-Venus
+
+Product source: Venus Team, Ant Group / inclusionAI. Analysis: Harness Notes.
+
+- [What does the Agent-Venus report show?](https://harnesscode.bar/agent-venus-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
