@@ -178,6 +178,29 @@ article h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
   text-transform: none;
 }
 .published time { font-variant-numeric: tabular-nums; }
+.takeaway {
+  margin: 0 0 22px;
+  padding: 14px 16px 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.takeaway-label {
+  margin: 0 0 6px;
+  color: var(--accent-ink);
+  font: 700 11px/1.35 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.takeaway-text {
+  margin: 0;
+  color: var(--ink);
+  font: 700 20px/1.4 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
 .feature h3 + .published { margin: 0 0 10px; }
 .row .published {
   display: block;
@@ -504,6 +527,8 @@ footer {
   h1 { font-size: 34px; }
   .prose { font-size: 17px; }
   .prose h2 { font-size: 24px; }
+  .takeaway { margin-bottom: 18px; padding: 12px 14px 13px; }
+  .takeaway-text { font-size: 18px; line-height: 1.42; }
 }
 @media (max-width: 980px) {
   header { height: auto; flex-wrap: wrap; }
@@ -521,6 +546,7 @@ footer {
   header { height: auto; flex-wrap: wrap; }
   .products { width: 100%; gap: 10px 12px; font-size: 14px; }
   .intro h1 { font-size: 30px; }
+  .takeaway-text { font-size: 17px; }
   .feature h3, .head h2, .arena-hero h2 { font-size: 22px; }
   .home-replays { grid-template-columns: 1fr; }
   .mini-seats { grid-template-columns: 1fr; }
