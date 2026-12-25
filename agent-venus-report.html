@@ -63,18 +63,16 @@
 <p>The README says Agent-Venus-125BA6B ranks first outright on 17 of 20 capability benchmarks and shares first place with Agent-Venus-35BA3B on Skill-Use (76.3%). The arXiv abstract says the 125B model outperforms all evaluated baselines on 18 of 20. This page treats the README’s 17 outright wins plus the Skill-Use tie as the precise statement. The 125B model does not win all 20 rows.</p>
 <p>The rows below are a selected subset of the official table, chosen because they speak to terminal, file and computer-use work. Each protocol note is taken from the repository’s evaluation section, so the harness stays attached to the score.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Benchmark</th><th>Protocol</th><th class="num">125BA6B</th><th class="num">DeepSeek-V4.1-Flash-1017</th><th class="num">35BA3B</th></tr></thead>
+<thead><tr><th>Benchmark</th><th class="num">125BA6B</th><th class="num">DeepSeek</th><th class="num">35BA3B</th></tr></thead>
 <tbody>
-<tr><td>Terminal-Bench 2.1</td><td>Mean Pass@1 over five runs with Terminus 2</td><td class="num">88.8</td><td class="num">87.6</td><td class="num">86.7</td></tr>
-<tr><td>Terminal-Bench 4.1</td><td>Average Pass@1 over three runs with mini-SWE-agent and a 256K-token context window</td><td class="num">34.3</td><td class="num">39.4</td><td class="num">12.1</td></tr>
-<tr><td>ALE-CLI</td><td>Claude Code on Agents’ Last Exam (CLI) v1.1</td><td class="num">34.9</td><td class="num">36.0</td><td class="num">33.7</td></tr>
-<tr><td>TUA-Bench</td><td>Higher of the Codex and Claude Code mean rewards</td><td class="num">69.5</td><td class="num">67.8</td><td class="num">67.8</td></tr>
-<tr><td>SkillsBench</td><td>Mean of three Codex runs</td><td class="num">73.2</td><td class="num">—</td><td class="num">69.9</td></tr>
-<tr><td>OSWorld-Verified</td><td>Published capability row</td><td class="num">85.9</td><td class="num">—</td><td class="num">83.1</td></tr>
-<tr><td>Workspace-Bench-Lite</td><td>English only; higher score from Claude Code and Codex</td><td class="num">71.7</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>Terminal-Bench 2.1</td><td class="num">88.8</td><td class="num">87.6</td><td class="num">86.7</td></tr>
+<tr><td>Terminal-Bench 4.1</td><td class="num">34.3</td><td class="num">39.4</td><td class="num">12.1</td></tr>
+<tr><td>ALE-CLI</td><td class="num">34.9</td><td class="num">36.0</td><td class="num">33.7</td></tr>
+<tr><td>TUA-Bench</td><td class="num">69.5</td><td class="num">67.8</td><td class="num">67.8</td></tr>
 </tbody></table></div>
-<p class="caption">Source: inclusionAI Agent-Venus benchmark tables and evaluation protocols. A dash means this page does not quote a figure that was not in the verified set used here. GLM-5.3-Flash scored 25.3 on Terminal-Bench 4.1 and 78.6 on OSWorld-Verified. Qwen3.8-Flash-Next on Terminal-Bench 4.1 uses an Artificial Analysis score.</p>
-<p>On Terminal-Bench 2.1, Agent-Venus-125BA6B leads at 88.8, with DeepSeek-V4.1-Flash-1017 at 87.6 and Agent-Venus-35BA3B at 86.7. On Terminal-Bench 4.1 the order reverses: DeepSeek scores 39.4, 125BA6B scores 34.3, GLM-5.3-Flash scores 25.3 and 35BA3B scores 12.1. ALE-CLI also goes to DeepSeek, 36.0 against 34.9 for 125BA6B and 33.7 for 35BA3B. TUA-Bench puts 125BA6B at 69.5, with DeepSeek and 35BA3B both at 67.8. SkillsBench lists 73.2 for 125BA6B and 69.9 for 35BA3B. OSWorld-Verified lists 85.9, 83.1 and 78.6 for 125BA6B, 35BA3B and GLM-5.3-Flash. Workspace-Bench-Lite lists 71.7 for 125BA6B.</p>
+<p class="caption">Source: inclusionAI Agent-Venus benchmark tables. DeepSeek is DeepSeek-V4.1-Flash-1017. Terminal-Bench 2.1 is mean Pass@1 over five runs with Terminus 2. Terminal-Bench 4.1 is average Pass@1 over three runs with mini-SWE-agent and a 256K-token context window; Qwen3.8-Flash-Next on this row uses an Artificial Analysis score, and GLM-5.3-Flash scored 25.3. ALE-CLI uses Claude Code on Agents’ Last Exam (CLI) v1.1. TUA-Bench reports, for each model, the higher of the Codex and Claude Code mean rewards.</p>
+<p>SkillsBench, scored as the mean of three Codex runs, lists 73.2 for 125BA6B and 69.9 for 35BA3B. OSWorld-Verified lists 85.9 for 125BA6B, 83.1 for 35BA3B and 78.6 for GLM-5.3-Flash. Workspace-Bench-Lite, English only, with each model using the higher score from Claude Code and Codex, lists 71.7 for 125BA6B.</p>
+<p>On Terminal-Bench 2.1, Agent-Venus-125BA6B leads at 88.8, with DeepSeek-V4.1-Flash-1017 at 87.6 and Agent-Venus-35BA3B at 86.7. On Terminal-Bench 4.1 the order reverses: DeepSeek scores 39.4, 125BA6B scores 34.3, GLM-5.3-Flash scores 25.3 and 35BA3B scores 12.1. ALE-CLI also goes to DeepSeek, 36.0 against 34.9 for 125BA6B and 33.7 for 35BA3B. TUA-Bench puts 125BA6B at 69.5, with DeepSeek and 35BA3B both at 67.8.</p>
 <p>Other protocol notes in the same repository matter when a reader tries to line these rows up. SkillsBench and Skill-Use use Codex. SaaS-Bench and WebArena-Verified use Venus Browser for all models. On OSWorld 2.1, Agent-Venus and DeepSeek-V4.1-Flash-1017 use the official DeepSeek harness; Qwen4-35B-A3B uses Codex with the Qwen CUA driver; some other models’ scores are taken from Tencent’s Hy4-Flash model card.</p>
 
 <h2 id="efficiency">Efficiency against the backbone</h2>
