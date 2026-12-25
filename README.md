@@ -1,6 +1,6 @@
 # Harness Notes
 
-> Independent technical analysis by product. [Home](https://harnesscode.bar/)
+> Independent technical analysis by product. [Home](https://harnesscode.bar/) · [All modules](https://harnesscode.bar/modules.html)
 
 ## MiniMax Code
 
@@ -24,7 +24,7 @@ Product source: Moonshot AI. Independent evaluation: Artificial Analysis. Worked
 - [What does the Kimi K3.2 Flash report show?](https://harnesscode.bar/kimi-k3-2-flash-report.html)
 - [When does delegating regression tests speed up a bug fix in Kimi Code?](https://harnesscode.bar/kimi-code-k3-2-flash.html)
 
-## Agent-Venus
+## Venus Team
 
 Product source: Venus Team, Ant Group / inclusionAI. Analysis: Harness Notes.
 

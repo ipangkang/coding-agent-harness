@@ -43,6 +43,21 @@ header {
   white-space: nowrap;
   color: var(--accent);
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-weight: 650;
+  min-width: 0;
+}
+.products a { white-space: nowrap; }
 .mark {
   display: inline-block;
   width: 16px;
@@ -421,10 +436,17 @@ header a.github-sources:hover, header a.github-sources:focus-visible {
   aside { padding: 16px; }
   #surface { min-height: 340px; }
 }
+@media (max-width: 980px) {
+  header { padding: 12px 0; flex-wrap: wrap; }
+  .brand { margin-right: auto; }
+  .github-sources { order: 2; }
+  .products { order: 3; width: 100%; font-size: 13px; }
+}
 @media (max-width: 620px) {
   header { padding: 12px 0; font-size: 13px; flex-wrap: wrap; }
   header small { display: none; }
   .header-end { gap: 10px; }
+  .products { width: 100%; gap: 8px 12px; }
   h1 { font-size: 30px; }
   nav.games { display: grid; grid-template-columns: 1fr 1fr; }
   nav.games a { min-height: 40px; }
