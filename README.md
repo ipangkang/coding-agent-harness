@@ -48,6 +48,12 @@ Product source: Boris Cherny’s 23 December 2026 X thread, Anthropic Auto Mode 
 
 - [What engineering habits make Claude Code work for its creator?](https://harnesscode.bar/boris-cherny-claude-code-report.html)
 
+## Frames
+
+Product source: Bing Dai and Junlin Liu, Google, arXiv:2612.25352v2. Analysis: Harness Notes.
+
+- [Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?](https://harnesscode.bar/frames-prompt-cache-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
