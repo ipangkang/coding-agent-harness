@@ -54,6 +54,12 @@ Product source: Bing Dai and Junlin Liu, Google, arXiv:2612.25352v2. Analysis: H
 
 - [Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?](https://harnesscode.bar/frames-prompt-cache-report.html)
 
+## Ramp
+
+Product source: Arun Patro, Jalen Xing and Junho Choi, Ramp Builders Blog, 7 December 2026. Analysis: Harness Notes.
+
+- [What did Ramp learn when agents started optimizing their own browser code?](https://harnesscode.bar/ramp-browser-agent-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
