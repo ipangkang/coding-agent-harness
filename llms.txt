@@ -42,6 +42,12 @@ Product source: Prime Intellect. Analysis: Harness Notes.
 
 - [What does the INTELLECT-4 report show about training a model with its harness?](https://harnesscode.bar/intellect-4-report.html)
 
+## Claude Code
+
+Product source: Boris Cherny’s 23 December 2026 X thread, Anthropic Auto Mode and code-review pages. Analysis: Harness Notes.
+
+- [What engineering habits make Claude Code work for its creator?](https://harnesscode.bar/boris-cherny-claude-code-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.

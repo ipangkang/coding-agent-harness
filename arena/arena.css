@@ -53,9 +53,14 @@ header {
 .products {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 8px 10px;
   font-weight: 650;
+  font-size: 13.5px;
   min-width: 0;
+}
+@media (min-width: 1101px) {
+  header { gap: 12px; }
+  .products { flex-wrap: nowrap; }
 }
 .products a { white-space: nowrap; }
 .mark {
