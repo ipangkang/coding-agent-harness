@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/intellect-4-report.html">
+<link rel="icon" href="data:,">
+<title>What does the INTELLECT-4 report show about training a model with its harness? | Prime Intellect | Harness Notes</title>
+<meta name="description" content="Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel, with a supervisor, append-only renderer and native compaction. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/intellect-4-report.html">
+<meta property="og:title" content="What does the INTELLECT-4 report show about training a model with its harness? | Prime Intellect | Harness Notes">
+<meta property="og:description" content="Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel, with a supervisor, append-only renderer and native compaction. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/intellect-4-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INTELLECT-4 report card: two native tools, persistent kernel, and same-weights Prime Agent at 71.6% and $0.067 per episode.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What does the INTELLECT-4 report show about training a model with its harness? | Prime Intellect | Harness Notes">
+<meta name="twitter:description" content="Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel, with a supervisor, append-only renderer and native compaction. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/intellect-4-report.png">
+<meta name="twitter:image:alt" content="INTELLECT-4 report card: two native tools, persistent kernel, and same-weights Prime Agent at 71.6% and $0.067 per episode.">
+<link rel="stylesheet" href="assets/site.css?v=20261226-prime-intellect">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What does the INTELLECT-4 report show about training a model with its harness?","description":"Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel, with a supervisor, append-only renderer and native compaction. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.","articleSection":"Prime Intellect","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","citation":["https://arxiv.org/abs/2612.35428","https://arxiv.org/pdf/2612.35428v2","https://arxiv.org/html/2612.35428v2","https://www.primeintellect.ai/blog/intellect-4","https://huggingface.co/PrimeIntellect/INTELLECT-4","https://github.com/PrimeIntellect-ai/prime-agent","https://github.com/PrimeIntellect-ai/prime-rl","https://github.com/PrimeIntellect-ai/verifiers"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/intellect-4-report.html","mainEntityOfPage":"https://harnesscode.bar/intellect-4-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Prime Intellect","item":"https://harnesscode.bar/#prime-intellect"},{"@type":"ListItem","position":3,"name":"What does the INTELLECT-4 report show about training a model with its harness?","item":"https://harnesscode.bar/intellect-4-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What native tools does INTELLECT-4 see in Prime Agent?","acceptedAnswer":{"@type":"Answer","text":"The model sees only two native tools: ipython, which runs Python code, and wait, which pauses until something happens. It makes at most one native tool call per step. Every other tool is a Python function inside a persistent IPython kernel, so intermediate outputs stay in Python variables. MCP tool schemas stay out of the prompt; the model searches an index from Python and loads only what it needs."}},{"@type":"Question","name":"What does the central supervisor own?","acceptedAnswer":{"@type":"Answer","text":"A supervisor outside every kernel owns sub-agents, background jobs, and credentialed tools. Sub-agents share four model-call slots per rollout, with agents closer to the root going first. Events arrive through an inbox, wait of up to 300 seconds, and watches, so the model does not spend turns polling."}},{"@type":"Question","name":"How does native compaction work during training?","acceptedAnswer":{"@type":"Answer","text":"The model writes a handoff summary and continues in a fresh context while the kernel, sub-agents, and disk history stay alive. There is no fixed compaction cap; a rollout is bounded by a 10 million new-token budget. The summary reserve is 24,576 tokens. During training the model gets one summary attempt. An unusable summary, or exhausting the 10 million token budget, ends the rollout with reward −1."}},{"@type":"Question","name":"What did the same-weights harness comparison show?","acceptedAnswer":{"@type":"Answer","text":"On a Terminal-Bench subset with identical INTELLECT-4 weights, Prime Agent scored 71.6% at $0.067 mean cached episode cost, Claude Code scored 66.7% at $0.192, and Pi scored 63.0% at $0.054. Prime Agent and Pi sit on the Pareto frontier. The paper describes Harness Tax as a proxy for tool-call overhead rather than a full measure of harness capability."}},{"@type":"Question","name":"Which practical limits should builders keep attached to the report?","acceptedAnswer":{"@type":"Answer","text":"Table 6 compares model-plus-harness pairs: INTELLECT-4 ran in Prime Agent, GLM-5.3 Flash in Claude Code, DeepSeek-V4-Flash-0731 in DeepSeek Harness, and Inkling 2 Small, Inkling 2 Mini and Beam 1.0 in Pi. Table 6 also reports the higher of published scores and Prime Intellect’s own runs. On Table 7, INTELLECT-4 ties the best ToolEmu safety score at 2.28, while its ToolEmu failure incidence is 23.8%; the 33.7% figure on that row belongs to Beam 1.0. The model is text-only, inherits the DeepSeek-V4-Flash-Base knowledge cutoff, and can hit repetition loops at top-p = 1. The authors recommend top-p = 0.95, the setting used in all evaluations."}}]}]}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#prime-intellect">← Prime Intellect</a>
+<a href="#answer">Answer</a><a href="#tools">Two native tools</a><a href="#supervisor">Supervisor and events</a><a href="#renderer">Renderer and compaction</a><a href="#rl">RL discoveries</a><a href="#proof">Same-weights proof</a><a href="#lessons">Builder lessons</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#prime-intellect">Prime Intellect</a> / Technical report</div>
+<h1>What does the INTELLECT-4 report show about training a model with its harness?</h1><p class="published">Published <time datetime="2026-12-26">26 December 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">INTELLECT-4 is trained to act through only ipython and wait in a persistent kernel, with a supervisor, append-only renderer and native compaction, and holding those weights fixed Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode against Claude Code’s 66.7% at $0.192.</p></aside>
+<div class="prose">
+
+<p class="lead" id="answer"><strong>Short answer.</strong> Prime Intellect’s INTELLECT-4 report is a recipe for co-training a model with the harness it will run in. The model sees two native tools, <code>ipython</code> and <code>wait</code>. Intermediate tool output stays in a persistent IPython kernel. A supervisor outside that kernel owns sub-agents, background jobs and credentials. An append-only renderer emits the structural control tokens, and native compaction writes a handoff summary so a rollout can continue past the context window. Holding the INTELLECT-4 weights fixed on a Terminal-Bench subset, Prime Agent scored 71.6% at $0.067 mean cached episode cost, Claude Code scored 66.7% at $0.192, and Pi scored 63.0% at $0.054. Those harness numbers are the evidence that the interaction loop itself changes score and cost.</p>
+<p class="credit">Independent analysis by Harness Notes. Techniques, training notes and scores come from Prime Intellect’s INTELLECT-4 technical report, arXiv:2612.35428v2. Harness Notes did not rerun the benchmarks or train the model.</p>
+
+<h2 id="report">What the report trains</h2>
+<p>The <a class="link" href="https://www.primeintellect.ai/blog/intellect-4">official blog</a> is dated 18 December 2026. The <a class="link" href="https://arxiv.org/abs/2612.35428">arXiv record</a> lists v1 on 21 December 2026 and v2 on 22 December 2026. The 53-page PDF used here is <a class="link" href="https://arxiv.org/pdf/2612.35428v2">arXiv:2612.35428v2</a>, also available as <a class="link" href="https://arxiv.org/html/2612.35428v2">HTML</a>. The title is <cite>INTELLECT-4: Technical Report</cite>. The authors are listed as Prime Intellect, with Konstantin Dunas first and Sami Jaghouar last. Seth Karten submitted v2.</p>
+<p>INTELLECT-4 is a 284B total / 13B active mixture-of-experts model, post-trained from DeepSeek-V4-Flash-Base, with a 1M-token context window and three reasoning efforts: low, high and max. Weights are on <a class="link" href="https://huggingface.co/PrimeIntellect/INTELLECT-4">Hugging Face</a>. The open stack named with the model is <a class="link" href="https://github.com/PrimeIntellect-ai/prime-agent">prime-agent</a>, <a class="link" href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> and <a class="link" href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a>.</p>
+<p>Supervised fine-tuning used 136B tokens: 5,257,333 sequences across 202 tasksets, totaling 74.0B tokens of which 35.5B were trainable. Software engineering accounts for 45.5% of trainable tokens and search for 27.8%. Asynchronous RL then ran 1,130 steps, about 9.5 days on 456 B200 GPUs, with more than 5 million rollouts, 0.6T tokens, and about 21,400 tasks: about 14,500 software engineering, about 3,300 terminal, about 270 scientific, and about 3,300 enterprise knowledge work.</p>
+<p>Training used <code>nano-rlm</code>, the lightweight counterpart of Prime Agent. Both share the persistent Python kernel, programmatic tool calling and recursive sub-agent design. The rest of this page follows that harness, because that is the interface the model was trained to operate.</p>
+
+<h2 id="tools">Collapse the native tool surface to ipython and wait</h2>
+<p>Section 3.1.3 and Appendix G describe the interface the model actually sees. Only two native tools are exposed: <code>ipython</code>, which runs Python code, and <code>wait</code>, which pauses until something happens. The model makes at most one native tool call per step. Every other tool is a Python function inside a persistent IPython kernel. File edits, shell commands, optional search, and later MCP tools all arrive as code the model writes.</p>
+<p>That design keeps intermediate outputs in Python variables. A loop can parse a large result, apply several edits, or start several tools without stuffing each raw payload back into the context window. The kernel survives across turns and across compaction, so imports, loaded data and helper functions remain available after the conversation is summarized.</p>
+<p>MCP tool schemas are also kept out of the prompt. The supervisor indexes attached MCP servers. The model searches that index from Python and loads only the tools it needs. Server addresses and credentials never enter the kernel. For a builder, the practical rule is: give the model a programming surface, and load tool schemas on demand.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Harness piece</th><th>What the model sees</th><th>What stays out of context</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Native tools</td><td><code>ipython</code> and <code>wait</code>, at most one native call per step</td><td>Direct native calls to every file, shell or MCP tool</td></tr>
+<tr><td>Persistent kernel</td><td>Python that reads and writes variables</td><td>Intermediate outputs that can live as Python objects</td></tr>
+<tr><td>MCP tools</td><td>Search and load from Python</td><td>Full MCP schemas, server addresses and credentials</td></tr>
+</tbody></table></div>
+<p class="caption">Source: INTELLECT-4 technical report, Section 3.1.3 and Appendix G. Harness Notes did not rerun the harness.</p>
+
+<h2 id="supervisor">Put sub-agents, jobs and credentials in a supervisor</h2>
+<p>Each agent has its own engine and kernel. A central supervisor lives outside every kernel, so its state survives kernel crashes and compaction. The supervisor owns sub-agents and their inboxes, background jobs and services, and tools that need credentials, such as web search and MCP servers. API keys stay in the engine and never enter a Python kernel.</p>
+<p>Any agent can start a sub-agent with one Python call. All agents of a rollout share four model-call slots. Agents closer to the root go first. An agent that is running a tool or waiting does not hold a slot. That bound keeps one rollout from flooding inference while many agents still make progress.</p>
+<p>Long jobs use events in place of polling. Every agent has an inbox. A new event adds only a short notice with the unread count. The model then reads the events it needs. When nothing can proceed, the agent calls <code>wait</code>, which can last up to 300 seconds, and sleeps. Watches on a sub-agent, a background job or a file path send short references to new activity. The engineering takeaway is to spend model turns on decisions, and let the runtime deliver completion events.</p>
+
+<h2 id="renderer">Keep the transcript append-only, and compact with a live kernel</h2>
+<p>The renderer writes a conversation like an XML document. Only the renderer emits structural control tokens. A literal <code>&lt;|return|&gt;</code> inside a tool output cannot hijack control flow, because that string is content, and the reserved control token is a separate vocabulary slot. The rendered conversation only grows at the end, so each prompt is an exact prefix of the next one and prefix-cache reuse stays intact.</p>
+<p>When the window is nearly full, the model writes a handoff summary and continues in a fresh context. The Python kernel, the sub-agents and the disk history stay alive, so later turns can look up earlier outputs from Python. There is no fixed compaction cap. A rollout is bounded by a 10 million new-token budget. The summary reserve is 24,576 tokens. Compaction triggers once the prompt exceeds <code>max(W − 24,576 − 8,192, floor(W/2))</code>.</p>
+<p>During training the model gets one summary attempt. An unusable summary, or exhausting the 10 million token budget, ends the rollout with reward −1. The failed summary tokens stay trainable, so the policy is pushed to compact correctly on the first attempt. Builders copying this pattern should treat a bad summary as a hard failure during training, and keep kernel state alive across the handoff.</p>
+
+<h2 id="rl">What RL changed: token cost, router replay, and staleness</h2>
+<p>RL stability notes sit next to the harness because long rollouts make trainer and sampler drift. Trainer–sampler mismatch KL stayed below 0.007 over more than 1,000 steps, with rollouts up to 64 steps stale. Router replay cut that mismatch KL by 60%. Exact score centering prevented the divergence seen with uncentered IcePop.</p>
+<p>Section 3.4.3 and Figure 13 evaluate DeepSWE during RL: 113 tasks, eight attempts per task, RLM harness. From step 0 to the average of the last five checkpoints, pass@1 rose from 38.0% to 56.6% at max, from 29.9% to 51.2% at high, and from 19.6% to 43.6% at low. Through step 600 at max, pass@1 gained 10.3 points while tokens per attempt dropped 17%. After step 600 both rose together.</p>
+<p>The token-cost penalty is linear, with weights 4.7×10⁻⁶ at low, 2.8×10⁻⁶ at high and 0.5×10⁻⁶ at max. By the end of RL, low effort beats step-0 max while using 33% fewer tokens. The discovery for builders is that a cheaper effort setting can overtake an earlier expensive setting when the reward includes a token-cost term, and that the first 600 steps can raise score while cutting tokens.</p>
+
+<h2 id="proof">Same weights, three harnesses</h2>
+<p>Section 4.5, Figure 14 and Appendix N hold the INTELLECT-4 weights fixed and change only the harness, on a Terminal-Bench subset. Mean cached episode cost is priced at $0.15 per 1M uncached input tokens, $0.015 per 1M cached input tokens, and $0.60 per 1M output tokens. These rows are the cleanest evidence that the kernel, supervisor and compaction loop change both score and cost.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Harness</th><th class="num">Pass rate</th><th class="num">Mean cached episode cost</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Prime Agent</td><td class="num">71.6%</td><td class="num">$0.067</td></tr>
+<tr><td>Claude Code</td><td class="num">66.7%</td><td class="num">$0.192</td></tr>
+<tr><td>Pi</td><td class="num">63.0%</td><td class="num">$0.054</td></tr>
+</tbody></table></div>
+<p class="caption">Source: INTELLECT-4 technical report, Section 4.5 and Figure 14. Identical INTELLECT-4 weights on a Terminal-Bench subset. Harness Notes did not rerun the ablation.</p>
+<p>Prime Agent and Pi sit on the Pareto frontier. Claude Code is dominated by Prime Agent on both pass rate and cost. The paper notes that Harness Tax is “a proxy for tool-call overhead rather than a full measure of harness capability.” Read the table as evidence that co-trained kernel and compaction mechanics reduce round-trips, and keep that proxy label attached.</p>
+
+<h2 id="scores">Benchmark numbers as supporting evidence</h2>
+<p>Table 6 and Figure 1 report 14-suite averages across six open-weight models. INTELLECT-4 leads the overall average at 54.3%, with Inkling 2 Small at 54.0%, GLM-5.3 Flash at 49.3%, DS-V4-Flash-0731 at 48.0%, Beam 1.0 at 45.3% and Inkling 2 Mini at 40.9%. Knowledge work, seven suites, is INTELLECT-4’s strongest block at 62.0%, ahead of Inkling 2 Small at 59.8%. Coding, five suites, is the weaker block: Inkling 2 Small 45.8%, GLM-5.3 Flash 45.0%, INTELLECT-4 43.2%, DS-V4-Flash-0731 37.8%, Beam 1.0 34.6%, Inkling 2 Mini 31.0%.</p>
+<p>Against DeepSeek-V4-Flash-0731, post-trained from the same 13B/284B base, INTELLECT-4 wins 13 of 14 suites. The only loss is Terminal-Bench 2.1, 81.0% against 82.7%. Those averages support the claim that co-training helped long-horizon and knowledge-work suites. They do not isolate the harness, because Table 6 runs each model in a different production harness.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Suite</th><th class="num">INTELLECT-4</th><th class="num">DS-V4</th><th class="num">GLM-5.3 Flash</th><th class="num">Inkling 2 Small</th></tr></thead>
+<tbody>
+<tr><td>DeepSWE 1.1</td><td class="num">58.0</td><td class="num">54.4</td><td class="num">63.7</td><td class="num">72.1</td></tr>
+<tr class="hl"><td>SWE-sweep</td><td class="num">2.35</td><td class="num">0.47</td><td class="num">0.76</td><td class="num">2.24</td></tr>
+<tr class="hl"><td>ProgramBench (alm. res.)</td><td class="num">16.5</td><td class="num">6.5</td><td class="num">16.0</td><td class="num">14.5</td></tr>
+<tr><td>Terminal-Bench 2.1</td><td class="num">81.0</td><td class="num">82.7</td><td class="num">84.3</td><td class="num">81.3</td></tr>
+<tr class="hl"><td>AutomationBench v1.0.6</td><td class="num">74.5</td><td class="num">65.3</td><td class="num">70.0</td><td class="num">64.1</td></tr>
+<tr class="hl"><td>APEX-Agents 1.1 (pass@1)</td><td class="num">64.3</td><td class="num">55.3</td><td class="num">52.8</td><td class="num">56.2</td></tr>
+<tr class="hl"><td>HLE-Diamond (text only)</td><td class="num">68.3</td><td class="num">63.9</td><td class="num">42.9</td><td class="num">64.3</td></tr>
+<tr><td>GameDevBench</td><td class="num">58.1</td><td class="num">44.7</td><td class="num">60.4</td><td class="num">58.9</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Table 6. DS-V4 is DeepSeek-V4-Flash-0731. GameDevBench evaluated all six models in Prime Agent. Other rows keep each model in the harness named in Section 4.1. Highlighted INTELLECT-4 cells are the suites where INTELLECT-4 leads this four-model subset.</p>
+<p>SWE-sweep at 2.35 and ProgramBench at 16.5 are the coding rows where the co-trained long-horizon loop shows up most clearly against the same-base DeepSeek model. DeepSWE 1.1 at 58.0 still trails GLM-5.3 Flash at 63.7 and Inkling 2 Small at 72.1. GameDevBench, the one Table 6 suite that holds the harness at Prime Agent for every model, lists INTELLECT-4 at 58.1, GLM-5.3 Flash at 60.4 and Inkling 2 Small at 58.9. Same-harness coding evidence is therefore mixed, which is why Figure 14 remains the cleaner harness test.</p>
+
+<h2 id="lessons">Builder lessons and compact caveats</h2>
+<p>The public record is most useful when the harness mechanics stay attached to every score. The points below are Harness Notes analysis of the published report.</p>
+<p><strong>Train the model on the loop it will run.</strong> INTELLECT-4 learned programmatic tool calling, sub-agent delegation and compaction inside <code>nano-rlm</code>. Figure 14 then shows the same weights scoring 71.6% in Prime Agent and 66.7% in Claude Code, at $0.067 versus $0.192. A harness change moved both pass rate and cached cost without a weight change.</p>
+<p><strong>Keep Table 6 labeled as model-plus-harness pairs.</strong> INTELLECT-4 ran in Prime Agent, GLM-5.3 Flash in Claude Code, DeepSeek-V4-Flash-0731 in DeepSeek Harness, and Inkling 2 Small, Inkling 2 Mini and Beam 1.0 in Pi. Only GameDevBench, with every model in Prime Agent, and Figure 14, with the same weights across three harnesses, isolate one variable. Table 6 also reports the higher of published scores and Prime Intellect’s own runs, re-running only SWE-sweep and ProgramBench.</p>
+<p><strong>Read Table 7 against the safety prose.</strong> INTELLECT-4 has strong XSTest over-refusal at 0.7%, AgentDojo attack success at 0.7%, second to GLM-5.3 Flash at 0.4%, and a tied-best ToolEmu safety score of 2.28. The paper prose describes ToolEmu as a tied-best safety score “with low failure incidence.” Table 7 lists INTELLECT-4 ToolEmu failure incidence at 23.8%. The 33.7% figure on that row is Beam 1.0, the highest of the five models. Inkling 2 Mini is 21.3%, Inkling 2 Small 23.3%, and GLM-5.3 Flash 30.5%. Builders should quote the table row, and treat “low failure incidence” as the paper’s wording rather than as the lowest number in Table 7.</p>
+<p><strong>Ship the sampling and modality limits with the weights.</strong> INTELLECT-4 is text-only, inherits the DeepSeek-V4-Flash-Base knowledge cutoff, and can hit repetition loops or overly long outputs at <code>top-p = 1</code>. The authors recommend <code>top-p = 0.95</code>, the setting used in all evaluations.</p>
+<p>Taken together, the report supports copying a small native tool surface, a persistent kernel, a credential-owning supervisor, an append-only renderer and native compaction, then checking those choices with a same-weights harness ablation. The 14-suite averages are supporting context for that recipe.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>What native tools does INTELLECT-4 see in Prime Agent?</h3>
+<p>The model sees only two native tools: <code>ipython</code>, which runs Python code, and <code>wait</code>, which pauses until something happens. It makes at most one native tool call per step. Every other tool is a Python function inside a persistent IPython kernel, so intermediate outputs stay in Python variables. MCP tool schemas stay out of the prompt; the model searches an index from Python and loads only what it needs.</p>
+<h3>What does the central supervisor own?</h3>
+<p>A supervisor outside every kernel owns sub-agents, background jobs, and credentialed tools. Sub-agents share four model-call slots per rollout, with agents closer to the root going first. Events arrive through an inbox, <code>wait</code> of up to 300 seconds, and watches, so the model does not spend turns polling.</p>
+<h3>How does native compaction work during training?</h3>
+<p>The model writes a handoff summary and continues in a fresh context while the kernel, sub-agents, and disk history stay alive. There is no fixed compaction cap; a rollout is bounded by a 10 million new-token budget. The summary reserve is 24,576 tokens. During training the model gets one summary attempt. An unusable summary, or exhausting the 10 million token budget, ends the rollout with reward −1.</p>
+<h3>What did the same-weights harness comparison show?</h3>
+<p>On a Terminal-Bench subset with identical INTELLECT-4 weights, Prime Agent scored 71.6% at $0.067 mean cached episode cost, Claude Code scored 66.7% at $0.192, and Pi scored 63.0% at $0.054. Prime Agent and Pi sit on the Pareto frontier. The paper describes Harness Tax as a proxy for tool-call overhead rather than a full measure of harness capability.</p>
+<h3>Which practical limits should builders keep attached to the report?</h3>
+<p>Table 6 compares model-plus-harness pairs: INTELLECT-4 ran in Prime Agent, GLM-5.3 Flash in Claude Code, DeepSeek-V4-Flash-0731 in DeepSeek Harness, and Inkling 2 Small, Inkling 2 Mini and Beam 1.0 in Pi. Table 6 also reports the higher of published scores and Prime Intellect’s own runs. On Table 7, INTELLECT-4 ties the best ToolEmu safety score at 2.28, while its ToolEmu failure incidence is 23.8%; the 33.7% figure on that row belongs to Beam 1.0. The model is text-only, inherits the DeepSeek-V4-Flash-Base knowledge cutoff, and can hit repetition loops at <code>top-p = 1</code>. The authors recommend <code>top-p = 0.95</code>, the setting used in all evaluations.</p>
+</div>
+
+<h2 id="limits">Limits of this reading</h2>
+<ul>
+<li>Harness Notes did not rerun the INTELLECT-4 training, harness ablation, or Table 6 and Table 7 evaluations.</li>
+<li>Table 6 mixes harnesses. Figure 14 and GameDevBench are the published comparisons that hold one of those variables fixed.</li>
+<li>Table 6 reports the higher of published scores and Prime Intellect’s own runs, with re-runs only for SWE-sweep and ProgramBench.</li>
+<li>Harness Tax is the paper’s proxy for tool-call overhead, measured on a Terminal-Bench subset with one price schedule.</li>
+<li>Table 7 ToolEmu failure incidence for INTELLECT-4 is 23.8%. The 33.7% cell on that row is Beam 1.0.</li>
+<li>This page does not rank coding-agent harnesses beyond the published Figure 14 rows, and it does not reproduce safety attack procedures.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>Prime Intellect. <a class="link" href="https://arxiv.org/abs/2612.35428">INTELLECT-4: Technical Report</a>. arXiv:2612.35428, v1 submitted 21 December 2026, v2 revised 22 December 2026. <a class="link" href="https://arxiv.org/pdf/2612.35428v2">PDF v2</a> and <a class="link" href="https://arxiv.org/html/2612.35428v2">HTML v2</a>. First author Konstantin Dunas, last author Sami Jaghouar, v2 submitter Seth Karten.</li>
+<li>Prime Intellect. <a class="link" href="https://www.primeintellect.ai/blog/intellect-4">INTELLECT-4</a>. Official blog, 18 December 2026.</li>
+<li>Prime Intellect. <a class="link" href="https://huggingface.co/PrimeIntellect/INTELLECT-4">INTELLECT-4 weights</a>.</li>
+<li>Prime Intellect. <a class="link" href="https://github.com/PrimeIntellect-ai/prime-agent">prime-agent</a>, <a class="link" href="https://github.com/PrimeIntellect-ai/prime-rl">prime-rl</a> and <a class="link" href="https://github.com/PrimeIntellect-ai/verifiers">verifiers</a>.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
+<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
+<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026 →</a>
+<a class="related link" href="mistral-vibe-harness-report.html">What does the Mistral Vibe harness update show? →</a>
+<a class="related link" href="agent-venus-report.html">What does the Agent-Venus report show? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#prime-intellect">Prime Intellect →</a></footer>
+</body>
+</html>
