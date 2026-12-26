@@ -36,6 +36,12 @@ Product source: Mistral AI. Independent scores: Artificial Analysis. Analysis: H
 
 - [What does the Mistral Vibe harness update show?](https://harnesscode.bar/mistral-vibe-harness-report.html)
 
+## Prime Intellect
+
+Product source: Prime Intellect. Analysis: Harness Notes.
+
+- [What does the INTELLECT-4 report show about training a model with its harness?](https://harnesscode.bar/intellect-4-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
