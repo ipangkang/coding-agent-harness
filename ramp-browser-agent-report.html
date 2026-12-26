@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/ramp-browser-agent-report.html">
+<link rel="icon" href="data:,">
+<title>What did Ramp learn when agents started optimizing their own browser code? | Ramp | Harness Notes</title>
+<meta name="description" content="Ramp replaced 13 browser tools with one Playwright RunCode tool and raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/ramp-browser-agent-report.html">
+<meta property="og:title" content="What did Ramp learn when agents started optimizing their own browser code? | Ramp | Harness Notes">
+<meta property="og:description" content="Ramp replaced 13 browser tools with one Playwright RunCode tool and raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/ramp-browser-agent-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ramp browser-agent card: pass rate 33.5% to 81.5% after RunCode, and 19 of 39 sites passing the offline evidence check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What did Ramp learn when agents started optimizing their own browser code? | Ramp | Harness Notes">
+<meta name="twitter:description" content="Ramp replaced 13 browser tools with one Playwright RunCode tool and raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/ramp-browser-agent-report.png">
+<meta name="twitter:image:alt" content="Ramp browser-agent card: pass rate 33.5% to 81.5% after RunCode, and 19 of 39 sites passing the offline evidence check.">
+<link rel="stylesheet" href="assets/site.css?v=20261226-ramp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What did Ramp learn when agents started optimizing their own browser code?","description":"Ramp replaced 13 browser tools with one Playwright RunCode tool and raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.","articleSection":"Ramp","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","citation":["https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem","https://x.com/jalen_xing/status/2130323961900572688"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/ramp-browser-agent-report.html","mainEntityOfPage":"https://harnesscode.bar/ramp-browser-agent-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Ramp","item":"https://harnesscode.bar/#ramp"},{"@type":"ListItem","position":3,"name":"What did Ramp learn when agents started optimizing their own browser code?","item":"https://harnesscode.bar/ramp-browser-agent-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What changed when Ramp replaced 13 click tools with one RunCode tool?","acceptedAnswer":{"@type":"Answer","text":"The old agent took a screenshot, clicked and typed, using 25 to 50 model calls per task. On a MacBook add-to-cart eval the old agent averaged almost 5 minutes, about 40 tool calls and $0.75; the new agent averaged about 1 minute and $0.09. On 28 purchase sites, non-blocked pass rate rose from 33.5% to 81.5%, with 59% fewer tokens per passing run. Ramp used Playwright and TypeScript because models already know them."}},{"@type":"Question","name":"Which four harness guardrails made RunCode safe enough for finance work?","acceptedAnswer":{"@type":"Answer","text":"Partial success: if a click succeeded but the read-back failed, the tool returns actions_completed: true and the agent rereads instead of re-clicking. Safe retry: retry only when Playwright's log shows the action never reached the page. Compact errors: a missed locator lists up to 5 similar controls, a blocked click names the overlay, and a timeout keeps the last useful state. Isolation: per-domain notes and one-line site.* contracts, full SDK behind browser.help(), no shell, sandboxed downloads, page-only network, and a runtime that fills credentials and cards and blocks reading them back."}},{"@type":"Question","name":"How does harness-opt decide that a playbook change is a real win?","acceptedAnswer":{"@type":"Answer","text":"The first bar was two clean runs a side. One unchanged playbook varied from 110s to 198s, so an unchanged candidate looked better about 1 in 5 times. harness-opt now runs candidate versus main at the exact commit, up to 6 alternating runs each, requires the win to clear an RRSI-adapted noise threshold, rejects any pass-rate drop, requires unseen sibling cases to pass, and keeps the grader and eval case locked. A check rejects edits that name the case's item, quantity or address."}},{"@type":"Question","name":"What did the 39-site offline campaign actually ship?","acceptedAnswer":{"@type":"Answer","text":"Since the evidence check went live, 19 of 39 sites got a playbook that passed. Across those 19, median latency fell 41% and median provider-reported model cost fell 65%. The other 20 did not pass. Domino's 46% faster candidate never shipped because one function failed once. Michaels passed every time and was 28% slower, so it was declined. SupplyHouse could not get a clean run, rolled itself back, and left the rule: when a fix fails, make the function smaller."}},{"@type":"Question","name":"Which limits apply to Ramp's published numbers?","acceptedAnswer":{"@type":"Answer","text":"This is a production browser-agent harness, not a coding-agent harness. All figures are self-reported by Ramp. There is no public repository. 28 sites is the clicks-versus-code benchmark; 39 is the broader set after the evidence check went live. Non-blocked excludes bot walls and site outages. Cost is provider-reported model spend. The 41% and 65% figures are medians of each passing site's candidate-versus-main change. Harness Notes did not rerun Browser Factory or inspect private Laminar sessions."}}]}]}</script>
+<style>
+.frame-figure { margin: 22px 0 8px; }
+.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.frame-figure figcaption { margin-top: 8px; }
+.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
+.steal-card ul { margin: 0 0 10px; }
+.prose pre { margin: 16px 0; padding: 14px 16px; overflow-x: auto; background: #0f1720; color: #e8eef5; border-radius: 10px; font: 13px/1.5 var(--mono); }
+@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#ramp">← Ramp</a>
+<a href="#answer">Answer</a><a href="#scope">What this is</a><a href="#diagram">Two-loop architecture</a><a href="#clicks">Clicks versus code</a><a href="#guardrails">Four guardrails</a><a href="#playbooks">Site playbooks</a><a href="#loop">Offline harness-opt</a><a href="#traps">Three failed designs</a><a href="#sites">Site outcomes</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#ramp">Ramp</a> / Browser agent</div>
+<h1>What did Ramp learn when agents started optimizing their own browser code?</h1><p class="published">Published <time datetime="2026-12-26">26 December 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Replacing 13 browser tools with one Playwright code tool raised Ramp's pass rate on 28 shopping sites from 33.5% to 81.5%—but when agents began optimizing that code offline, the optimizer once promoted a change that halved the pass rate, until Ramp gated every win on noise thresholds, unseen sibling cases, and zero pass-rate regression.</p></aside>
+<div class="prose">
+
+<p class="lead" id="answer"><strong>Short answer.</strong> Ramp first stopped asking a browser agent to click. Thirteen screenshot-click-type tools became one <code>RunCode</code> tool that runs Playwright TypeScript against a sandboxed page. On 28 purchase sites that move took the non-blocked pass rate from 33.5% to 81.5%, with 59% fewer tokens per passing run. The second lesson is the one that turns this into a harness paper: once the agent’s work is code, other agents can edit that code, and a naive optimizer will ship lucky noise. In simulation, Ramp’s own optimizer kept promoting a change that was twice as fast and whose pass rate had fallen from 100% to 50%. The production loop, <code>harness-opt</code>, now accepts a playbook change only after alternating candidate-versus-main runs at the exact commit, an RRSI-adapted noise bar, zero pass-rate drop, unseen sibling cases, and a locked grader.</p>
+<p class="credit">Independent analysis by Harness Notes. This page studies a production browser-agent harness, not a coding-agent harness. All numbers are self-reported by Ramp. There is no public repository. Measurements, playbook rules and optimizer failures come from Arun Patro, Jalen Xing and Junho Choi, <cite>Browser Automation as a Code Optimization Problem</cite>, Ramp Builders Blog, 7 December 2026. The post credits <code>harness-opt</code> to Ramp Labs engineer Jeff Zheng. Harness Notes did not rerun Browser Factory or inspect private Laminar sessions.</p>
+
+<h2 id="scope">A finance browser agent, published without a repo</h2>
+<p>The <a class="link" href="https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem">Ramp Builders post</a> is dated 7 December 2026. Co-author Jalen Xing shared it on X the next day: <a class="link" href="https://x.com/jalen_xing/status/2130323961900572688">@jalen_xing, 8 December 2026</a>, with about 60.4k views, 368 likes and 704 bookmarks as of this reading. The public record is the blog post and that share. Ramp did not publish the Laminar harness, Browser Factory, or the playbook corpus.</p>
+<p>The workload is finance work that still lives in a browser. A vendor emails an invoice link; someone has to open it, download the PDF and save it. If the vendor has no API, an agent has to take the same steps. Ramp’s constraint is dual: the agent handles money, so it has to be accurate, and it has to be cheap and fast or the cost-benefit fails. Glass, Ask Ramp and Inspect all call the same browser subagent. Inspect is Ramp’s coding agent. The system under study is the shared browser stack those products call, running on Laminar.</p>
+<p>That distinction matters when reading this site. The <a class="link" href="boris-cherny-claude-code-report.html">Claude Code workflow note</a> is about a coding agent that verifies its own diffs. Ramp’s browser agent is a different product: a page runtime with credentials, checkout risk and site-specific playbooks. The transferable object is the harness around measurable code, not a claim that browser shopping and repository edits are the same task.</p>
+
+<h2 id="diagram">Two loops: online RunCode, offline harness-opt</h2>
+<p>The architecture is two loops with a locked boundary between them. Online, a caller hands the Laminar subagent a goal and a site. The subagent writes Playwright, calls one-line <code>site.*</code> contracts when a playbook exists, and returns a verified result. Offline, session mining, hourly real-site evals and triage produce a candidate playbook pull request. A statistical gate decides whether a human may merge it. Failed candidates roll back. The grader and the eval case stay outside the optimizer’s action space.</p>
+<figure class="frame-figure" id="diagram-figure">
+<svg viewBox="0 0 720 1188" role="img" aria-labelledby="ramp-arch-title ramp-arch-desc">
+<title id="ramp-arch-title">Ramp two-loop browser-agent architecture</title>
+<desc id="ramp-arch-desc">Top band: online execution on Laminar. Goal plus site flows into one RunCode tool plus a site playbook of one-line contracts, then a sandboxed page runtime with no shell, isolated credentials, a safe-retry log and compact errors, then a verified result. Bottom band: offline harness-opt. A session miner twice a week feeds hourly real-site evals and triage, then a candidate playbook pull request, then a statistical gate of up to six alternating runs versus main at the exact commit, an RRSI noise bar, zero pass-rate drop, unseen sibling pass and a locked grader. The gate splits to human merge in green or reject and rollback in red, with Domino's flake, Michaels 28 percent slower, and the SupplyHouse smaller-function rule as reject examples.</desc>
+<rect x="0" y="0" width="720" height="1188" fill="#ffffff"/>
+<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">ONLINE EXECUTION ON LAMINAR</text>
+<rect x="16" y="40" width="688" height="392" rx="12" fill="#eaf1ff" stroke="#0b5fff" stroke-width="1.5"/>
+<rect x="36" y="60" width="648" height="64" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="86" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Goal + Site</text>
+<text x="360" y="108" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Caller: Glass, Ask Ramp, or Inspect</text>
+<polygon points="360,140 352,128 368,128" fill="#0b5fff"/>
+<rect x="36" y="148" width="648" height="72" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="176" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">1 tool: RunCode (Playwright / TS)</text>
+<text x="360" y="200" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Site Playbook · one-line site.* contracts</text>
+<polygon points="360,236 352,224 368,224" fill="#0b5fff"/>
+<rect x="36" y="244" width="648" height="96" rx="8" fill="#0b5fff"/>
+<text x="360" y="274" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Sandboxed Page Runtime</text>
+<text x="360" y="298" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">no shell · isolated credentials · safe-retry log</text>
+<text x="360" y="320" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">compact errors · page-only network · sandboxed downloads</text>
+<polygon points="360,356 352,344 368,344" fill="#0b5fff"/>
+<rect x="36" y="364" width="648" height="48" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="394" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Verified Result</text>
+
+<text x="20" y="460" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">OFFLINE HARNESS-OPT LOOP</text>
+<rect x="16" y="472" width="688" height="696" rx="12" fill="#f8fafc" stroke="#d5dde6" stroke-width="1.5"/>
+<rect x="36" y="492" width="312" height="72" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="192" y="522" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Session miner</text>
+<text x="192" y="546" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">2× / week · new eval cases</text>
+<polygon points="368,528 356,520 356,536" fill="#3d4b59"/>
+<rect x="372" y="492" width="312" height="72" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="528" y="522" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Hourly real-site evals</text>
+<text x="528" y="546" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">triage: judge / case / playbook / site / flake</text>
+<polygon points="360,580 352,568 368,568" fill="#3d4b59"/>
+<rect x="36" y="588" width="648" height="56" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="360" y="622" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Candidate Playbook PR</text>
+<polygon points="360,660 352,648 368,648" fill="#9a3412"/>
+<rect x="36" y="668" width="648" height="196" rx="8" fill="#fff7ed" stroke="#9a3412" stroke-width="1.5"/>
+<text x="360" y="698" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Statistical Gate</text>
+<text x="56" y="728" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">≤6 alternating runs vs main at the exact commit</text>
+<text x="56" y="752" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">RRSI-adapted noise bar · win must clear baseline variance</text>
+<text x="56" y="776" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">0 pass-rate drop · speed cannot buy a reliability loss</text>
+<text x="56" y="800" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Unseen sibling pass · “buy an iPhone” must still buy an iPad</text>
+<text x="56" y="824" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Locked grader · reject edits that name item, quantity or address</text>
+<text x="56" y="848" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">No failed site functions in the final check</text>
+<polygon points="192,880 184,868 200,868" fill="#0f7a4a"/>
+<polygon points="528,880 520,868 536,868" fill="#9a3412"/>
+<rect x="36" y="888" width="312" height="88" rx="8" fill="#0f7a4a"/>
+<text x="192" y="924" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Human merge</text>
+<text x="192" y="950" text-anchor="middle" fill="#d1fae5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Engineer still approves</text>
+<rect x="372" y="888" width="312" height="88" rx="8" fill="#9a3412"/>
+<text x="528" y="924" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Reject / Rollback</text>
+<text x="528" y="950" text-anchor="middle" fill="#ffedd5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Do not ship a lucky win</text>
+<rect x="36" y="992" width="648" height="152" rx="8" fill="#ffffff" stroke="#9a3412"/>
+<text x="56" y="1020" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">REJECT EXAMPLES FROM THE PUBLISHED LOOP</text>
+<text x="56" y="1050" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Domino’s: 46% faster, never shipped — one function failed once</text>
+<text x="56" y="1076" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Michaels: passed every time, 28% slower — declined</text>
+<text x="56" y="1102" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">SupplyHouse: no clean run — rolled back</text>
+<text x="56" y="1128" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Lesson kept: when a fix fails, make the function smaller</text>
+</svg>
+<figcaption>Ramp’s two-loop browser harness, reconstructed from the 7 December 2026 Builders post. Online, Laminar runs one Playwright <code>RunCode</code> tool against a sandboxed page. Offline, <code>harness-opt</code> may edit only one site’s playbook, and only after the statistical gate. Diagram by Harness Notes.</figcaption>
+</figure>
+
+<h2 id="clicks">Thirteen click tools became one RunCode tool</h2>
+<p>The old agent worked one action at a time. It took a screenshot, chose a click or a type, and waited for the next observation. Ramp’s published trace of that loop is 25 to 50 model calls, with every observation remaining in context. Each step is a separate model call, so a task that should take seconds takes minutes, and screenshots accumulate.</p>
+<pre>TOOL CALL: screenshot()                → page image into context
+TOOL CALL: click("Sign in")            → new page image into context
+TOOL CALL: type("#email", "…")         → new page image into context
+TOOL CALL: click("Billing history")    → new page image into context
+…
+TOOL CALL: click("Download PDF")       → new page image into context
+
+25–50 calls. Every observation stays in context.</pre>
+<p class="caption">Source: Ramp Builders Blog, 7 December 2026. The clicking loop is Ramp’s published illustration of the old agent.</p>
+<p>On the MacBook add-to-cart eval, Ramp reports averages: the old agent took almost 5 minutes, about 40 tool calls and <strong>$0.75</strong>. The new agent did the same task in about 1 minute for <strong>$0.09</strong>. Those are eval averages, not a live-user SLA.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>MacBook add-to-cart eval</th><th class="num">Old click agent</th><th class="num">New RunCode agent</th></tr></thead>
+<tbody>
+<tr><td>Wall time</td><td class="num">almost 5 minutes</td><td class="num">about 1 minute</td></tr>
+<tr><td>Tool calls</td><td class="num">about 40</td><td class="num">code, not click-by-click</td></tr>
+<tr class="hl"><td>Eval cost</td><td class="num">$0.75</td><td class="num">$0.09</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog. Numbers are eval averages for the same MacBook task. Harness Notes did not rerun the eval.</p>
+<p><code>RunCode</code> executes a short program against the browser. Clicking and waiting happen inside the program. Only the final result returns to the model. Ramp cites Anthropic’s code-execution-with-MCP pattern and applies it to the page. The published UPS invoice sketch is ordinary Playwright on purpose:</p>
+<pre>await page.goto("https://www.ups.com/…/billing");
+const rows = await page.locator("tr.invoice").filter({ hasText: "Oct 2026" }).all();
+const files = [];
+for (const row of rows) {
+  const download = await clickAndWaitForDownload(row.getByText("PDF"));
+  files.push(await download.path());
+}
+return { count: files.length, files };</pre>
+<p class="caption">Source: Ramp Builders Blog. Ramp kept Playwright and TypeScript because models already know <code>page.goto</code>, <code>locator</code> and <code>getByText</code>. A custom DSL would have been a language the model had never trained on.</p>
+<p>On the 28-site purchase benchmark, switching from clicks to code raised the non-blocked pass rate from <strong>33.5%</strong> to <strong>81.5%</strong>, with <strong>59% fewer tokens per passing run</strong>. Non-blocked excludes bot walls and site outages. This site’s <a class="link" href="part-4-compact-perception.html">browser-programs note on WebArena Verified</a> is the research counterpart: token use per successful task fell from 2.44 million to 1.44 million after charging failed attempts to the same budget. Ramp is the production finance counterpart of that idea, plus a later offline loop that edits the code. The <a class="link" href="part-1-programmatic-tool-calling.html">programmatic tool calling note</a> measured a different trade on GDPval: requests per completed run fell 36%, and the score across scheduled runs fell 1.7 points. Ramp’s 33.5% to 81.5% jump is a pass-rate result on shopping sites. The two numbers are not directly comparable.</p>
+<p>The same collapse of the tool surface appears in the <a class="link" href="intellect-4-report.html">INTELLECT-4 harness analysis</a>. Prime Intellect trained a model to act through only <code>ipython</code> and <code>wait</code>. Ramp collapsed 13 click tools into <code>RunCode</code>. Both designs treat a large native tool catalog as context tax and error surface. INTELLECT-4 is a coding and terminal harness. Ramp’s remaining surface is a page.</p>
+
+<h2 id="guardrails">Four guardrails that made RunCode safe in finance</h2>
+<p>Giving a model Playwright is not enough when the page can place an order or fill a card. Ramp published four harness rules that sit under <code>RunCode</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Guardrail</th><th>What the runtime does</th><th>Failure it is meant to stop</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Partial success</td><td>If a click succeeded and the read-back failed, the tool returns <code>actions_completed: true</code> and tells the agent to reread</td><td>Re-clicking a control that already fired</td></tr>
+<tr class="hl"><td>Safe retry</td><td>Retry only when Playwright’s log shows the action never reached the page</td><td>A second checkout order from a blind retry</td></tr>
+<tr><td>Compact errors</td><td>A missed locator lists up to 5 similar visible controls. A blocked click names the overlay. A timeout keeps the last useful state</td><td>A stack dump or screenshot flood that hides the next edit</td></tr>
+<tr><td>Context and secret isolation</td><td>Per-domain notes and one-line <code>site.*</code> contracts. Full SDK behind <code>browser.help()</code>. No shell. Sandboxed downloads. Page-only network. Runtime fills credentials and cards and blocks reading them back</td><td>Secrets entering page code, or one site’s notes leaking into another</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog. The four rows are the published safety and feedback rules around <code>RunCode</code>.</p>
+<p>Partial success is the finance-specific detail. Failures are rarely all-or-nothing. A click can land and the subsequent read can fail. If the tool reports only “failed,” the model retries the click. On a checkout page that retry can be a second order. Ramp’s safe-retry check is stricter than a generic exception handler: the Playwright log has to show that the action never reached the page.</p>
+<p>The isolation rule is equally concrete. The code can touch the page and nothing else: no shell, no filesystem beyond sandboxed browser downloads, no network beyond the page. The agent pays with single-purpose agent cards. Sign-ins come from a reviewed allowlist or the employee’s own vault. The runtime fills login fields and blocks reading them back, so passwords and card credentials never reach page code.</p>
+<p>When the agent lands on a new domain, it receives that site’s notes and function contracts, and nothing about sites it never visits. The full SDK stays behind <code>browser.help()</code> until the agent asks. Ramp’s stated design rule is agent experience: treat the model like a developer using an API, and control when information enters context so the feedback loop stays tight.</p>
+
+<h2 id="laminar">One browser subagent, every caller</h2>
+<p>Browsing would bloat a caller’s context. One website can flood a window with screenshots and DOM dumps. The handoff Ramp actually needs is small: a goal and a site in, a brief outcome out. The browser agent therefore runs as a subagent on Laminar, the harness behind Glass, Ask Ramp and Inspect. Callers invoke it as a tool:</p>
+<pre>{ "tool": "UseCloudBrowser",
+  "initial_message": "Go to ups.com and download every invoice dated October 2026. Tell me if you need me to sign in." }</pre>
+<p class="caption">Source: Ramp Builders Blog. The published caller payload for the shared browser subagent.</p>
+<p>Because the subagent sits behind a tool, Ramp can improve and test it on its own, measure each gain, and pass those gains to every caller. Browser Factory, the eval system, starts the same Laminar agent and points it at a real website. Outcomes are pass, fail or blocked. Cost is time, dollars and tokens. The trace is kept. That is the measurement surface the later optimizer uses.</p>
+
+<h2 id="playbooks">Playbooks: one-line contracts, not a second agent</h2>
+<p>Code fixed the round trips. It did not fix the websites. Ramp’s coffee-retailer example is the kind of site knowledge a model rediscovers every session: search shows no products to an automated browser, a guessed product URL redirects to the homepage, and product tiles do not load until the agent hovers a section heading.</p>
+<p>A playbook is a markdown file per site: a few notes, plus <code>site.*</code> functions the agent can call from its own code. The agent sees only each function’s one-line contract and decides when to call it. On B&amp;H, two playbook functions took a run from <strong>44.7s to 23.5s</strong> and from <strong>5 code calls to 2</strong>.</p>
+<p>Four rules make the functions usable:</p>
+<ul>
+<li>Verify state before reporting success. The add-to-cart function reads the cart before it returns.</li>
+<li>Never choose the product. Functions leave the choice to the agent, based on the user’s intent.</li>
+<li>Return compact results. Compact payloads beat noisy DOM dumps.</li>
+<li>On error, state whether the action may already have fired.</li>
+</ul>
+<p>Ramp wrote the first playbooks by hand. The agent’s traces usually named the missing function, so later playbooks were agent-written. On McMaster-Carr, a raw code agent without a playbook <em>lost</em> to the old click agent: about <strong>45s versus 32s</strong>. An Inspect session read the traces and found five code calls, two snapshots of a page that had not loaded, and a 15-second wait for text that could never appear, because the part number on the order page is an input value. Under the early bar, Inspect wrote one function, <code>addPartToOrder</code>, and ran the case three times on main and three times on the candidate: <strong>45.3s to 23.1s</strong>, one code call, and <strong>3 of 3</strong> candidate runs passing.</p>
+<p>McMaster-Carr is the useful counterexample to “just give the agent code.” A code agent that snapshots too early and waits for the wrong text can be slower than clicks. The playbook’s job is to freeze the site-specific wait and read, not to take product choice away from the model.</p>
+
+<h2 id="loop">Offline harness-opt: mine, eval, triage, prove, merge</h2>
+<p>Once a playbook is code, improving the agent becomes an optimization problem. Ramp published the objective, constraint, evidence rule and action space as a table.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Slot</th><th>Published definition</th></tr></thead>
+<tbody>
+<tr><td>Objective</td><td>Lower latency and cost on a real task</td></tr>
+<tr class="hl"><td>Constraint</td><td>Pass rate no worse than main, on the same case and on a similar but different one. A fix for “buy an iPhone” must still work for “buy an iPad.”</td></tr>
+<tr class="hl"><td>Evidence</td><td>Candidate versus main at the exact commit, up to 6 alternating runs each, win larger than baseline noise, no failed site functions</td></tr>
+<tr><td>Action space</td><td>One site’s playbook only. Grader and eval case stay locked. Triage handles bad cases separately.</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog, “Let agents optimize the code.”</p>
+<p>The loop has three published stages. Twice a week, an agent reads recent sessions, finds tasks Ramp does not yet test, and turns them into eval cases. Anyone can also describe a task to Inspect from Slack; Inspect writes, runs and refines the case, then opens a pull request. Playbooks have to stay fresh, so evals run hourly on real sites. If a site redesigns and breaks a playbook, the online agent falls back to writing fresh code so the run can still finish, and the hourly evals flag the playbook. When a case fails, triage names one cause: judge, case, playbook, site or flake. In one store eval the requirement was wrong, because the cart never shows the lid; triage fixed the case and left the playbook alone. When a retailer blocked the cloud browser, triage changed nothing and flagged the eval case.</p>
+<p>Agents write the playbook. Engineers still merge. Of the <strong>456</strong> pull requests merged into Browser Factory between 8 September and 31 October, <strong>310</strong> came from coding-agent branches. After each campaign the agent writes down at most two lessons. Site-specific lessons stay with that site. Lessons that hold anywhere go to every campaign. Most fixes land in a playbook and usually merge within a couple of hours. When the same failure shows up across many sites, the fix belongs in the agent’s prompt, SDK or error feedback. That slower loop stays engineer-approved, because every change has to hold up across the broader eval set. Ramp says most of the feedback rules earlier in the post came from that slower loop.</p>
+<p>Running up to a dozen evals per campaign is not free, so Ramp runs <code>harness-opt</code> only on higher-value sites. <code>RunCode</code> sufficed for the majority of cases.</p>
+<p>The verification split with coding agents is the useful comparison. Boris Cherny’s <a class="link" href="boris-cherny-claude-code-report.html">Claude Code workflow</a> puts a nested <code>verify</code> skill inside the repo so the coding agent can check its own work before shipping. Ramp’s browser optimizer is not allowed to grade itself. The grader and eval cases stay locked. The candidate has to beat main on alternating runs, clear noise, hold pass rate, and pass sibling cases the optimizer never saw. Internal self-check and an external statistical gate solve different trust problems. A browser checkout needs the second one.</p>
+
+<h2 id="traps">Three optimizer designs that failed before the gate existed</h2>
+<p>The center of the post is not the 81.5% pass rate. It is the three ways an agent-written “improvement” can be false. Ramp published each failure and the rule that replaced it.</p>
+
+<h3>Noise trap: two runs a side</h3>
+<p>The first merge bar was two clean runs a side. One unchanged playbook took <strong>110s</strong> on one run and <strong>198s</strong> on the next. At two runs a side, an unchanged playbook performs better about <strong>1 time in 5</strong>. A candidate that “won” under that bar could be ordinary site variance. <code>harness-opt</code>, the campaign runner built by Jeff Zheng, first measures how much a site’s results vary with no change at all. It then runs candidate and main in alternating order, up to six times each, at the exact commit. A change is accepted only if the gain clears a noise threshold adapted from Google Research’s RRSI method.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Noise measurement</th><th>Published figure</th></tr></thead>
+<tbody>
+<tr><td>Unchanged playbook, one run then the next</td><td class="num">110s then 198s</td></tr>
+<tr class="hl"><td>False “win” rate at 2 runs per side</td><td class="num">about 1 in 5</td></tr>
+<tr><td>Replacement evidence rule</td><td class="num">up to 6 alternating runs vs main</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog, “Telling a real win from a one-off.” The 110s / 198s pair is one unchanged playbook, not a candidate.</p>
+
+<h3>Goodhart trap: speed over reliability</h3>
+<p>Before turning <code>harness-opt</code> on, Ramp simulated whole campaigns. In simulation, a playbook had passing runs that were <strong>twice as fast</strong>, while its pass rate had fallen from <strong>100% to 50%</strong>. The optimizer accepted and promoted that change in every round. Ramp changed the rule before rollout: a lower pass rate must reject a candidate, however fast it is. The takeaway at the top of this page is that simulation failure. The production gate now treats pass-rate drop as a hard constraint, not a term in a speed-cost trade.</p>
+<p>Domino’s is the live version of the same preference. A candidate that was <strong>46% faster</strong> never shipped, because one of its site functions failed once in the final check. Ramp’s published preference is to lose the 46% rather than ship a function that sometimes fails.</p>
+
+<h3>Grader trap: whole-task success and overfit playbooks</h3>
+<p>Agents were reporting success too early, for example reaching a checkout page when the order was never placed. Browser Factory now grades solely on final state, checking each requirement against the DOM, screenshots and trace. On <strong>28 runs</strong> where whole-task and per-requirement grading disagreed, blind human labels agreed with per-requirement grading <strong>22 times</strong> and with whole-task grading <strong>4 times</strong>. The other <strong>2</strong> were labeled blocked. Per-requirement grading produced <strong>0 false passes</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>On 28 disagreement runs</th><th class="num">Count</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Blind humans agreed with per-requirement grading</td><td class="num">22</td></tr>
+<tr><td>Blind humans agreed with whole-task grading</td><td class="num">4</td></tr>
+<tr><td>Labeled blocked</td><td class="num">2</td></tr>
+<tr class="hl"><td>False passes from per-requirement grading</td><td class="num">0</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog, “Measure it.” Ramp points to a separate judges post for more on judges. Harness Notes did not relabel the 28 runs.</p>
+<p>The easiest way for an optimizer to pass a test is to write the eval into the playbook: the exact item, quantity or ZIP code. A check rejects any edit that names the case’s item, quantity or address. The winner also has to pass sibling cases the agent never saw. The grader and the eval case stay locked. Triage, not the optimizer, repairs a bad case.</p>
+
+<h2 id="sites">What shipped, what was declined, and how Ramp counted</h2>
+<p>Since the evidence check went live, <strong>19 of 39</strong> sites got a playbook that passed it. Across those 19 sites, median latency dropped <strong>41%</strong> and median model cost dropped <strong>65%</strong>. The other <strong>20 did not pass</strong>. Ramp’s counting note is part of the result: 28 sites is the clicks-versus-code benchmark; 39 is the broader set tested after the evidence check went live. Cost is provider-reported model spend. The 41% and 65% figures are medians of each passing site’s candidate-versus-main change.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Site</th><th>Published outcome</th><th>What the loop did</th></tr></thead>
+<tbody>
+<tr class="hl"><td>B&amp;H</td><td>44.7s → 23.5s; 5 → 2 code calls</td><td>Two playbook functions</td></tr>
+<tr class="hl"><td>McMaster-Carr</td><td>Raw code agent lost to clicks, about 45s vs 32s. After <code>addPartToOrder</code>: 45.3s → 23.1s, 1 code call, 3/3 passed</td><td>Early-bar playbook after trace diagnosis</td></tr>
+<tr class="hl"><td>UPS</td><td>Guest shipment 264s → 74s, at 1/8 the cost</td><td>Campaign win that shipped</td></tr>
+<tr><td>Domino’s</td><td>46% faster candidate</td><td>Never shipped: one function failed once in the final check</td></tr>
+<tr><td>Michaels</td><td>Passed every time, 28% slower</td><td>Declined</td></tr>
+<tr><td>SupplyHouse</td><td>Could not get a clean run</td><td>Rolled itself back; kept the rule “when a fix fails, make the function smaller”</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog. Selected published site outcomes. The 19/39 aggregate is the evidence-check result, not a claim that every listed win used the later six-run gate. McMaster-Carr is described under the early bar.</p>
+<p>Michaels is the speed-versus-reliability rule in the other direction. The playbook worked every time and still made the run 28% slower, so the loop declined it. A reliability-preserving slowdown is not a win. SupplyHouse is the authoring rule: when a candidate cannot produce a clean run, roll back and shrink the function rather than adding more site logic.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Aggregate</th><th>Published result</th></tr></thead>
+<tbody>
+<tr><td>Clicks → code, 28 purchase sites</td><td>Non-blocked pass rate 33.5% → 81.5%; 59% fewer tokens per passing run</td></tr>
+<tr class="hl"><td>Evidence check, 39 sites</td><td>19 passed; 20 did not</td></tr>
+<tr class="hl"><td>Across the 19 passing sites</td><td>Median latency −41%; median provider-reported model cost −65%</td></tr>
+<tr><td>Browser Factory merges, 8 Sep–31 Oct</td><td>310 of 456 merged PRs from coding-agent branches</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Ramp Builders Blog, “Results” and “How we count.” All figures are Ramp’s. Harness Notes did not rerun the sites.</p>
+
+<h2 id="beyond">Playbooks are a workaround until sites expose tools</h2>
+<p>Ramp’s closing claim is that playbooks exist because most sites were not built for agents. Stripe’s invoice pages now expose tools over WebMCP, and Ramp’s agent calls those tools from code instead of hunting for the download button. Most sites still have to be navigated. Until that changes, the loop will keep writing playbooks. Ramp also says the method is not specific to browsers: wherever an agent’s work is code that can be measured, agents can improve it. That last sentence is a design claim. The published evidence on this page is the browser harness.</p>
+
+<h2 id="steal">What to steal, and what to avoid</h2>
+<p>The public record is most useful as a harness checklist. The points below are Harness Notes analysis of Ramp’s published post. They are written for builders of browser-agent harnesses. They are not a coding-agent ranking.</p>
+<div class="steal-grid">
+<div class="steal-card">
+<h3>What to steal</h3>
+<ul>
+<li>Replace a click-tool catalog with one code tool in a language the model already knows. Ramp used Playwright and TypeScript, not a custom DSL.</li>
+<li>Return only the program’s result to context. Keep clicking and waiting inside the runtime. The MacBook eval moved from almost 5 minutes and $0.75 to about 1 minute and $0.09.</li>
+<li>Report partial success. If the click landed and the read failed, set <code>actions_completed: true</code> and reread. Do not re-click.</li>
+<li>Retry only when the automation log shows the action never reached the page. A blind checkout retry can place a second order.</li>
+<li>Make errors small and local: up to 5 similar controls, the blocking overlay, the last useful state on timeout.</li>
+<li>Keep secrets out of page code. Fill credentials in the runtime, block reading them back, deny shell, and sandbox downloads.</li>
+<li>Expose site knowledge as one-line <code>site.*</code> contracts. Load the full SDK only through an explicit help call.</li>
+<li>Verify state before success. Read the cart before returning. Never let a site function choose the product.</li>
+<li>Lock the grader and the eval case. Reject playbook edits that name the case’s item, quantity or address. Require unseen sibling cases.</li>
+<li>Measure baseline noise before accepting a speedup. One unchanged playbook moved from 110s to 198s. Two runs a side is not evidence.</li>
+<li>Make pass-rate drop a hard reject, even when the candidate is twice as fast. Ramp learned that in simulation, then kept Domino’s 46% speedup unshipped after one failed function.</li>
+<li>Keep a human merge on agent-authored playbook pull requests. 310 of 456 Browser Factory merges came from coding-agent branches; engineers still approved them.</li>
+</ul>
+</div>
+<div class="steal-card">
+<h3>What to avoid</h3>
+<ul>
+<li>Treating this post as a coding-agent result. The system is a production browser agent on Laminar. Inspect is a caller, not the harness under test.</li>
+<li>Quoting 33.5% → 81.5% next to GDPval’s −36% requests and −1.7 points as if they were the same experiment. They are not.</li>
+<li>Assuming a raw code agent always beats clicks. On McMaster-Carr the code agent lost, about 45s versus 32s, until a playbook function existed.</li>
+<li>Merging on two clean runs a side. An unchanged playbook looked better about 1 time in 5.</li>
+<li>Letting an optimizer hill-climb latency. In simulation that promoted a 2× speedup whose pass rate fell from 100% to 50%.</li>
+<li>Shipping a faster candidate that failed once. Domino’s 46% win never shipped.</li>
+<li>Keeping a playbook that always passes and is slower. Michaels was 28% slower and was declined.</li>
+<li>Growing a failing function. SupplyHouse rolled back and left the smaller-function rule.</li>
+<li>Letting the optimizer edit the grader, the eval case, or the item and address under test.</li>
+<li>Giving page code a shell, a general filesystem, or a readable credential store.</li>
+<li>Loading every site’s notes and the full SDK into every session. Ramp loads one domain’s contracts, with the SDK behind <code>browser.help()</code>.</li>
+<li>Treating the 19-site medians as a 39-site result. Twenty sites did not pass the evidence check. The 41% and 65% figures cover only the 19 that did.</li>
+<li>Citing these numbers as independently reproduced. Ramp published them. There is no public repo, and Harness Notes did not rerun Browser Factory.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>What changed when Ramp replaced 13 click tools with one RunCode tool?</h3>
+<p>The old agent took a screenshot, clicked and typed, using 25 to 50 model calls per task. On a MacBook add-to-cart eval the old agent averaged almost 5 minutes, about 40 tool calls and $0.75; the new agent averaged about 1 minute and $0.09. On 28 purchase sites, non-blocked pass rate rose from 33.5% to 81.5%, with 59% fewer tokens per passing run. Ramp used Playwright and TypeScript because models already know them.</p>
+<h3>Which four harness guardrails made RunCode safe enough for finance work?</h3>
+<p>Partial success: if a click succeeded but the read-back failed, the tool returns <code>actions_completed: true</code> and the agent rereads instead of re-clicking. Safe retry: retry only when Playwright’s log shows the action never reached the page. Compact errors: a missed locator lists up to 5 similar controls, a blocked click names the overlay, and a timeout keeps the last useful state. Isolation: per-domain notes and one-line <code>site.*</code> contracts, full SDK behind <code>browser.help()</code>, no shell, sandboxed downloads, page-only network, and a runtime that fills credentials and cards and blocks reading them back.</p>
+<h3>How does harness-opt decide that a playbook change is a real win?</h3>
+<p>The first bar was two clean runs a side. One unchanged playbook varied from 110s to 198s, so an unchanged candidate looked better about 1 in 5 times. <code>harness-opt</code> now runs candidate versus main at the exact commit, up to 6 alternating runs each, requires the win to clear an RRSI-adapted noise threshold, rejects any pass-rate drop, requires unseen sibling cases to pass, and keeps the grader and eval case locked. A check rejects edits that name the case’s item, quantity or address.</p>
+<h3>What did the 39-site offline campaign actually ship?</h3>
+<p>Since the evidence check went live, 19 of 39 sites got a playbook that passed. Across those 19, median latency fell 41% and median provider-reported model cost fell 65%. The other 20 did not pass. Domino’s 46% faster candidate never shipped because one function failed once. Michaels passed every time and was 28% slower, so it was declined. SupplyHouse could not get a clean run, rolled itself back, and left the rule: when a fix fails, make the function smaller.</p>
+<h3>Which limits apply to Ramp’s published numbers?</h3>
+<p>This is a production browser-agent harness, not a coding-agent harness. All figures are self-reported by Ramp. There is no public repository. 28 sites is the clicks-versus-code benchmark; 39 is the broader set after the evidence check went live. Non-blocked excludes bot walls and site outages. Cost is provider-reported model spend. The 41% and 65% figures are medians of each passing site’s candidate-versus-main change. Harness Notes did not rerun Browser Factory or inspect private Laminar sessions.</p>
+</div>
+
+<h2 id="limits">Limits of this reading</h2>
+<ul>
+<li>This is a production browser-agent harness for finance sites, invoices and checkout flows. It is not a coding-agent harness. Inspect appears as a caller and as a playbook author, not as the system whose pass rate moved from 33.5% to 81.5%.</li>
+<li>Every quantitative figure on this page is self-reported by Ramp in the 7 December 2026 Builders post. There is no public repository, no third-party rerun, and no published per-site table beyond the selected examples.</li>
+<li>The 28-site clicks-versus-code benchmark and the 39-site evidence-check set are different populations. The 19 passing sites are a selected subset of the 39. Median latency −41% and median cost −65% describe those 19 sites only.</li>
+<li>MacBook add-to-cart figures are eval averages. The clicking trace and the UPS Playwright sketch are published illustrations.</li>
+<li>McMaster-Carr’s <code>addPartToOrder</code> result is described under Ramp’s early bar of three runs a side, before the later six-run evidence check.</li>
+<li>The 100% to 50% pass-rate collapse was observed in simulation, before <code>harness-opt</code> rollout. It is evidence about the optimizer’s first objective, not a live production incident report.</li>
+<li>X engagement on Jalen Xing’s 8 December 2026 share is a distribution fact, not evidence that the harness works.</li>
+<li>Harness Notes did not rerun Browser Factory, inspect Laminar, or execute the published Playwright sketches against the named sites.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>Arun Patro, Jalen Xing and Junho Choi. <a class="link" href="https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem">Browser Automation as a Code Optimization Problem</a>. Ramp Builders Blog, 7 December 2026. Credits <code>harness-opt</code> to Ramp Labs engineer Jeff Zheng. All pass-rate, latency, cost, playbook and optimizer figures cited on this page. No public repository.</li>
+<li>Jalen Xing (@jalen_xing). <a class="link" href="https://x.com/jalen_xing/status/2130323961900572688">We gave our browser agent one tool (run code), then let other agents optimize that code against real evals</a>. X, 8 December 2026, 15:29 UTC. About 60.4k views, 368 likes and 704 bookmarks as of this reading.</li>
+<li>Harness Notes. <a class="link" href="part-4-compact-perception.html">Can browser agents use fewer tokens per successful task?</a> On WebArena Verified, token use per successful task fell from 2.44 million to 1.44 million. Ramp is the production counterpart, plus offline code optimization.</li>
+<li>Harness Notes. <a class="link" href="part-1-programmatic-tool-calling.html">When does programmatic tool calling reduce model requests?</a> On GDPval, requests fell 36% and score fell 1.7 points. Those figures are not directly comparable to Ramp’s 33.5% → 81.5% shopping-site pass rate.</li>
+<li>Harness Notes. <a class="link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness?</a> Narrowing native tools to <code>ipython</code> and <code>wait</code> parallels Ramp collapsing 13 click tools into <code>RunCode</code>.</li>
+<li>Harness Notes. <a class="link" href="boris-cherny-claude-code-report.html">What engineering habits make Claude Code work for its creator?</a> An internal <code>verify</code> skill is a coding-agent self-check. Ramp’s browser optimizer uses locked external evals and a statistical gate.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="part-4-compact-perception.html">Can browser agents use fewer tokens per successful task? →</a>
+<a class="related link" href="part-1-programmatic-tool-calling.html">When does programmatic tool calling reduce model requests? →</a>
+<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
+<a class="related link" href="boris-cherny-claude-code-report.html">What engineering habits make Claude Code work for its creator? →</a>
+<a class="related link" href="frames-prompt-cache-report.html">Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#ramp">Ramp →</a></footer>
+</body>
+</html>
