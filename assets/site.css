@@ -86,8 +86,8 @@ em { color: var(--accent-ink); font-style: normal; }
 .intro { padding: 12px 0 2px; }
 .intro h1 { margin: 0 0 4px; font-size: clamp(26px, 3.2vw, 36px); }
 .intro p { font-size: 15px; }
-.intro p, #kimi p, #venus-team p, #agent-venus p, #mistral-vibe p, #prime-intellect p, #claude-code p { color: var(--muted); max-width: 46rem; }
-#minimax, #kimi, #venus-team, #agent-venus, #mistral-vibe, #prime-intellect, #claude-code, #arena { scroll-margin-top: 16px; }
+.intro p, #kimi p, #venus-team p, #agent-venus p, #mistral-vibe p, #prime-intellect p, #claude-code p, #frames p { color: var(--muted); max-width: 46rem; }
+#minimax, #kimi, #venus-team, #agent-venus, #mistral-vibe, #prime-intellect, #claude-code, #frames, #arena { scroll-margin-top: 16px; }
 .head { padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 .head h2 { font-size: 32px; }
 .credit { font: 15px/1.55 var(--sans); color: var(--muted); margin: 14px 0 22px; }

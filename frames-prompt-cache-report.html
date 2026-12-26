@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/frames-prompt-cache-report.html">
+<link rel="icon" href="data:,">
+<title>Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache? | Frames | Harness Notes</title>
+<meta name="description" content="In a production agent harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/frames-prompt-cache-report.html">
+<meta property="og:title" content="Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache? | Frames | Harness Notes">
+<meta property="og:description" content="In a production agent harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/frames-prompt-cache-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frames prompt-cache card: 89.9% cache reads by token share, cache writes at 54% to 68% of input spend, and 59% of write spend from warm rewrites.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache? | Frames | Harness Notes">
+<meta name="twitter:description" content="In a production agent harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/frames-prompt-cache-report.png">
+<meta name="twitter:image:alt" content="Frames prompt-cache card: 89.9% cache reads by token share, cache writes at 54% to 68% of input spend, and 59% of write spend from warm rewrites.">
+<link rel="stylesheet" href="assets/site.css?v=20261226-frames">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?","description":"In a production agent harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.","articleSection":"Frames","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","citation":["https://arxiv.org/abs/2612.25352","https://arxiv.org/pdf/2612.25352","https://arxiv.org/html/2612.25352v2"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/frames-prompt-cache-report.html","mainEntityOfPage":"https://harnesscode.bar/frames-prompt-cache-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Frames","item":"https://harnesscode.bar/#frames"},{"@type":"ListItem","position":3,"name":"Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?","item":"https://harnesscode.bar/frames-prompt-cache-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can an 89.9% cache hit rate still leave most input spend on writes?","acceptedAnswer":{"@type":"Answer","text":"Across 206,753 calls, 29.35 billion prompt tokens were read from cache (89.9%), 3.02 billion were written (9.3%) and 0.28 billion were uncached (0.9%). Anthropic-style ratios price a 5-minute write at 1.25 times base input, a 1-hour write at 2.0 times, and a read at 0.05 to 0.10 times. At those ratios, writes consumed 54.0% of input spend when reads cost 0.10 times base, and 68.4% when reads cost 0.05 times."}},{"@type":"Question","name":"Where did cache-write spend actually go in the full trace?","acceptedAnswer":{"@type":"Answer","text":"Warm rewrites, where the prefix was still live and less than half the prompt was read from cache, accounted for 59% of write spend: 30% interactive root threads, 29% spawned sub-agents and 1% compaction. Incremental turn growth was 14%, session cold start 12%, idle expiry over human wait 11%, and idle expiry over tool execution 4%."}},{"@type":"Question","name":"What is a Frame, and what does FRAME.md compile?","acceptedAnswer":{"@type":"Answer","text":"A Frame is a 4-tuple of Bytes, Policy, Ledger and Eval. The compiled FRAME.md evaluated in the paper, agent-harness-eng@v1-aacd33e5a458 with lifetime auto, pins AGENTS.md (8,192 bytes), src/turn/AGENTS.md (4,096 bytes) and docs/adr/README.md (8,192 bytes), rejects thread-specific blocks such as memory_digest in layers, places the single system breakpoint at the frame boundary, and routes with a content-hash affinity key over tools, frame bytes and model."}},{"@type":"Question","name":"Which popular cache policies lost money in the Frames study?","acceptedAnswer":{"@type":"Answer","text":"Keep-alive pings cost 6.5 times what they saved: 1,901 pings in 14 days, with 970 of 1,107 long tool waits ending between 240 and 300 seconds anyway, and even an oracle that knew every pause length saved only 5%. A blanket 1-hour TTL on interactive threads raised write spend by 31% from turn 1, and by 20% even if switched after the first expiry. Break-even needs 0.65 re-reads after a 5 to 60 minute pause; interactive threads average 0.20."}},{"@type":"Question","name":"What did the live Frame experiments show, and what limits apply?","acceptedAnswer":{"@type":"Answer","text":"On 34 live threads in one project, a 56,604-token project Frame raised first-call cache reads from 16.3% to 72.9% and cut first-call input cost 61%. Lifetime auto cut first-call cost 27% versus a fixed 5-minute Frame when threads arrived 7.1 to 15.0 minutes apart. Pinning three hot files cut whole-turn cost 40% and wall time 29%. The production trace is one power user's workspace, the 23% weekly write-spend reduction is a replay estimate, and the pricing model is an explicit-breakpoint API."}}]}]}</script>
+<style>
+.frame-figure { margin: 22px 0 8px; }
+.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.frame-figure figcaption { margin-top: 8px; }
+.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
+.steal-card ul { margin: 0 0 10px; }
+@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#frames">← Frames</a>
+<a href="#answer">Answer</a><a href="#workload">Workload and spend</a><a href="#writes">Where writes go</a><a href="#causes">Labelled causes</a><a href="#surprises">Three surprises</a><a href="#losing">Policies that lose</a><a href="#layout">Byte-stable layout</a><a href="#frame">The Frame object</a><a href="#replay">Replay interventions</a><a href="#live">Live experiments</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#frames">Frames</a> / Prompt cache</div>
+<h1>Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?</h1><p class="published">Published <time datetime="2026-12-26">26 December 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">In a production agent harness with 206,753 calls, 89.9% of prompt tokens came from cache—yet cache writes still consumed 54% to 68% of input spend, and 59% of that write bill came from warm prefixes the harness itself invalidated or misrouted rather than idle expiry.</p></aside>
+<div class="prose">
+
+<p class="lead" id="answer"><strong>Short answer.</strong> Because a hit-rate dashboard counts tokens, and a provider invoice prices writes. In Bing Dai and Junlin Liu’s Frames paper, an unnamed production agent harness for coding and productivity work served 89.9% of prompt tokens from cache across 206,753 calls. The remaining 9.3% of tokens were cache writes, and those writes consumed 54.0% of input spend at a 0.10× read price and 68.4% at a 0.05× read price. Of that write bill, 59% came from warm prefixes the harness failed to read. Frames is the authors’ name for a third category of agent context, beside Memory and Skills: a named, versioned, byte-stable prefix with a sharing and lifetime policy, a per-call ledger, and a replay pricer.</p>
+<p class="credit">Independent analysis by Harness Notes. Measurements, Frame mechanics and live-experiment numbers come from Bing Dai and Junlin Liu, <cite>Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</cite>, arXiv:2612.25352v2. Harness Notes did not rerun the production trace or the live threads.</p>
+
+<h2 id="paper">What the paper studies</h2>
+<p>The <a class="link" href="https://arxiv.org/abs/2612.25352">arXiv record</a> lists v1 on 15 December 2026 and v2 on 17 December 2026. The 13-page PDF used here is <a class="link" href="https://arxiv.org/pdf/2612.25352">arXiv:2612.25352</a>, also available as <a class="link" href="https://arxiv.org/html/2612.25352v2">HTML v2</a>. The authors are Bing Dai and Junlin Liu, both at Google. The workload is one developer’s production workspace on an unnamed agent harness for coding and productivity work, recorded from 26 July to 23 November 2026. The paper states that the trace contains no other user’s data.</p>
+<p>The authors’ claim is architectural. Memory decides what the agent knows. Skills decide how it works. Neither category owns the byte layout that decides whether the next call reads a warm prefix or rewrites it. A memory digest that re-renders hourly can be valid memory management and still invalidate every block behind it. A skill loader that appends tools mid-thread can be valid capability management and still force a full rewrite. Frames name the resident prefix, freeze its bytes, route sibling calls to the same replica, and price a policy change on recorded traffic before shipping it.</p>
+<p>Long-running threads in this harness carry prefixes of roughly 250k tokens, assembled from 17 system blocks, an 85-tool declaration, and conversation history. Prompt caches match from the first byte. One mutated byte at offset <em>k</em> converts every later token from a read into a write. Two agents can send semantically identical context and still differ several-fold in cost if one of them keeps the prefix byte-stable.</p>
+
+<h2 id="workload">89.9% of tokens were reads. Writes still owned the input bill</h2>
+<p>Section 4.1 reports 206,753 model calls across 14,022 sessions. Prompt tokens split as 29.35 billion read from cache (89.9%), 3.02 billion written to cache (9.3%), and 0.28 billion uncached (0.9%). The paper cites Anthropic-style pricing ratios: a 5-minute cache write costs 1.25× base input, a 1-hour write costs 2.0×, and a cache read costs 0.05× to 0.10×. Those ratios are why a 9.3% write share can dominate spend.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Prompt-token class</th><th class="num">Tokens</th><th class="num">Share of prompt tokens</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Read from cache</td><td class="num">29.35B</td><td class="num">89.9%</td></tr>
+<tr><td>Written to cache</td><td class="num">3.02B</td><td class="num">9.3%</td></tr>
+<tr><td>Uncached</td><td class="num">0.28B</td><td class="num">0.9%</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 4.1. 206,753 calls across 14,022 sessions, 26 July–23 November 2026. Harness Notes did not rerun the trace.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Read price used</th><th class="num">Cache writes as share of input spend</th></tr></thead>
+<tbody>
+<tr><td>0.10× base input</td><td class="num">54.0%</td></tr>
+<tr class="hl"><td>0.05× base input</td><td class="num">68.4%</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 4.1. Write share rises when reads are cheaper, because the same write tokens then occupy a larger fraction of the remaining bill.</p>
+<p>This site’s <a class="link" href="coding-harness-token-cost.html">token-cost comparison across eight harnesses</a> already showed the same split from the other direction: cache reads made up 94.5% to 97.7% of recorded tokens, and a high cache share still sat next to a large bill. Frames supplies the missing invoice math. Token share and cost share answer different questions. A harness that reports 90% hits can still spend most of its input budget writing.</p>
+<p>To attribute writes across the full history, the authors built a trace-driven cache simulator. Across 182,108 calls in 12,468 sessions, the simulator matched the empirical cache hit rate within 0.1 percentage points (89.5% versus 89.6%). Costs on this page are reported as shares of cache-write spend, so the findings depend on relative price ratios.</p>
+
+<h2 id="writes">Where write spend actually goes</h2>
+<p>The full-trace attribution is the operational finding. Warm rewrites, defined as a prefix that was still live while less than 50% of the prompt was read from cache, took 59% of write spend. Idle expiry took 15%: 11% over human wait and 4% over tool execution. Incremental turn growth took 14%. Session cold start took 12%.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Write category, full history</th><th class="num">Share of write spend</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Warm rewrite within TTL</td><td class="num">59%</td></tr>
+<tr><td>Interactive root threads</td><td class="num">30%</td></tr>
+<tr><td>Spawned sub-agents</td><td class="num">29%</td></tr>
+<tr><td>Context compaction</td><td class="num">1%</td></tr>
+<tr><td>Incremental turn growth</td><td class="num">14%</td></tr>
+<tr><td>Session cold start</td><td class="num">12%</td></tr>
+<tr><td>Idle expiry over human wait</td><td class="num">11%</td></tr>
+<tr><td>Idle expiry over tool execution</td><td class="num">4%</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 4.2. Warm rewrite means the previous entry was still live and less than 50% of the prompt was read from cache. Compaction is 0.8% in the text and rounded to 1% in the table.</p>
+<p>Compaction is the small row. This site’s <a class="link" href="part-3-prefix-freezing-compaction.html">prefix-freezing and compaction note</a> treats compaction as a first-order context-cost lever, and that remains true for window size. In the Frames trace, compaction was about 1% of write spend. The expensive failure was a still-warm prefix that the next call failed to read. A builder who only tunes the compaction threshold is optimizing a 1% slice of this write bill.</p>
+<p>The 59% warm-rewrite row splits almost evenly between interactive root threads (30%) and spawned sub-agents (29%). Sub-agent traffic is therefore half of the dominant write class. A parent-thread cache dashboard that ignores spawned workers will miss that half.</p>
+
+<h2 id="causes">Labelled causes: lookback, invalidation, replica miss</h2>
+<p>From 9 November 2026 onward, 27,533 calls carry an automated reset-cause label. Inside that window, four labelled causes account for the avoidable-looking writes. Two of them, <code>lookback</code> and <code>invalidated:*</code>, total 38% of all writes and are harness-level Frame defects. The remaining 50% of writes in the labelled window are expected cold starts and incremental turn growth.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Labelled cause</th><th class="num">Share of all writes</th><th>Mechanism</th></tr></thead>
+<tbody>
+<tr class="hl"><td><code>lookback</code></td><td class="num">27%</td><td>A turn emitted more content blocks than the provider’s 20-block lookback window, stranding the prior breakpoint</td></tr>
+<tr><td><code>invalidated:*</code></td><td class="num">11%</td><td>A prefix block changed mid-thread: tools array, stored preferences, rules, or memory digest</td></tr>
+<tr><td><code>availability</code></td><td class="num">8%</td><td>A byte-identical request landed on a replica without the entry, or the entry was evicted</td></tr>
+<tr><td>Compaction / over-TTL / other</td><td class="num">4%</td><td>Context compaction or TTL-boundary races</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 4.2, labelled window of 27,533 calls from 9 November 2026. Shares are of all writes in that window.</p>
+<p>The 27% <code>lookback</code> row is a breakpoint-placement bug. Anthropic-style caches allow at most four <code>cache_control</code> breakpoints per request. If a turn emits more content blocks than the 20-block lookback window, the prior breakpoint falls outside the window the provider will search, and the next call rewrites a prefix that is still warm. Extra breakpoints cannot repair a lookback miss if the harness already spent its four markers. The baseline harness in Section 2.3 already places one of its three message breakpoints as a lookback bridge for this case. Frames keep that mechanism and move the single system breakpoint to the frame boundary, so all three message breakpoints remain available for history.</p>
+<p>The 11% <code>invalidated:*</code> row is a layout bug. Tools, preferences, rules and the memory digest sit in the prefix. Mutating any of them mid-thread changes the prefix hash and rewrites everything after the mutated offset. The 8% <code>availability</code> row is a routing bug: the bytes and parameters matched, and the request still missed because it landed on a replica without the entry. Frames attack that row with a content-hash affinity key.</p>
+
+<h2 id="surprises">Three empirical surprises that change harness design</h2>
+<h3>Reasoning effort is part of the cache key</h3>
+<p>Section 4.3 shows that mutating a request parameter invalidates the cache even when prompt bytes are identical. Before 9 November 2026, 59% to 96% of sub-agents each week read less than half of their first call’s prompt on call 2, peaking at 96% in the week of 2 November. Root-cause analysis found that the turn loop lowered reasoning effort from <code>xhigh</code> on call 1 to <code>medium</code> on call 2. Across the production log, 720 of 720 sub-agents that lowered effort missed the message cache on call 2. The 14 of 14 that held effort constant hit it. Controlled traces on an isolated harness confirmed the mechanism: 7 of 9 misses before holding effort constant, and 0 of 6 after. Pinning effort across a sub-agent’s lifetime cut the weekly call-2 miss rate from 96% to 16% and then to 1%.</p>
+<p>The Frame compiler hashes <code>(tools, frame_bytes, model)</code> into the affinity key. Non-textual cache-key parameters such as reasoning effort and thinking budget are held constant across the scope by harness policy. A builder who treats effort as a free per-call knob is changing the cache key.</p>
+
+<h3>Position beats byte size</h3>
+<p>Section 4.4 traces one session in which a 1,513-byte update to the MCP-servers block, the 15th of 17 system blocks, invalidated 262k tokens of downstream conversation history. Adding cache breakpoints cannot prevent that loss, because every token after the mutated offset changes its prefix hash. The repair is to move mutable state below the conversation history, into the uncached tail. A 1.5 KB edit is cheap. A 262k-token rewrite is the bill.</p>
+
+<h3>Sharing is not always cheaper</h3>
+<p>Section 4.5 reports that forcing spawned task sub-agents to inherit the parent thread’s cached prefix loses money. Task sub-agents run a median of 20 calls. Inheriting the parent would make them carry about 253k tokens instead of their own roughly 22k-token prompt, and weekly write spend rose 16% in replay. Sibling sub-agents should share a prefix with each other. They should carry a task-sized prompt. Parent-history inheritance is a different policy, and on this workload it raised the write bill.</p>
+<p>The same section records the scheduled-job cold-start problem that later becomes a Frame intervention. In a representative week, cold starts accounted for 29% of all cache-write spend, led by unattended scheduled jobs, which generated 90% of sub-agent first-call write spend. Those jobs recurred about every 11 minutes: 934 of 935 intervals fell between 5 and 60 minutes, missing the 5-minute TTL. They also used per-run session IDs for replica affinity, so only 8 of 1,419 runs read a prior run’s prefix.</p>
+
+<h2 id="losing">Two popular policies that lose money</h2>
+<p>Section 5.2 rejects two policies that look helpful on a hit-rate dashboard. Both were priced by replay on recorded traffic.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Policy</th><th>What the replay measured</th><th>Why it loses</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Keep-alive pings</td><td>Cost 6.5× what they saved. 1,901 pings in 14 days. 970 of 1,107 long tool waits ended between 240 and 300 seconds anyway. An oracle that knew every pause length would save only 5%.</td><td>A ping must fire near 240 seconds on every pause that might exceed 300 seconds, so most pings buy a rewrite that would have been avoided by the tool returning inside the 5-minute TTL.</td></tr>
+<tr><td>Blanket 1-hour TTL on interactive threads</td><td>Raised write spend by 31% from turn 1. Switching after the first expiry still raised it by 20%. Per-thread hindsight selection saved less than 1%.</td><td>The 1-hour write costs 2.0× instead of 1.25× on every turn inside fast tool loops. Break-even needs 0.65 re-reads after a 5–60 minute pause. Interactive threads average 0.20.</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 5.2. Keep-alive and 1-hour TTL figures are replay evaluations on recorded traffic. Live probes also confirmed that sending a 1-hour marker on a warm 5-minute entry reads the entry without extending its lifetime.</p>
+<p>The 1-hour marker detail matters for implementers. A harness that “upgrades” a warm 5-minute entry by sending a 1-hour TTL on the next call reads the existing entry and leaves its lifetime unchanged. The upgrade has to happen on a write. Sending the longer marker on a hit is a no-op for lifetime and a source of false confidence.</p>
+<p>The paper’s design rule follows from these two losses: do not expose raw TTL sliders or keep-alive toggles without replay evaluation. A Frame’s <code>lifetime: auto</code> policy is the replacement. It stays on the 5-minute cache until a prior call is seen within the past hour, then upgrades the next write to the 1-hour cache. That upgrade pays on scheduled jobs and on project threads that arrive 7 to 15 minutes apart. It does not pay as a blanket interactive default.</p>
+
+<h2 id="layout">Byte-stability layout: put the breakpoint at the Frame boundary</h2>
+<p>Section 3.1 assembles a framed prompt in decreasing order of byte stability. Tools and shared system blocks, including pinned files, sit in front of a single Frame breakpoint. Per-thread blocks, conversation history, and the volatile tail sit behind it. Mid-thread updates to volatile state are appended to the uncached tail as superseding notes. They leave the Frame bytes untouched.</p>
+<figure class="frame-figure" id="diagram">
+<svg viewBox="0 0 720 980" role="img" aria-labelledby="frame-layout-title frame-layout-desc">
+<title id="frame-layout-title">Byte-stability prompt layout with a single Frame breakpoint</title>
+<desc id="frame-layout-desc">Left to right: tools declaration, Frame blocks and pinned files, a single Frame breakpoint used as the content-hash affinity key, per-thread blocks for preferences, memory and git, conversation history with three message breakpoints, and a volatile tail holding the clock and mid-thread superseding delta notes. A mid-thread preference edit is appended to the volatile tail instead of mutating a system block, which would rewrite 262k tokens of cached history.</desc>
+<rect x="0" y="0" width="720" height="980" fill="#ffffff"/>
+<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">BYTE-STABLE PREFIX, LEFT TO RIGHT</text>
+<rect x="16" y="40" width="688" height="148" rx="12" fill="#eaf1ff" stroke="#0b5fff" stroke-width="1.5"/>
+<rect x="28" y="62" width="196" height="104" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="126" y="96" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Tools declaration</text>
+<text x="126" y="120" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">frozen array</text>
+<text x="126" y="140" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">+ defer_loading</text>
+<polygon points="246,114 232,106 232,122" fill="#0b5fff"/>
+<rect x="254" y="62" width="220" height="104" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="364" y="92" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Frame blocks</text>
+<text x="364" y="114" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">+ pinned files</text>
+<text x="364" y="140" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">AGENTS.md, skills, rules</text>
+<polygon points="496,114 482,106 482,122" fill="#0b5fff"/>
+<rect x="504" y="54" width="184" height="120" rx="8" fill="#0b5fff"/>
+<text x="596" y="92" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Frame Breakpoint</text>
+<text x="596" y="116" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">single system marker</text>
+<text x="596" y="140" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">content-hash key</text>
+<text x="360" y="210" text-anchor="middle" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Affinity key: (tools, frame_bytes, model)</text>
+<text x="20" y="242" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">AFTER THE BREAKPOINT, LEFT TO RIGHT</text>
+<rect x="16" y="254" width="688" height="148" rx="12" fill="#f8fafc" stroke="#d5dde6" stroke-width="1.5"/>
+<rect x="28" y="276" width="196" height="104" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="126" y="310" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Per-thread blocks</text>
+<text x="126" y="334" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">prefs, memory,</text>
+<text x="126" y="354" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">git state</text>
+<polygon points="246,328 232,320 232,336" fill="#3d4b59"/>
+<rect x="254" y="276" width="196" height="104" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="352" y="310" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">History</text>
+<text x="352" y="334" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">3 message breakpoints</text>
+<text x="352" y="354" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">newest + lookback</text>
+<polygon points="472,328 458,320 458,336" fill="#3d4b59"/>
+<rect x="480" y="276" width="208" height="104" rx="8" fill="#fff7ed" stroke="#9a3412"/>
+<text x="584" y="308" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Volatile tail</text>
+<text x="584" y="332" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">clock + delta notes</text>
+<text x="584" y="352" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">rebuilt uncached</text>
+<text x="20" y="434" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">A mid-thread preference edit has two layouts</text>
+<rect x="16" y="450" width="688" height="246" rx="12" fill="#fff7ed" stroke="#9a3412" stroke-width="1.5"/>
+<text x="36" y="480" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">MUTATE A SYSTEM BLOCK</text>
+<text x="36" y="508" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">The preference change rewrites the Frame prefix</text>
+<rect x="36" y="524" width="648" height="36" rx="6" fill="#ffffff" stroke="#9a3412"/>
+<text x="50" y="547" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">tools | rules | prefs* | memory | history…</text>
+<text x="36" y="586" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15">The mutated byte sits in front of history, so every later token changes hash.</text>
+<rect x="36" y="604" width="648" height="70" rx="8" fill="#9a3412"/>
+<text x="360" y="634" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="20" font-weight="700">262k tokens rewritten</text>
+<text x="360" y="658" text-anchor="middle" fill="#ffedd5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">1,513-byte MCP-servers edit, 15th of 17 blocks</text>
+<rect x="16" y="712" width="688" height="246" rx="12" fill="#eaf1ff" stroke="#0b5fff" stroke-width="1.5"/>
+<text x="36" y="742" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">APPEND A SUPERSEDING NOTE TO THE VOLATILE TAIL</text>
+<text x="36" y="770" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">The same edit leaves Frame bytes untouched</text>
+<rect x="36" y="786" width="648" height="36" rx="6" fill="#ffffff" stroke="#0b5fff"/>
+<text x="50" y="809" fill="#0847c7" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">Frame | breakpoint | history | tail + note*</text>
+<text x="36" y="848" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15">History still matches the warm prefix hash. The note is uncached.</text>
+<rect x="36" y="866" width="648" height="70" rx="8" fill="#0b5fff"/>
+<text x="360" y="896" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="20" font-weight="700">262k tokens stay readable</text>
+<text x="360" y="920" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">The 24-hour preference freeze prices this trade at ~2.4%</text>
+</svg>
+<figcaption>Byte-stability prompt layout from Frames, Section 3.1 and Figure 1, with the Section 4.4 mutation example. The single system breakpoint sits at the Frame boundary. A mid-thread preference or rule edit is appended to the volatile tail as a superseding note, so 262k tokens of cached history remain readable. Diagram by Harness Notes.</figcaption>
+</figure>
+<p>The baseline harness already split the system prompt into a static upper half and a volatile lower tail that held the current clock and active goal state. Frames move the split earlier. Per-thread preferences, the memory digest and version-control state leave the shared prefix, so two threads in the same project can read one Frame entry. The <a class="link" href="intellect-4-report.html">INTELLECT-4 harness analysis</a> on this site describes a related renderer rule: an append-only XML transcript keeps each prompt an exact prefix of the next one, which is the same byte-stability requirement applied to conversation history.</p>
+
+<h2 id="frame">The Frame 4-tuple and the compiled FRAME.md</h2>
+<p>Section 3.1 defines a Frame as the 4-tuple <code>(Bytes, Policy, Ledger, Eval)</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>What it holds</th><th>What a builder can inspect</th></tr></thead>
+<tbody>
+<tr class="hl"><td><code>Bytes</code></td><td>Tools declaration, shared system blocks, and pinned files up to the frame breakpoint, identified by a content hash</td><td>Whether two calls actually share a prefix</td></tr>
+<tr><td><code>Policy</code></td><td>Sharing scope, TTL of 5m / 1h / auto, block-freeze rules, and pinned request parameters</td><td>Who may read the entry, and for how long</td></tr>
+<tr><td><code>Ledger</code></td><td>Per-call read, write and uncached counts, plus a reset-cause label</td><td>Why this call rewrote a warm prefix</td></tr>
+<tr><td><code>Eval</code></td><td>Replay pricer on recorded traffic, plus a quality check when model-visible text or ordering changes</td><td>Whether a candidate Frame is cheaper before it ships</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 3.1. A Frame is a user-owned object, stored as <code>FRAME.md</code> and versioned like a skill.</p>
+<p>Listing 1 in the paper is the production file evaluated in Section 7: <code>agent-harness-eng@v1-aacd33e5a458</code>, with <code>lifetime: auto</code>. The compiled layers, in order, are <code>base_instruction</code>, <code>user_rules</code>, <code>environment</code>, <code>python_caps</code>, <code>tool_inventory</code>, <code>skills_catalog</code> and <code>memory_guidance</code>. Three project files are pinned inside the shared prefix: <code>AGENTS.md</code> at 8,192 bytes, <code>src/turn/AGENTS.md</code> at 4,096 bytes, and <code>docs/adr/README.md</code> at 8,192 bytes. The parser rejects thread-specific blocks such as <code>memory_digest</code> in <code>layers</code>, because that block would give each thread a distinct hash.</p>
+<p>Compiling <code>FRAME.md</code> does three things. The assembler moves the declared layers to the top of the system prompt, appends pinned files, and inserts a frame marker. The request builder places the single system cache breakpoint at the frame boundary, keeping all three message breakpoints for conversation history. Framed calls supply an affinity key hashed from <code>(tools, frame_bytes, model)</code>. Sibling sub-agent affinity in the baseline harness already lifted hits from 15 of 36 calls to 25 of 28 across 3 batches of 4 concurrent sub-agents. Frames generalize that routing from one parent’s batch to every call that shares Frame bytes.</p>
+<p>Section 3.3 separates Frames from working memory on three properties. Reordering two paragraphs leaves working-memory semantics unchanged and invalidates the Frame. Request metadata such as reasoning effort sits inside the provider cache key, and no memory taxonomy includes API parameters. A Frame decays on a 5- or 60-minute wall-clock timer, carries an upfront write premium of 1.25× or 2.0×, and has a quantitative break-even against idle expiry.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Dimension</th><th>Memory</th><th>Skills</th><th>Frames</th></tr></thead>
+<tbody>
+<tr><td>Core question</td><td>What does the agent know?</td><td>How does the agent act?</td><td>What stays resident in cache, at what cost?</td></tr>
+<tr><td>Artifact unit</td><td>Fact, episode, or summary</td><td><code>SKILL.md</code> package</td><td><code>FRAME.md</code> and compiled prefix</td></tr>
+<tr><td>Identity</td><td>Semantic meaning</td><td>Name and version</td><td>Byte hash plus cache-key parameters</td></tr>
+<tr><td>Lifetime</td><td>Days to permanent</td><td>Until edited</td><td>5–60 minutes, refreshed on read</td></tr>
+<tr><td>Unmanaged failure</td><td>Hallucination or stale recall</td><td>Missing or wrong capability</td><td>Repeatedly rewriting warm prefixes</td></tr>
+<tr><td>Primary evaluation</td><td>Recall and response quality</td><td>Task completion rate</td><td>Input cost share plus response quality</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 3.3 comparison table.</p>
+<p>Section 6 ships two observability surfaces that match the Ledger. The Cache Bill headlines avoidable rewrite share beside total read and write shares, grouped by Frame identifier and caller category. On a 7-day production slice with a 91.5% token hit rate, the Bill identified 37% of cache-write spend as avoidable rewrites. The Thread X-Ray shows a session’s most recent 40 calls as stacked read/write bars with reset markers. On the session used to build the page, it isolated a 308k-token cold start, a 276k-token tool-list mutation, the 262k-token system-block mutation from Section 4.4, and two context compactions of 205k and 188k tokens. That same X-Ray also showed the system-block mutation accounted for only 0.3% of weekly write spend across the workspace, so it did not warrant a dedicated fix. A costly reset in one thread can still be a small share of the weekly bill.</p>
+
+<h2 id="replay">Five replay interventions, about 23% of weekly write spend</h2>
+<p>Section 5.1 implements five harness changes and prices each by trace replay before deployment. Combined, they reduce weekly cache-write spend by about 23%. That 23% figure is a replay estimate. Longitudinal live verification across a full release cycle remains future work in the paper.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Intervention</th><th>Mechanism</th><th class="num">Replay saving</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Freeze tools + <code>defer_loading</code></td><td>Hold the tool array byte-identical mid-thread. Declare 40 on-demand tools with <code>defer_loading</code>: 93 tokens versus 18,039 for the full declarations.</td><td class="num">~11%</td><td>One extra model turn when an on-demand tool is first requested</td></tr>
+<tr><td>Shared scheduled-job prefix + 1h TTL</td><td>Steer recurring jobs with a shared prefix-affinity hint and upgrade to the 1-hour TTL when seen within the hour. Warm starts rose from 8 to 1,043 of 1,419 runs.</td><td class="num">~9% net</td><td>Runs that do not recur within 1 hour pay the 2.0× write premium</td></tr>
+<tr><td>24-hour preference freeze</td><td>Deliver mid-thread preference edits as tail notes</td><td class="num">~2.4%</td><td>Edits appear at the end of the prompt</td></tr>
+<tr><td>24-hour memory-digest freeze</td><td>Hold the summary table of contents constant for 24 hours, eliminating all 10 mid-thread re-renders in the test week</td><td class="num">~1.3%</td><td>Digest item counts can lag by up to 24 hours</td></tr>
+<tr><td>Disable keep-alive pings</td><td>Turn off background idle pings</td><td class="num">removes a 6.5× net loss</td><td>Idle pauses longer than 5 minutes incur a cold rewrite</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 5.1. All five savings are replay estimates on recorded traffic. The scheduled-job 9% is net of the 2× write fee. Combined weekly write-spend reduction is about 23%, also a replay estimate.</p>
+<p>The tools freeze is the largest single replay saving. This site’s <a class="link" href="part-2-mcp-tool-search-deferral.html">MCP tool-search and deferral note</a> already showed that loading a large catalog on demand cut estimated weighted cost even as request count rose. Frames add the cache-layout reason: a tools array that changes mid-thread is an <code>invalidated:*</code> event, and declaring 40 on-demand tools as 93 tokens keeps the Frame prefix small and stable. The scheduled-job row is the 8-of-1,419 cold-start problem restated as a policy: share the prefix, route with a common affinity hint, and pay the 1-hour write only when the job actually recurred within the hour.</p>
+
+<h2 id="live">Live experiments: 34 threads, one project</h2>
+<p>Section 7 evaluates the compiled <code>FRAME.md</code> on live model calls. The agent, model, user profile, 220-skill catalogue (about 59k-token base system prompt) and project stay fixed. The only change is whether the project directory contains the Frame file. The three experiments total 34 threads.</p>
+<h3>Project Frame: first-call reads 16.3% to 72.9%</h3>
+<p>Twelve new root threads launched over 10.4 minutes, alternating Frame off and Frame on. Each thread issued a single engineering question with no tool calls, isolating first-call cold and warm behavior. The compiled Frame is 56,604 tokens. First-call cache reads rose from 16.3% to 72.9%. First-call input cost fell 61% at a 0.05× read price, and 58% at a 0.10× read price.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Metric, 6 new threads per arm</th><th class="num">Frame off</th><th class="num">Frame on</th></tr></thead>
+<tbody>
+<tr><td>Uncached input tokens</td><td class="num">2,420</td><td class="num">3,910</td></tr>
+<tr><td>Tokens read from cache</td><td class="num">58,127</td><td class="num">283,020</td></tr>
+<tr><td>Tokens written to cache</td><td class="num">295,691</td><td class="num">101,390</td></tr>
+<tr><td>Mean prompt tokens per thread</td><td class="num">59,373</td><td class="num">64,720</td></tr>
+<tr class="hl"><td>Share of prompt read from cache</td><td class="num">16.3%</td><td class="num">72.9%</td></tr>
+<tr class="hl"><td>Relative first-call input cost</td><td class="num">1.00×</td><td class="num">0.39× (−61%)</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 7.2. Costs at 1× base input, 0.05× cache read and 1.25× 5-minute write. At 0.10× read price, the first-call reduction is 58%.</p>
+<p>Thread 2 writes the 56,604-token compiled Frame plus its thread-specific tail. Threads 4, 6, 8, 10 and 12 each read all 56,604 Frame tokens from cache and write only 6,886 to 8,414 thread-local tokens. Five of six unframed threads write their entire roughly 59k-token prefix from scratch, because each uses its own session ID for replica affinity. Thread 5 hits Thread 3’s cache because load balancing landed on the same replica. Unframed sharing is routing luck. Pinning three project files enlarges the framed prompt by about 5.3k tokens, a 9% cold-write premium on Thread 2, and each subsequent warm thread costs about 82% less than a cold unframed thread.</p>
+
+<h3><code>lifetime: auto</code> when threads arrive 7 to 15 minutes apart</h3>
+<p>Ten new multi-call root threads, spaced 7.1 to 15.0 minutes apart, compare No Frame, Frame with a fixed 5-minute TTL, and Frame with <code>lifetime: auto</code>. Every inter-thread gap exceeded 5 minutes, so 5-minute entries expired between threads. Costs are in base-input-token equivalents at 1× base, 0.10× read, 1.25× 5-minute write and 2.0× 1-hour write.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mean per thread</th><th class="num">No Frame (n=3)</th><th class="num">Frame, 5m (n=3)</th><th class="num">Frame, auto (n=4)</th></tr></thead>
+<tbody>
+<tr><td>First-call tokens read from cache</td><td class="num">0</td><td class="num">0</td><td class="num">28,302</td></tr>
+<tr><td>First-call tokens written (of which 1h)</td><td class="num">59,975 (0)</td><td class="num">64,831 (0)</td><td class="num">36,536 (14,151)</td></tr>
+<tr><td>First-call share read from cache</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">43.0%</td></tr>
+<tr class="hl"><td>First-call cost, base-token units</td><td class="num">75,615</td><td class="num">82,239</td><td class="num">60,083 (−27% vs 5m)</td></tr>
+<tr><td>Whole-turn cost, base-token units</td><td class="num">96,245</td><td class="num">105,795</td><td class="num">80,962 (−23% vs 5m)</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 7.3. Threads arrived 7.1–15.0 minutes apart. Auto breaks even on thread 3.</p>
+<p>In the auto arm, Thread 1 starts cold and writes a 5-minute entry at 81,442 units. Thread 2 arrives 12.6 minutes later. Seeing a prior call within the hour, auto promotes the 56,604-token Frame to the 1-hour cache at the 2.0× write rate, 124,676 units, 25% above the 5-minute arm on the cumulative first-call total. Threads 3 and 4, arriving 7.4 and 15.0 minutes later, each read all 56,604 Frame tokens from the 1-hour cache. Cumulative first-call cost is 10% below the 5-minute arm on Thread 3 and 27% below on Thread 4. When threads arrive more than 5 minutes apart, a fixed 5-minute Frame costs 8.8% more than no Frame, because pinned files enlarge every cold write and the entry never survives to the next thread. The “served within the past hour” tracker is process-local, so restarting the harness resets auto warmth to a 5-minute cold cycle.</p>
+
+<h3>Pinning three hot files: one model call instead of two</h3>
+<p>Twelve new threads, alternating 45 seconds apart so both arms stayed warm, compare a 5-minute Frame without pins (51,642 Frame tokens) against the same Frame with three pinned files (56,604 Frame tokens, +4,962 tokens). Each thread asked a question answered by one of the three files and instructed the agent to read the file from disk only if the answer was absent from context.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mean per warm thread, 5 threads per arm</th><th class="num">Frame without pins</th><th class="num">Frame with 3 pins</th></tr></thead>
+<tbody>
+<tr><td>Model calls per turn</td><td class="num">2.0</td><td class="num">1.0</td></tr>
+<tr><td>Threads issuing a file-read tool call</td><td class="num">5 of 5</td><td class="num">0 of 5</td></tr>
+<tr><td>Frame tokens read on call 1</td><td class="num">51,642</td><td class="num">56,604</td></tr>
+<tr class="hl"><td>Whole-turn cost, base-token units</td><td class="num">28,185</td><td class="num">16,936 (−40%)</td></tr>
+<tr><td>Turn wall-clock latency</td><td class="num">17.8 s</td><td class="num">12.6 s (−29%)</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Frames, Section 7.4. Answer content was identical. A pinned file breaks even when threads read it at least once every ~23 warm calls.</p>
+<p>The 4,962 pinned tokens cost about 496 base-token units per warm call. An extra file-read turn costs about 11,300 units. That ratio is why a file that almost every thread opens in its first turns belongs inside the Frame, and why a rarely read file does not. Pinning is a residency decision with a measured break-even, priced the same way a cache write is priced.</p>
+
+<h2 id="steal">What to steal, and what to avoid</h2>
+<p>The public record is most useful as a harness checklist. The points below are Harness Notes analysis of the published paper.</p>
+<div class="steal-grid">
+<div class="steal-card">
+<h3>What to steal</h3>
+<ul>
+<li>Put one system breakpoint at the Frame boundary. Keep the three message breakpoints for history, including a lookback bridge for turns that emit more than 20 content blocks.</li>
+<li>Assemble in decreasing byte stability: tools, shared system blocks, pinned files, then the Frame breakpoint, then per-thread blocks, history, and a volatile tail.</li>
+<li>Append mid-thread preference, rule and memory edits as superseding tail notes. A 1,513-byte system-block edit rewrote 262k tokens of history.</li>
+<li>Pin reasoning effort and other cache-key parameters for the life of a sub-agent. Lowering <code>xhigh</code> to <code>medium</code> missed cache on 720 of 720 call-2 traces.</li>
+<li>Hash affinity from <code>(tools, frame_bytes, model)</code> so sibling threads land on the replica that holds the entry. Unframed first calls mostly wrote from scratch.</li>
+<li>Freeze the tools declaration and declare on-demand tools with <code>defer_loading</code>. In replay that was about 11% of weekly write spend, at the cost of one extra turn on first use.</li>
+<li>Give scheduled jobs a shared prefix and <code>lifetime: auto</code>. Warm starts rose from 8 to 1,043 of 1,419, for about 9% net replay saving after the 2× write fee.</li>
+<li>Pin files that opening turns actually read. Three hot files cut warm-thread model calls from 2.0 to 1.0 and whole-turn cost by 40%, with break-even near one read every 23 warm calls.</li>
+<li>Ship a ledger that labels reset causes. Hit rate hid a 59% warm-rewrite bill. The Cache Bill’s avoidable-rewrite share is the metric that matches the invoice.</li>
+<li>Price TTL and keep-alive changes on recorded traffic before shipping. Replay is the gate the paper used for both the 23% saving and the two losing policies.</li>
+</ul>
+</div>
+<div class="steal-card">
+<h3>What to avoid</h3>
+<ul>
+<li>Treating a ~90% cache hit rate as evidence that input cost is healthy. Writes were 9.3% of tokens and 54% to 68% of input spend.</li>
+<li>Keep-alive pings on a 5-minute TTL. They cost 6.5× what they saved, and 970 of 1,107 long tool waits ended between 240 and 300 seconds anyway.</li>
+<li>A blanket 1-hour TTL on interactive threads. Write spend rose 31% from turn 1. Interactive threads average 0.20 re-reads after a 5–60 minute pause; break-even needs 0.65.</li>
+<li>Sending a 1-hour marker on a warm 5-minute entry and expecting the lifetime to extend. The probe read the entry and left the TTL unchanged.</li>
+<li>Forcing task sub-agents to inherit the parent’s ~253k-token history. Replay write spend rose 16% versus their own ~22k-token prompts.</li>
+<li>A fixed 5-minute Frame when threads arrive more than 5 minutes apart. Pinned files then enlarge every cold write, and the Frame cost 8.8% more than no Frame.</li>
+<li>Putting <code>memory_digest</code>, preferences or git state in the shared Frame layers. Each thread would hash to a distinct prefix and split the cache.</li>
+<li>Spending the four-breakpoint budget on extra system markers after a mid-prefix mutation. Position, not breakpoint count, decides the rewrite.</li>
+<li>Sharing a Team Frame across users before access-control review. A fast cache hit can reveal whether guessed text sits in a colleague’s prefix.</li>
+<li>Quoting the 23% weekly saving as a live production result. It is a replay estimate. The live evidence is 34 threads on one project and model.</li>
+</ul>
+</div>
+</div>
+<p>Section 8 sketches six further scopes that the paper has not yet implemented: Job, Fleet with schedule alignment, Role, Fork, Briefing and Purpose. Opening-call writes from 9–23 November were dominated by scheduled-job runs, 74.3% of opening-call writes, with only 4.1% of those opening calls reading from cache. Five jobs generated 78% of scheduled runs. Those scopes are a design map. The live evidence on this page is the project Frame.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>Why can an 89.9% cache hit rate still leave most input spend on writes?</h3>
+<p>Across 206,753 calls, 29.35 billion prompt tokens were read from cache (89.9%), 3.02 billion were written (9.3%) and 0.28 billion were uncached (0.9%). Anthropic-style ratios price a 5-minute write at 1.25× base input, a 1-hour write at 2.0×, and a read at 0.05× to 0.10×. At those ratios, writes consumed 54.0% of input spend when reads cost 0.10× base, and 68.4% when reads cost 0.05×.</p>
+<h3>Where did cache-write spend actually go in the full trace?</h3>
+<p>Warm rewrites, where the prefix was still live and less than half the prompt was read from cache, accounted for 59% of write spend: 30% interactive root threads, 29% spawned sub-agents and 1% compaction. Incremental turn growth was 14%, session cold start 12%, idle expiry over human wait 11%, and idle expiry over tool execution 4%.</p>
+<h3>What is a Frame, and what does FRAME.md compile?</h3>
+<p>A Frame is a 4-tuple of Bytes, Policy, Ledger and Eval. The compiled <code>FRAME.md</code> evaluated in the paper, <code>agent-harness-eng@v1-aacd33e5a458</code> with <code>lifetime: auto</code>, pins <code>AGENTS.md</code> (8,192 bytes), <code>src/turn/AGENTS.md</code> (4,096 bytes) and <code>docs/adr/README.md</code> (8,192 bytes), rejects thread-specific blocks such as <code>memory_digest</code> in <code>layers</code>, places the single system breakpoint at the frame boundary, and routes with a content-hash affinity key over tools, frame bytes and model.</p>
+<h3>Which popular cache policies lost money in the Frames study?</h3>
+<p>Keep-alive pings cost 6.5× what they saved: 1,901 pings in 14 days, with 970 of 1,107 long tool waits ending between 240 and 300 seconds anyway, and even an oracle that knew every pause length saved only 5%. A blanket 1-hour TTL on interactive threads raised write spend by 31% from turn 1, and by 20% even if switched after the first expiry. Break-even needs 0.65 re-reads after a 5 to 60 minute pause; interactive threads average 0.20.</p>
+<h3>What did the live Frame experiments show, and what limits apply?</h3>
+<p>On 34 live threads in one project, a 56,604-token project Frame raised first-call cache reads from 16.3% to 72.9% and cut first-call input cost 61%. Lifetime auto cut first-call cost 27% versus a fixed 5-minute Frame when threads arrived 7.1 to 15.0 minutes apart. Pinning three hot files cut whole-turn cost 40% and wall time 29%. The production trace is one power user’s workspace, the 23% weekly write-spend reduction is a replay estimate, and the pricing model is an explicit-breakpoint API.</p>
+</div>
+
+<h2 id="limits">Limits of this reading</h2>
+<ul>
+<li>The production trace comes from one power user’s workspace, with heavy scheduled-job and sub-agent traffic. Diagnostic categories and Frame mechanics can travel. Exact write-spend shares will move with the workload mix.</li>
+<li>The three live experiments total 34 threads on a single project and model. Longitudinal evaluation across diverse tasks, and automated judge scoring on open-ended multi-step edits, remain future work in the paper.</li>
+<li>The ~23% weekly write-spend reduction is a trace-replay estimate. Live verification across a full release cycle is still unpublished.</li>
+<li>Cost shares assume one model’s relative rate ratios, because historical rows did not log the model per call. The empirical study targets an explicit prefix-breakpoint API. Gemini storage-billed <code>CachedContent</code> and self-hosted vLLM prefix caches use different billing and residency rules.</li>
+<li>Sharing a Team Frame across users creates a cache-timing side channel: a fast hit can reveal whether guessed text sits in a colleague’s prefix. Access control has to be verified before that scope ships.</li>
+<li>The process-local auto-TTL tracker resets on harness restart, returning <code>lifetime: auto</code> to a 5-minute cold cycle.</li>
+<li>Harness Notes did not rerun the production trace, the replay pricer, or the 34 live threads.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>Bing Dai and Junlin Liu. <a class="link" href="https://arxiv.org/abs/2612.25352">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</a>. arXiv:2612.25352, v1 submitted 15 December 2026, v2 revised 17 December 2026. 13 pages. <a class="link" href="https://arxiv.org/pdf/2612.25352">PDF</a> and <a class="link" href="https://arxiv.org/html/2612.25352v2">HTML v2</a>. The paper studies an unnamed production agent harness for coding and productivity work.</li>
+<li>Harness Notes. <a class="link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost?</a> Cache reads made up 94.5% to 97.7% of recorded tokens across eight harnesses; token share and cost share answer different questions.</li>
+<li>Harness Notes. <a class="link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%?</a> Compaction remains a window-size lever. In the Frames trace it was about 1% of write spend.</li>
+<li>Harness Notes. <a class="link" href="part-2-mcp-tool-search-deferral.html">Does loading MCP tools on demand reduce agent costs?</a> On-demand tool loading is the same family of intervention as the Frames tools freeze and <code>defer_loading</code> replay, which saved about 11% of write spend.</li>
+<li>Harness Notes. <a class="link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness?</a> The append-only XML renderer keeps each prompt an exact prefix of the next one, protecting prefix-cache reuse.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
+<a class="related link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%? →</a>
+<a class="related link" href="part-2-mcp-tool-search-deferral.html">Does loading MCP tools on demand reduce agent costs? →</a>
+<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
+<a class="related link" href="boris-cherny-claude-code-report.html">What engineering habits make Claude Code work for its creator? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#frames">Frames →</a></footer>
+</body>
+</html>
