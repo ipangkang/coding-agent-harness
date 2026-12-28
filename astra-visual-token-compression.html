@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/astra-visual-token-compression.html">
+<link rel="icon" href="data:,">
+<title>How GPT-6.3 Astra compresses visual context | Harness Notes</title>
+<meta name="description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/astra-visual-token-compression.html">
+<meta property="og:title" content="How GPT-6.3 Astra compresses visual context | Harness Notes">
+<meta property="og:description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harness Notes card for the LMMs-Lab GPT-6.3 Astra visual token compression study.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How GPT-6.3 Astra compresses visual context | Harness Notes">
+<meta name="twitter:description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
+<link rel="stylesheet" href="assets/site.css?v=20261228-instrument2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How GPT-6.3 Astra compresses visual context","description":"LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.","articleSection":"LMMs-Lab","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://www.lmms-lab.com/posts/openai-visual-token-compression/"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/astra-visual-token-compression.html","mainEntityOfPage":"https://harnesscode.bar/astra-visual-token-compression.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How GPT-6.3 Astra compresses visual context","item":"https://harnesscode.bar/astra-visual-token-compression.html"}]}]}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#credit">LMMs-Lab study</a>
+<a href="#procedure">Inferred procedure</a>
+<a href="#pairs">Pairing frames</a>
+<a href="#patches">Reusing patches</a>
+<a href="#ssim">SSIM cutoff</a>
+<a href="#tokens">Tokens per patch</a>
+<a href="#predict">Predicting a clip</a>
+<a href="#miss">What compression misses</a>
+<a href="#grt">Comparison with GRT</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">LMMs-Lab / Visual token compression</div>
+<h1>How GPT-6.3 Astra compresses visual context</h1>
+<p class="published">Published <time datetime="2026-12-28">December 28, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping only the second frame’s changed 32×32 patches plus two forced corners, which cut eight identical 512×512 frames from 3,008 to 1,788 input tokens and still missed grid-aligned squares, disappearing objects, and red dots on stripes.</p></aside>
+<div class="prose">
+
+<p class="credit" id="credit">This note ports and rewrites LMMs-Lab’s measurement study, <a class="link" href="https://www.lmms-lab.com/posts/openai-visual-token-compression/">How Does Astra Compress Visual Context?</a> Every token count, localization trial, and inferred rule below comes from that work. Harness Notes did not rerun the API calls.</p>
+
+<p class="lead">OpenAI’s announcement says Astra can encode several video frames together to save input tokens. LMMs-Lab used simple synthetic videos to measure how many tokens GPT-6.3 Astra actually saves, reverse engineer the likely compression algorithm, and see where it breaks down. The measurements fit a short procedure: pair adjacent frames, keep the first frame in full, and compress the second one patch by patch.</p>
+
+<h2 id="procedure" data-num="01">The procedure the token counts support</h2>
+<p>With compression enabled, Astra starts with the first two frames. If their dimensions match, each frame is split into 32 × 32 pixel patches. Incomplete patches on the right and bottom are padded with zeros. For each pair of patches at the same location, SSIM is computed separately for red, green, and blue. Call the average S. In the second frame, every patch where 1 − S exceeds the compression setting is kept. The top-left and bottom-right patches are always kept, and each patch is counted only once.</p>
+<p>If that comparison lets Astra skip even one patch, the frames are paired and the scan advances by two. If no patch can be skipped, or if the dimensions differ, the first frame is encoded in full and the second frame is compared with the third. Every five additional retained patches cost six input tokens, an average of 1.2 tokens per patch. If a full frame has N patches and the second frame retains m, the pair saves ⌊1.2N⌋ − ⌊1.2m⌋ tokens.</p>
+
+<h2 id="pairs" data-num="02">Eight identical frames save one frame per pair</h2>
+<p>LMMs-Lab made a video by repeating a single 512 × 512 gray image eight times. If Astra encoded the first frame and skipped the other seven, the savings would be obvious. The frames and timestamps were sent at two frames per second through OpenRouter’s Responses API, using the video_read protocol. The prompt was Reply OK. The same clip was sent twice, changing only the compression parameter.</p>
+<p>With compression off (0), the request used 3,008 input tokens. With compression on (0.05), it used 1,788. That is a saving of 1,220 tokens, or 40.6% of the entire request. The prompt alone took 9 tokens. Adding the gray image brought that to 317, so one uncompressed frame costs 317 − 9 = 308 tokens. Then 1,220 ÷ 308 ≈ 3.96 frames, or about 49.5% of the visual tokens. Saving seven frames was the naive expectation. Splitting eight frames into four pairs and saving one frame per pair matches the measurement.</p>
+
+<figure class="plate-fig" id="fig-clips">
+  <div class="plate">
+    <div class="plate-head">
+      <strong>Eight 512 × 512 clips against the 3,008-token baseline</strong>
+      <span>compression 0.05 · 2 fps · 4 s</span>
+    </div>
+    <div class="bar-list" id="clip-bars" role="list"></div>
+    <div class="readout" id="clip-readout">Static gray: identical frames pair four times and keep only the two forced corners of each second frame, 1,788 tokens, 40.6% below 3,008.</div>
+  </div>
+  <figcaption><b>Fig. 1</b>Five clips save about 40% of the request; a one-pixel texture pan, alternating frames, and sparse dots save nothing, because every patch changes or identical frames never sit next to each other.</figcaption>
+</figure>
+
+<p>The same pairing logic answers four questions about time. Eight frames make four pairs. Nine still make only four. On 256 × 256 gray frames, eight frames saved 296 tokens, or 74 per pair. With compression off, each additional frame cost 85 tokens. With compression on, the ninth frame still cost 85, but the tenth cost just 11. The unpaired ninth frame saved nothing. Completing the fifth pair saved another 74 tokens.</p>
+<p>Identical frames must be adjacent. Let A stand for dark gray and B for light gray. For AAAA, the count fell from 820 to 672, a saving of 148 tokens. For ABAB, it stayed at 820 with compression on or off. Separating the identical frames eliminated the savings. A pair can start on an even frame: ABBA used 746 tokens, so the two Bs in the middle saved 74. AABB used 672 tokens, saving 74 twice.</p>
+<p>When either neighbor could work, Astra takes the first pair that saves anything. Two three-frame clips were built so that frames 2 and 3 were identical and would save 74 tokens if paired. In clip A the first two frames saved nothing; A used 661 tokens. In clip B the first two frames saved one token, leaving frame 3 on its own; B used 734. Moving a square from the corner to the middle saved one token on the first two frames and cost 73 more over the whole clip. On the sequences tested, Astra paired adjacent frames greedily from left to right, took a pair if it saved even one token, and let each frame belong to at most one pair, starting at either an odd or an even position.</p>
+
+<h2 id="patches" data-num="03">Reuse follows 32 × 32 patches, not pixel counts</h2>
+<p>A red square moving 32 pixels per frame across eight gray 512 × 512 frames still saved 39.7% of the input tokens, close to the 40.6% saved on the static clip. Filling the frame with a colorful texture and shifting the whole image one pixel to the right per frame saved nothing. Changing fewer pixels is not the rule. LMMs-Lab held the number of changed pixels fixed at 256 and varied only their positions. Packed into a 16 × 16 square, the clip cost 807 tokens. Spaced 32 pixels apart, it cost 1,112, a difference of 305 — exactly one pair’s savings on the eight gray frames. Draw a 32-pixel grid and the packed square changes one patch, while the scattered dots change every patch.</p>
+<p>Patch size was isolated with nine bright 4 × 4 dots on a 256 × 256 gray background. Starting at (30, 30), the dots touch 36 patches. Shifted to (32, 32), they touch nine. The measured count fell from 617 to 586, exactly 31 tokens, matching 74 × 27 ÷ 64. A 16-pixel grid also has a boundary at 32, so the dots were moved to (14, 14). The count stayed 586, the 32-pixel prediction. Astra compares 32 × 32 pixel patches at the same positions in adjacent frames. At a fixed resolution, tokens saved per pair are roughly proportional to the number of patches it can reuse.</p>
+
+<h2 id="ssim" data-num="04">The cutoff is a 0.05 drop in mean RGB SSIM</h2>
+<p>Uniform gray frames made the threshold measurable. Two identical 256 × 256 gray frames used 576 tokens. A dark frame followed by a light one used 650, exactly the 74 tokens one pair can save. Frame 1 was fixed at gray 96. At 132 the count was still 576. One level brighter, at 133, it jumped to 650. Absolute brightness change does not explain the other rows: the jump arrived after increases of 13, 25, 37, 49, and 69. The gray level at the jump divided by the starting level sat near 1.4 in every row.</p>
+<p>For two uniform patches the SSIM luminance term depends only on the ratio of the gray levels. Writing D = 1 − SSIM, the pair 96 → 132 gives D = 0.04864 and 96 → 133 gives D = 0.05087. Those two values fall on either side of 0.05, and a threshold of 0.05 also predicts the other four uniform rows. Twelve color-texture tests then held the frames fixed and set compression just below and just above the measured D. All 12 saved exactly 74 tokens. Mosaic clips whose change varied from patch to patch were predicted best with 32 × 32 RGB patches, mean absolute error 0.6 tokens. Converting to grayscale first raised the error to 15.6 tokens.</p>
+<p>Changing one patch at a time revealed the two forced corners. Two identical frames cost 576 tokens. Brightening the middle, top-right, or bottom-left patch brought the count to 577. Only the top-left and bottom-right patches left it at 576. Brightening both of those corners together still cost 576. Astra always keeps those two patches of the second frame, even when nothing moves. They give the grid’s width and height from their coordinates and keep a static frame from collapsing to an empty image.</p>
+
+<h2 id="tokens" data-num="05">Five extra patches cost six tokens</h2>
+<p>Let m be the number of patches retained in the second frame. Identical frames leave only the two corners, so m = 2 and the request costs 576. Brightening one more interior patch at a time produced 576, 577, 578, 580, 581, 582, 583, 584, 586, 587, 588 as m ran from 2 to 12. Keeping one more patch usually costs one token. Twice it costs two, exactly when m goes from 4 to 5 and from 9 to 10. Every five additional patches cost six tokens. The variable part of the count is T(m) = m + ⌊m / 5⌋. A pair saves T(N) − T(m), which is the same as ⌊1.2N⌋ − ⌊1.2m⌋.</p>
+<p>Clip 4 of the mosaic set had 50 patches above threshold, neither of them a forced corner, so m = 52. A full 256 × 256 frame has 64 patches, so the pair saves 76 − 62 = 14 tokens. Subtract 14 from the 650 measured without compression and the prediction is 636, exactly what the API reported. The same calculation matched the other seven mosaic clips with zero error. The earlier one-token clips now have the same explanation: in A the only unchanged patch was the bottom-right corner, which Astra keeps anyway, so all 64 patches stayed; in B the unchanged patch sat in the middle, both corners were already among the 63 brightened patches, and the pair saved 76 − 75 = 1 token.</p>
+
+<figure class="plate-fig" id="fig-grid">
+  <div class="plate">
+    <div class="plate-head">
+      <strong>Second-frame 32 × 32 patches after the pairwise test</strong>
+      <span>8 × 8 · 256 × 256 unless noted</span>
+    </div>
+    <div class="scenario-tabs" id="grid-tabs" role="tablist"></div>
+    <div class="patch-wrap">
+      <div>
+        <div class="patch-grid" id="patch-grid" aria-hidden="true"></div>
+        <div class="patch-legend">
+          <span><i class="kept"></i>Above SSIM threshold</span>
+          <span><i class="forced"></i>Forced TL / BR corner</span>
+          <span><i class="idle"></i>Skipped</span>
+        </div>
+      </div>
+      <div class="scene-copy">
+        <h3 id="grid-title">Static pair: 2/64 kept</h3>
+        <p id="grid-copy">Identical frames leave only the two forced corners. The other 62 patches are skipped.</p>
+      </div>
+    </div>
+    <div class="readout" id="grid-readout">kept m = 2 · skipped 62 · saves ⌊1.2×64⌋ − ⌊1.2×2⌋ = 74 tokens</div>
+  </div>
+  <figcaption><b>Fig. 2</b>A static pair keeps 2 of 64 patches; a one-pixel shift of a pale square keeps seven threshold patches plus the two corners; a pale square on a forced corner is retained even below threshold; red dots on stripes fall to D = 0.0208 and disappear.</figcaption>
+</figure>
+
+<h2 id="predict" data-num="06">Greedy left-to-right pairing predicts whole clips</h2>
+<p>Dimensions are checked before patches are counted. Cropping one column from a 256 × 256 gray image left the second frame at 255 × 256. Both frames still had an 8 × 8 grid, yet the request cost 640 tokens with compression on or off. Leaving both frames at 256 × 256 brought the count down from 640 to 566. For a frame of width W and height H, the grid produces N = ⌈W / 32⌉ × ⌈H / 32⌉ patches and pads incomplete patches with zeros.</p>
+<p>Clip 6 of the twelve new eight-frame clips brightened 0, 64, 64, 56, 0, 32, 0, 64 patches. Frames 1 and 2 cannot pair. Frames 2 and 3 are identical, so frame 3 keeps two corners and saves 74 tokens. Frames 4 and 5 keep 57 patches and save 8. Frames 6 and 7 keep 33 and save 37. Frame 8 stands alone. The uncompressed request took 1,160 tokens. Subtracting the three savings gives 1,160 − 74 − 8 − 37 = 1,041, which the API also reported.</p>
+<p>Four pairing rules were scored on all 12 clips, holding the patch comparisons and token formula fixed. Taking the first pair that saves tokens had mean absolute error 0 and max error 0. Maximizing savings over the whole clip had mean error 22.00 and max error 76. Always pairing 1 with 2, 3 with 4, and so on had mean error 34.17 and max error 222. Counting every adjacent pair, allowing overlap, had mean error 106.42 and max error 204. Only greedy pairing from left to right matched every measured count.</p>
+
+<h2 id="miss" data-num="07">A fixed patch grid can hide a visible change</h2>
+<p>Gray 96 and 132 are easy to tell apart side by side, yet changing a whole patch from 96 to 132 gives D = 0.04864, just below 0.05. A 64 × 64 square at those levels fills four patches exactly when its top-left pixel sits at (32, 32). All four patches stay below threshold, so Astra skips them and keeps only the two frame corners. Move the square one pixel right and one pixel down, to (33, 33), and seven patches rise above threshold. Including the two corners, the aligned square keeps two patches and the shifted square keeps nine. The shifted clip should cost 8 extra tokens. LMMs-Lab asked which quadrant held the square. The aligned clip cost 621 tokens and Astra answered NONE. The shifted clip cost 629 and Astra answered TL. With compression off, both clips were answered correctly.</p>
+<p>Across four quadrants, three positions each, compression on localized 0 of 12 aligned squares and 12 of 12 shifted squares. Compression off localized 11 of 12 aligned squares and 12 of 12 shifted squares. The aligned miss is a grid effect: once the frame is divided into patches, no single patch contains both the square and its background. D is 0.565 for the whole frame, yet the largest D for any patch is just 0.049. In the shifted square, the patch at (32, 32) keeps a dark L-shaped border, and D rises to 0.580. The bottom-right patch of the nine the square touches covers only one pixel of the square, D ≈ 0.021, and stays below threshold. That patch is not the frame corner Astra always keeps.</p>
+<p>A nearly white 128 × 128 image tested the forced corners directly. In frame 2 a 32 × 32 square changed from (250, 250, 250) to pale yellow (250, 250, 150). D was 0.0392 in all four positions, below 0.05. With compression on, Astra reported yellow in all six trials at the top left and bottom right, and in none of the six at the top right and bottom left. With compression off, it reported yellow in all 12 trials.</p>
+<p>Reversing the two frames leaves D unchanged, so the same rule that drops a square when it appears can hide the fact that it has disappeared. Four 512 × 512 frames were sent: two plain gray frames, then a pale yellow square, then plain gray again. Asked whether a yellow square was still in the center of frame 4, Astra said no all five times with compression off. With compression on, it said yes all five times.</p>
+<p>Pure red dots can disappear too. Frame 1 had alternating horizontal black and white stripes, each 16 pixels high. Frame 2 added nine pure red 4 × 4 dots on the white stripes, one per patch. On a plain white background, D was 0.6298. On stripes, it was just 0.0208. Asked to count the red dots, Astra answered 0 all three times on stripes with compression on, and 9 all three times with compression off.</p>
+<p>Astra does not turn compression off merely because a prompt stresses small details. Given only a video reference, it chose compression 0.05 on four frame-inspection tasks, twice in English and twice in Chinese. When the prompt explicitly requested 0, or said to disable video frame compression entirely, it complied.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>What the pair rule does</th>
+<th>Harness impact</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid-aligned pale square, D just below 0.05</td>
+<td>Every covered patch stays under the cutoff, so the second frame drops the square</td>
+<td>A video agent can answer NONE for a square a person can see</td>
+<td>Missed</td>
+</tr>
+<tr>
+<td>Same square shifted one pixel off the grid</td>
+<td>Patch interiors gain contrast, seven patches rise above threshold</td>
+<td>The extra tokens restore localization; the miss is alignment, not size</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Pale square below threshold in one corner</td>
+<td>Top-left and bottom-right patches are kept even when D is 0.0392</td>
+<td>Visibility depends on which corner holds the change</td>
+<td>Depends on corner</td>
+</tr>
+<tr>
+<td>Square present, then gone, inside one pair</td>
+<td>D is unchanged when the frames are reversed, so the later empty frame can inherit the earlier square</td>
+<td>A disappearance check can report the object still present</td>
+<td>Missed</td>
+</tr>
+<tr>
+<td>Red dots on striped background, D = 0.0208</td>
+<td>Surrounding stripe contrast keeps each dotted patch under 0.05</td>
+<td>A count of small high-contrast marks can return zero</td>
+<td>Missed</td>
+</tr>
+<tr>
+<td>Prompt stresses every frame, compression left unset</td>
+<td>Astra still chose 0.05 unless the prompt named 0 or said to disable compression</td>
+<td>A harness that needs every frame must set compression itself</td>
+<td>Missed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Failure modes and harness impact. Verdicts use only Missed, Caught, and Depends on corner.</p>
+
+<h2 id="grt" data-num="08">The closest published neighbor is Gated Residual Tokenization</h2>
+<p>Gated Residual Tokenization, from Section 3.2 of the DIVE-Bench paper, keeps a patch when SSIM against the previous frame falls below a threshold τ. With compression = 0.05, a patch outside the two required corners survives if 1 − S &gt; 0.05, which rearranges to S &lt; 0.95. Set τ to 0.95 and the GRT test has the same form. The methods differ in time. GRT can encode a sequence of successive frame differences within a scene. Under the pairwise rule, once Astra pairs frames 1 and 2 it starts over at frame 3, so frames 1, 3, 5, and 7 all have to be kept in full. Even a perfectly static shot can only approach a factor of two.</p>
+<p>Resolution sets how close a static pair can get. At 32 × 32 there is one patch and both corners fall inside it, so nothing is skipped. At 2048 × 2048 the frames-only ratio reaches 1.996×. Partial patches at the edge behave like zero padding: a 768 × 432 half-height patch changed from 96 to 120 then 121 matched a hand-padded control. Two consecutive video reads of identical frames inside one request saved 74 tokens; an ordinary conversational turn between the reads saved nothing. In follow-up tests the formula matched 223 requests with compression enabled.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>LMMs-Lab, <a class="link" href="https://www.lmms-lab.com/posts/openai-visual-token-compression/">How Does Astra Compress Visual Context?</a> Primary measurements, inferred procedure, and failure-mode trials used throughout this note.</li>
+<li>OpenAI announcement that Astra can encode several video frames together to save input tokens, as cited by LMMs-Lab.</li>
+<li>OpenRouter Responses API and the video_read protocol, as used in the LMMs-Lab calls.</li>
+<li>DIVE-Bench, Section 3.2, Gated Residual Tokenization, the closest published patch-selection neighbor named by LMMs-Lab.</li>
+<li>LMMs-Lab experimental notes: SSIM used 8-bit color, population variance and covariance, and constants (0.01 × 255)² and (0.03 × 255)². The published archive’s check script verifies token counts, pairings, and model responses offline.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="compaction-source-code-comparison.html">Compaction comparison →</a></footer>
+<script>
+const clips=[{n:"Moving square",t:1813,p:"39.7%",note:"Moving square: a red square steps 32 px per frame, most background patches still match, 1,813 tokens, 39.7% saved."},{n:"Brief flash",t:1793,p:"40.4%",note:"Brief flash: a short local change still leaves most patches reusable, 1,793 tokens, 40.4% saved."},{n:"Static gray",t:1788,p:"40.6%",note:"Static gray: identical frames pair four times and keep only the two forced corners of each second frame, 1,788 tokens, 40.6% below 3,008."},{n:"Two at a time",t:1788,p:"40.6%",note:"Two at a time: paired identical frames reach the same 1,788-token floor as the static gray clip, 40.6% saved."},{n:"Brightening",t:1788,p:"40.6%",note:"Brightening: a uniform lift that stays under D = 0.05 is treated as reusable, 1,788 tokens, 40.6% saved."},{n:"Texture pan",t:3008,p:"0%",full:1,note:"Texture pan: a one-pixel full-frame shift changes every patch, so no pair can skip, 3,008 tokens, 0% saved."},{n:"Alternating",t:3008,p:"0%",full:1,note:"Alternating: identical frames never sit next to each other, greedy pairing finds nothing to skip, 3,008 tokens, 0% saved."},{n:"Sparse dots",t:3008,p:"0%",full:1,note:"Sparse dots: one changed pixel in every 32 × 32 patch forces every patch to stay, 3,008 tokens, 0% saved."}];
+const bars=document.getElementById("clip-bars"), readout=document.getElementById("clip-readout");
+function showClip(i){[...bars.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));readout.textContent=clips[i].note;}
+clips.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="bar-row";b.innerHTML=`<span>${c.n}</span><i><b class="${c.full?"full":""}" style="width:${(c.t/3008*100).toFixed(1)}%"></b></i><span class="n">${c.t.toLocaleString()}</span><span class="pct">${c.p}</span>`;b.onclick=()=>showClip(i);bars.appendChild(b);});
+showClip(2);
+const scenes=[{tab:"Static pair: 2/64 kept",title:"Static pair: 2/64 kept",copy:"Identical frames leave only the two forced corners. The other 62 patches are skipped.",kept:[],m:2,save:74},{tab:"1-px shifted square: 7 patches kept",title:"1-px shifted square: 7 patches above threshold",copy:"A 64 × 64 square at (33, 33) raises seven patches above D = 0.05. The uniform center and the one-pixel bottom-right patch stay below the cutoff. With the two corners, m = 9.",kept:[9,10,11,17,19,25,26],m:9,save:66},{tab:"Corner vs interior pale square",title:"Corner vs interior pale square",copy:"D = 0.0392 sits below 0.05. A pale square on the top-right or bottom-left is skipped. The same square on the top-left or bottom-right remains, because those corners are always kept.",kept:[],m:2,save:74,miss:7},{tab:"Red dots on stripes: D=0.0208 missed",title:"Red dots on stripes: D=0.0208 missed",copy:"Nine red 4 × 4 dots sit on white stripes. Each dotted patch measures D = 0.0208, so all nine are skipped. Astra counted 0 dots with compression on.",kept:[],m:2,save:74,dots:[9,11,13,25,27,29,41,43,45]}];
+const grid=document.getElementById("patch-grid"), tabs=document.getElementById("grid-tabs");
+function paint(s){grid.innerHTML="";for(let i=0;i<64;i++){const c=document.createElement("span");if(i===0||i===63)c.className="forced";else if(s.kept.includes(i))c.className="kept";else if((s.miss===i)||(s.dots&&s.dots.includes(i)))c.className="missed";grid.appendChild(c);}document.getElementById("grid-title").textContent=s.title;document.getElementById("grid-copy").textContent=s.copy;document.getElementById("grid-readout").textContent=`kept m = ${s.m} · saves ⌊1.2×64⌋ − ⌊1.2×${s.m}⌋ = ${s.save} tokens`;}
+scenes.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.tab;b.onclick=()=>{[...tabs.children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i));paint(s);};tabs.appendChild(b);});
+tabs.children[0].setAttribute("aria-pressed","true");paint(scenes[0]);
+</script>
+</body>
+</html>
