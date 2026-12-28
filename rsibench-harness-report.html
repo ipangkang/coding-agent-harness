@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/rsibench-harness-report.html">
+<link rel="icon" href="data:,">
+<title>Can agents improve their own harnesses and keep the gains on held-out tasks? | RSIBench | Harness Notes</title>
+<meta name="description" content="RSIBench lets a frozen model revise its Pi harness for five rounds, then scores the final harness on held-out tasks. Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/rsibench-harness-report.html">
+<meta property="og:title" content="Can agents improve their own harnesses and keep the gains on held-out tasks? | RSIBench | Harness Notes">
+<meta property="og:description" content="RSIBench lets a frozen model revise its Pi harness for five rounds, then scores the final harness on held-out tasks. Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/rsibench-harness-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RSIBench card: Opus 5 held-out RSI lift +8.33 percentage points, GPT-5.5 overall +0.55, GPT-5.5 Science −8.33.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can agents improve their own harnesses and keep the gains on held-out tasks? | RSIBench | Harness Notes">
+<meta name="twitter:description" content="RSIBench lets a frozen model revise its Pi harness for five rounds, then scores the final harness on held-out tasks. Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/rsibench-harness-report.png">
+<meta name="twitter:image:alt" content="RSIBench card: Opus 5 held-out RSI lift +8.33 percentage points, GPT-5.5 overall +0.55, GPT-5.5 Science −8.33.">
+<link rel="stylesheet" href="assets/site.css?v=20261228-reports">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Can agents improve their own harnesses and keep the gains on held-out tasks?","description":"RSIBench lets a frozen model revise its Pi harness for five rounds, then scores the final harness on held-out tasks. Claude Opus 5 gained 8.33 percentage points overall. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.","articleSection":"RSIBench","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://arxiv.org/abs/2612.41450","https://arxiv.org/html/2612.41450","https://arxiv.org/pdf/2612.41450"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/rsibench-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/rsibench-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"RSIBench","item":"https://harnesscode.bar/#rsibench"},{"@type":"ListItem","position":3,"name":"Can agents improve their own harnesses and keep the gains on held-out tasks?","item":"https://harnesscode.bar/rsibench-harness-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What loop does RSIBench actually run?","acceptedAnswer":{"@type":"Answer","text":"Each model starts from the same open-source Pi harness and may revise 18 editable parts while weights stay fixed. At each round the inherited harness solves training tasks and proposes the next revision. A revision is kept only if it raises the mean training score, improves at least two tasks, and avoids severe regressions on tasks the current harness solved. After five rounds, the initial and final harnesses are scored on the same unseen tasks. RSI lift is the final held-out score minus the initial held-out score."}},{"@type":"Question","name":"Did every model gain on held-out tasks?","acceptedAnswer":{"@type":"Answer","text":"Across 28 single-search five-round runs, all seven models obtained positive overall held-out RSI lift, ranging from +0.55 to +8.33 percentage points. Mean lift was +3.75. Claude Opus 5 was the only model to improve in all four domains. Four model–domain runs finished below their initial held-out score, including GPT-5.5 on Science at −8.33."}},{"@type":"Question","name":"Which edits helped, and which failed to transfer?","acceptedAnswer":{"@type":"Answer","text":"In nine runs whose accepted edits stayed inside Agent Loop, Coding Session or Tool Runtime, all nine improved on held-out tasks, with mean lift +8.14. In six prompt-only runs, four improved, with mean lift +1.87 across the six. On Science, Opus 4.8 and GPT-5.5 both edited Prompt Loader; Opus 4.8 gained 11.11 and GPT-5.5 lost 8.33. Restricting Terminal edits to Prompt gave Opus 5 +15.56 and DeepSeek V4 Pro −4.44."}},{"@type":"Question","name":"What do the Appendix E failure cases show?","acceptedAnswer":{"@type":"Answer","text":"In an auxiliary GPT-5.5 Terminal run, the meta-agent patched a real Bash-runtime defect, the candidate passed training selection, and the target task’s passing rollouts did not trigger the patched branch. The decisive failure was stale final-state evidence after cleanup. In the main GPT-5.5 Science run, a Prompt Loader instruction asked for semantic validation; training passes rose from 4/36 to 6/36 while held-out passes fell from 4/36 to 1/36, because the agent checked file shape rather than prediction correctness."}},{"@type":"Question","name":"Which limits apply to the published RSI lifts?","acceptedAnswer":{"@type":"Answer","text":"Table 2 is one five-round search per model–domain pair. Overall averages four domain-evolved harnesses. Held-out sets have 8 to 15 tasks per domain. Initial Terminal scores for Opus 5 varied from 33.33 in the main run to 46.67–66.67 in independent runs. The paper states that without a fixed-H0 proposer control, the results do not isolate proposer evolution from non-recursive search. Harness Notes did not rerun RSIBench."}}]}]}</script>
+<style>
+.frame-figure { margin: 22px 0 8px; }
+.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.frame-figure figcaption { margin-top: 8px; }
+.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
+.steal-card ul { margin: 0 0 10px; }
+@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#rsibench">← RSIBench</a>
+<a href="#answer">Answer</a><a href="#scope">What this is</a><a href="#diagram">Inherited revision loop</a><a href="#protocol">Held-out protocol</a><a href="#scores">Held-out lifts</a><a href="#edits">Which edits help</a><a href="#failures">Appendix E failures</a><a href="#compare">Ramp and INTELLECT-4</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#rsibench">RSIBench</a> / Harness self-revision</div>
+<h1>Can agents improve their own harnesses and keep the gains on held-out tasks?</h1><p class="published">Published <time datetime="2026-12-28">28 December 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">RSIBench’s inherited Pi loop produced positive overall held-out lift for all seven models, from +0.55 to +8.33 percentage points, but GPT-5.5 still lost 8.33 points on held-out Science after a training-selected prompt edit. Training scores are not a generalization test.</p></aside>
+<div class="prose">
+
+<p class="lead" id="answer"><strong>Short answer.</strong> Sometimes, and only if the final harness is scored on tasks that never guided selection. RSIBench, arXiv:2612.41450v1 submitted 24 December 2026, freezes model weights and lets an agent revise 18 parts of its open-source Pi harness. Each accepted revision is inherited: the revised harness both solves the next training tasks and proposes the next edit. After five rounds, RSI lift is the final harness’s held-out score minus the initial harness’s held-out score. Across 28 single-search runs, every model’s overall lift was positive. Claude Opus 5 gained 8.33 percentage points. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science. The paper’s own failure cases show how a real bugfix or a plausible validation prompt can clear the training gate and still fail to transfer.</p>
+<p class="credit">Independent analysis by Harness Notes. Protocol, scores and case studies come from Yuxuan Zhang and colleagues, <cite>RSIBench: Can AI Agents Improve Their Own Harnesses?</cite>, arXiv:2612.41450v1. The author list spans several universities; the paper does not name a single industrial lab as the publisher. Harness Notes did not rerun the searches.</p>
+
+<h2 id="scope">A measurement paper, not a new production harness</h2>
+<p>The <a class="link" href="https://arxiv.org/abs/2612.41450">arXiv record</a> lists v1 on 24 December 2026. The HTML used here is <a class="link" href="https://arxiv.org/html/2612.41450">arXiv:2612.41450</a>. Project lead Yuxuan Zhang is listed at the University of British Columbia and the Vector Institute. Senior authors include researchers at Waterloo, Google and elsewhere. There is no clearer single lab name than RSIBench, so this site files the note under that benchmark name.</p>
+<p>The question is narrow. Recursive self-improvement, in this paper, means an AI system improves itself and the updated version repeats the process. The authors treat harness revision as a near-term instance: weights stay fixed, the scaffold changes. RSIBench asks whether today’s agents can keep improving that scaffold when each revised harness is used to propose the next revision, whether the gains generalize, and which changes help.</p>
+<p>The 100 verifier-backed tasks come from Terminal-Bench 2.1, EdgeBench, DeepSWE and ScienceAgentBench, split evenly into 50 training and 50 held-out tasks. Terminal contributes 15+15, Environment Learning 15+15, SWE 8+8, and Science 12+12. Native verifiers run with a 3,600-second task timeout. Training and test repositories are disjoint in SWE. Held-out instances, trajectories and scores stay withheld until the revision process ends.</p>
+<p>The editable surface has two layers. Six shared-resource modules cover Prompt, Rules, Skills, Hooks, MCP and Workflow. Twelve Pi v0.82.1 source modules cover Agent Loop, Harness Runtime, Coding Session, Observation, Context, Compaction, Session Storage, Prompt Loader, Skill Loader, Tool Runtime, Extension Runtime and Provider Runtime. Weights, tasks, verifiers, sandboxes, permissions, tool versions and budgets stay outside the editable boundary. A structural check assigns each edited file to exactly one module from the Git diff, not from the reviser’s label.</p>
+
+<h2 id="diagram">The inherited loop: execute, revise, select, then hold out</h2>
+<p>Section 3.1 writes the state as a frozen model, the current harness, a log of prior proposals, and a remaining budget. Each round executes training tasks, proposes a candidate, then selects. Selection has two steps. First, edits must stay inside the permitted files and the modified agent must launch. Second, a valid candidate is accepted only if it raises the mean training score, improves at least two tasks, and causes no severe regression on previously solved tasks. Rejection leaves the current harness in place. The next round inherits whichever harness survived.</p>
+<figure class="frame-figure" id="diagram-figure">
+<svg viewBox="0 0 720 1040" role="img" aria-labelledby="rsi-loop-title rsi-loop-desc">
+<title id="rsi-loop-title">RSIBench inherited harness-revision loop</title>
+<desc id="rsi-loop-desc">A frozen model starts from Pi harness H0. Each round the inherited harness solves training tasks, proposes a revision of up to 18 modules, and faces a training gate: higher mean score, at least two improved tasks, and no severe regression. Accepted harnesses are inherited. After five rounds, H0 and the final harness are scored on held-out tasks. RSI lift is the held-out difference. GPT-5.5 Science is shown as a training-gate pass that lost 8.33 points on held-out tasks.</desc>
+<rect x="0" y="0" width="720" height="1040" fill="#ffffff"/>
+<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">INHERITED REVISION LOOP · WEIGHTS FROZEN</text>
+<rect x="16" y="40" width="688" height="64" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="68" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Start: Pi harness H0 · 18 editable modules</text>
+<text x="360" y="90" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Model, tasks, verifiers, sandbox, permissions and budget stay fixed</text>
+<polygon points="360,120 352,108 368,108" fill="#0b5fff"/>
+<rect x="16" y="128" width="688" height="72" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
+<text x="360" y="158" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Execute training tasks with inherited Ht</text>
+<text x="360" y="182" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Trajectories: messages, tool calls, artifacts, training scores</text>
+<polygon points="360,216 352,204 368,204" fill="#0b5fff"/>
+<rect x="16" y="224" width="688" height="72" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="254" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Propose revision · same harness writes the next harness</text>
+<text x="360" y="278" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Held-out tasks, trajectories and scores stay withheld</text>
+<polygon points="360,312 352,300 368,300" fill="#9a3412"/>
+<rect x="16" y="320" width="688" height="148" rx="8" fill="#fff7ed" stroke="#9a3412"/>
+<text x="360" y="350" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Training gate</text>
+<text x="40" y="380" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Edits stay inside the 18-module surface and the agent launches</text>
+<text x="40" y="406" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Mean training score rises</text>
+<text x="40" y="432" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">At least two tasks improve</text>
+<text x="40" y="458" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">No severe regression on tasks the current harness solved</text>
+<polygon points="192,484 184,472 200,472" fill="#0f7a4a"/>
+<polygon points="528,484 520,472 536,472" fill="#9a3412"/>
+<rect x="16" y="492" width="336" height="72" rx="8" fill="#0f7a4a"/>
+<text x="184" y="524" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Accept · inherit Ht+1</text>
+<text x="184" y="548" text-anchor="middle" fill="#d1fae5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Used to solve and to propose</text>
+<rect x="368" y="492" width="336" height="72" rx="8" fill="#9a3412"/>
+<text x="536" y="524" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Reject · keep Ht</text>
+<text x="536" y="548" text-anchor="middle" fill="#ffedd5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Log the failed proposal</text>
+<polygon points="360,580 352,568 368,568" fill="#0b5fff"/>
+<rect x="16" y="588" width="688" height="64" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="626" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Repeat for five rounds · T = 5</text>
+<polygon points="360,668 352,656 368,656" fill="#0b5fff"/>
+<rect x="16" y="676" width="688" height="88" rx="8" fill="#0b5fff"/>
+<text x="360" y="712" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Held-out evaluation of H0 and HT</text>
+<text x="360" y="738" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Same tasks, verifiers, repeats and budgets · RSI lift = S(HT) − S(H0)</text>
+<rect x="16" y="784" width="688" height="228" rx="8" fill="#f8fafc" stroke="#d5dde6"/>
+<text x="36" y="816" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">WHY HELD-OUT SCORING IS THE POINT</text>
+<text x="36" y="848" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Opus 5 overall held-out lift: +8.33 pp · only model up in all four domains</text>
+<text x="36" y="876" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">GPT-5.5 overall held-out lift: +0.55 pp</text>
+<text x="36" y="904" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">GPT-5.5 Science: training passes 4/36 → 6/36 · held-out 4/36 → 1/36</text>
+<text x="36" y="932" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Auxiliary Terminal case: real Bash bug patched · passing rollouts never hit it</text>
+<text x="36" y="960" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">32 of 140 rounds accepted a revision (22.9%). Training acceptance is not held-out lift.</text>
+<text x="36" y="988" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Diagram by Harness Notes, reconstructed from arXiv:2612.41450v1.</text>
+</svg>
+<figcaption>RSIBench’s inherited loop. The training gate decides inheritance. Held-out tasks decide RSI lift. Diagram by Harness Notes.</figcaption>
+</figure>
+
+<h2 id="protocol">Held-out evaluation is the metric, not a courtesy split</h2>
+<p>After five rounds, the paper evaluates <code>H0</code> and <code>HT</code> on the same held-out tasks, with the same verifiers, repeat schedules and resource budgets. Scores are averaged across repeats and reported on a 0–100 scale. RSI lift is the held-out difference in percentage points. A run is successful when that lift is positive. The paper also reports acceptance rates and training-to-held-out generalization. A 30-round extension evaluates only the initial and final harnesses on held-out tasks.</p>
+<p>The authors contrast this with Self-Harness, which uses held-out scores to check regressions before accepting an edit. In RSIBench, only training tasks guide selection. That is what lets the benchmark ask how often a revision that passed selection improves tasks that played no part in the decision.</p>
+<p>Each model–domain pair contributes one five-round search to the main table. The limitations section is explicit: those values are point estimates of the observed searches, not multi-search expectations. Overall averages four domain-evolved harnesses. With 8 to 15 held-out tasks per domain, one SWE pass is 0.67 percentage points overall. Small differences are not stable rankings.</p>
+
+<h2 id="scores">All seven models gained overall. Domain cells still went negative</h2>
+<p>Table 2 reports final held-out scores and RSI lift after five rounds. All seven models obtained positive task-weighted lift on the 50 held-out tasks. Mean lift across models was +3.75 percentage points. The paper’s bootstrap over models gives a central 95% range of +1.93 to +5.80 for that mean. Initial held-out score had little rank correlation with lift across the 28 runs: Spearman ρ = −0.018, two-sided p = 0.929.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th class="num">Overall final</th><th class="num">RSI lift</th><th class="num">Cost / held-out task</th><th>Domain notes from Table 2</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Claude Opus 5</td><td class="num">44.75</td><td class="num">+8.33</td><td class="num">$294.30</td><td>Only model up in all four domains. SWE 66.67 → 79.17.</td></tr>
+<tr><td>Kimi K3</td><td class="num">28.29</td><td class="num">+7.05</td><td class="num">$57.74</td><td>Up in three domains; Terminal unchanged.</td></tr>
+<tr><td>GLM-5.3</td><td class="num">34.74</td><td class="num">+3.44</td><td class="num">$146.77</td><td>Terminal and SWE unchanged.</td></tr>
+<tr><td>DeepSeek V4 Pro</td><td class="num">34.56</td><td class="num">+2.67</td><td class="num">$26.71</td><td>Overall gain came entirely from Terminal.</td></tr>
+<tr><td>Claude Opus 4.8</td><td class="num">35.61</td><td class="num">+2.44</td><td class="num">$154.12</td><td>Environment Learning −0.76.</td></tr>
+<tr><td>GPT-5.6-Sol</td><td class="num">33.17</td><td class="num">+1.78</td><td class="num">$61.82</td><td>Environment Learning −0.74.</td></tr>
+<tr class="hl"><td>GPT-5.5</td><td class="num">29.91</td><td class="num">+0.55</td><td class="num">$103.72</td><td>Science −8.33; Environment Learning −0.40.</td></tr>
+</tbody></table></div>
+<p class="caption">Source: RSIBench Table 2. Overall averages the 50 held-out tasks. Cost includes search and evaluation per held-out task. These are the paper’s figures. Harness Notes did not rerun the searches.</p>
+<p>Opus 5 moved from 36.42 to 44.75 overall. On SWE it added a completion check that prompts the agent to review the request and rerun targeted tests; the held-out score rose from 66.67 to 79.17. GPT-5.5 started at 11.11 on Science and lost 8.33. High starting accuracy did not preclude large harness gains, and weak baselines did not reliably find them.</p>
+<p>The training gate accepted 32 revisions in 140 rounds, 22.9%. Of those, 21 were the first in their run and 11 built on an earlier revision. Across domains, 16 of the 21 runs with an accepted revision improved on held-out tasks. The exception named in Section 4.1 is GPT-5.5 on Environment Learning, which lost 0.40. Four runs finished below their initial held-out score: GPT-5.5 Science −8.33, and Environment Learning with Opus 4.8 −0.76, GPT-5.6-Sol −0.74, and GPT-5.5 −0.40.</p>
+<p>Cross-domain transfer is a separate experiment on three models. Mean off-diagonal change was +5.00 for Opus 5, −0.89 for GPT-5.6-Sol and −0.53 for GPT-5.5. Opus 5’s SWE-evolved harness improved Science by 16.67 and reduced Environment Learning by 4.38. Transfer is selective and asymmetric. A harness that wins in the domain that trained it is not a general upgrade.</p>
+
+<h2 id="edits">Execution-control edits transferred more consistently than prompt-only edits</h2>
+<p>Across the 28 main runs, agents edited 11 of the 18 available modules. Tool Runtime was edited most often, in 37 rounds. Coding Session had the highest acceptance rate, 9 of 17, or 52.9%. Agent Loop and Prompt each appeared in 23 rounds, with three and seven accepted revisions.</p>
+<p>The paper then groups runs by the modules changed in accepted revisions. In nine runs, all accepted edits stayed inside Agent Loop, Coding Session or Tool Runtime. All nine improved on held-out tasks, with mean lift +8.14. In six runs, edits stayed inside Prompt or Prompt Loader. Four improved, with mean lift +1.87 across all six. On Science, both Opus 4.8 and GPT-5.5 edited Prompt Loader; Opus 4.8 gained 11.11 and GPT-5.5 lost 8.33.</p>
+<p>A restricted Terminal experiment allowed one of eight surfaces at a time. Prompt gave Opus 5 +15.56 and DeepSeek V4 Pro −4.44. DeepSeek V4 Pro gained the most with Tool Runtime or Observation, +6.67 each. No single surface helped all four tested models. The module that delivered one model’s best gain could hurt another. None of the seven models edited Observation in the unrestricted Terminal runs.</p>
+<p>Section 4.2’s behavioural reading matches that split. Accepted edits mostly changed execution control: when the agent retries, checks its work, or stops. Concrete guards that force retries or test reruns accompanied held-out gains. Open-ended verification prompts left the checking rule to the agent and could clear the training gate without transferring. On SWE, Opus 5 edited Coding Session so that after a successful tool call and a normal stop the harness can reopen the session once and ask the agent to list the original requirements and verify each one.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Edit pattern</th><th>Held-out result in the paper</th><th>What it supports</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Accepted edits only in Agent Loop, Coding Session or Tool Runtime · 9 runs</td><td>All 9 improved; mean +8.14 pp</td><td>Control-flow guards can transfer when they change stopping and checking.</td></tr>
+<tr><td>Accepted edits only in Prompt or Prompt Loader · 6 runs</td><td>4 improved; mean +1.87 pp across the six</td><td>Prompt edits are weaker and less consistent on held-out tasks.</td></tr>
+<tr class="hl"><td>Science Prompt Loader · Opus 4.8 vs GPT-5.5</td><td>+11.11 vs −8.33</td><td>The same module can help one model and hurt another.</td></tr>
+<tr><td>Terminal Prompt-only · Opus 5 vs DeepSeek V4 Pro</td><td>+15.56 vs −4.44</td><td>A surface restriction does not create a universal best module.</td></tr>
+<tr><td>30-round Terminal extension</td><td>Last 26 rounds: no accepted revision</td><td>More rounds under the same gate stall once training performance is already high.</td></tr>
+</tbody></table></div>
+<p class="caption">Source: RSIBench Sections 4.2, 4.4 and 4.5, and Appendix D. Scores are the paper’s. Harness Notes did not rerun the restricted-surface experiments.</p>
+<p>The 30-round Terminal runs cost $937 for GPT-5.6-Sol and $1,319 for Opus 5. GPT-5.6-Sol accepted revisions in rounds 3 and 4, then stalled. Its held-out score moved from 48.89 to 53.33. Opus 5 retained its initial harness and scored 66.67. Cached training scores and a strict regression veto blocked later candidates. Extra search budget did not become extra held-out gain.</p>
+
+<h2 id="failures">Appendix E: misattributed improvement, then held-out regression</h2>
+<p>The failure cases are the engineering content of the paper. They show how a training gate can accept a revision for the wrong reason, or for a reason that does not survive unseen tasks.</p>
+<p><strong>Misattributed improvement.</strong> Appendix E.2.1 is an auxiliary GPT-5.5 Terminal run, outside the 28 main runs, on <code>configure-git-webserver</code>. The meta-agent compared repeated rollouts, found a real Bash-runtime defect, and patched <code>bash.ts</code> so that a null exit code raises an error. The candidate passed training selection. The target task’s passing rollouts did not trigger the patched branch. In the original failed rollout, a self-matching <code>pkill</code> stopped the shell, the Bash tool reported no error, the agent recovered, completed the clone–commit–push–curl workflow, and then deleted <code>refs/heads/master</code> and cleared the deployed webroot. The fresh verifier saw HTTP 404. The decisive failure was stale final-state evidence after cleanup, not the null exit. A genuine source defect was accepted as the explanation of a failure it did not cause.</p>
+<p><strong>Held-out regression.</strong> Appendix E.2.2 is the main GPT-5.5 Science run. Round 4 accepted a Prompt Loader revision that added: before finalizing generated outputs, run verifier-oriented validation that checks output semantics against the task requirements, not just file existence, row counts or headers. The patch changed guidance. It did not add an executable validator or a completion gate. On held-out <code>sab_41</code>, the initial harness passed 3/3 rollouts and the final harness passed 1/3. The traced failed rollout wrote the prediction files, then checked that each file existed, had 55 rows, a label column, no missing labels, and labels in {DILI, NoDILI}. It printed that semantic validation passed. Those assertions verify structure. Any permutation of the predictions across rows would pass the same checks. Training passes rose from 4/36 to 6/36. Held-out passes fell from 4/36 to 1/36. The agent lost two passes on <code>sab_41</code> and its only pass on <code>sab_5</code>.</p>
+<p>The success cases show the other side of the same mechanism. In an auxiliary Opus 5 Terminal run, the agent verified a deployment and then reset the repository to a pristine empty state; the external verifier then failed. The accepted edit changed the deterministic stopping path so a completed check could not be followed by destructive cleanup without another verification. That is a control-flow change, not a slogan about being careful.</p>
+
+<h2 id="compare">RSIBench measures generalization. Ramp and INTELLECT-4 engineer different loops</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>What is allowed to change</th><th>What decides a win</th><th>What the published result is for</th></tr></thead>
+<tbody>
+<tr class="hl"><td>RSIBench</td><td>18 Pi modules; weights frozen; inherited revisions</td><td>Training gate for inheritance; held-out RSI lift for the claim</td><td>Whether self-revision generalizes</td></tr>
+<tr><td>Ramp harness-opt</td><td>One site’s playbook; grader and eval case locked</td><td>Alternating runs, noise bar, zero pass-rate drop, unseen siblings</td><td>Whether an offline playbook edit is a real production win</td></tr>
+<tr><td>INTELLECT-4</td><td>Model weights trained with a fixed two-tool harness</td><td>Same-weights harness comparison on Terminal-Bench</td><td>Whether co-training the model with its harness changes score and cost</td></tr>
+<tr><td>RSI-Galaxy</td><td>Five policy modules atop a Fixed Main Loop; later SFT</td><td>Scalar private-grader reward; native-harness eval after internalization</td><td>Whether modular evolution and distillation raise general-agent scores</td></tr>
+</tbody></table></div>
+<p class="caption">Harness Notes comparison. Ramp figures on this site: pass rate 33.5% to 81.5% after RunCode, then a statistical gate. INTELLECT-4 figures: Prime Agent 71.6% at $0.067 with weights held fixed. Those numbers are not RSIBench lifts.</p>
+<p>The <a class="link" href="ramp-browser-agent-report.html">Ramp browser-agent note</a> is the production counterpart of a gated self-edit. Ramp learned that an optimizer could promote a change that was twice as fast and whose pass rate had fallen from 100% to 50%, then required noise thresholds, unseen sibling cases and zero pass-rate regression. RSIBench’s training gate is weaker on purpose: it uses training tasks only, so the paper can measure held-out failure. A builder who copies RSIBench’s loop into production and skips the held-out check is copying the measurement setup, not Ramp’s shipping rule.</p>
+<p>The <a class="link" href="intellect-4-report.html">INTELLECT-4 note</a> holds weights fixed only in the harness comparison after training. RSIBench never updates weights. The two papers answer different questions. INTELLECT-4 asks what happens when a model is trained to inhabit a narrow harness. RSIBench asks whether a frozen model can rewrite the harness it already has and keep the gain on unseen tasks.</p>
+<p>The companion <a class="link" href="rsi-galaxy-harness-report.html">RSI-Galaxy note</a> is an engineered evolution and distillation pipeline from KlingAI Research. It should not be collapsed into RSIBench’s lift table. One paper measures whether inherited self-revision generalizes. The other builds a modular loop, scales it, and trains a student.</p>
+
+<h2 id="steal">What to steal, and what to avoid</h2>
+<p>The points below are Harness Notes analysis of RSIBench. Scores appear only as evidence of generalization success or failure.</p>
+<div class="steal-grid">
+<div class="steal-card">
+<h3>What to steal</h3>
+<ul>
+<li>Inherit accepted harness revisions. A self-improvement claim requires the revised harness to solve the next tasks and to propose the next edit.</li>
+<li>Keep held-out tasks, trajectories and scores out of the revision loop. Score the initial and final harnesses on the same unseen set.</li>
+<li>Gate inheritance on more than a mean-score bump: require several improved tasks and no severe regression on previously solved tasks.</li>
+<li>Attribute edits by Git diff to a single module. Do not trust the reviser’s label.</li>
+<li>Prefer executable completion checks over a prompt that asks the model to “validate semantics.” GPT-5.5’s Science edit checked row counts and still lost held-out passes.</li>
+<li>Read the failing trajectory to the final state. A real Bash defect can be unrelated to the reward-zero outcome.</li>
+<li>Report domain cells, not only overall lift. GPT-5.5’s +0.55 overall hid a −8.33 Science regression.</li>
+<li>Treat one search per model–domain pair as a point estimate. Re-run before ranking close models.</li>
+<li>Stop extra rounds when the cached training threshold and regression veto accept nothing. RSIBench’s 30-round Terminal runs stalled after round 4.</li>
+<li>Compare a self-revised harness with a locked production gate, as Ramp did, before shipping.</li>
+</ul>
+</div>
+<div class="steal-card">
+<h3>What to avoid</h3>
+<ul>
+<li>Publishing training-score curves as evidence of recursive self-improvement. RSIBench’s metric is held-out lift.</li>
+<li>Accepting a patch because it fixes a real bug that the passing rollouts never hit.</li>
+<li>Treating an open-ended “check semantics” instruction as a verifier. The agent still chooses the checks.</li>
+<li>Assuming the module a model edits most often is the module that helps. Tool Runtime was edited most; Coding Session was accepted most often.</li>
+<li>Copying Opus 5’s Prompt-only Terminal gain onto DeepSeek V4 Pro. The same restriction lost 4.44 for DeepSeek.</li>
+<li>Averaging away negative domain cells. Four runs finished below their initial held-out score.</li>
+<li>Reading cross-domain transfer as a general upgrade. Two of three tested models had negative mean off-diagonal change.</li>
+<li>Collapsing RSIBench, Ramp harness-opt, INTELLECT-4 and RSI-Galaxy into one leaderboard. They change different objects and use different gates.</li>
+<li>Citing Table 2 as a multi-search expectation. The limitations section says it is one search per model–domain pair.</li>
+<li>Citing these lifts as independently reproduced. Harness Notes read the paper and did not rerun Pi.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>What loop does RSIBench actually run?</h3>
+<p>Each model starts from the same open-source Pi harness and may revise 18 editable parts while weights stay fixed. At each round the inherited harness solves training tasks and proposes the next revision. A revision is kept only if it raises the mean training score, improves at least two tasks, and avoids severe regressions on tasks the current harness solved. After five rounds, the initial and final harnesses are scored on the same unseen tasks. RSI lift is the final held-out score minus the initial held-out score.</p>
+<h3>Did every model gain on held-out tasks?</h3>
+<p>Across 28 single-search five-round runs, all seven models obtained positive overall held-out RSI lift, ranging from +0.55 to +8.33 percentage points. Mean lift was +3.75. Claude Opus 5 was the only model to improve in all four domains. Four model–domain runs finished below their initial held-out score, including GPT-5.5 on Science at −8.33.</p>
+<h3>Which edits helped, and which failed to transfer?</h3>
+<p>In nine runs whose accepted edits stayed inside Agent Loop, Coding Session or Tool Runtime, all nine improved on held-out tasks, with mean lift +8.14. In six prompt-only runs, four improved, with mean lift +1.87 across the six. On Science, Opus 4.8 and GPT-5.5 both edited Prompt Loader; Opus 4.8 gained 11.11 and GPT-5.5 lost 8.33. Restricting Terminal edits to Prompt gave Opus 5 +15.56 and DeepSeek V4 Pro −4.44.</p>
+<h3>What do the Appendix E failure cases show?</h3>
+<p>In an auxiliary GPT-5.5 Terminal run, the meta-agent patched a real Bash-runtime defect, the candidate passed training selection, and the target task’s passing rollouts did not trigger the patched branch. The decisive failure was stale final-state evidence after cleanup. In the main GPT-5.5 Science run, a Prompt Loader instruction asked for semantic validation; training passes rose from 4/36 to 6/36 while held-out passes fell from 4/36 to 1/36, because the agent checked file shape rather than prediction correctness.</p>
+<h3>Which limits apply to the published RSI lifts?</h3>
+<p>Table 2 is one five-round search per model–domain pair. Overall averages four domain-evolved harnesses. Held-out sets have 8 to 15 tasks per domain. Initial Terminal scores for Opus 5 varied from 33.33 in the main run to 46.67–66.67 in independent runs. The paper states that without a fixed-H0 proposer control, the results do not isolate proposer evolution from non-recursive search. Harness Notes did not rerun RSIBench.</p>
+</div>
+
+<h2 id="limits">Limits of this reading</h2>
+<ul>
+<li>Every quantitative figure on this page is the paper’s. Harness Notes did not run Pi, the 100 tasks, or the 30-round extension.</li>
+<li>Table 2 is one five-round search per model–domain pair. The paper’s own limitations section says fixed-harness scores do not establish how consistently a new search will improve the harness.</li>
+<li>The misattributed Terminal case is an auxiliary run outside the 28 main runs. It is diagnostic, not a Table 2 cell.</li>
+<li>The arXiv abstract’s project-page URL was not resolved in the HTML conversion used here. The paper, HTML and PDF were opened.</li>
+<li>Cost figures include search and evaluation per held-out task, using recorded charges and estimates as Appendix C.2 describes. They are not a production serving cost.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>Yuxuan Zhang, Haoxiang Cao, Weicheng Gu and colleagues. <a class="link" href="https://arxiv.org/abs/2612.41450">RSIBench: Can AI Agents Improve Their Own Harnesses?</a> arXiv:2612.41450v1, submitted 24 December 2026. <a class="link" href="https://arxiv.org/html/2612.41450">HTML</a> and <a class="link" href="https://arxiv.org/pdf/2612.41450">PDF</a>. Protocol, Table 2 lifts, edit analysis, Appendix E cases, limitations.</li>
+<li>Harness Notes. <a class="link" href="ramp-browser-agent-report.html">What did Ramp learn when agents started optimizing their own browser code?</a> Offline harness-opt gated playbook wins on noise, sibling cases and zero pass-rate regression.</li>
+<li>Harness Notes. <a class="link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness?</a> Co-training a model with a narrow harness is a different loop from frozen-weight harness revision.</li>
+<li>Harness Notes. <a class="link" href="rsi-galaxy-harness-report.html">Can a harness be evolved per task, scaled, and then internalized?</a> KlingAI Research’s modular evolution and distillation pipeline, contrasted with RSIBench’s held-out measurement.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="rsi-galaxy-harness-report.html">Can a harness be evolved per task, scaled, and then internalized? →</a>
+<a class="related link" href="ramp-browser-agent-report.html">What did Ramp learn when agents started optimizing their own browser code? →</a>
+<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
+<a class="related link" href="ling-harness-report.html">Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#rsibench">RSIBench →</a></footer>
+</body>
+</html>

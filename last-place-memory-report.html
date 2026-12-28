@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/last-place-memory-report.html">
+<link rel="icon" href="data:,">
+<title>When should a coding agent read a stored record, and how is the remaining loss bounded? | Last-place memory | Harness Notes</title>
+<meta name="description" content="A stored record can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps the last attempt only if it passes. A prepaid loss account bounds the remaining harm.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/last-place-memory-report.html">
+<meta property="og:title" content="When should a coding agent read a stored record, and how is the remaining loss bounded? | Last-place memory | Harness Notes">
+<meta property="og:description" content="A stored record can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps the last attempt only if it passes. A prepaid loss account bounds the remaining harm.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/last-place-memory-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last-place memory card: repair-record net gain 0.461 per failed function, and budgeted maximum net loss 4.0 versus 30.8 without an account.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When should a coding agent read a stored record, and how is the remaining loss bounded? | Last-place memory | Harness Notes">
+<meta name="twitter:description" content="A stored record can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps the last attempt only if it passes. A prepaid loss account bounds the remaining harm.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/last-place-memory-report.png">
+<meta name="twitter:image:alt" content="Last-place memory card: repair-record net gain 0.461 per failed function, and budgeted maximum net loss 4.0 versus 30.8 without an account.">
+<link rel="stylesheet" href="assets/site.css?v=20261228-reports">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"When should a coding agent read a stored record, and how is the remaining loss bounded?","description":"A stored record can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps the last attempt only if it passes. A prepaid loss account bounds the remaining harm.","articleSection":"Last-place memory","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://arxiv.org/abs/2612.41406","https://arxiv.org/html/2612.41406","https://arxiv.org/pdf/2612.41406"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/last-place-memory-report.html","mainEntityOfPage":"https://harnesscode.bar/last-place-memory-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Last-place memory","item":"https://harnesscode.bar/#last-place-memory"},{"@type":"ListItem","position":3,"name":"When should a coding agent read a stored record, and how is the remaining loss bounded?","item":"https://harnesscode.bar/last-place-memory-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the last-place memory rule?","acceptedAnswer":{"@type":"Answer","text":"The LLM first works without stored records. A solution that passes the tests is accepted and kept unchanged. After a failure, one memory-free retry may run in a clean context. Only when those unassisted attempts have failed is one older record placed in a clean context for a last attempt, kept only if it passes the same tests. No record can replace a solution that already passed."}},{"@type":"Question","name":"What does the prepaid loss account buy?","acceptedAnswer":{"@type":"Answer","text":"Every extra attempt is started only while the account covers its cost cap and worst-case harm. The harm reserve stays blocked until a person or hidden tests assess the accepted attempt. Under the paper’s conditions, the cumulative net gain of last attempts stays at least −B at every time, including when assessments are delayed or missing."}},{"@type":"Question","name":"What did the constructed-record experiments show?","acceptedAnswer":{"@type":"Answer","text":"On 274 faulty MBPP+ functions, a last attempt by Qwen3.5-4B with a constructed record that contained the repair had a net gain of 0.461 solved functions per failed function over a second retry, with 95% CI 0.346 to 0.576. Diagnosis-only records gave Qwen2.5-1.5B no significant gain. An incorrect-patch record that tests mostly rejected was non-inferior to stopping at a 0.05 margin, but its net reward was 0.082 lower than a second retry."}},{"@type":"Question","name":"What do the proofs assume?","acceptedAnswer":{"@type":"Answer","text":"The every-run loss bound assumes that assessments that arrive are correct, that cost and harm stay within set limits, and that no issue affects another. A false-positive assessment, a cost above the cap, or harm beyond the reserve adds to the possible loss. Visible tests are not a substitute for the later assessment: when they replaced it, the maximum net loss returned to 30.8, as without an account."}},{"@type":"Question","name":"What limits apply to the MBPP+ and HumanEvalFix setup?","acceptedAnswer":{"@type":"Answer","text":"The two open-weight models ran on one laptop, without tools and without a thinking mode, on single faulty functions. Records were constructed with knowledge of the fault. In 79 public projects, a TF-IDF retrieved earlier change contained the whole repair in 0.3% of cases. The accounts were evaluated on replayed and simulated streams, not on a live agent. Real records remain untested in the last place."}}]}]}</script>
+<style>
+.frame-figure { margin: 22px 0 8px; }
+.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.frame-figure figcaption { margin-top: 8px; }
+.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
+.steal-card ul { margin: 0 0 10px; }
+@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#last-place-memory">← Last-place memory</a>
+<a href="#answer">Answer</a><a href="#scope">What this is</a><a href="#diagram">Last-place order</a><a href="#account">Prepaid loss account</a><a href="#proofs">What the proofs assume</a><a href="#results">Constructed-record results</a><a href="#limits-setup">Offline setup limits</a><a href="#compare">Frames and retrieval</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#last-place-memory">Last-place memory</a> / Stored records</div>
+<h1>When should a coding agent read a stored record, and how is the remaining loss bounded?</h1><p class="published">Published <time datetime="2026-12-28">28 December 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Memory can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps that attempt only if it passes. A budget of 5 held replayed maximum net loss to 4.0 solved functions, against 30.8 without an account.</p></aside>
+<div class="prose">
+
+<p class="lead" id="answer"><strong>Short answer.</strong> After the agent has already failed without it, and only under a prepaid loss budget. Mehmet Iscan’s paper, arXiv:2612.41406v1 submitted 24 December 2026, starts from a failure mode averages hide: an unsuitable stored record can make an agent fail a task it would have solved alone. The proposed rule never retrieves a record before a memory-free solution has been tried and rejected by tests. One record may then be placed in a clean context for a last attempt, kept only if it passes. A prepaid account covers the cost and worst-case harm of those last attempts until a person or hidden tests assess them. The every-run loss bound holds only under stated assumptions. The offline MBPP+ and HumanEvalFix setup does not show that real project records help.</p>
+<p class="credit">Independent analysis by Harness Notes. Rule, proofs and measurements come from Mehmet Iscan, <cite>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</cite>, arXiv:2612.41406v1. The author is listed at PythaLab, Yildiz Technical University. This site files the note under Last-place memory, the rule’s name. Harness Notes did not regenerate the logged attempts.</p>
+
+<h2 id="scope">The harm is a task the agent would have solved alone</h2>
+<p>The <a class="link" href="https://arxiv.org/abs/2612.41406">arXiv record</a> lists v1 on 24 December 2026. The HTML used here is <a class="link" href="https://arxiv.org/html/2612.41406">arXiv:2612.41406</a>. The paper is 37 pages, with proofs also checked in Lean. It addresses the same question as three earlier preprints of the author, with a different method and a different evaluation. Those earlier replay numbers are not used as evidence here, matching the paper’s own disclaimer.</p>
+<p>The introduction’s claim is about averages. Reported memory effects range from a loss to gains of more than ten percentage points, depending on benchmark, model and record similarity. Those averages hide tasks that succeed without memory and fail with it. The paper cites a prior result on 133 tasks that had failed in at least two of three runs without memory: 4.8% to 9.9% of paired runs turned from success to failure with memory, while 9.9% to 13.2% turned from failure to success. A second attempt without new information can also succeed. With a four-billion-parameter model, a second attempt succeeded after 13.7% of failed first attempts on 500 repository tasks. A success after a failure is therefore not proof that the record helped.</p>
+<p>Most memory systems show records before the first attempt, or retrieve after a failure without requiring a finished memory-free solution that can be kept. The last-place rule makes the memory-free solution the reference. That is what lets a later loss be measured in every run, rather than only in expectation or with high probability.</p>
+
+<h2 id="diagram">Work without memory. Retry without memory. Only then read one record.</h2>
+<p>Algorithm 1 is the harness. The verifier is fixed before any record is retrieved. Tests written by the agent are not used. A solution that changes the tests or the build is rejected even if it passes. The baseline procedure runs with no stored record. If its solution is accepted, the rule returns it and stops. If it is rejected, a retry account may admit one memory-free retry in a clean context, without the failed solution and its trajectory. Only if those attempts fail, and a record exists, and the record account covers cost plus worst-case harm, does the rule generate a last attempt with one older record in a clean context. The last attempt is returned only if the verifier accepts it. Otherwise the baseline solution is returned and flagged as failed.</p>
+<figure class="frame-figure" id="diagram-figure">
+<svg viewBox="0 0 720 1100" role="img" aria-labelledby="last-arch-title last-arch-desc">
+<title id="last-arch-title">Last-place memory rule and prepaid loss account</title>
+<desc id="last-arch-desc">An issue enters a memory-free baseline attempt and a fixed test verifier. An accepted solution is kept and no record is read. A rejected solution may take one memory-free retry if the retry account admits it. Only after unassisted failure does the rule retrieve at most one older record, and only if the record account covers cost plus worst-case harm. The last attempt is kept only if it passes. Later assessment by a person or hidden tests settles the account. A budget of 5 held replayed maximum net loss to 4.0 versus 30.8 without an account.</desc>
+<rect x="0" y="0" width="720" height="1100" fill="#ffffff"/>
+<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">ONE ISSUE · MEMORY COMES LAST</text>
+<rect x="16" y="40" width="688" height="56" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="360" y="74" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Issue + code + tests · verifier fixed first</text>
+<polygon points="360,112 352,100 368,100" fill="#0b5fff"/>
+<rect x="16" y="120" width="688" height="72" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
+<text x="360" y="150" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Baseline attempt · no stored record</text>
+<text x="360" y="174" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Clean context · tests isolated from the agent</text>
+<polygon points="360,208 352,196 368,196" fill="#0b5fff"/>
+<rect x="16" y="216" width="336" height="80" rx="8" fill="#0f7a4a"/>
+<text x="184" y="250" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Tests pass · keep it</text>
+<text x="184" y="274" text-anchor="middle" fill="#d1fae5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">No record is retrieved</text>
+<rect x="368" y="216" width="336" height="80" rx="8" fill="#fff7ed" stroke="#9a3412"/>
+<text x="536" y="250" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Tests fail · failed issue</text>
+<text x="536" y="274" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Retry account may admit one retry</text>
+<polygon points="536,312 528,300 544,300" fill="#0b5fff"/>
+<rect x="368" y="320" width="336" height="72" rx="8" fill="#ffffff" stroke="#0b5fff"/>
+<text x="536" y="350" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Memory-free retry</text>
+<text x="536" y="374" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Clean context · same verifier</text>
+<polygon points="360,408 352,396 368,396" fill="#9a3412"/>
+<rect x="16" y="416" width="688" height="88" rx="8" fill="#9a3412"/>
+<text x="360" y="450" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Last place · at most one older record</text>
+<text x="360" y="476" text-anchor="middle" fill="#ffedd5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Only if unassisted attempts failed and the record account covers c + a</text>
+<polygon points="360,520 352,508 368,508" fill="#0b5fff"/>
+<rect x="16" y="528" width="336" height="80" rx="8" fill="#0f7a4a"/>
+<text x="184" y="562" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Last attempt passes</text>
+<text x="184" y="586" text-anchor="middle" fill="#d1fae5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Return it · reserve stays blocked</text>
+<rect x="368" y="528" width="336" height="80" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
+<text x="536" y="562" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">Last attempt fails</text>
+<text x="536" y="586" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Return baseline · refund reserve</text>
+<polygon points="360,624 352,612 368,612" fill="#0b5fff"/>
+<rect x="16" y="632" width="688" height="88" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
+<text x="360" y="666" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Later assessment settles the account</text>
+<text x="360" y="692" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Person or hidden tests · delayed or missing assessment does not raise the bound</text>
+<rect x="16" y="744" width="688" height="328" rx="8" fill="#f8fafc" stroke="#d5dde6"/>
+<text x="36" y="776" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">FOUR PROPERTIES, THEN THE OFFLINE NUMBERS</text>
+<text x="36" y="808" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">P1 · A solution that passed the tests is never replaced by a record.</text>
+<text x="36" y="836" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">P2 · Gain over a retry is identifiable when assessments are correct.</text>
+<text x="36" y="864" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">P3 · An oracle selector gains at most one attempt’s cost per failed issue.</text>
+<text x="36" y="892" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">P4 · Net loss of last attempts stays within budget B in every run.</text>
+<text x="36" y="920" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Repair record, Qwen3.5-4B, MBPP+: net gain 0.461 over a second retry.</text>
+<text x="36" y="948" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Budget 5 replay: max net loss 4.0 versus 30.8 without an account.</text>
+<text x="36" y="976" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Real projects: TF-IDF record held the whole repair in 0.3% of cases.</text>
+<text x="36" y="1004" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Proofs assume correct assessments, bounded cost and harm, and independent issues.</text>
+<text x="36" y="1032" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Diagram by Harness Notes, reconstructed from arXiv:2612.41406v1.</text>
+<text x="36" y="1056" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">The offline models ran without tools. This is a memory-order rule, not a full coding harness.</text>
+</svg>
+<figcaption>Last-place memory: unassisted attempts first, one record last, account prepaid. Diagram by Harness Notes.</figcaption>
+</figure>
+
+<h2 id="account">The account pays cost and worst-case harm before the outcome is known</h2>
+<p>Retries and records each have an account. An extra attempt starts only while the available balance covers the cost cap <code>c</code> and a reserve <code>a = 1 + M</code>, where <code>M</code> is the worst-case harm of an accepted solution. Unspent cost is refunded. The harm reserve stays blocked until assessment. An accepted extra attempt that is never assessed keeps its reserve blocked, so a few missing assessments can suspend the records. The balance is not lowered below 0.</p>
+<p>The reward of a solution is 1 if correct, 0 if incorrect and flagged as failed, and <code>−L</code> if incorrect and accepted. Tests can false-reject a correct solution and false-accept an incorrect one. Neither rate is assumed to be zero. That is why a last attempt that passes the visible tests can still be a loss, and why the account waits for a person or hidden tests.</p>
+<p>The replay result is the operational picture. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM, relative to one retry per issue, to 4.0 functions, against 30.8 without an account. The paper reports that as an 87% reduction, within the budget. Without an account, the record-first order’s lowest cumulative net gain was −62.0. When visible tests replaced the later assessment, the condition of the loss bound was violated, no overfitting-patch attempt was refused, and the lowest cumulative net gain returned to −30.8.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Replay setting, larger LLM, HumanEvalFix</th><th class="num">Lowest cumulative net gain vs one retry</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Last-place rule, budget 5, overfitting-patch records</td><td class="num">−4.0</td><td>Maximum net loss stayed within the budget of 5.</td></tr>
+<tr><td>Same records, no account</td><td class="num">−30.8</td><td>Unbounded last attempts accumulated harm.</td></tr>
+<tr><td>Record-first order, no account</td><td class="num">−62.0</td><td>Reading the record first can destroy the memory-free reference.</td></tr>
+<tr class="hl"><td>Visible tests used as the assessment</td><td class="num">−30.8</td><td>A false-accepting verifier voids the every-run bound.</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Iscan, Section 3.5 and conclusion. Streams used incorrect patches that pass tests, with correct and immediate assessments except in the last row. Harness Notes did not rerun the replay.</p>
+
+<h2 id="proofs">The proofs are every-run bounds, and they have conditions</h2>
+<p>Four properties carry the paper. P1: a solution that passed the tests is never replaced, for every record. P2: for an agent that would have retried, and with correct assessments, the gain of a last attempt over the memory-free plan is identifiable without a control attempt. If the record is read before the retry and the retry is then skipped, no gain is identified at equal attempt costs. P3: while the budget lasts and no issue affects another, even an oracle selector that makes only the better of the same retry or last attempt gains at most the cost of one attempt per failed issue over making both, apart from verifier errors. P4: with the prepaid account, the net loss of last attempts stays within the budget in every run.</p>
+<p>P4’s conditions are the ones a harness builder has to keep attached. Assessments that arrive must be correct. Cost and harm must stay within set limits. No issue may affect another. A delayed or missing assessment does not raise the bound; an incorrect assessment adds at most the amount by which it is too high. Harm that a returned attempt does to later issues is not covered by P1, and its amount adds to the possible loss. Two accounts do not bound the net loss relative to an agent that always retries, because they can refuse retries; the paper reports a maximum net loss of 39.6 solved issues against that reference. Assessments have a cost: with half the records correct and incorrect-patch records as the others, the net gain over two retries vanished at 0.65 solved issues per assessment, or 0.32 when the replaced solution was assessed too.</p>
+<p>P3 is the argument against a learned selector when attempts are cheap and false acceptances are rare. The rule uses no learned selector. The proofs do not say how much a record gains. That is why the paper also measures constructed records.</p>
+
+<h2 id="results">Repair records helped. Diagnosis-only records did not, for the smaller model</h2>
+<p>The evaluation is offline. Two open-weight models, Qwen3.5-4B and Qwen2.5-1.5B, ran on one laptop, without tools and without a thinking mode. The paper’s abstract states the logged outputs cover 274 faulty MBPP+ functions and 108 HumanEvalFix functions. Each function is one issue. Visible tests are the verifier. A function is solved when the returned solution also passes hidden tests. First attempts used temperature 0. Extra attempts used temperature 0.8 with three seeds, in a clean context, unless stated otherwise. Records were constructed: repair, diagnosis, symptom only, incorrect patch, another function’s patch, and overfitting patch.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Prespecified MBPP+ comparison</th><th>Model</th><th>Record</th><th>Published result</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Last attempt vs second retry</td><td>Qwen3.5-4B</td><td>Repair, identifiers renamed</td><td>Net gain 0.461 [0.346, 0.576] solved functions per failed function</td></tr>
+<tr><td>Last attempt vs second retry</td><td>Qwen2.5-1.5B</td><td>Diagnosis only</td><td>No significant gain: +0.015 [−0.031, 0.061]</td></tr>
+<tr><td>Last attempt vs stopping after retry</td><td>Qwen2.5-1.5B</td><td>Incorrect patch, tests reject 142 of 143</td><td>Non-inferior at margin 0.05: +0.036 [0.001, 0.060]</td></tr>
+<tr class="hl"><td>Last attempt vs second retry</td><td>Qwen2.5-1.5B</td><td>Same incorrect patch</td><td>Net reward 0.082 [0.045, 0.118] lower than a second retry</td></tr>
+</tbody></table></div>
+<p class="caption">Source: Iscan, confirmatory MBPP+ experiment, Section 3.3. Three comparisons were prespecified. Harness Notes did not regenerate the attempts.</p>
+<p>The abstract’s harm sentence matches that table. Any loss against stopping was below 0.05, but against another retry it was 0.082. Comparing memory only with stopping attributes the extra attempt’s value to the record. The paper’s own discussion says a memory should be compared with a second retry.</p>
+<p>Other results bound the gain further. With correct records, the last place itself gave no significant net gain over reading the same record before the retry. The last place is a loss-control order, not a claim that late retrieval is more accurate. An overfitting-patch record read first, without a verifier, cut the larger model’s success rate by 24.2 percentage points. In the last place, no solved function was lost, but 35.4% of last attempts on the 16 failed functions with such a record were falsely accepted, against 4.2% of retries. With overfitting-patch records only, the rule kept its budget and still had a point-estimate net reward 48% below two retries, because false acceptances consumed the account and blocked later attempts that a second retry might have solved.</p>
+<p>On the larger model, a diagnosis record did have a significant net gain over a second retry on MBPP+, +0.097 [0.016, 0.177]. The two models failed on different functions, so the paper does not isolate model size as the cause. The significant gain that held for both models was the repair record.</p>
+
+<h2 id="limits-setup">The offline setup does not show that real records help</h2>
+<p>Section 3.6 counts public data without new attempts of the two models. Of 2,549 repairs, 2,430 added comparable lines. TF-IDF retrieval of one earlier change from the same project contained the whole repair in 0.3% of cases and a part of it in 3.1%. Even the best change of the whole history, chosen with knowledge of the repair, contained all of it in 3.5%. Lines were matched as exact strings, so a repair with renamed identifiers is not counted. The paper’s conclusion is direct: the gain measured with constructed repair records cannot be expected from real histories.</p>
+<p>The verifier is the second obstacle. On 500 SWE-bench Verified issues, existing tests that had passed before the first change rejected 41.6% of incorrect first runs. Tests written by an agent itself rejected 29.8% of its incorrect runs and 23.5% of its correct ones, over 31,312 runs on 5,866 issues. After two detected failures, a third run solved 9.4% of the issues and was falsely accepted on 13.2%. The rule needs a test that reproduces the issue. Agent skills are not records of earlier issues; the paper reports skill-in-the-last-place gains for two of three larger models, and those gains are a different object.</p>
+<p>The experimental limits are listed in the discussion. Tasks are single functions with a failing test. Records were constructed with knowledge of the fault. Both models have open weights, belong to one family, and have a few billion parameters. They ran without tools. Functions and repairs may have been in training data. Hidden tests define correctness, and 12 of 389 logged solutions that had passed them failed on a larger test set. Accounts were evaluated on replayed logged attempts and simulated streams; no agent has yet worked under them. The last place was selected after the function-study attempts had been seen. None of the three prespecified confirmatory comparisons concerns the place itself.</p>
+
+<h2 id="compare">Frames prices the prefix. Last-place memory decides when a record may enter it</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Last-place memory</th><th>Frames prompt-cache note</th><th>MiniMax compaction note</th></tr></thead>
+<tbody>
+<tr><td>Object</td><td>When a stored record of an earlier issue may be read</td><td>Byte layout and lifetime of the resident prompt prefix</td><td>When to compact, with retrieval as a backstop</td></tr>
+<tr><td>Failure mode</td><td>A record makes the agent fail a task it would solve alone</td><td>A 89.9% cache-hit rate still left writes at 54% to 68% of input spend</td><td>A summary drops a detail the later question needs</td></tr>
+<tr class="hl"><td>Harness rule</td><td>Memory-free attempts first; one record last; prepaid loss account</td><td>Named, versioned, byte-stable Frame with a ledger and replay pricer</td><td>Threshold plus retrieval on adapted BEAM</td></tr>
+<tr><td>What a win is</td><td>Added solutions within a preset net-loss budget</td><td>Lower input spend without changing the task</td><td>Lower mean context, with score uncertainty reported</td></tr>
+</tbody></table></div>
+<p class="caption">Harness Notes comparison. Frames figures are from this site’s Frames note. Compaction figures are from the MiniMax Code note. Last-place figures are from Iscan. The three papers study different objects.</p>
+<p>The <a class="link" href="frames-prompt-cache-report.html">Frames note</a> is a real comparison only at the boundary. Frames treats the prompt prefix as a third category beside Memory and Skills, because a memory digest that re-renders can be valid memory management and still rewrite the cache. Last-place memory does not price cache writes. It decides whether a stored record may enter the context at all, and it refuses to let that record replace a solution that already passed. A harness that injects retrieved records at the start of every issue can be expensive in Frames’ sense and harmful in Iscan’s sense. The two notes should not be merged into one memory score.</p>
+<p>The <a class="link" href="part-3-prefix-freezing-compaction.html">compaction note</a> is the other neighbour. Retrieval after compaction recovers details a summary dropped. Last-place memory is about records of earlier issues, not about retrieving the current session’s own transcript. Both argue against putting unverified stored text in front of the first attempt.</p>
+
+<h2 id="steal">What to steal, and what to avoid</h2>
+<p>The points below are Harness Notes analysis of Iscan’s paper. They are written for builders who retrieve records of earlier coding issues.</p>
+<div class="steal-grid">
+<div class="steal-card">
+<h3>What to steal</h3>
+<ul>
+<li>Finish a memory-free attempt, and keep it if the tests pass. No record should replace an accepted solution.</li>
+<li>Compare a record with a second memory-free retry, not only with stopping. Otherwise the extra attempt’s value is credited to memory.</li>
+<li>Put the record in a clean context, without the failed solution and its trajectory, if the goal is to measure the record rather than the failed patch.</li>
+<li>Keep at most one record in the last place until the rule’s assumptions are met.</li>
+<li>Prepaid a loss account that covers attempt cost and worst-case harm. Suspend records when assessments are missing and reserves stay blocked.</li>
+<li>Assess accepted extra attempts with hidden tests or a person. Visible tests can false-accept an overfitting patch.</li>
+<li>Fix the verifier before retrieval. Reject solutions that edit the tests or the build.</li>
+<li>Treat diagnosis-only records as unproven help for a small model. In the confirmatory run they did not beat a second retry.</li>
+<li>Measure how often real project history actually contains the repair. In 79 projects, TF-IDF retrieval found the whole repair in 0.3% of cases.</li>
+<li>Keep the every-run bound’s conditions in the operator notes: correct assessments, bounded cost and harm, independent issues.</li>
+</ul>
+</div>
+<div class="steal-card">
+<h3>What to avoid</h3>
+<ul>
+<li>Showing a stored record before the first attempt, then having no memory-free solution left to keep.</li>
+<li>Reading a success after a failed first attempt as proof that the record helped. A plain retry can also succeed.</li>
+<li>Using visible tests as the final assessment. In the replay, that returned the maximum net loss to 30.8.</li>
+<li>Letting an overfitting patch that passes tests consume the account and block later retries.</li>
+<li>Expecting constructed repair-record gains from real histories. The paper leaves that open.</li>
+<li>Running the rule on issues whose failure the tests do not detect. The paper scopes the rule to detected failures.</li>
+<li>Treating the laptop function study as a repository-agent evaluation. The models ran without tools.</li>
+<li>Quoting 0.461 as a general memory gain. It is the larger model’s net gain with a constructed repair record on MBPP+.</li>
+<li>Merging this rule with Frames cache accounting. One bounds solution loss. The other prices prefix rewrites.</li>
+<li>Citing these numbers as independently reproduced. Harness Notes read the paper and did not regenerate the attempts.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<h3>What is the last-place memory rule?</h3>
+<p>The LLM first works without stored records. A solution that passes the tests is accepted and kept unchanged. After a failure, one memory-free retry may run in a clean context. Only when those unassisted attempts have failed is one older record placed in a clean context for a last attempt, kept only if it passes the same tests. No record can replace a solution that already passed.</p>
+<h3>What does the prepaid loss account buy?</h3>
+<p>Every extra attempt is started only while the account covers its cost cap and worst-case harm. The harm reserve stays blocked until a person or hidden tests assess the accepted attempt. Under the paper’s conditions, the cumulative net gain of last attempts stays at least −B at every time, including when assessments are delayed or missing.</p>
+<h3>What did the constructed-record experiments show?</h3>
+<p>On 274 faulty MBPP+ functions, a last attempt by Qwen3.5-4B with a constructed record that contained the repair had a net gain of 0.461 solved functions per failed function over a second retry, with 95% CI 0.346 to 0.576. Diagnosis-only records gave Qwen2.5-1.5B no significant gain. An incorrect-patch record that tests mostly rejected was non-inferior to stopping at a 0.05 margin, but its net reward was 0.082 lower than a second retry.</p>
+<h3>What do the proofs assume?</h3>
+<p>The every-run loss bound assumes that assessments that arrive are correct, that cost and harm stay within set limits, and that no issue affects another. A false-positive assessment, a cost above the cap, or harm beyond the reserve adds to the possible loss. Visible tests are not a substitute for the later assessment: when they replaced it, the maximum net loss returned to 30.8, as without an account.</p>
+<h3>What limits apply to the MBPP+ and HumanEvalFix setup?</h3>
+<p>The two open-weight models ran on one laptop, without tools and without a thinking mode, on single faulty functions. Records were constructed with knowledge of the fault. In 79 public projects, a TF-IDF retrieved earlier change contained the whole repair in 0.3% of cases. The accounts were evaluated on replayed and simulated streams, not on a live agent. Real records remain untested in the last place.</p>
+</div>
+
+<h2 id="limits">Limits of this reading</h2>
+<ul>
+<li>Every quantitative figure on this page is the paper’s. Harness Notes did not regenerate attempts, records or replay streams.</li>
+<li>The evaluation is offline function repair, not a tool-using repository agent.</li>
+<li>Constructed records with the repair are rare in the public project histories the paper counted.</li>
+<li>The every-run bound is conditional. It is not a claim that memory is safe under a false-accepting verifier.</li>
+<li>Frames is cited only at the context-injection boundary. The two papers do not share an experiment.</li>
+</ul>
+
+<section id="source"><h2>Sources</h2>
+<ol>
+<li>Mehmet Iscan. <a class="link" href="https://arxiv.org/abs/2612.41406">Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</a>. arXiv:2612.41406v1, submitted 24 December 2026. <a class="link" href="https://arxiv.org/html/2612.41406">HTML</a> and <a class="link" href="https://arxiv.org/pdf/2612.41406">PDF</a>. Affiliation: PythaLab, Yildiz Technical University. Rule, proofs, MBPP+ and HumanEvalFix measurements, public-data counts, discussion limits.</li>
+<li>Harness Notes. <a class="link" href="frames-prompt-cache-report.html">Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?</a> Frames prices the resident prefix. Last-place memory decides when a stored record may enter context.</li>
+<li>Harness Notes. <a class="link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%?</a> Retrieval after compaction is a different stored-text problem from records of earlier issues.</li>
+</ol>
+</section>
+
+</div>
+<section class="related-block" id="related"><h2>Related questions</h2>
+<a class="related link" href="frames-prompt-cache-report.html">Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache? →</a>
+<a class="related link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%? →</a>
+<a class="related link" href="ling-harness-report.html">Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? →</a>
+<a class="related link" href="rsi-galaxy-harness-report.html">Can a harness be evolved per task, scaled, and then internalized? →</a>
+</section>
+</article>
+</main>
+<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
+<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#last-place-memory">Last-place memory →</a></footer>
+</body>
+</html>
