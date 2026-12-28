@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/compaction-source-code-comparison.html">
+<link rel="icon" href="data:,">
+<title>How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes</title>
+<meta name="description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/compaction-source-code-comparison.html">
+<meta property="og:title" content="How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes">
+<meta property="og:description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes">
+<meta name="twitter:description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta name="twitter:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
+<link rel="stylesheet" href="assets/site.css?v=20261228-compaction">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How 5 Open-Source Coding Agents Actually Compact Context","description":"Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.","articleSection":"Context compaction","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://github.com/openai/codex/tree/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a","https://github.com/anomalyco/opencode/tree/9a16cb39c2575b981fc0405489862e27505d5e47","https://github.com/google-gemini/gemini-cli/tree/65067659da4db7a7f354379b7aa118b3cf2b749a","https://github.com/badlogic/pi-mono/tree/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb","https://github.com/inclusionAI/Ling-Harness/tree/de6a149549e595daeac21f257ad5bf703c0c9e1e"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/compaction-source-code-comparison.html","mainEntityOfPage":"https://harnesscode.bar/compaction-source-code-comparison.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How 5 Open-Source Coding Agents Actually Compact Context","item":"https://harnesscode.bar/compaction-source-code-comparison.html"}]}]}</script>
+<style>
+.subtitle { margin: 0 0 12px; color: var(--muted); font: 18px/1.45 var(--sans); }
+.frame-figure { margin: 22px 0 8px; }
+.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.frame-figure figcaption { margin-top: 8px; }
+.excerpt { margin: 14px 0 6px; }
+.excerpt .src { display: block; margin: 0 0 6px; color: var(--muted); font: 12px/1.4 var(--mono); letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.prose a, .prose code { overflow-wrap: anywhere; }
+.excerpt pre { margin: 0; padding: 12px 14px; overflow-x: auto; background: #0f1720; color: #e8eef5; border-radius: 10px; font: 13px/1.5 var(--mono); }
+.excerpt pre code { font: inherit; color: inherit; white-space: pre; }
+.compare { min-width: 980px; }
+.compare th:first-child, .compare td:first-child { position: sticky; left: 0; background: var(--surface); min-width: 9.5rem; }
+.steal td:first-child { font-weight: 700; }
+.steal { min-width: 0; }
+@media (max-width: 850px) {
+  .steal, .steal thead, .steal tbody, .steal tr, .steal th, .steal td { display: block; width: 100%; }
+  .steal thead { display: none; }
+  .steal tr { border-bottom: 1px solid var(--line); padding: 10px 0 12px; }
+  .steal td { border: 0; padding: 4px 10px; }
+  .steal td:nth-child(2)::before { content: "From: "; color: var(--muted); font: 700 11px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+}
+@media (max-width: 850px) {
+  .subtitle { font-size: 16px; }
+  .excerpt pre { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#opening">Why compaction fails</a>
+<a href="#matrix">Comparison matrix</a>
+<a href="#diagram">Window timeline</a>
+<a href="#codex-cache">1. Codex prefix cache</a>
+<a href="#opencode-precompute">2. OpenCode precompute</a>
+<a href="#summary-cancer">3. Summary cancer</a>
+<a href="#false-verify">4. False verification</a>
+<a href="#thinking">5. Thinking tokens</a>
+<a href="#gemini-noop">6. Gemini NOOP</a>
+<a href="#steal">What to steal</a>
+</nav></aside>
+<article>
+<div class="tag">Context compaction / Source comparison</div>
+<h1>How 5 Open-Source Coding Agents Actually Compact Context</h1>
+<p class="subtitle">Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness, read from the live Rust and TypeScript at the commits inspected on 28 December 2026.</p>
+<p class="published">Published <time datetime="2026-12-28">December 28, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">The five harnesses disagree on when to compact, what to keep verbatim, and whether a truncated summary is allowed to become the next checkpoint, and those disagreements decide whether a long coding session survives the rewrite.</p></aside>
+<div class="prose">
+
+<p id="opening">Long coding sessions rarely die because the model forgot how to edit a file. They die when the harness rewrites the transcript: a summary drops the failing assertion, a kept tail throws away the original task, or a retry loop invalidates the prefix cache on every overflow. The agent then continues with a shorter window and a false picture of what already happened.</p>
+<p>The READMEs describe compaction as a threshold plus a summary. The live source is a different machine. Codex starts remote compaction in the background at 65% and still trims local overflow from index 0 under a comment that claims to preserve the prefix cache. OpenCode no longer runs the <code>PRUNE_PROTECT = 40_000</code> pass that older write-ups still describe. Gemini CLI critiques its own snapshot in a second model call, then returns <code>NOOP</code> on a single-prompt tool marathon. Pi keeps a structured 20,000-token tail and hard-fails a length-stopped summary. Ling-Harness, a Pi fork, pins the genesis user message and keeps both ends of tool output because head-only truncation hid pytest failures.</p>
+
+<h2 id="matrix">Side-by-side comparison</h2>
+<p>Every cell below is taken from the inspected commit. Token counts and percentages are the defaults in source, not measured session traces.</p>
+<div class="table-wrap">
+<table class="compare">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Codex CLI</th>
+<th>OpenCode</th>
+<th>Gemini CLI</th>
+<th>Pi</th>
+<th>Ling-Harness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspected commit</td>
+<td><a class="link" href="https://github.com/openai/codex/tree/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"><code>8eb11e41</code></a></td>
+<td><a class="link" href="https://github.com/anomalyco/opencode/tree/9a16cb39c2575b981fc0405489862e27505d5e47"><code>9a16cb39</code></a></td>
+<td><a class="link" href="https://github.com/google-gemini/gemini-cli/tree/65067659da4db7a7f354379b7aa118b3cf2b749a"><code>65067659</code></a></td>
+<td><a class="link" href="https://github.com/badlogic/pi-mono/tree/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb"><code>d5c6ac06</code></a></td>
+<td><a class="link" href="https://github.com/inclusionAI/Ling-Harness/tree/de6a149549e595daeac21f257ad5bf703c0c9e1e"><code>de6a1495</code></a></td>
+</tr>
+<tr>
+<td>Trigger threshold</td>
+<td>Default 90% of <code>context_window</code> via <code>(w * 9) / 10</code>; hard cap 95%; background async compaction at 65%</td>
+<td><code>window - max(floor(window * 0.15), 16_000)</code>; background precompute starts 60,000 tokens before the ceiling</td>
+<td>50% of the model token limit (<code>DEFAULT_COMPRESSION_TOKEN_THRESHOLD = 0.5</code>)</td>
+<td><code>contextTokens &gt; contextWindow - 16_384</code></td>
+<td>Inherits Pi’s <code>reserveTokens: 16384</code></td>
+</tr>
+<tr>
+<td>Pre-compaction pruning</td>
+<td>No inline prune before local compaction; Remote V2 trims tool-call history to fit the window</td>
+<td>Standalone prune pass removed; progressive transcript degradation <code>TRANSCRIPT_LEVELS 0..4</code> only when shrinking a compaction request</td>
+<td>Three layers: tool-output masking, <code>collapseOlderFunctionResponses</code>, then a 50,000-token reverse budget with disk spill</td>
+<td>Live tool cap 2,000 lines / 50 KB; summarizer serializes tool results to the first 2,000 characters</td>
+<td>Overrides Pi’s serializer to head 2,000 + tail 500 characters, newline-aligned up to 200 characters</td>
+</tr>
+<tr>
+<td>Kept tail</td>
+<td>Local: recent user messages only, up to 20,000 approx tokens, plus pinned <code>retained_client_items</code>. Remote V2: opaque <code>encrypted_content</code> checkpoint</td>
+<td><code>keep: 15_000</code> tokens, flattened to text inside <code>&lt;recent-context&gt;</code>; tool outputs capped at 1,250 code points</td>
+<td>Newest 30% of characters, split only at non-<code>functionResponse</code> user turns</td>
+<td>Newest 20,000 estimated tokens as live structured messages; never cuts at <code>toolResult</code></td>
+<td>Pi’s 20,000-token structured tail, plus unconditional <code>&lt;pinned-user-instructions&gt;</code></td>
+</tr>
+<tr>
+<td>Summary schema and iterative updates</td>
+<td>Local: free-form 4-bullet handoff, re-summarized from scratch. Remote V2: encrypted server compaction</td>
+<td>Six-section Markdown; iterative update; <code>## Additional Context</code> bloat rewrite; at most 15 relevant files; one <code>NUDGE</code> retry</td>
+<td>Seven-tag XML <code>&lt;state_snapshot&gt;</code> plus a second Probe self-critique call</td>
+<td>Six-section Markdown plus mechanical <code>&lt;read-files&gt;</code> / <code>&lt;modified-files&gt;</code>; preserve-first update prompt</td>
+<td>Splices <code>## All User Messages</code> and <code>## Files and Code Sections</code> into Pi’s three prompts; drops the mechanical file-ops list</td>
+</tr>
+<tr>
+<td>Prompt-cache strategy</td>
+<td>Background async compaction at 65% overlaps work; local overflow loop deletes index 0 while claiming to preserve the prefix cache</td>
+<td>Background precompute only while at least 30 seconds remain in the 5-minute cache TTL, then holds the summary without swapping it in</td>
+<td>Probe reuses the exact <code>historyForSummarizer</code> prefix; collapse rewrites only if at least 128 KB is reclaimable</td>
+<td>Serializes the conversation to plain text inside <code>&lt;conversation&gt;</code>; full cache reset after compaction</td>
+<td>Same as Pi; forces <code>thinking: "off"</code> on summarization and folds split-turn prefixes under 8,000 tokens into one call</td>
+</tr>
+<tr>
+<td>Signature edge case / bug</td>
+<td><code>remove_first_item()</code> under “preserve cache (prefix-based)” invalidates the prefix cache on every overflow retry</td>
+<td>Older prune constants are gone; kept tail is flattened text, not live tool-call messages</td>
+<td><code>findCompressSplitPoint</code> returns <code>splitPoint = 0</code> / <code>NOOP</code> when a marathon loop never lands on a non-<code>functionResponse</code> user turn</td>
+<td>Head-only 2,000-character tool truncation; <code>stopReason === "length"</code> hard-fails compaction</td>
+<td>Salvages length-truncated summaries if at least 500 characters survive after dropping the last partial <code>## </code> section</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Repos: <a class="link" href="https://github.com/openai/codex">openai/codex</a>, <a class="link" href="https://github.com/anomalyco/opencode">anomalyco/opencode</a>, <a class="link" href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a>, <a class="link" href="https://github.com/badlogic/pi-mono">badlogic/pi-mono</a>, <a class="link" href="https://github.com/inclusionAI/Ling-Harness">inclusionAI/Ling-Harness</a>.</p>
+
+<h2 id="diagram">Where each harness starts work, and what it keeps</h2>
+<p>The timeline is a share of the context window, not a measured session. OpenCode’s 60,000-token lead and Pi’s 16,384-token reserve are absolute budgets, so their positions move with window size. The markers below use those constants as the source writes them.</p>
+<figure class="frame-figure" id="diagram-figure">
+<svg viewBox="0 0 440 1288" role="img" aria-labelledby="compact-arch-title compact-arch-desc">
+<title id="compact-arch-title">Context-window timeline for five coding-agent harnesses</title>
+<desc id="compact-arch-desc">Five stacked timelines from 0 to 100 percent of the context window. Gemini CLI starts compression at 50 percent and keeps the newest 30 percent of characters. Codex CLI starts background async compaction at 65 percent, auto-compacts at 90 percent, and caps at 95 percent, keeping recent user messages only. OpenCode starts cache-TTL-aware background precompute 60,000 tokens before an 85 percent or window-minus-16k ceiling and holds the summary; the kept tail is flattened recent-context. Pi and Ling-Harness trigger at window minus 16,384 tokens and keep a structured 20,000-token tail. Ling-Harness also prepends pinned user instructions.</desc>
+<rect x="0" y="0" width="440" height="1288" fill="#ffffff"/>
+<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">CONTEXT WINDOW · 0% TO 100%</text>
+<text x="20" y="50" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">When compaction starts, and what survives</text>
+
+<rect x="20" y="64" width="12" height="12" rx="2" fill="#0b5fff"/>
+<text x="38" y="74" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Background / early trigger</text>
+<rect x="230" y="64" width="12" height="12" rx="2" fill="#9a3412"/>
+<text x="248" y="74" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Hard compact</text>
+<rect x="20" y="84" width="12" height="12" rx="2" fill="#0f7a4a"/>
+<text x="38" y="94" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Kept tail after rewrite</text>
+
+<text x="20" y="128" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Gemini CLI</text>
+<text x="20" y="146" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Proactive compress at 50% of the token limit</text>
+<rect x="20" y="158" width="400" height="18" rx="4" fill="#eef3f9" stroke="#d5dde6"/>
+<rect x="20" y="158" width="200" height="18" rx="4" fill="#dbe7ff"/>
+<rect x="300" y="158" width="120" height="18" fill="#d1fae5"/>
+<line x1="220" y1="152" x2="220" y2="182" stroke="#0b5fff" stroke-width="2"/>
+<text x="20" y="196" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">0%</text>
+<text x="208" y="196" fill="#0847c7" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">50%</text>
+<text x="392" y="196" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">100%</text>
+<text x="20" y="216" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Tail: newest 30% of characters</text>
+<text x="20" y="232" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Split only at user turns with no functionResponse</text>
+
+<text x="20" y="268" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Codex CLI</text>
+<text x="20" y="286" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Async remote compact at 65% · auto 90% · cap 95%</text>
+<rect x="20" y="298" width="400" height="18" rx="4" fill="#eef3f9" stroke="#d5dde6"/>
+<rect x="20" y="298" width="260" height="18" rx="4" fill="#dbe7ff"/>
+<line x1="280" y1="292" x2="280" y2="322" stroke="#0b5fff" stroke-width="2"/>
+<line x1="380" y1="292" x2="380" y2="322" stroke="#9a3412" stroke-width="2"/>
+<line x1="400" y1="292" x2="400" y2="322" stroke="#9a3412" stroke-width="2"/>
+<text x="20" y="336" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">0%</text>
+<text x="266" y="336" fill="#0847c7" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">65%</text>
+<text x="358" y="336" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">90</text>
+<text x="400" y="336" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">95</text>
+<text x="20" y="356" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Tail: local path keeps user messages only,</text>
+<text x="20" y="372" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">up to 20,000 tokens. Not a window percent.</text>
+
+<text x="20" y="408" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">OpenCode</text>
+<text x="20" y="426" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Ceiling: 85% or window − 16,000 tokens</text>
+<rect x="20" y="438" width="400" height="18" rx="4" fill="#eef3f9" stroke="#d5dde6"/>
+<line x1="360" y1="432" x2="360" y2="462" stroke="#9a3412" stroke-width="2"/>
+<text x="20" y="476" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">0%</text>
+<text x="348" y="476" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">85%</text>
+<text x="392" y="476" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">100%</text>
+<text x="20" y="496" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Background: start 60,000 tokens before the ceiling,</text>
+<text x="20" y="512" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">only if ≥30s of the 5-minute cache TTL remains.</text>
+<text x="20" y="528" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Hold the summary. Do not swap it in yet.</text>
+<text x="20" y="548" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Tail: 15,000 tokens flattened into</text>
+<text x="20" y="564" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">&lt;recent-context&gt; text, not live tool messages</text>
+
+<text x="20" y="600" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Pi</text>
+<text x="20" y="618" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Hard trigger: contextTokens &gt; window − 16,384</text>
+<rect x="20" y="630" width="400" height="18" rx="4" fill="#eef3f9" stroke="#d5dde6"/>
+<line x1="400" y1="624" x2="400" y2="654" stroke="#9a3412" stroke-width="2"/>
+<text x="20" y="668" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">0%</text>
+<text x="300" y="668" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">window−16,384</text>
+<text x="20" y="688" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Tail: 20,000 structured tokens</text>
+<text x="20" y="704" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Never cuts at a toolResult message</text>
+
+<text x="20" y="740" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Ling-Harness</text>
+<text x="20" y="758" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Inherits Pi’s 16,384-token reserve</text>
+<rect x="20" y="770" width="400" height="18" rx="4" fill="#eef3f9" stroke="#d5dde6"/>
+<line x1="400" y1="764" x2="400" y2="794" stroke="#9a3412" stroke-width="2"/>
+<text x="20" y="808" fill="#3d4b59" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">0%</text>
+<text x="300" y="808" fill="#9a3412" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11">window−16,384</text>
+<text x="20" y="828" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Tail: Pi’s 20,000 structured tokens, plus</text>
+<text x="20" y="844" fill="#0f7a4a" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">&lt;pinned-user-instructions&gt;, max 4 generations</text>
+
+<rect x="20" y="868" width="400" height="392" rx="8" fill="#f8fafc" stroke="#d5dde6"/>
+<text x="36" y="896" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">WHAT THE KEPT TAIL ACTUALLY IS</text>
+<text x="36" y="924" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Codex local</text>
+<text x="36" y="944" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">User messages only. Assistant and tool turns</text>
+<text x="36" y="962" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">survive only inside the 4-bullet summary.</text>
+<text x="36" y="990" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">OpenCode</text>
+<text x="36" y="1010" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Recent conversation flattened to text.</text>
+<text x="36" y="1028" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Subagents and background jobs are collected</text>
+<text x="36" y="1046" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">when compaction lands, not at precompute.</text>
+<text x="36" y="1074" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Gemini CLI</text>
+<text x="36" y="1094" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Newest 30% of characters, and only if a</text>
+<text x="36" y="1112" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">plain user turn exists to split on.</text>
+<text x="36" y="1140" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">Pi / Ling-Harness</text>
+<text x="36" y="1160" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Live structured messages. Ling-Harness also</text>
+<text x="36" y="1178" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">pins the genesis user message verbatim.</text>
+<text x="36" y="1210" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Blue marks early or background work.</text>
+<text x="36" y="1228" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Brown marks the hard compact line.</text>
+<text x="36" y="1246" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">Green on Gemini marks the 30% character tail.</text>
+</svg>
+<figcaption>Gemini CLI starts at 50%. Codex starts background work at 65% and hard-compacts at 90–95%. OpenCode precomputes 60,000 tokens before an 85% or window-minus-16k ceiling and holds the summary. Pi and Ling-Harness fire at window minus 16,384 tokens. The kept tail is user-only, flattened <code>&lt;recent-context&gt;</code>, a 30% character suffix, or a structured 20,000-token window, with Ling-Harness adding pinned user instructions.</figcaption>
+</figure>
+
+<h2 id="codex-cache">1. Codex’s “preserve prefix cache” comment does the opposite</h2>
+<p>Codex runs two compaction paths. Local compaction in <a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/core/src/compact.rs"><code>codex-rs/core/src/compact.rs</code></a> asks the current model for a short handoff. Remote V2 sends history to a server endpoint and stores <code>ResponseItem::Compaction { encrypted_content }</code>. Background async compaction starts at 65% of the window: <a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/core/src/config/mod.rs#L266"><code>codex-rs/core/src/config/mod.rs:266</code></a> sets <code>DEFAULT_ASYNC_COMPACTION_THRESHOLD_PERCENT = 65</code>.</p>
+<p>The default auto-compact limit is 90% of the resolved context window, and a larger config override is clamped to that 90%:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/protocol/src/openai_models.rs#L627-L635">codex-rs/protocol/src/openai_models.rs:627-635</a></span>
+<pre><code>pub fn auto_compact_token_limit(&amp;self) -&gt; Option&lt;i64&gt; {
+    let context_limit = self
+        .resolved_context_window()
+        .map(|context_window| (context_window * 9) / 10);
+    let config_limit = self.auto_compact_token_limit;
+    if let Some(context_limit) = context_limit {
+        return Some(
+            config_limit.map_or(context_limit, |limit| std::cmp::min(limit, context_limit)),
+        );
+    }</code></pre>
+</div>
+<p>Local rebuild keeps recent user messages only, walking backwards up to <code>COMPACT_USER_MESSAGE_MAX_TOKENS = 20_000</code> (<a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/core/src/compact.rs#L77">compact.rs:77</a>), plus pinned <code>retained_client_items</code>. The handoff prompt is four bullets, not a schema with file lists:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/prompts/templates/compact/prompt.md">codex-rs/prompts/templates/compact/prompt.md</a></span>
+<pre><code>You are performing a CONTEXT CHECKPOINT COMPACTION. Create a handoff summary for another LLM that will resume the task.
+
+Include:
+- Current progress and key decisions made
+- Important context, constraints, or user preferences
+- What remains to be done (clear next steps)
+- Any critical data, examples, or references needed to continue</code></pre>
+</div>
+<p>The overflow path is the trap. When local compaction itself exceeds the window, Codex deletes the oldest history item and retries. The comment says this preserves a prefix cache:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/core/src/compact.rs#L396-L408">codex-rs/core/src/compact.rs:396-408</a></span>
+<pre><code>Err(e) if matches!(e.details(), CodexErrorDetails::ContextWindowExceeded) =&gt; {
+    if turn_input_len &gt; 1 {
+        // Trim from the beginning to preserve cache (prefix-based) and keep recent messages intact.
+        error!(
+            "Context window exceeded while compacting; removing oldest history item. Error: {e}"
+        );
+        history.remove_first_item();
+        retry_state = ResponsesStreamRetryState::default();
+        continue;
+    }</code></pre>
+</div>
+<p>Deleting index 0 shifts every later token. A prefix cache keyed on the prompt prefix then misses from the first changed token onward, on every retry, until <code>len == 1</code>. The comment describes the opposite of what the call does. Remote V2 avoids that loop by trimming function-call history to fit the window in <a class="link" href="https://github.com/openai/codex/blob/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a/codex-rs/core/src/compact_remote_history.rs"><code>compact_remote_history.rs</code></a>, replacing oversized outputs with <code>Output exceeded the available model context and was truncated</code>.</p>
+
+<h2 id="opencode-precompute">2. OpenCode retired the prune pass for cache-TTL-aware precompute</h2>
+<p>Older descriptions of OpenCode still talk about a standalone prune with <code>PRUNE_PROTECT = 40_000</code>. That constant is gone from <a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts"><code>packages/core/src/session/compaction.ts</code></a> at <code>9a16cb39</code>. Compaction now keeps a reserve of 15% of the window, or 16,000 tokens when that is larger:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts#L126-L138">packages/core/src/session/compaction.ts:126-138</a></span>
+<pre><code>const RESERVE_MIN = 16_000
+const RESERVE_SHARE = 0.15
+const UNKNOWN_WINDOW = 200_000
+const SUMMARY_OUTPUT_FLOOR = 32_000</code></pre>
+</div>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts#L1278-L1286">packages/core/src/session/compaction.ts:1278-1286</a></span>
+<pre><code>export const calculateCeiling = (limit: SessionContext.Loaded["model"]["limit"], buffer: Settings["buffer"]) =&gt; {
+  const window = inputWindow(limit)
+  if (window &lt;= 0) return Number.POSITIVE_INFINITY
+  const tokens = typeof buffer === "string" ? Math.round((window * Number.parseFloat(buffer)) / 100) : buffer
+  if (tokens !== undefined &amp;&amp; tokens &lt; window) return window - tokens
+  return window - Math.max(Math.floor(window * RESERVE_SHARE), window &gt;= 2 * RESERVE_MIN ? RESERVE_MIN : 0)
+}</code></pre>
+</div>
+<p>Background work starts 60,000 tokens before that ceiling, and only while the prompt cache is still warm. The source comments are explicit about why the finished summary is held:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts#L157-L175">packages/core/src/session/compaction.ts:157-175</a></span>
+<pre><code>const PRECOMPUTE_LEAD = 60_000
+/** Prompt caches expire this long after their last use unless the model sets `cache.ttl`. */
+const CACHE_LIFETIME = 5 * 60_000
+/** A background summary starts only while this much of the latest response's cache lifetime is left. */
+const CACHE_MARGIN = 30_000</code></pre>
+</div>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts#L349-L354">packages/core/src/session/compaction.ts:349-354</a></span>
+<pre><code> * Once the context is within `PRECOMPUTE_LEAD` of the ceiling, summarizes everything before the latest response
+ * in the background. That is the prefix the provider just processed, so the summary request reads it from the
+ * prompt cache. The summary is held, not applied: swapping it in now would rewrite the prefix and throw away the
+ * cache for every step until compaction is actually due.</code></pre>
+</div>
+<p>The gate is <code>CACHE_MARGIN = 30_000</code> milliseconds: if the latest response is older than the cache lifetime minus 30 seconds, precompute returns without starting. After two background failures, precompute pauses until the next compaction. A held summary is discarded if the tail grows past 40% of the budget.</p>
+<p>The kept tail is not replayed as live tool-call messages. Default <code>keep</code> is 15,000 tokens. <a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/recent-text.ts#L6-L85"><code>recent-text.ts:6-85</code></a> flattens that tail into text, drops reasoning parts, and caps each tool output at 1,250 code points. The rebuilt checkpoint then sits inside <code>&lt;recent-context&gt;</code>. Closing tags are escaped so stored text cannot break out of the wrapper:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/runner/to-llm-message.ts#L27-L32">packages/core/src/session/runner/to-llm-message.ts:27-32</a></span>
+<pre><code>/** Escapes closing checkpoint tags, in any case or spacing, so stored text cannot end the checkpoint's wrappers early. */
+const escapeCheckpoint = (text: string) =&gt;
+  text.replace(
+    /&lt;\/(conversation-checkpoint|summary|recent-context|subagents|background-work)(?=[\s/&gt;])([^&gt;]*)&gt;/gi,
+    "&amp;lt;/$1$2&amp;gt;",
+  )</code></pre>
+</div>
+<p>When a compaction request is still too large, OpenCode shrinks it with <code>SHRINK_STEPS = [0.85, 0.7, 0.5, 0.35]</code> and five transcript levels, from whole messages down to omitted. That degradation is a request-fitting path. It is not the old history prune.</p>
+
+<h2 id="summary-cancer">3. Iterative summaries develop summary cancer in production</h2>
+<p>A preserve-first update prompt is the obvious way to stop amnesia. It is also how a checkpoint grows without bound. OpenCode’s source records the production failure: before change #48058, summaries kept nearly every file, per-edit changelog, and an <code>Additional Context</code> section that grew on every update.</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/anomalyco/opencode/blob/9a16cb39c2575b981fc0405489862e27505d5e47/packages/core/src/session/compaction.ts#L234-L255">packages/core/src/session/compaction.ts:234-255</a></span>
+<pre><code>    // Before #48058 (Sep 2026), summaries kept nearly everything: every file touched, per-edit changelogs,
+    // restated AGENTS.md conventions, and an "Additional Context" section that grew on every update. The
+    // preserve-first update prompt would carry that detail forward indefinitely, so a checkpoint from that
+    // template is rewritten once at the current level of detail.
+...
+/** Summaries written with the previous template carry this catch-all heading. */
+const LEGACY_HEADING = "## Additional Context"</code></pre>
+</div>
+<p>The current template also caps <code>## Relevant Files</code> at 15 and tells the model not to list every file that was read or changed. If the reply contains none of the template’s <code>##</code> headings, OpenCode sends one <code>NUDGE</code> retry, then fails.</p>
+<p>Pi still ships the preserve-first rule:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/badlogic/pi-mono/blob/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb/packages/coding-agent/src/core/compaction/compaction.ts#L542-L543">packages/coding-agent/src/core/compaction/compaction.ts:542-543</a></span>
+<pre><code>const UPDATE_SUMMARIZATION_INSTRUCTIONS = `Update the existing structured summary with new information. RULES:
+- PRESERVE all existing information from the previous summary</code></pre>
+</div>
+<p>Ling-Harness does not trust the summary to remember the original task. It pins the branch path’s first user message, capped at 8,000 characters, and at most four anchors across generations. The pin is unconditional, because a “skip if already quoted” filter would drop the block the next generation needs to parse:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/inclusionAI/Ling-Harness/blob/de6a149549e595daeac21f257ad5bf703c0c9e1e/packages/coding-agent/extensions/lingcode/compact-guard/anchors.ts#L15-L18">compact-guard/anchors.ts:15-18</a></span>
+<pre><code>/** Anchors larger than this are not inlined verbatim (pasted logs etc.). */
+const PINNED_ANCHOR_MAX_CHARS = 8000;
+
+/** Total anchor cap across compaction generations (persisted + new). */
+export const PINNED_ANCHOR_MAX_TOTAL = 4;</code></pre>
+</div>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/inclusionAI/Ling-Harness/blob/de6a149549e595daeac21f257ad5bf703c0c9e1e/packages/coding-agent/extensions/lingcode/compact-guard/anchors.ts#L47-L51">compact-guard/anchors.ts:47-51</a></span>
+<pre><code> * Anchors are persisted UNCONDITIONALLY: a compliant model may already quote
+ * the task statement, and a "skip if already quoted" filter would then drop
+ * the pin block, so the next generation's parsePinnedAnchors could not
+ * recover it. A few duplicated tokens per compaction are cheaper than losing
+ * the backstop.</code></pre>
+</div>
+<p>OpenCode fights summary cancer by rewriting bloated checkpoints and capping the file list. Pi asks the model to preserve everything. Ling-Harness keeps a hard verbatim pin with a generation cap, and separately asks the summarizer to list every user message. Those are three different answers to the same iterative-update problem.</p>
+
+<h2 id="false-verify">4. Head-only tool truncation causes post-compaction false verification</h2>
+<p>Pi’s summarizer never sees the live tool transcript. <code>serializeConversation</code> turns messages into plain text and truncates each tool result to the first 2,000 characters:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/badlogic/pi-mono/blob/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb/packages/coding-agent/src/core/compaction/utils.ts#L95-L105">packages/coding-agent/src/core/compaction/utils.ts:95-105</a></span>
+<pre><code>/** Maximum characters for a tool result in serialized summaries. */
+const TOOL_RESULT_MAX_CHARS = 2000;
+
+/**
+ * Truncate text to a maximum character length for summarization.
+ * Keeps the beginning and appends a truncation marker.
+ */
+function truncateForSummary(text: string, maxChars: number): string {
+	if (text.length &lt;= maxChars) return text;
+	const truncatedChars = text.length - maxChars;
+	return `${sliceHead(text, maxChars)}\n\n[... ${truncatedChars} more characters truncated]`;
+}</code></pre>
+</div>
+<p>Bash status lines often sit at the head. Pytest short summaries and compiler errors sit at the tail. After a head-only cut, the summarizer can record that tests ran and never see that they failed. The next turn then treats a red suite as already verified.</p>
+<p>Ling-Harness replaces that serializer. The plugin comment names the failure mode, then keeps 2,000 characters of head and 500 of tail, aligning the tail to a newline unless that would walk back more than 200 characters:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/inclusionAI/Ling-Harness/blob/de6a149549e595daeac21f257ad5bf703c0c9e1e/packages/coding-agent/extensions/lingcode/compact-guard/tool-results.ts#L15-L40">compact-guard/tool-results.ts:15-40</a></span>
+<pre><code>export const TOOL_RESULT_HEAD_CHARS = 2000;
+export const TOOL_RESULT_TAIL_CHARS = 500;
+const TAIL_ALIGN_MAX_BACKWARD = 200;
+
+export function serializeToolResult(content: string): string {
+	if (content.length &lt;= TOOL_RESULT_HEAD_CHARS + TOOL_RESULT_TAIL_CHARS) {
+		return content;
+	}
+
+	const rawTailStart = content.length - TOOL_RESULT_TAIL_CHARS;
+	let tailStart = rawTailStart;
+	const newline = content.lastIndexOf("\n", rawTailStart);
+	if (newline &gt;= TOOL_RESULT_HEAD_CHARS &amp;&amp; newline &gt;= rawTailStart - TAIL_ALIGN_MAX_BACKWARD) {
+		tailStart = newline + 1;
+	}
+
+	const truncatedChars = tailStart - TOOL_RESULT_HEAD_CHARS;
+	const head = content.slice(0, TOOL_RESULT_HEAD_CHARS);
+	const tail = content.slice(tailStart);
+	return `${head}\n\n${formatTruncationMarker(truncatedChars)}\n\n${tail}`;
+}</code></pre>
+</div>
+<p>OpenCode’s flattened tail takes a third cut: 1,250 code points from each tool output, head-only, after the summary has already been written. Gemini CLI spends three earlier layers on the same problem: mask old tool tokens, collapse older function responses to 2 KB while protecting the last three tool turns and up to 64 KB of retrieval tools, then keep at most 50,000 tokens of newest tool responses and spill the rest to disk.</p>
+
+<h2 id="thinking">5. Thinking tokens can cannibalize the compaction summary</h2>
+<p>Pi forwards the session thinking level into the summarizer whenever the model supports reasoning and the level is not <code>off</code>:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/badlogic/pi-mono/blob/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb/packages/coding-agent/src/core/compaction/compaction.ts#L597-L610">packages/coding-agent/src/core/compaction/compaction.ts:597-610</a></span>
+<pre><code>function createSummarizationOptions(
+	model: Model&lt;any&gt;,
+	apiKey: string | undefined,
+	headers: Record&lt;string, string&gt; | undefined,
+	env: Record&lt;string, string&gt; | undefined,
+	signal: AbortSignal | undefined,
+	thinkingLevel: ThinkingLevel | undefined,
+	sessionId: string | undefined,
+): SimpleStreamOptions {
+	const options: SimpleStreamOptions = { signal, apiKey, headers, env, sessionId };
+	if (model.reasoning &amp;&amp; thinkingLevel &amp;&amp; thinkingLevel !== "off") {
+		options.reasoning = thinkingLevel;
+	}
+	return options;
+}</code></pre>
+</div>
+<p>The same file then refuses to persist a length-stopped summary. The comment is the policy: partial text must not become a session checkpoint.</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/badlogic/pi-mono/blob/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb/packages/coding-agent/src/core/compaction/compaction.ts#L584-L595">packages/coding-agent/src/core/compaction/compaction.ts:584-595</a></span>
+<pre><code> * Returns an error message when a summarization response cannot safely be persisted.
+ * A length stop contains partial text and must not become a session checkpoint.
+ */
+export function getSummarizationFailure(response: AssistantMessage, label: string): string | undefined {
+	if (response.stopReason === "error") {
+		return `${label} failed: ${response.errorMessage || "Unknown error"}`;
+	}
+	if (response.stopReason === "length") {
+		return `${label} failed: generation hit the token cap and the summary is incomplete`;
+	}
+	return undefined;
+}</code></pre>
+</div>
+<p>On a reasoning model, thinking tokens and summary tokens share <code>maxTokens</code>. A long chain can trip <code>length</code>, fail compaction, and leave the session against the context wall. Ling-Harness changes both halves. Summarization thinking defaults to <code>off</code>, with <code>LINGCODE_COMPACTION_THINKING=on</code> as the escape hatch:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/inclusionAI/Ling-Harness/blob/de6a149549e595daeac21f257ad5bf703c0c9e1e/packages/coding-agent/extensions/lingcode/compact-guard/index.ts#L30-L42">compact-guard/index.ts:30-42</a></span>
+<pre><code> * Summarization is a transform, not a reasoning task. A large share of summary response
+ * tokens can be reasoning that is thrown away, and that reasoning competes with the
+ * summary itself for the `maxTokens` budget. Set LINGCODE_COMPACTION_THINKING=on
+ * to restore the session's thinking level.
+ */
+function summarizationThinkingLevel(sessionLevel: ThinkingLevel | undefined): ThinkingLevel | undefined {
+	const override = (process.env.LINGCODE_COMPACTION_THINKING ?? "").toLowerCase();
+	if (override === "on" || override === "1" || override === "true") return sessionLevel;
+	return "off";
+}</code></pre>
+</div>
+<p>If a length stop still happens, <code>salvageTruncatedSummary</code> drops the last partial <code>## </code> section and keeps the rest when at least 500 characters remain:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/inclusionAI/Ling-Harness/blob/de6a149549e595daeac21f257ad5bf703c0c9e1e/packages/coding-agent/extensions/lingcode/compact-guard/salvage.ts#L9-L18">compact-guard/salvage.ts:9-18</a></span>
+<pre><code>const MIN_SALVAGEABLE_SUMMARY_CHARS = 500;
+
+export function salvageTruncatedSummary(text: string): string | undefined {
+	const lastSectionStart = text.lastIndexOf("\n## ");
+	const body = (lastSectionStart &gt; 0 ? text.slice(0, lastSectionStart) : text).trimEnd();
+	if (body.length &lt; MIN_SALVAGEABLE_SUMMARY_CHARS) return undefined;
+	return `${body}\n\n[summary truncated: generation hit the token cap]`;
+}</code></pre>
+</div>
+<p>A summary response that contains a <code>toolCall</code> block is rejected. Hitting the context wall is treated as worse than losing the last section. Pi takes the opposite integrity bet: an incomplete summary is not a checkpoint.</p>
+
+<h2 id="gemini-noop">6. Gemini CLI’s 2-pass Probe still returns NOOP on marathon loops</h2>
+<p>Gemini CLI compresses early. <a class="link" href="https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/context/chatCompressionService.ts#L45"><code>chatCompressionService.ts:45</code></a> sets <code>DEFAULT_COMPRESSION_TOKEN_THRESHOLD = 0.5</code>, and <code>tryCompressChat</code> runs before the turn. Before the summarizer sees the history, three layers already cut tool output: masking after 50,000 protected plus 30,000 prunable tool tokens, collapse at 256 KB if at least 128 KB can be reclaimed, and a 50,000-token reverse budget that spills older responses to disk.</p>
+<p>The summarizer writes a seven-tag <code>&lt;state_snapshot&gt;</code>. Then the harness asks the same model to critique that snapshot:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/context/chatCompressionService.ts#L836-L853">packages/core/src/context/chatCompressionService.ts:836-853</a></span>
+<pre><code>    // Phase 3: The "Probe" Verification (Self-Correction)
+    // We perform a second lightweight turn to ensure no critical information was lost.
+    const verificationResponse = await config
+      .getBaseLlmClient()
+      .generateContent({
+        modelConfigKey: { model: modelStringToModelConfigAlias(model) },
+        contents: [
+          ...historyForSummarizer,
+          {
+            role: 'model',
+            parts: [{ text: summary }],
+          },
+          {
+            role: 'user',
+            parts: [
+              {
+                text: 'Critically evaluate the &lt;state_snapshot&gt; you just generated. Did you omit any specific technical details, file paths, tool results, or user constraints mentioned in the history? If anything is missing or could be more precise, generate a FINAL, improved &lt;state_snapshot&gt;. Otherwise, repeat the exact same &lt;state_snapshot&gt; again.',
+              },
+            ],
+          },
+        ],</code></pre>
+</div>
+<p>If the rewritten history is larger than the original, compression aborts with <code>COMPRESSION_FAILED_INFLATED_TOKEN_COUNT</code> (<a class="link" href="https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/context/chatCompressionService.ts#L916-L925">chatCompressionService.ts:916-925</a>). A later non-forced call then skips the model and falls back to truncation-only <code>CONTENT_TRUNCATED</code>.</p>
+<p>The split rule is the paradox. Compression keeps the newest 30% of characters, but <code>findCompressSplitPoint</code> may cut only at a user message that has no <code>functionResponse</code>:</p>
+<div class="excerpt">
+<span class="src"><a class="link" href="https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/context/chatCompressionService.ts#L446-L486">packages/core/src/context/chatCompressionService.ts:446-486</a></span>
+<pre><code>export function findCompressSplitPoint(
+  contents: Content[],
+  fraction: number,
+): number {
+...
+  let lastSplitPoint = 0; // 0 is always valid (compress nothing)
+  let cumulativeCharCount = 0;
+  for (let i = 0; i &lt; contents.length; i++) {
+    const content = contents[i];
+    if (
+      content.role === 'user' &amp;&amp;
+      !content.parts?.some((part) =&gt; !!part.functionResponse)
+    ) {
+      if (cumulativeCharCount &gt;= targetCharCount) {
+        return i;
+      }
+      lastSplitPoint = i;
+    }
+    cumulativeCharCount += charCounts[i];
+  }
+...
+  // Can't compress everything so just compress at last splitpoint.
+  return lastSplitPoint;
+}</code></pre>
+</div>
+<p>A single user prompt that then runs a long tool loop can finish on a <code>functionCall</code> with no later plain user turn. <code>lastSplitPoint</code> stays 0, <code>historyToCompressTruncated</code> is empty, and the service returns <code>CompressionStatus.NOOP</code> (<a class="link" href="https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/context/chatCompressionService.ts#L785-L792">chatCompressionService.ts:785-792</a>). The most careful summarizer in this set never runs. The session then depends on the masking, collapse, and disk-spill stack to stay inside the window.</p>
+
+<h2 id="steal">What to steal if you are building a harness today</h2>
+<div class="table-wrap">
+<table class="steal">
+<thead>
+<tr><th>Steal</th><th>From</th><th>Why the source supports it</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Precompute while the cache is warm, then hold</td>
+<td>OpenCode</td>
+<td>Start 60,000 tokens before the ceiling only while at least 30 seconds remain in the cache TTL, and do not swap the summary in until compaction is due.</td>
+</tr>
+<tr>
+<td>2. Keep both ends of tool output for the summarizer</td>
+<td>Ling-Harness</td>
+<td>Head 2,000 + tail 500, newline-aligned, because pytest and compiler failures sit at the tail that Pi’s 2,000-character head cut drops.</td>
+</tr>
+<tr>
+<td>3. Pin the genesis user instruction outside the summary</td>
+<td>Ling-Harness</td>
+<td>Unconditional <code>&lt;pinned-user-instructions&gt;</code>, 8,000 characters, max 4 across generations, so a later summary cannot drop the original task.</td>
+</tr>
+<tr>
+<td>4. Cap iterative summaries before they become the context</td>
+<td>OpenCode</td>
+<td>Detect legacy <code>## Additional Context</code> bloat, rewrite once, keep at most 15 relevant files, and reject a reply that misses the template headings.</td>
+</tr>
+<tr>
+<td>5. Give summarization its own thinking and length policy</td>
+<td>Ling-Harness, with Pi’s hard fail as the other pole</td>
+<td>Force <code>thinking: "off"</code> so reasoning does not eat the summary budget; decide in advance whether a length stop is salvaged or refused.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two more constraints belong in the same design review. Do not delete history from index 0 if the next request is supposed to hit a prefix cache. And do not assume a 50% or 90% trigger will fire on a single-prompt tool marathon: Gemini CLI’s split rule can return <code>NOOP</code> while the window is already full of function responses.</p>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="ling-harness-report.html">Ling-Harness →</a></footer>
+</body>
+</html>
