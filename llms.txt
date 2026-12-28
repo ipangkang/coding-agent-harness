@@ -91,6 +91,12 @@ Product source: Mehmet Iscan, arXiv:2612.41406v1. Analysis: Harness Notes.
 
 - [When should a coding agent read a stored record, and how is the remaining loss bounded?](https://harnesscode.bar/last-place-memory-report.html)
 
+## LMMs-Lab
+
+Product source: LMMs-Lab, How Does Astra Compress Visual Context? Analysis: Harness Notes.
+
+- [How GPT-6.3 Astra compresses visual context](https://harnesscode.bar/astra-visual-token-compression.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
