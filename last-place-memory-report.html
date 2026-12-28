@@ -44,7 +44,7 @@
 <article>
 <div class="tag"><a href="/#last-place-memory">Last-place memory</a> / Stored records</div>
 <h1>When should a coding agent read a stored record, and how is the remaining loss bounded?</h1><p class="published">Published <time datetime="2026-12-28">28 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Memory can make a coding agent fail tasks it would solve alone. The last-place rule works without memory first, injects one record only after unassisted attempts fail, and keeps that attempt only if it passes. A budget of 5 held replayed maximum net loss to 4.0 solved functions, against 30.8 without an account.</p></aside>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Memory can make a coding agent fail tasks it would solve alone, so the last-place rule works without memory first and a budget of 5 held replayed maximum net loss to 4.0 solved functions against 30.8 without an account.</p></aside>
 <div class="prose">
 
 <p class="lead" id="answer"><strong>Short answer.</strong> After the agent has already failed without it, and only under a prepaid loss budget. Mehmet Iscan’s paper, arXiv:2612.41406v1 submitted 24 December 2026, starts from a failure mode averages hide: an unsuitable stored record can make an agent fail a task it would have solved alone. The proposed rule never retrieves a record before a memory-free solution has been tried and rejected by tests. One record may then be placed in a clean context for a last attempt, kept only if it passes. A prepaid account covers the cost and worst-case harm of those last attempts until a person or hidden tests assess them. The every-run loss bound holds only under stated assumptions. The offline MBPP+ and HumanEvalFix setup does not show that real project records help.</p>
@@ -173,7 +173,7 @@
 <li>Compare a record with a second memory-free retry, not only with stopping. Otherwise the extra attempt’s value is credited to memory.</li>
 <li>Put the record in a clean context, without the failed solution and its trajectory, if the goal is to measure the record rather than the failed patch.</li>
 <li>Keep at most one record in the last place until the rule’s assumptions are met.</li>
-<li>Prepaid a loss account that covers attempt cost and worst-case harm. Suspend records when assessments are missing and reserves stay blocked.</li>
+<li>Prepay a loss account that covers attempt cost and worst-case harm. Suspend records when assessments are missing and reserves stay blocked.</li>
 <li>Assess accepted extra attempts with hidden tests or a person. Visible tests can false-accept an overfitting patch.</li>
 <li>Fix the verifier before retrieval. Reject solutions that edit the tests or the build.</li>
 <li>Treat diagnosis-only records as unproven help for a small model. In the confirmatory run they did not beat a second retry.</li>
