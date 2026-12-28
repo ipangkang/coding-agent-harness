@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/astra-visual-token-compression.html">
+<link rel="icon" href="data:,">
+<title>How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops | Harness Notes</title>
+<meta name="description" content="LMMs-Lab measured GPT-6.3 Astra on 126 API calls. Adjacent-frame 32×32 SSIM reuse saves about half the visual tokens on identical frames and can drop grid-aligned changes, forced-corner exceptions, and small marks on busy backgrounds.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/astra-visual-token-compression.html">
+<meta property="og:title" content="How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops | Harness Notes">
+<meta property="og:description" content="LMMs-Lab measured GPT-6.3 Astra on 126 API calls. Adjacent-frame 32×32 SSIM reuse saves about half the visual tokens on identical frames and can drop grid-aligned changes, forced-corner exceptions, and small marks on busy backgrounds.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops | Harness Notes">
+<meta name="twitter:description" content="LMMs-Lab measured GPT-6.3 Astra on 126 API calls. Adjacent-frame 32×32 SSIM reuse saves about half the visual tokens on identical frames and can drop grid-aligned changes, forced-corner exceptions, and small marks on busy backgrounds.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta name="twitter:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
+<link rel="stylesheet" href="assets/site.css?v=20261228-astra">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops","description":"LMMs-Lab measured GPT-6.3 Astra on 126 API calls. Adjacent-frame 32×32 SSIM reuse saves about half the visual tokens on identical frames and can drop grid-aligned changes, forced-corner exceptions, and small marks on busy backgrounds.","articleSection":"Visual token compression","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://www.lmms-lab.com/posts/openai-visual-token-compression/"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/astra-visual-token-compression.html","mainEntityOfPage":"https://harnesscode.bar/astra-visual-token-compression.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops","item":"https://harnesscode.bar/astra-visual-token-compression.html"}]}]}</script>
+<style>
+.takeaway-label { font-size: 12px; }
+.astra-chart { margin: 28px 0 10px; overflow-x: auto; }
+.astra-chart svg { width: 100%; min-width: 720px; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.astra-chart figcaption { margin-top: 10px; }
+.prose details.sources { margin: 36px 0 8px; padding: 14px 16px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.prose details.sources summary { cursor: pointer; font-weight: 700; }
+.prose details.sources[open] summary { margin-bottom: 10px; }
+.prose table.fail th { font-size: 12px; }
+.prose table.fail td { font-size: 14px; }
+.prose table.fail td:nth-child(3) { font-weight: 700; white-space: nowrap; }
+@media (max-width: 850px) {
+  .astra-chart svg { width: 860px; min-width: 860px; }
+  .prose table.fail, .prose table.fail thead, .prose table.fail tbody, .prose table.fail tr, .prose table.fail th, .prose table.fail td { display: block; width: 100%; }
+  .prose table.fail thead { display: none; }
+  .prose table.fail tr { border-bottom: 1px solid var(--line); padding: 14px 0 16px; }
+  .prose table.fail td { border: 0; padding: 4px 0; }
+  .prose table.fail td:first-child { font-weight: 700; padding-bottom: 8px; }
+  .prose table.fail td:nth-child(2)::before { content: "What happens on the 32×32 grid"; display: block; color: var(--muted); font: 700 12px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .prose table.fail td:nth-child(3)::before { content: "Model sees it?"; display: block; color: var(--muted); font: 700 12px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .prose table.fail td:nth-child(4)::before { content: "Harness implication"; display: block; color: var(--muted); font: 700 12px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#opening">The 126-call study</a>
+<a href="#pipeline">Pairwise patch reuse</a>
+<a href="#identical">Eight identical frames</a>
+<a href="#pairing">How frames pair</a>
+<a href="#patches">32×32 patch reuse</a>
+<a href="#ssim">SSIM cutoff and tokens</a>
+<a href="#predict">Predicting a clip</a>
+<a href="#misses">What the grid drops</a>
+<a href="#grt">Astra and GRT</a>
+<a href="#harness">Harness choices</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">Visual token compression / Research rewrite</div>
+<h1>How GPT-6.3 Astra Compresses Video Context—and What It Quietly Drops</h1>
+<p class="published">Published <time datetime="2026-12-28">December 28, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">GPT-6.3 Astra pairs adjacent frames and reuses 32×32 patches on the second frame, so eight identical frames save about half the visual tokens and a grid-aligned change can disappear.</p></aside>
+<div class="prose">
+
+<p id="opening">OpenAI’s Astra announcement says several video frames can be encoded together to save input tokens. The measurements that reverse-engineer how that saving actually works come from <a class="link" href="https://www.lmms-lab.com/posts/openai-visual-token-compression/">LMMs-Lab’s 126-call study</a>. Harness Notes did not rerun those API calls. Every token count, localization trial, and pairing result below is LMMs-Lab’s published experimental data, rewritten here for engineers who have to decide when a multimodal harness should leave compression on.</p>
+<p>LMMs-Lab sent synthetic clips through OpenRouter’s Responses API with the video_read protocol. The prompt was Reply OK. Compression off used the parameter 0. Compression on used 0.05, which later tests treat as the patch-update threshold. The inferred machine is small: pair neighboring frames, keep the first frame in full, and keep only the second-frame patches whose RGB SSIM change clears the cutoff, plus two forced corners.</p>
+
+<h2 id="pipeline">Pairwise patch reuse, in three steps</h2>
+<p>With compression enabled, Astra starts on the first two frames. If the dimensions match, each frame is split into 32×32 pixel patches, with zero padding on the right and bottom when an edge is short. For every pair of patches at the same location, SSIM is computed separately on red, green, and blue, and the three scores are averaged as S. On the second frame, a patch is kept when 1 − S is greater than the compression setting. The top-left and bottom-right patches of that second frame are always kept, and each patch is counted once.</p>
+<p>If that comparison skips even one patch, the two frames form a pair and the scan advances by two. If no patch can be skipped, or if the dimensions differ, the first frame is encoded in full and the second frame is compared with the third. Each frame belongs to at most one pair. A pair may start on an odd or an even index.</p>
+<figure class="astra-chart" id="diagram-figure">
+<svg viewBox="0 0 860 320" role="img" aria-labelledby="astra-arch-title astra-arch-desc">
+<title id="astra-arch-title">Pairwise 32 by 32 patch-reuse pipeline for GPT-6.3 Astra video frames</title>
+<desc id="astra-arch-desc">Adjacent frames F1 and F2 enter a 32 by 32 RGB SSIM grid. When at least one patch can be skipped, frame 1 is kept in full and frame 2 keeps changed patches plus the top-left and bottom-right corners at 1.2 tokens per patch. When zero patches are saved, frame 1 is kept solo and frame 2 is compared with frame 3.</desc>
+<rect width="860" height="320" fill="#ffffff"/>
+<rect x="24" y="36" width="220" height="100" rx="10" fill="#eaf1ff" stroke="#0b5fff" stroke-width="1.5"/>
+<text x="134" y="78" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Adjacent pair</text>
+<text x="134" y="104" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">F1 and F2</text>
+<polygon points="268,86 256,78 256,94" fill="#0b5fff"/>
+<rect x="276" y="36" width="268" height="100" rx="10" fill="#ffffff" stroke="#0b5fff" stroke-width="1.5"/>
+<text x="410" y="78" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">32×32 RGB SSIM</text>
+<text x="410" y="104" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">1 − S &gt; cutoff</text>
+<polygon points="568,86 556,78 556,94" fill="#0b5fff"/>
+<rect x="576" y="28" width="260" height="116" rx="10" fill="#0b5fff"/>
+<text x="706" y="62" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">F1 kept full</text>
+<text x="706" y="86" text-anchor="middle" fill="#dbeafe" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">F2 kept patches</text>
+<text x="706" y="108" text-anchor="middle" fill="#dbeafe" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">TL and BR corners</text>
+<text x="706" y="130" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">1.2 tokens/patch</text>
+<line x1="410" y1="136" x2="410" y2="176" stroke="#9a3412" stroke-width="1.5"/>
+<polygon points="410,188 402,176 418,176" fill="#9a3412"/>
+<rect x="276" y="196" width="268" height="92" rx="10" fill="#fff7ed" stroke="#9a3412" stroke-width="1.5"/>
+<text x="410" y="234" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Zero patches saved</text>
+<text x="410" y="260" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">Keep F1 solo</text>
+<polygon points="568,242 556,234 556,250" fill="#9a3412"/>
+<rect x="576" y="196" width="260" height="92" rx="10" fill="#ffffff" stroke="#9a3412" stroke-width="1.5"/>
+<text x="706" y="234" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Compare F2 F3</text>
+<text x="706" y="260" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16">Advance one frame</text>
+</svg>
+<figcaption>Pairwise encoding keeps every first frame of a successful pair in full, so eight identical frames still pay for four complete frames and visual savings stall near 50 percent even when every later patch could be reused.</figcaption>
+</figure>
+
+<h2 id="identical">Eight identical frames save about four frames</h2>
+<p>LMMs-Lab repeated one 512×512 gray image eight times and sent the frames at two frames per second. With compression off, the request used 3,008 input tokens. With compression on, it used 1,788. The saving is 1,220 tokens, or 40.6 percent of the whole request.</p>
+<p>The prompt Reply OK. alone took 9 tokens. Adding the gray image brought that to 317, so one uncompressed frame costs 308 tokens if a video frame matches a still of the same size. Then 1,220 ÷ 308 ≈ 3.96 frames, about 49.5 percent of the visual tokens. Skipping seven of eight identical frames would have saved about 87 percent of those visual tokens. Four pairs, each saving one frame, match the measured 1,220.</p>
+<p>The same pairwise ceiling shows up at 256×256. Eight identical frames saved 296 tokens, or 74 per pair. Nine frames still saved 296, because the ninth frame had no partner and still cost 85 tokens. Ten frames saved 370 when the tenth frame completed a fifth pair and cost just 11.</p>
+
+<h2 id="pairing">Pairs are adjacent, greedy, and allowed to start on either parity</h2>
+<p>Identical frames have to sit next to each other. Four dark frames, AAAA, fell from 820 to 672 tokens, a saving of 148. The alternating clip ABAB stayed at 820 with compression on or off. Distance kills the reuse even when the same two images are present.</p>
+<p>A pair can start on frame 2. ABBA used 746 tokens, 74 below the unpaired 820, because the two light frames in the middle could pair. AABB used 672, saving 74 twice. A pair may begin on an even index as well as an odd one.</p>
+<p>When either neighbor could work, Astra takes the first pair that saves anything. LMMs-Lab built two three-frame clips whose second and third frames were identical, so pairing those two would save 74. In clip A the first two frames saved nothing, and the request used 661. In clip B the first two frames saved one token, the third frame stood alone, and the request used 734. Moving a dark square from the corner to the middle saved one token on the first pair and cost 73 more over the clip.</p>
+
+<h2 id="patches">Reuse follows 32×32 patches</h2>
+<p>A red square that moved 32 pixels per frame across eight gray 512×512 frames still saved 39.7 percent of the request, close to the 40.6 percent static-clip saving. A colorful texture shifted one pixel per frame saved nothing, because every patch changed.</p>
+<p>Pixel count alone does not set the bill. LMMs-Lab raised 256 pixels from gray 64 to 121 on a second 512×512 frame. Packed into a 16×16 square, the request cost 807 tokens. Spaced 32 pixels apart, it cost 1,112, a difference of 305. That 305 is exactly one pair’s saving on the eight-frame gray clip, 1,220 ÷ 4. The compact square touched one patch. The scattered dots touched every patch.</p>
+<p>Patch size was pinned with nine 4×4 dots spaced 96 pixels apart on a 256×256 gray field. Starting at (30, 30), the dots touched 36 patches. Shifting them to (32, 32) left them inside nine patches. The measured count fell from 617 to 586, exactly 31 tokens, matching 74 × 27 ÷ 64. A 16-pixel grid would have treated a start at (14, 14) like the (30, 30) case. LMMs-Lab measured 586 again, the 32-pixel result.</p>
+
+<h2 id="ssim">The cutoff tracks RGB SSIM, and five patches cost six tokens</h2>
+<p>On uniform gray, a brightness jump that humans can see can still sit under 0.05. Frame 1 stayed at gray 96. Frame 2 at 132 still cost 576 tokens, the identical-frame price. One level brighter, at 133, jumped the count to 650. Absolute deltas ranged from 13 to 69 across five starting grays, while the jump gray divided by the start gray stayed near 1.4. For two uniform patches the SSIM difference depends on that ratio. LMMs-Lab reports D = 0.04864 for 96 → 132 and D = 0.05087 for 96 → 133, on either side of 0.05.</p>
+<p>Twelve color-texture tests then held the frames fixed and moved the compression parameter just below and just above the measured D. All 12 saved exactly 74 tokens. Eight mosaic clips compared local patch-size predictions with the API. At 32×32 with RGB channels scored separately, mean absolute error was 0.6 tokens. Converting to grayscale first raised that error to 15.6 tokens. The mosaics were built from 32-pixel tiles, which may favor a grid of the same size.</p>
+<p>Two identical 256×256 frames cost 576 tokens. Brightening the middle, top-right, or bottom-left patch raised the count to 577. Brightening the top-left or bottom-right patch left it at 576, and brightening both of those corners together still cost 576. LMMs-Lab infers that Astra always keeps those two corners on the second frame, which also stops a static pair from collapsing to an empty image.</p>
+<p>Keeping one more patch usually costs one token. The jumps of two land when the kept count goes from four to five and from nine to ten. From two patches to seven, the count rises from 576 to 582. From seven to twelve, it rises from 582 to 588. Every five additional patches cost six tokens, an average of 1.2 tokens per patch. If a full frame has N patches and the second frame retains m distinct patches, the pair saves the floor of 1.2N minus the floor of 1.2m.</p>
+<p>Clip 4 in the mosaic set had 50 patches above threshold, neither of them a forced corner, so 52 patches remained. A 256×256 frame has 64 patches. The floor of 1.2 × 64 is 76, the floor of 1.2 × 52 is 62, and the pair saves 14. Subtracting 14 from the uncompressed 650 gives 636, matching the API. The same formula cleared the two-token gap that a raw patch-area estimate had left. Why the API adds an extra token for every five patches remains open in the source study.</p>
+<p>The one-token clip from the pairing tests now has a patch explanation. In both three-frame clips, 63 of 64 patches brightened. In A the only unchanged patch was the bottom-right corner, already kept, so all 64 stayed. In B the unchanged patch sat in the middle, both corners were already among the 63, and the pair saved 76 − 75 = 1 token.</p>
+
+<h2 id="predict">Greedy left-to-right pairing predicts a full clip</h2>
+<p>Dimensions have to match before patches are counted. Cropping one column from a 256×256 gray frame left the second frame at 255×256. Both still had an 8×8 grid, and the request cost 640 tokens with compression on or off. Leaving both frames at 256×256 brought the same settings from 640 down to 566.</p>
+<p>Clip 6 brightened 0, 64, 64, 56, 0, 32, 0, then 64 patches across eight frames. Frames 1 and 2 cannot pair. Frames 2 and 3 are identical, so the pair saves 74. Frames 4 and 5 keep 57 patches after the forced bottom-right corner and save 8. Frames 6 and 7 keep 33 and save 37. Frame 8 stands alone. The uncompressed request took 1,160 tokens. Subtracting those three savings gives 1,160 − 74 − 8 − 37 = 1,041, matching the API.</p>
+<p>On 12 eight-frame clips, only greedy pairing from left to right matched every measured count. Maximizing savings over the whole clip had mean absolute error 22.00 and max error 76. Always pairing 1 with 2, 3 with 4, and so on had mean error 34.17 and max error 222. Counting every adjacent pair with overlap had mean error 106.42 and max error 204. Clips 5 and 8 also show why the forced corners have to be added after the threshold test: 16 and 8 changed patches became 18 and 10 retained patches.</p>
+
+<h2 id="misses">A fixed 32×32 grid can hide a change the eye can see</h2>
+<p>The failure cases below are LMMs-Lab’s Section 06 trials. They matter for a harness because the token saving and the dropped evidence arrive together. Compression on is cheaper. It is also a lossy visual filter with a known geometry.</p>
+<div class="table-wrap">
+<table class="fail">
+<thead>
+<tr>
+<th>Visual change</th>
+<th>What happens on the 32×32 grid</th>
+<th>Model sees it?</th>
+<th>Harness implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64×64 square aligned to the grid, gray 96 to 132</td>
+<td>All four patches stay at D = 0.04864, under 0.05.</td>
+<td>Missed</td>
+<td>Turn compression off before asking where a faint object sits.</td>
+</tr>
+<tr>
+<td>The same square shifted one pixel right and down</td>
+<td>Seven patches cross the cutoff and the request grows by 8 tokens.</td>
+<td>Caught</td>
+<td>A one-pixel offset can restore evidence that alignment hid.</td>
+</tr>
+<tr>
+<td>Pale 32×32 square in the top-left or bottom-right corner</td>
+<td>Those two patches are kept even when D = 0.0392.</td>
+<td>Depends on corner</td>
+<td>A correct corner read is a forced keep, not a threshold hit.</td>
+</tr>
+<tr>
+<td>The same pale square in the top-right or bottom-left corner</td>
+<td>D stays under 0.05 and the patch is skipped.</td>
+<td>Missed</td>
+<td>The same object can vanish solely because of its grid slot.</td>
+</tr>
+<tr>
+<td>Pale square present in frame 3 and gone in frame 4</td>
+<td>The reverse change still scores D = 0.0392, so the patches drop.</td>
+<td>Missed</td>
+<td>Ask directly whether the object remains in the later frame.</td>
+</tr>
+<tr>
+<td>Nine pure red 4×4 dots on 16-pixel black and white stripes</td>
+<td>Surrounding stripe pixels pull D down to 0.0208.</td>
+<td>Missed</td>
+<td>High-contrast marks can drop when most of the patch is unchanged.</td>
+</tr>
+<tr>
+<td>The same red dots on a plain white field</td>
+<td>D rises to 0.6298, so the nine patches stay.</td>
+<td>Caught</td>
+<td>Background texture, more than the mark itself, decides reuse.</td>
+</tr>
+<tr>
+<td>A textured frame shifted one pixel</td>
+<td>Every patch changes, so the pair saves nothing.</td>
+<td>Caught</td>
+<td>Camera shake or a full-frame pan spends the uncompressed budget.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Failure modes reconstructed from LMMs-Lab Section 06. Verdicts use only Missed, Caught, and Depends on corner. Harness Notes did not rerun the trials.</p>
+<p>The aligned-square localization test is the sharpest quality number. With compression on, Astra answered NONE on all 12 aligned trials and named the quadrant on all 12 shifted trials. With compression off, the aligned score was 11/12 and the shifted score was 12/12. Inside the patch that begins at (32, 32), the aligned square brightens all 1,024 pixels together and D stays near 0.049. The shifted square brightens 961 pixels and leaves a dark L-shaped border, which raises D to 0.580. Treat the whole frame as one patch and D is 0.565 in both cases. The grid is what splits a visible square into four ignorable patches.</p>
+<p>Corner trials used a nearly white 128×128 image and a 32×32 square that changed from (250, 250, 250) to pale yellow (250, 250, 150). With compression on, Astra reported yellow in all six top-left and bottom-right trials and in none of the six top-right and bottom-left trials. With compression off, it reported yellow in all 12. After a square disappeared, compression on made Astra say the square was still in frame 4 on all five trials. Compression off produced no on all five.</p>
+<p>Red-dot counting on stripes returned 0 three times with compression on and 9 three times with compression off. On plain white with compression on, the three answers were 9, 10, and 12. The compression step predicts which dots drop. Counting the dots that remain is a separate model question.</p>
+<p>When LMMs-Lab let Astra choose video_read settings itself, four prompts that demanded every frame, tiny text, or a fast-moving ball still selected compression 0.05. Explicit requests for 0, including the sentence “Disable video frame compression entirely,” were followed all four times, and two extra English repeats without a number also used 0. A harness that cares about small visual evidence has to set the parameter. The model did not volunteer it.</p>
+
+<h2 id="grt">GRT keeps a scene keyframe; Astra restarts every pair</h2>
+<p>The closest published neighbor LMMs-Lab names is Gated Residual Tokenization, GRT, from Section 3.2 of the DIVE-Bench paper. GRT also compares a patch with the patch at the same location in the previous frame and keeps it when SSIM falls below a threshold τ. With compression at 0.05, an Astra patch outside the two forced corners survives when 1 − S &gt; 0.05, which rearranges to S &lt; 0.95. Setting τ to 0.95 gives GRT the same local test. In LMMs-Lab’s reconstruction, S is the mean of the three RGB SSIM scores.</p>
+<p>The temporal rule is the split. GRT can encode a run of successive frame differences inside one scene, and Section 3.3 of that paper also describes merging keyframe representations when neighboring scenes look similar. On eight identical gray frames, a GRT scene needs only frame 1 as the keyframe. Each later frame is compared with its predecessor, and none of the seven comparisons needs a patch update.</p>
+<p>Under the pairwise rule, Astra finishes frames 1 and 2 and starts over at frame 3. Frames 1, 3, 5, and 7 stay in full. Even a perfectly static shot can only approach a factor of two. Local SSIM patch selection is shared. The token ceiling is not.</p>
+
+<h2 id="harness">What to do if you’re building a multimodal harness</h2>
+<ol>
+<li>Leave compression at 0.05 for talking-head, slide, or mostly static screen video where a missed faint patch is cheaper than the tokens. Budget the saving as about one frame per successful pair, near 50 percent of visual tokens on identical frames, and closer to 2× only as resolution grows and the two forced corners shrink as a share of the grid.</li>
+<li>Set compression to 0 before any read that must catch small text, a one-pixel layout shift, a disappearing object, a fast ball, or a count of small marks on a busy background. LMMs-Lab’s aligned-square localization fell from 11/12 to 0/12 with compression on, and the vanished-square false positive rate rose from 0/5 to 5/5.</li>
+<li>Set the compression parameter in the harness. When Astra chose video_read settings itself, it picked 0.05 even after prompts that demanded every frame. It used 0 only after an explicit disable.</li>
+<li>Keep consecutive frames the same size, and keep related frames inside one request if they need to pair. A 255×256 crop saved nothing against 256×256. Two identical frames in consecutive video_read calls inside one request saved 74 tokens; an ordinary conversational turn between those reads saved nothing.</li>
+</ol>
+
+<details class="sources" id="sources">
+<summary>Sources &amp; experimental notes</summary>
+<p>Primary source: LMMs-Lab, <a class="link" href="https://www.lmms-lab.com/posts/openai-visual-token-compression/">How Does GPT-6.3 Astra Compress Video?</a> The page describes a measured look at visual context compression based on 126 API calls. Harness Notes rewrote that study and did not send the clips.</p>
+<p>Protocol notes from the source: frames and timestamps at two frames per second through OpenRouter’s Responses API and the video_read protocol; prompt Reply OK.; compression 0 versus 0.05 unless a trial varied the threshold. SSIM used 8-bit color, population variance and covariance per channel, and constants (0.01 × 255)² and (0.03 × 255)².</p>
+<p>Resolution and savings, two identical frames, request totals with compression off and on: 32×32 saved 0; 64×64 saved 2; 128×128 saved 17; 256×256 saved 74; 512×512 saved 305; 768×432 saved 401; 1920×1080 saved 2,446; 2048×2048 saved 4,913. At 2048×2048 the frame-only ratio was 1.996× and the whole request was 10,330 ÷ 5,417 ≈ 1.907×. Section 1 estimated visual tokens from a still image; the appendix uses differences between video requests, which include per-frame overhead such as timestamps.</p>
+<p>Padding: on 768×432 the last patch row is 16 pixels tall. Changing a bottom half-patch from gray 96 to 120 then 121 matched a hand-padded 16 black-row control, 903 then 904 tokens. A full patch one row up stayed at 903 for both values. With zero padding in the predictor, three six-frame clips at 320×192, 608×341, and 512×512 matched predicted savings of 140, 496, and 610 tokens.</p>
+<p>Pairs across reads: two consecutive video_read calls in one request, each returning an identical 256×256 gray frame, fell from 717 to 643 tokens, a saving of 74. An ordinary conversational turn between the reads left 733 tokens with compression on or off. The test covers tool calls inside a single request.</p>
+<p>Records: the frame manifest links 383 requests to their previews. In follow-up tests the savings formula matched all 223 requests that could be checked with compression enabled. LMMs-Lab’s archive verifies counts offline with python3 check.py; the 20 clips in Sections 4 and 5 replay with python3 replay_strategy.py. Players use MP4 at two frames per second; stepping and close-ups use the original PNGs.</p>
+<p>GRT is cited from the DIVE-Bench paper as named in the LMMs-Lab post, Sections 3.2 and 3.3. OpenAI’s Astra announcement is the product claim that several frames can be encoded together; the algorithm on this page is LMMs-Lab’s reconstruction from token counts and model answers.</p>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="compaction-source-code-comparison.html">Context compaction →</a></footer>
+</body>
+</html>
