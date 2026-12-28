@@ -60,6 +60,37 @@ Product source: Arun Patro, Jalen Xing and Junho Choi, Ramp Builders Blog, 7 Dec
 
 - [What did Ramp learn when agents started optimizing their own browser code?](https://harnesscode.bar/ramp-browser-agent-report.html)
 
+
+## Ling-Harness
+
+Product source: inclusionAI / Ant Group. Analysis: Harness Notes. Same organisation as Venus Team; a different product.
+
+- [Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?](https://harnesscode.bar/ling-harness-report.html)
+
+## RSIBench
+
+Product source: Yuxuan Zhang and colleagues, arXiv:2612.41450v1. Analysis: Harness Notes.
+
+- [Can agents improve their own harnesses and keep the gains on held-out tasks?](https://harnesscode.bar/rsibench-harness-report.html)
+
+## DiffScope
+
+Product source: Yubin Qu and colleagues, arXiv:2612.39844v1. Analysis: Harness Notes.
+
+- [How should a coding-agent harness be tested for overeager behavior?](https://harnesscode.bar/diffscope-overeager-harness-report.html)
+
+## KlingAI
+
+Product source: KlingAI Research, RSI-Galaxy, arXiv:2612.41368v1. Analysis: Harness Notes.
+
+- [Can a harness be evolved per task, scaled, and then internalized?](https://harnesscode.bar/rsi-galaxy-harness-report.html)
+
+## Last-place memory
+
+Product source: Mehmet Iscan, arXiv:2612.41406v1. Analysis: Harness Notes.
+
+- [When should a coding agent read a stored record, and how is the remaining loss bounded?](https://harnesscode.bar/last-place-memory-report.html)
+
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
