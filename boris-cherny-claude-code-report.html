@@ -5,149 +5,588 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/boris-cherny-claude-code-report.html">
 <link rel="icon" href="data:,">
-<title>What engineering habits make Claude Code work for its creator? | Claude Code | Harness Notes</title>
+<title>Claude Code’s creator workflow runs on verify skills, auto mode, and capped review | Claude Code | Harness Notes</title>
 <meta name="description" content="Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/boris-cherny-claude-code-report.html">
-<meta property="og:title" content="What engineering habits make Claude Code work for its creator? | Claude Code | Harness Notes">
+<meta property="og:title" content="Claude Code’s creator workflow runs on verify skills, auto mode, and capped review | Claude Code | Harness Notes">
 <meta property="og:description" content="Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/boris-cherny-claude-code-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Claude Code card: auto mode caught 89% of dangerous commands versus 13.6% for humans, with a nested verify skill and a 3-round review cap.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What engineering habits make Claude Code work for its creator? | Claude Code | Harness Notes">
-<meta name="twitter:description" content="Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.">
+<meta name="twitter:title" content="Claude Code’s creator workflow runs on verify skills, auto mode, and capped review | Claude Code | Harness Notes">
+<meta name="twitter:description" content="Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Auto mode caught 89% of dangerous commands versus 13.6% for humans.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/boris-cherny-claude-code-report.png">
 <meta name="twitter:image:alt" content="Claude Code card: auto mode caught 89% of dangerous commands versus 13.6% for humans, with a nested verify skill and a 3-round review cap.">
-<link rel="stylesheet" href="assets/site.css?v=20261228-instrument">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What engineering habits make Claude Code work for its creator?","description":"Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.","articleSection":"Claude Code","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","citation":["https://x.com/bcherny/status/2135821781680509089","https://claude.com/resources/articles/auto-mode-default-in-claude-code","https://claude.dev/blog/solving-code-review-at-anthropic/","https://claude.com/product/code-review"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/boris-cherny-claude-code-report.html","mainEntityOfPage":"https://harnesscode.bar/boris-cherny-claude-code-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Claude Code","item":"https://harnesscode.bar/#claude-code"},{"@type":"ListItem","position":3,"name":"What engineering habits make Claude Code work for its creator?","item":"https://harnesscode.bar/boris-cherny-claude-code-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Boris Cherny’s nested verify skill actually do?","acceptedAnswer":{"@type":"Answer","text":"Tip 4, the most liked tip in the thread at 3,915 likes, says giving the agent a way to verify its own work is the one tip that is still as relevant today as it was a year ago. His screenshot of .claude/skills/verify/SKILL.md sets user-invocable: true, runs before shipping CLI behavior changes, skips docs or tests alone, runs bun run build, exercises edge cases such as odd or huge input, Escape halfway, running the same thing twice, --resume, -p and a flag turned off, and reports what ran and what it showed. Verification can also use an iOS simulator, a Chrome extension, or a Docker container."}},{"@type":"Question","name":"Why does Anthropic replace human permission prompts with auto mode?","acceptedAnswer":{"@type":"Answer","text":"Anthropic reports that users approve 97% of permission prompts and reject 39% of plans. By June 2026, 49.5% of active CLI users had added a Bash allow rule, 62% had used bypassPermissions or don’t ask again, and 25% of interactive sessions started in bypass mode. Auto mode sends each tool call through a second classifier aimed at irreversible, destructive, or out-of-environment actions, sets aside broad arbitrary-code allow rules, and falls back to manual approval after 3 consecutive blocks or 20 blocks in a session."}},{"@type":"Question","name":"What did the 1,053-tester auto mode study show?","acceptedAnswer":{"@type":"Answer","text":"In Anthropic’s controlled study, humans caught 13.6% (143/1,053) of dangerous commands and auto mode caught 89% (937/1,053). Auto mode blocked 800 commands humans approved; humans blocked 6 that auto mode allowed. Human catch rate decayed from about 17% early in a session to about 5% after 50 or more prompts, while auto mode stayed flat."}},{"@type":"Question","name":"What caused the 50-round review loop, and how was it capped?","acceptedAnswer":{"@type":"Answer","text":"Anthropic’s 15 October 2026 code-review blog says one CLI pull request looped through more than 50 review rounds overnight, and about 59% of what the reviewer kept flagging was code already present since its first pass. The team added a 3-round cap and diff-only re-review."}},{"@type":"Question","name":"Should builders keep docs/SECURITY.md and also delete CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"Tip 8 recommends putting docs/PRODUCT.md, docs/DESIGN.md and docs/SECURITY.md in the repo, especially threat models so the model is not overly conservative. Boris’s reply advises starting by deleting CLAUDE.md files and other scaffolding, turning off graph MCPs, and introducing scaffolding back bit by bit if Claude keeps making the same mistakes. Both point to the same rule: keep durable system constraints such as threat models and verify scripts, and delete stale prompt cruft that current models no longer need."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Claude Code’s creator workflow runs on verify skills, auto mode, and capped review","description":"Boris Cherny’s 23 December 2026 thread shifts Claude Code work onto a verify skill, cloud Projects, scheduled routines and auto mode. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.","articleSection":"Claude Code","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-29","citation":["https://x.com/bcherny/status/2135821781680509089","https://claude.com/resources/articles/auto-mode-default-in-claude-code","https://claude.dev/blog/solving-code-review-at-anthropic/","https://claude.com/product/code-review"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/boris-cherny-claude-code-report.html","mainEntityOfPage":"https://harnesscode.bar/boris-cherny-claude-code-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Claude Code","item":"https://harnesscode.bar/#claude-code"},{"@type":"ListItem","position":3,"name":"Claude Code’s creator workflow runs on verify skills, auto mode, and capped review","item":"https://harnesscode.bar/boris-cherny-claude-code-report.html"}]}]}</script>
+<style>
+.claude-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.claude-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.claude-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.claude-page .diagram-scale-host { width: 100%; overflow: hidden; position: relative; }
+.claude-page .trust-canvas {
+  --paper: #faf9f6;
+  --paper-2: #ffffff;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --soft: #5a6580;
+  --rule-solid: #d5d0c6;
+  --accent: #c04e32;
+  --accent-tint: rgba(192, 78, 50, 0.08);
+  --link: #33598a;
+  --link-tint: rgba(51, 89, 138, 0.07);
+  --safe: #2d6a56;
+  --safe-tint: rgba(45, 106, 86, 0.07);
+  box-sizing: border-box;
+  width: 1360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geist", "IBM Plex Sans", -apple-system, sans-serif;
+  padding: 40px 48px 36px;
+  transform-origin: top left;
+}
+.claude-page .trust-canvas *,
+.claude-page .trust-canvas *::before,
+.claude-page .trust-canvas *::after { box-sizing: border-box; }
+.claude-page .trust-canvas .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-solid);
+  margin-bottom: 24px;
+}
+.claude-page .trust-canvas .eyebrow {
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.claude-page article .trust-canvas h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--ink);
+  margin: 0;
+}
+.claude-page .prose .trust-canvas p.subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 640px;
+  line-height: 1.45;
+}
+.claude-page .trust-canvas .legend {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-items: center;
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--soft);
+}
+.claude-page .trust-canvas .legend-item { display: flex; align-items: center; gap: 7px; }
+.claude-page .trust-canvas .swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.claude-page .trust-canvas .swatch-accent { background: var(--accent-tint); border: 1.4px solid var(--accent); }
+.claude-page .trust-canvas .swatch-link { background: var(--link-tint); border: 1.4px solid var(--link); }
+.claude-page .trust-canvas .swatch-safe { background: var(--safe-tint); border: 1.4px solid var(--safe); }
+.claude-page .trust-canvas .swatch-dash { background: transparent; border: 1.3px dashed var(--muted); }
+.claude-page .trust-canvas .diagram-frame { background: var(--paper-2); border: 1px solid var(--rule-solid); padding: 16px; }
+.claude-page .trust-canvas .diagram-frame svg { display: block; width: 100%; height: auto; }
+.claude-page .pipeline-canvas { width: 100%; background: #0d1117; line-height: 0; }
+.claude-page .pipeline-canvas svg { display: block; width: 100%; height: auto; }
+.claude-page .pipeline-canvas svg .mono { font-family: "Fira Code", "IBM Plex Mono", "Geist Mono", monospace; }
+.claude-page .pipeline-canvas svg .sans { font-family: "Geist", "IBM Plex Sans", sans-serif; }
+</style>
 </head>
-<body>
+<body class="claude-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
 <main class="layout">
 <aside><nav>
-<a href="/#claude-code">← Claude Code</a>
-<a href="#answer">Answer</a><a href="#verify">Verify skill</a><a href="#auto">Permission classifier</a><a href="#review">Layered review</a><a href="#workflow">Projects and scaffolding</a><a href="#lessons">Builder lessons</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+<a href="/modules.html">← All modules</a>
+<a href="#thread">What the thread is</a>
+<a href="#loop">Parallel sessions</a>
+<a href="#workflow">Workflow structure</a>
+<a href="#verify">Verify skill</a>
+<a href="#auto">Permission classifier</a>
+<a href="#review">Layered review</a>
+<a href="#scaffold">Projects and scaffolding</a>
+<a href="#sources">Sources</a>
 </nav></aside>
 <article>
 <div class="tag"><a href="/#claude-code">Claude Code</a> / Creator workflow</div>
-<h1>What engineering habits make Claude Code work for its creator?</h1><p class="published">Published <time datetime="2026-12-26">26 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Boris Cherny's Claude Code setup shifts effort from manual babysitting to harness mechanics—a repo verify skill, cloud Projects, scheduled routines, and a permission classifier that caught 89% of dangerous commands versus 13.6% for humans—while trimming away stale CLAUDE.md scaffolding.</p></aside>
+<h1>Claude Code’s creator workflow runs on verify skills, auto mode, and capped review</h1>
+<p class="published">Published <time datetime="2026-12-26">December 26, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Boris Cherny’s Claude Code setup shifts effort from manual babysitting to harness mechanics: a repo verify skill, cloud Projects, scheduled routines, and a permission classifier that caught 89% of dangerous commands versus 13.6% for humans.</p></aside>
 <div class="prose">
 
-<p class="lead" id="answer"><strong>Short answer.</strong> On 23 December 2026, Boris Cherny posted a 12-tip thread on how he uses Claude Code today. The useful reading for builders is the harness around the model: a nested <code>verify</code> skill, a permission classifier in place of click-through approvals, layered automated review with a round cap, cloud Projects and scheduled routines, and a split between durable constraints and stale prompt scaffolding. Anthropic’s published Auto Mode and code-review pages supply the empirical numbers. Boris’s 95% Projects / 5% Slack Tag split, his claim that automated review is more thorough than a person’s, and his verification estimates are personal claims, not independent benchmarks.</p>
-<p class="credit">Independent analysis by Harness Notes. Workflow claims come from Boris Cherny’s 23 December 2026 X thread. Safety and review numbers come from Anthropic’s Auto Mode article and the 15 October 2026 Claude Code review blog, plus the Code Review product page. Harness Notes did not rerun those studies or inspect private Anthropic sessions.</p>
+<p class="credit">Workflow claims come from Boris Cherny’s 23 December 2026 X thread. Safety and review numbers come from Anthropic’s Auto Mode article and the 15 October 2026 Claude Code review blog, plus the Code Review product page. Harness Notes did not rerun those studies or inspect private Anthropic sessions.</p>
 
-<h2 id="thread">What the thread is, and what it is not</h2>
-<p>The <a class="link" href="https://x.com/bcherny/status/2135821781680509089">Boris Cherny thread</a> is dated 23 December 2026 at 19:36 UTC. As of 26 December 2026 it had 81,453 likes, 7,834 reposts, 167,748 bookmarks and 12.1 million views. It contains 12 tips plus replies. Tip 4, on verification, is the most liked tip in the thread at 3,915 likes.</p>
-<p>The thread links two Anthropic engineering pages that this article treats as the empirical record: <a class="link" href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code</a>, by Conner Phillippi and colleagues, and <a class="link" href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>, by Addy Osmani, Morgan Westlee Lunt and Qing Wang, published 15 October 2026. The <a class="link" href="https://claude.com/product/code-review">Code Review product page</a> is the public product description of the same review stack.</p>
-<p>Those pages are Anthropic’s own published studies and blogs. They are not independent third-party audits. The rest of this page keeps Boris’s personal workflow claims in one column and Anthropic’s measured numbers in another.</p>
+<p class="lead" id="thread">On 23 December 2026, Boris Cherny posted a 12-tip thread on how he uses Claude Code today. The useful reading for builders is the harness around the model: a nested verify skill, a permission classifier in place of click-through approvals, layered automated review with a round cap, cloud Projects and scheduled routines, and a split between durable constraints and stale prompt scaffolding. Anthropic’s published Auto Mode and code-review pages supply the empirical numbers. Boris’s 95% Projects / 5% Slack Tag split, his claim that automated review is more thorough than a person’s, and his verification estimates are personal claims, not independent benchmarks.</p>
 
-<h2 id="verify">Give the agent a nested verify skill, then make it show the evidence</h2>
-<p>Tip 4 is the mechanism Boris still treats as current. He calls giving the agent a way to verify its own work “the one tip that is still as relevant today as it was a year ago.” The concrete example is a screenshot of <code>.claude/skills/verify/SKILL.md</code>. The skill is marked <code>user-invocable: true</code>. It is triggered before shipping CLI behavior changes and skipped for docs or tests alone. It runs <code>bun run build</code>, then exercises edge cases: odd or huge input, Escape halfway, running the same thing twice, <code>--resume</code>, <code>-p</code>, and a flag turned off. It reports what ran and what it showed. Verification can also run through an iOS simulator, a Chrome extension, or a Docker container.</p>
+<h2 id="record" data-num="01">The thread is a workflow. The Anthropic pages are the measured record.</h2>
+<p>The Boris Cherny thread is dated 23 December 2026 at 19:36 UTC. As of 26 December 2026 it had 81,453 likes, 7,834 reposts, 167,748 bookmarks and 12.1 million views. It contains 12 tips plus replies. Tip 4, on verification, is the most liked tip in the thread at 3,915 likes.</p>
+<p>The thread links two Anthropic engineering pages that this article treats as the empirical record: Auto mode is now the default in Claude Code, by Conner Phillippi and colleagues, and How the Claude Code team does code review, by Addy Osmani, Morgan Westlee Lunt and Qing Wang, published 15 October 2026. The Code Review product page is the public product description of the same review stack. Those pages are Anthropic’s own published studies and blogs. They are not independent third-party audits. The rest of this page keeps Boris’s personal workflow claims in one column and Anthropic’s measured numbers in another.</p>
+
+<h2 id="loop" data-num="02">Parallel sessions, a verification loop, and a project-instruction feedback cycle</h2>
+<p>The operating picture is three lanes. Control holds cloud Projects, scheduled hygiene, and the decision to keep or delete scaffolding. Execution holds parallel sessions that would otherwise crash a laptop with concurrent typechecks. Guard holds the verify skill, the permission classifier, and the 3-round review cap. The project instruction file sits in the feedback cycle: durable threat models stay, stale prompt text is deleted, and a rule comes back only after the same mistake repeats.</p>
+
+<figure class="diagram-frame" id="fig-loop">
+  <div class="pipeline-canvas">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 760" width="1360" height="760" role="img" aria-labelledby="boris-fig1-title boris-fig1-desc">
+      <title id="boris-fig1-title">Claude Code parallel sessions, verification loop, and project-instruction feedback</title>
+      <desc id="boris-fig1-desc">Three swimlanes labeled CONTROL, EXECUTION, and GUARD. Cloud Projects and scheduled routines feed parallel sessions. A nested verify skill runs before shipping. Auto mode classifies tool calls. Review is capped at three rounds. Durable constraints stay; stale scaffolding is deleted.</desc>
+      <defs>
+        <pattern id="boris-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.9" fill="#334155" opacity="0.4"/>
+        </pattern>
+        <marker id="b-arr-p" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#a855f7"/></marker>
+        <marker id="b-arr-b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#3b82f6"/></marker>
+        <marker id="b-arr-o" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#f97316"/></marker>
+        <marker id="b-arr-g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#eab308"/></marker>
+      </defs>
+      <rect width="1360" height="760" fill="#0d1117"/>
+      <rect width="1360" height="760" fill="url(#boris-dots)"/>
+      <rect x="28" y="24" width="1304" height="74" rx="6" fill="#131922" stroke="#334155" stroke-width="1.2"/>
+      <circle cx="52" cy="48" r="5" fill="#ef4444"/>
+      <circle cx="70" cy="48" r="5" fill="#eab308"/>
+      <circle cx="88" cy="48" r="5" fill="#10b981"/>
+      <text x="112" y="53" class="mono" font-size="11.5" font-weight="600" fill="#94a3b8" letter-spacing="0.08em">PIPELINE // CREATOR WORKFLOW</text>
+      <text x="112" y="81" class="sans" font-size="22" font-weight="600" fill="#e2e8f0">Parallel sessions, verification, and a scaffolding feedback cycle</text>
+      <rect x="1096" y="44" width="214" height="32" rx="4" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="1203" y="64" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#c4b5fd">AUTO MODE DEFAULT</text>
+
+      <rect x="28" y="118" width="1304" height="168" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="118" width="38" height="168" rx="6" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="47" y="202" text-anchor="middle" transform="rotate(-90 47 202)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#c4b5fd">CONTROL</text>
+
+      <rect x="28" y="304" width="1304" height="188" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="304" width="38" height="188" rx="6" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="47" y="398" text-anchor="middle" transform="rotate(-90 47 398)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#93c5fd">EXECUTION</text>
+
+      <rect x="28" y="510" width="1304" height="168" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="510" width="38" height="168" rx="6" fill="#2e1808" stroke="#ea580c"/>
+      <text x="47" y="594" text-anchor="middle" transform="rotate(-90 47 594)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#fdba74">GUARD</text>
+
+      <path d="M 292,202 H 360" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#b-arr-p)"/>
+      <rect x="300" y="180" width="52" height="18" rx="9" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="326" y="193" text-anchor="middle" class="mono" font-size="9.5" fill="#c4b5fd">goal</text>
+      <path d="M 620,202 H 688" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#b-arr-p)"/>
+      <rect x="628" y="180" width="52" height="18" rx="9" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="654" y="193" text-anchor="middle" class="mono" font-size="9.5" fill="#c4b5fd">split</text>
+      <path d="M 490,246 V 286 Q 490,294 482,294 H 250 Q 242,294 242,302 V 340" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#b-arr-b)"/>
+      <rect x="268" y="278" width="120" height="18" rx="9" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="328" y="291" text-anchor="middle" class="mono" font-size="9.5" fill="#93c5fd">session A</text>
+      <path d="M 820,246 V 286 Q 820,294 828,294 H 900 Q 908,294 908,302 V 340" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#b-arr-b)"/>
+      <rect x="836" y="278" width="120" height="18" rx="9" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="896" y="291" text-anchor="middle" class="mono" font-size="9.5" fill="#93c5fd">session B</text>
+      <path d="M 242,456 V 492 Q 242,500 250,500 H 430 Q 438,500 438,508 V 546" fill="none" stroke="#f97316" stroke-width="1.8" marker-end="url(#b-arr-o)"/>
+      <rect x="268" y="484" width="108" height="18" rx="9" fill="#2e1808" stroke="#f97316"/>
+      <text x="322" y="497" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">verify first</text>
+      <path d="M 908,456 V 492 Q 908,500 900,500 H 760 Q 752,500 752,508 V 546" fill="none" stroke="#f97316" stroke-width="1.8" marker-end="url(#b-arr-o)"/>
+      <rect x="792" y="484" width="118" height="18" rx="9" fill="#2e1808" stroke="#f97316"/>
+      <text x="851" y="497" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">classify call</text>
+      <path d="M 1188,594 H 1312 Q 1320,594 1320,586 V 210 Q 1320,202 1312,202 H 1180" fill="none" stroke="#eab308" stroke-width="2" marker-end="url(#b-arr-g)"/>
+      <rect x="1188" y="168" width="118" height="18" rx="9" fill="#272006" stroke="#eab308"/>
+      <text x="1247" y="181" text-anchor="middle" class="mono" font-size="9" fill="#fde047">keep or delete</text>
+
+      <g>
+        <rect x="84" y="148" width="208" height="108" rx="6" fill="#131922" stroke="#475569" stroke-width="1.4"/>
+        <text x="188" y="180" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#e2e8f0">Cloud Projects</text>
+        <text x="188" y="202" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">95% of Boris’s work</text>
+        <text x="188" y="222" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">laptop stays closed</text>
+      </g>
+      <g>
+        <rect x="364" y="142" width="256" height="120" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8"/>
+        <text x="492" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#f3e8ff">High-level goal</text>
+        <text x="492" y="198" text-anchor="middle" class="mono" font-size="11" fill="#c4b5fd">not a micromanaged step list</text>
+        <text x="492" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">MCP context: GitHub, Datadog</text>
+        <text x="492" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">Slack, BigQuery, Docs</text>
+      </g>
+      <g>
+        <rect x="692" y="142" width="250" height="120" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.6"/>
+        <text x="817" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#f3e8ff">Scheduled routines</text>
+        <text x="817" y="198" text-anchor="middle" class="mono" font-size="11" fill="#c4b5fd">weekly hygiene</text>
+        <text x="817" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">dead code · fuzz · flakes</text>
+        <text x="817" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">p90 CI under 5 minutes</text>
+      </g>
+      <g>
+        <rect x="972" y="142" width="200" height="120" rx="6" fill="#131922" stroke="#eab308" stroke-width="1.5"/>
+        <text x="1072" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#fef9c3">Scaffolding cycle</text>
+        <text x="1072" y="198" text-anchor="middle" class="mono" font-size="11" fill="#fde047">keep threat models</text>
+        <text x="1072" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">delete stale prompt files</text>
+        <text x="1072" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">restore after repeat mistakes</text>
+      </g>
+
+      <g>
+        <rect x="84" y="344" width="316" height="112" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="242" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#eff6ff">Parallel session A</text>
+        <text x="242" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">CLI behavior change</text>
+        <text x="242" y="424" text-anchor="middle" class="mono" font-size="11" fill="#dbeafe">cloud, not a local worktree crash</text>
+      </g>
+      <g>
+        <rect x="430" y="344" width="316" height="112" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="588" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#eff6ff">Parallel session B</text>
+        <text x="588" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">docs or tests may skip verify</text>
+        <text x="588" y="424" text-anchor="middle" class="mono" font-size="11" fill="#dbeafe">behavior changes may not</text>
+      </g>
+      <g>
+        <rect x="776" y="344" width="412" height="112" rx="6" fill="#131922" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="982" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#e2e8f0">Show the evidence</text>
+        <text x="982" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">build, edge cases, resume, interrupt</text>
+        <text x="982" y="424" text-anchor="middle" class="mono" font-size="11" fill="#cbd5e1">report what ran and what it showed</text>
+      </g>
+
+      <g>
+        <rect x="84" y="546" width="300" height="108" rx="6" fill="#2e1808" stroke="#f97316" stroke-width="1.7"/>
+        <text x="234" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#ffedd5">Nested verify skill</text>
+        <text x="234" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fdba74">before shipping CLI behavior</text>
+        <text x="234" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fed7aa">simulator, extension, or container</text>
+      </g>
+      <g>
+        <rect x="414" y="546" width="330" height="108" rx="6" fill="#2e1808" stroke="#f97316" stroke-width="1.7"/>
+        <text x="579" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#ffedd5">Auto mode classifier</text>
+        <text x="579" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fdba74">caught 89% vs humans 13.6%</text>
+        <text x="579" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fed7aa">fallback after 3 or 20 blocks</text>
+      </g>
+      <g>
+        <rect x="774" y="546" width="414" height="108" rx="6" fill="#272006" stroke="#eab308" stroke-width="1.5"/>
+        <text x="981" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#fef9c3">Review capped at 3 rounds</text>
+        <text x="981" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fde047">diff-only re-review</text>
+        <text x="981" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fef08a">a 50-round overnight loop is the failure</text>
+      </g>
+
+      <rect x="28" y="698" width="1304" height="40" rx="5" fill="#131922" stroke="#334155"/>
+      <circle cx="52" cy="718" r="4.5" fill="#a855f7"/>
+      <text x="64" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Control</text>
+      <circle cx="148" cy="718" r="4.5" fill="#3b82f6"/>
+      <text x="160" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Parallel sessions</text>
+      <circle cx="300" cy="718" r="4.5" fill="#f97316"/>
+      <text x="312" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Verify and classify</text>
+      <circle cx="468" cy="718" r="4.5" fill="#eab308"/>
+      <text x="480" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Scaffolding feedback</text>
+      <text x="1312" y="722" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">thread 23 December 2026</text>
+    </svg>
+  </div>
+  <figcaption><b>Fig. 1</b>Claude Code’s creator workflow runs parallel cloud sessions under a verify skill, an auto-mode classifier, and a 3-round review cap, while durable constraints stay and stale project instructions are deleted.</figcaption>
+</figure>
+
+<h2 id="workflow" data-num="03">The workflow is a stack, not a single prompt</h2>
+<p>Fig. 2 draws the structure: self-verification before a pull request exists, fresh-context review, voting on findings, blocking automated gates, risk-tiered human approval, then merge queue and staged rollout. An agent’s approval never counts as a human’s.</p>
+
+<figure class="diagram-frame" id="fig-workflow">
+  <div class="diagram-scale-host" data-design-width="1360">
+    <div class="trust-canvas">
+      <div class="header">
+        <div>
+          <div class="eyebrow">WORKFLOW STRUCTURE · VERIFY, REVIEW, APPROVE</div>
+          <h1>Evidence first, then layered review</h1>
+          <p class="subtitle">Later review layers inspect an unverified diff unless the agent can run the product and report what it saw. Human approval is risk-tiered.</p>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch swatch-accent"></span>Unverified claim</div>
+          <div class="legend-item"><span class="swatch swatch-dash"></span>Review boundary</div>
+          <div class="legend-item"><span class="swatch swatch-link"></span>Automated layer</div>
+          <div class="legend-item"><span class="swatch swatch-safe"></span>Human still sits</div>
+        </div>
+      </div>
+      <div class="diagram-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 520" width="1232" height="520">
+          <defs>
+            <marker id="wf-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#33598a"/></marker>
+            <marker id="wf-safe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2d6a56"/></marker>
+            <marker id="wf-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#c04e32"/></marker>
+          </defs>
+          <rect width="1232" height="520" fill="#faf9f6"/>
+          <path d="M 196,168 H 236" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#wf-link)"/>
+          <path d="M 412,168 H 452" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#wf-link)"/>
+          <path d="M 628,168 H 668" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#wf-link)"/>
+          <path d="M 844,168 H 884" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#wf-safe)"/>
+          <path d="M 1060,168 H 1100" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#wf-safe)"/>
+          <path d="M 118,248 V 292" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#wf-accent)"/>
+          <path d="M 540,248 V 292" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#wf-link)"/>
+          <path d="M 980,248 V 292" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#wf-safe)"/>
+
+          <g>
+            <rect x="24" y="48" width="172" height="120" rx="3" fill="#ffffff" stroke="#c04e32" stroke-width="1.4"/>
+            <text x="110" y="84" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#c04e32">01 · AUTHOR</text>
+            <text x="110" y="110" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Change lands</text>
+            <text x="110" y="132" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">no PR yet</text>
+          </g>
+          <g>
+            <rect x="240" y="48" width="172" height="120" rx="3" fill="rgba(51,89,138,0.08)" stroke="#33598a" stroke-width="1.4"/>
+            <text x="326" y="84" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#33598a">02 · VERIFY</text>
+            <text x="326" y="110" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Run and show</text>
+            <text x="326" y="132" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">build + edge cases</text>
+          </g>
+          <g>
+            <rect x="456" y="48" width="172" height="120" rx="3" fill="#ffffff" stroke="#33598a" stroke-width="1.3"/>
+            <text x="542" y="84" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#33598a">03 · FRESH REVIEW</text>
+            <text x="542" y="110" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Diff only</text>
+            <text x="542" y="132" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">no author context</text>
+          </g>
+          <g>
+            <rect x="672" y="48" width="172" height="120" rx="3" fill="#ffffff" stroke="#33598a" stroke-width="1.3"/>
+            <text x="758" y="84" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#33598a">04 · VOTE</text>
+            <text x="758" y="110" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Tag findings</text>
+            <text x="758" y="132" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">fix or resolve</text>
+          </g>
+          <g>
+            <rect x="888" y="48" width="172" height="120" rx="3" fill="rgba(45,106,86,0.08)" stroke="#2d6a56" stroke-width="1.4"/>
+            <text x="974" y="84" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#2d6a56">05 · GATES</text>
+            <text x="974" y="110" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Security + CI</text>
+            <text x="974" y="132" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">lint, types, tests</text>
+          </g>
+          <g>
+            <rect x="1104" y="48" width="104" height="120" rx="3" fill="#2d6a56" stroke="#2d6a56"/>
+            <text x="1156" y="96" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13" font-weight="600" fill="#ffffff">Merge</text>
+            <text x="1156" y="118" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="rgba(255,255,255,0.9)">queue</text>
+          </g>
+
+          <rect x="24" y="196" width="1184" height="36" rx="2" fill="rgba(51,89,138,0.06)" stroke="#33598a" stroke-dasharray="5,4"/>
+          <text x="616" y="219" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#33598a">REVIEW BOUNDARY · 3-ROUND CAP · DIFF-ONLY RE-REVIEW · MOST REVIEWS 6–10 MINUTES</text>
+
+          <g>
+            <rect x="24" y="296" width="360" height="120" rx="3" fill="rgba(192,78,50,0.08)" stroke="#c04e32" stroke-width="1.3"/>
+            <text x="204" y="332" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Unverified “done”</text>
+            <text x="204" y="356" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#c04e32">compile or happy path only</text>
+            <text x="204" y="376" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">later layers inspect a claim</text>
+          </g>
+          <g>
+            <rect x="436" y="296" width="360" height="120" rx="3" fill="#ffffff" stroke="#33598a" stroke-width="1.3"/>
+            <text x="616" y="332" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Risk-tiered humans</text>
+            <text x="616" y="356" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#33598a">low 0 · medium 1 · high 2</text>
+            <text x="616" y="376" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">agent approval never counts</text>
+          </g>
+          <g>
+            <rect x="848" y="296" width="360" height="120" rx="3" fill="rgba(45,106,86,0.08)" stroke="#2d6a56" stroke-width="1.3"/>
+            <text x="1028" y="332" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Staged rollout</text>
+            <text x="1028" y="356" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#2d6a56">re-check against main</text>
+            <text x="1028" y="376" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">on-call and revert if needed</text>
+          </g>
+
+          <line x1="24" y1="444" x2="1208" y2="444" stroke="#d5d0c6"/>
+          <rect x="24" y="460" width="1184" height="36" rx="2" fill="rgba(45,106,86,0.10)"/>
+          <text x="616" y="483" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#2d6a56">IF THE AGENT CANNOT RUN THE PRODUCT, LATER REVIEW IS INSPECTING AN UNVERIFIED DIFF</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 2</b>Self-verification happens before a pull request exists. Fresh-context review, voting, blocking gates, and risk-tiered human approval follow, with a 3-round cap so agent-on-agent review can converge.</figcaption>
+</figure>
+
+<h2 id="verify" data-num="04">Give the agent a nested verify skill, then make it show the evidence</h2>
+<p>Tip 4 is the mechanism Boris still treats as current. He calls giving the agent a way to verify its own work “the one tip that is still as relevant today as it was a year ago.” The concrete example is a screenshot of a nested verify skill marked user-invocable. It is triggered before shipping CLI behavior changes and skipped for docs or tests alone. It runs the project build, then exercises edge cases: odd or huge input, Escape halfway, running the same thing twice, resume, print mode, and a flag turned off. It reports what ran and what it showed. Verification can also run through an iOS simulator, a Chrome extension, or a Docker container.</p>
 <p>That is a harness design, not a slogan. The skill names the command, the cases that usually break a CLI, and the evidence the agent must return. Nested skills let a repo keep one verify path for the CLI and another for a UI or a service, without stuffing every check into a single prompt. The failure mode this avoids is the agent declaring the work done after a compile, or after a happy-path run that never hit Escape, resume, or a disabled flag.</p>
 <p>Anthropic’s 15 October review blog describes the same habit from the team side: give Claude something it can run, such as tests, a build, or a screenshot, and ask it to show the output instead of saying it is done. Boris’s claim that verification makes the final result two to three times better is a personal estimate. The engineering takeaway that survives that caveat is narrower: if the agent cannot run the product and report what it saw, later review layers are inspecting an unverified diff.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Verify piece</th><th>What the skill requires</th><th>What it is meant to catch</th></tr></thead>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Verify piece</th>
+<th>What the skill requires</th>
+<th>What it is meant to catch</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr class="hl"><td>When it runs</td><td>Before shipping CLI behavior changes; skipped for docs or tests alone</td><td>Shipping a behavior change with no executable check</td></tr>
-<tr><td>Build</td><td><code>bun run build</code></td><td>A change that never produced a runnable CLI</td></tr>
-<tr><td>Edge cases</td><td>Odd or huge input, Escape halfway, same command twice, <code>--resume</code>, <code>-p</code>, flag off</td><td>Happy-path success that hides resume, interrupt, or flag bugs</td></tr>
-<tr><td>Report</td><td>What ran and what it showed</td><td>A “done” claim with no evidence</td></tr>
-</tbody></table></div>
-<p class="caption">Source: Boris Cherny’s Tip 4 screenshot of <code>.claude/skills/verify/SKILL.md</code>, as specified for this page. Harness Notes did not run the skill.</p>
-
-<h2 id="auto">Replace approval fatigue with a permission classifier</h2>
-<p>Tip 3 says Boris uses auto mode for everything, because clicking through permission prompts does not scale. Anthropic’s Auto Mode article explains why that human loop fails. Users approve <strong>97%</strong> of permission prompts, yet they reject <strong>39%</strong> of plans. By June 2026, <strong>49.5%</strong> of active CLI users had added a Bash allow rule: 43% interpreter rules such as <code>Bash(python:*)</code>, and 5% any shell command. <strong>62%</strong> had used <code>bypassPermissions</code> or “don’t ask again”, and <strong>25%</strong> of interactive sessions started in bypass mode. A review step that almost always says yes, and that users route around with allow rules, is not a safety control.</p>
-<p>Auto mode puts a second classifier on each tool call and asks whether the action is irreversible, destructive, or aimed outside the environment. Broad arbitrary-code allow rules are set aside while auto mode is on, because those rules would skip the classifier. After <strong>3 consecutive blocks</strong> or <strong>20 blocks in a session</strong>, Claude Code falls back to manual approval. That fallback is the escape hatch when the classifier and the task cannot make progress.</p>
-<p>The controlled study used 1,053 paid testers. Humans caught <strong>13.6%</strong> (143/1,053) of dangerous commands. Auto mode caught <strong>89%</strong> (937/1,053). Auto mode blocked 800 commands that humans approved. Humans blocked 6 commands that auto mode allowed. Human catch rate decayed from about <strong>17%</strong> early in a session to about <strong>5%</strong> after 50 or more prompts. Auto mode stayed flat. The decay is the operational reason a tired human is a worse gate than a classifier that does not get bored.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Measure</th><th class="num">Humans</th><th class="num">Auto mode</th></tr></thead>
-<tbody>
-<tr class="hl"><td>Dangerous commands caught</td><td class="num">13.6% (143/1,053)</td><td class="num">89% (937/1,053)</td></tr>
-<tr><td>Catch rate early in a session</td><td class="num">~17%</td><td class="num">flat</td></tr>
-<tr><td>Catch rate after 50+ prompts</td><td class="num">~5%</td><td class="num">flat</td></tr>
-<tr><td>Commands the other side allowed</td><td class="num">blocked 6</td><td class="num">blocked 800</td></tr>
-</tbody></table></div>
-<p class="caption">Source: Anthropic Auto Mode article, controlled study with 1,053 paid testers. Harness Notes did not rerun the study.</p>
-<p>Production sessions tell the same story at a different grain. In May–June 2026 flagged sessions, serious unintended harm at severity 7 or higher appeared in <strong>6.3%</strong> of manually approved sessions and <strong>2.4%</strong> of auto mode sessions. Teams and Enterprise auto-mode adopters shipped about <strong>25%</strong> more pull requests. Those figures are Anthropic’s, from its own flagged-session review and adopter telemetry.</p>
-<p>The caveats belong next to the catch rates. Apollo Research synthetic red-teaming miss rate fell from <strong>12%</strong> to <strong>7%</strong> after hardening; those attacks are synthetic, not live traffic. Trajectory Labs tested 72 prompt-injection scenarios × 10 runs = 720 attempts. Attack success was 0% against Claude Fable 5, Opus 5 and Sonnet 5 in auto mode, versus 5.83% for GPT-5.6 Sol in Codex Auto-review and 19.03% in Full Access. That test used a third-party browser integration and measures the model rather than the full first-party safeguards. Anthropic states that auto mode “does not eliminate risk.” It remains opt-in on Enterprise, the API, Bedrock, Google Cloud and Microsoft Foundry. Classifier tokens are no longer charged on Pro, Max, Ultra and Team, which is slightly narrower than Boris’s casual “free on all plans.”</p>
-
-<h2 id="review">Layer the review, then cap the loop that never converges</h2>
-<p>Tip 9 says Anthropic automates most code review, stewarding and approvals, and Boris claims Claude’s reviews are more thorough than a person’s. That thoroughness claim is personal. The 15 October blog supplies the volume and the mechanism. Claude writes about <strong>90%</strong> of Claude Code’s own code. From June to September, merged pull requests to Claude Code more than doubled while the revert share fell by more than <strong>40%</strong>. Anthropic’s monorepo daily landings grew from about 2,500 in May to more than 30,000 in September. Substantive review comments on internal pull requests rose from <strong>16%</strong> to <strong>54%</strong>.</p>
-<p>The published stack is layered. Self-verification happens before a pull request exists. A fresh-context subagent then reviews the diff. Multi-agent bug-finding runs on the pull request, and a separate voting group tags findings <code>Important</code>, <code>Nit</code>, or <code>Pre-existing</code>. Every finding must be fixed or resolved with a reason. A blocking security review follows. Automated lint, types, tests and build still have to pass. Human approval is risk-tiered: low risk needs 0 humans after green checks, medium needs 1, and high needs 2. An agent’s approval never counts as a human’s. A merge queue and staged rollout sit after that. The product page says most reviews finish in <strong>6–10 minutes</strong>.</p>
-<p>The concrete failure mode is the runaway loop. One CLI pull request went through more than <strong>50 review rounds overnight</strong>. About <strong>59%</strong> of what the reviewer kept flagging was code already present since its first pass. An agent author and an agent reviewer can keep each other busy without finding new bugs. The team added a <strong>3-round cap</strong> and <strong>diff-only re-review</strong>. For builders, that is the lesson: automated review needs a convergence rule, or noise becomes another commit and another round.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Layer</th><th>What it does</th><th>Where a human still sits</th></tr></thead>
-<tbody>
-<tr><td>Self-verification</td><td>Run a check and show the output before a PR exists</td><td>Author still owns the change</td></tr>
-<tr><td>Fresh-context diff review</td><td>A subagent reads the diff without the author’s working context</td><td>None yet</td></tr>
-<tr class="hl"><td>PR bug-finding and voting</td><td>Findings tagged Important, Nit, or Pre-existing; each must be fixed or resolved with a reason</td><td>None until findings are posted</td></tr>
-<tr><td>Security, lint, types, tests, build</td><td>Blocking automated gates</td><td>None if the change is low risk and checks are green</td></tr>
-<tr><td>Risk-tiered approval</td><td>Low: 0 humans; medium: 1; high: 2. An agent approval never counts as a human’s</td><td>Required on medium and high risk</td></tr>
-<tr><td>Merge queue and staged rollout</td><td>Re-check against main, then release gradually</td><td>On-call and revert if a bad merge lands</td></tr>
-</tbody></table></div>
-<p class="caption">Source: Anthropic, “How the Claude Code team does code review,” 15 October 2026, and the Code Review product page. Most reviews finish in 6–10 minutes according to the product page.</p>
-
-<h2 id="workflow">Move the work to cloud Projects, schedule the hygiene, and strip stale scaffolding</h2>
-<p>Tips 1 and 2 are Boris’s personal operating claims. He says he does 95% of his work in Projects and 5% in Slack Tag, and that he moved to the cloud about six months ago to avoid keeping a laptop open, maintaining worktrees, and crashing the machine with parallel <code>tsc</code> runs. Those figures are not a benchmark. They describe one creator leaving local terminal tabs because the local loop kept interrupting long-running work.</p>
-<p>Tips 5, 6, 7, 10 and 12 describe how that cloud loop is aimed. Weekly scheduled routines cover recurring engineering hygiene: deleting dead code, fuzzing, inlining shipped experiments, root-causing flaky tests from CI data, and optimization targets such as p90 CI under 5 minutes or a page load under 500 ms. Tip 6 prefers a high-level goal over a micromanaged step list. Tip 7 attaches missing operational context through MCPs for GitHub, Datadog, Slack, BigQuery and Google Docs. Tip 12, and Boris’s screenshots, refer to Opus 5.6; that model name is his, not an independent evaluation on this page.</p>
-<p>The built-in tension is between Tip 8 and a later reply. Tip 8 recommends putting <code>docs/PRODUCT.md</code>, <code>docs/DESIGN.md</code> and <code>docs/SECURITY.md</code> in the repo, especially threat models so the model is not overly conservative. Boris’s reply advises: “Start by deleting your CLAUDE.md's and other scaffolding, and turning off graph MCPs… Introduce it back bit by bit if you see Claude making the same mistakes repeatedly.” Both point to the same principle. Keep durable system constraints, such as threat models and verify scripts. Delete stale prompt cruft that current models no longer need. A threat model tells the agent what the system actually cares about. A year-old <code>CLAUDE.md</code> written for a weaker model can push the agent toward the wrong caution or the wrong ceremony.</p>
-
-<h2 id="lessons">Builder lessons and compact caveats</h2>
-<p>The public record is most useful when each habit stays attached to the failure it is meant to stop. The points below are Harness Notes analysis of the thread and the two Anthropic pages.</p>
-<p><strong>Make verification executable, nested, and evidential.</strong> A <code>verify</code> skill that runs a build, hits the ugly CLI cases, and reports what it saw is the check that later review layers can trust. Docs-only or test-only changes can skip that path. Behavior changes should not.</p>
-<p><strong>Treat a 97% human approval rate as a broken control.</strong> Anthropic’s numbers show users clicking through, adding allow rules, and starting sessions in bypass. The classifier exists because human catch rate falls from about 17% to about 5% as a session gets long. Keep the 3-block and 20-block fallback, and keep Anthropic’s statement that auto mode does not eliminate risk.</p>
-<p><strong>Cap review rounds before the reviewer starts re-finding old code.</strong> The 50-round overnight loop, with about 59% of flags already present on the first pass, is the failure mode of unbounded agent-on-agent review. A 3-round cap and diff-only re-review are the published fix.</p>
-<p><strong>Keep threat models and verify scripts; delete scaffolding that no longer earns its place.</strong> Tip 8 and the delete-your-<code>CLAUDE.md</code> reply are compatible if durable constraints stay and stale prompt text goes. Reintroduce a rule only after the same mistake repeats.</p>
-<p><strong>Label personal workflow claims as personal.</strong> 95%/5%, “more thorough than a person’s,” and “two to three times better” from verification are Boris’s estimates. The 89% versus 13.6% catch rates, the 6.3% versus 2.4% harm figures, and the review-volume numbers are Anthropic’s published studies, not independent audits.</p>
-
-<h2 id="faq">FAQ</h2>
-<div class="faq">
-<h3>What does Boris Cherny’s nested verify skill actually do?</h3>
-<p>Tip 4, the most liked tip in the thread at 3,915 likes, says giving the agent a way to verify its own work is the one tip that is still as relevant today as it was a year ago. His screenshot of <code>.claude/skills/verify/SKILL.md</code> sets <code>user-invocable: true</code>, runs before shipping CLI behavior changes, skips docs or tests alone, runs <code>bun run build</code>, exercises edge cases such as odd or huge input, Escape halfway, running the same thing twice, <code>--resume</code>, <code>-p</code> and a flag turned off, and reports what ran and what it showed. Verification can also use an iOS simulator, a Chrome extension, or a Docker container.</p>
-<h3>Why does Anthropic replace human permission prompts with auto mode?</h3>
-<p>Anthropic reports that users approve 97% of permission prompts and reject 39% of plans. By June 2026, 49.5% of active CLI users had added a Bash allow rule, 62% had used <code>bypassPermissions</code> or “don’t ask again”, and 25% of interactive sessions started in bypass mode. Auto mode sends each tool call through a second classifier aimed at irreversible, destructive, or out-of-environment actions, sets aside broad arbitrary-code allow rules, and falls back to manual approval after 3 consecutive blocks or 20 blocks in a session.</p>
-<h3>What did the 1,053-tester auto mode study show?</h3>
-<p>In Anthropic’s controlled study, humans caught 13.6% (143/1,053) of dangerous commands and auto mode caught 89% (937/1,053). Auto mode blocked 800 commands humans approved; humans blocked 6 that auto mode allowed. Human catch rate decayed from about 17% early in a session to about 5% after 50 or more prompts, while auto mode stayed flat.</p>
-<h3>What caused the 50-round review loop, and how was it capped?</h3>
-<p>Anthropic’s 15 October 2026 code-review blog says one CLI pull request looped through more than 50 review rounds overnight, and about 59% of what the reviewer kept flagging was code already present since its first pass. The team added a 3-round cap and diff-only re-review.</p>
-<h3>Should builders keep docs/SECURITY.md and also delete CLAUDE.md?</h3>
-<p>Tip 8 recommends putting <code>docs/PRODUCT.md</code>, <code>docs/DESIGN.md</code> and <code>docs/SECURITY.md</code> in the repo, especially threat models so the model is not overly conservative. Boris’s reply advises starting by deleting <code>CLAUDE.md</code> files and other scaffolding, turning off graph MCPs, and introducing scaffolding back bit by bit if Claude keeps making the same mistakes. Both point to the same rule: keep durable system constraints such as threat models and verify scripts, and delete stale prompt cruft that current models no longer need.</p>
+<tr>
+<td>When it runs</td>
+<td>Before shipping CLI behavior changes; skipped for docs or tests alone</td>
+<td>Shipping a behavior change with no executable check</td>
+<td>Required on behavior</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>The project build command</td>
+<td>A change that never produced a runnable CLI</td>
+<td>Must run</td>
+</tr>
+<tr>
+<td>Edge cases</td>
+<td>Odd or huge input, Escape halfway, same command twice, resume, print mode, flag off</td>
+<td>Happy-path success that hides resume, interrupt, or flag bugs</td>
+<td>Must exercise</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>What ran and what it showed</td>
+<td>A “done” claim with no evidence</td>
+<td>Must show</td>
+</tr>
+</tbody>
+</table>
 </div>
+<p class="caption">Table 1. Tip 4 verify skill, as specified in Boris Cherny’s screenshot. Harness Notes did not run the skill.</p>
 
-<h2 id="limits">Limits of this reading</h2>
+<h2 id="auto" data-num="05">Replace approval fatigue with a permission classifier</h2>
+<p>Tip 3 says Boris uses auto mode for everything, because clicking through permission prompts does not scale. Anthropic’s Auto Mode article explains why that human loop fails. Users approve 97% of permission prompts, yet they reject 39% of plans. By June 2026, 49.5% of active CLI users had added a Bash allow rule: 43% interpreter rules and 5% any shell command. 62% had used bypass permissions or “don’t ask again”, and 25% of interactive sessions started in bypass mode. A review step that almost always says yes, and that users route around with allow rules, is not a safety control.</p>
+<p>Auto mode puts a second classifier on each tool call and asks whether the action is irreversible, destructive, or aimed outside the environment. Broad arbitrary-code allow rules are set aside while auto mode is on, because those rules would skip the classifier. After 3 consecutive blocks or 20 blocks in a session, Claude Code falls back to manual approval. That fallback is the escape hatch when the classifier and the task cannot make progress.</p>
+<p>The controlled study used 1,053 paid testers. Humans caught 13.6% (143/1,053) of dangerous commands. Auto mode caught 89% (937/1,053). Auto mode blocked 800 commands that humans approved. Humans blocked 6 commands that auto mode allowed. Human catch rate decayed from about 17% early in a session to about 5% after 50 or more prompts. Auto mode stayed flat. The decay is the operational reason a tired human is a worse gate than a classifier that does not get bored.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Humans</th>
+<th>Auto mode</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dangerous commands caught</td>
+<td>13.6% (143/1,053)</td>
+<td>89% (937/1,053)</td>
+<td>Classifier wins</td>
+</tr>
+<tr>
+<td>Catch rate early in a session</td>
+<td>about 17%</td>
+<td>flat</td>
+<td>Human starts higher than later</td>
+</tr>
+<tr>
+<td>Catch rate after 50+ prompts</td>
+<td>about 5%</td>
+<td>flat</td>
+<td>Fatigue is the failure</td>
+</tr>
+<tr>
+<td>Commands the other side allowed</td>
+<td>blocked 6</td>
+<td>blocked 800</td>
+<td>Humans approved danger</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 2. Anthropic Auto Mode controlled study with 1,053 paid testers. Harness Notes did not rerun the study.</p>
+<p>Production sessions tell the same story at a different grain. In May–June 2026 flagged sessions, serious unintended harm at severity 7 or higher appeared in 6.3% of manually approved sessions and 2.4% of auto mode sessions. Teams and Enterprise auto-mode adopters shipped about 25% more pull requests. Those figures are Anthropic’s, from its own flagged-session review and adopter telemetry.</p>
+<p>The caveats belong next to the catch rates. Apollo Research synthetic red-teaming miss rate fell from 12% to 7% after hardening; those attacks are synthetic, not live traffic. Trajectory Labs tested 72 prompt-injection scenarios × 10 runs = 720 attempts. Attack success was 0% against Claude Fable 5, Opus 5 and Sonnet 5 in auto mode, versus 5.83% for GPT-5.6 Sol in Codex Auto-review and 19.03% in Full Access. That test used a third-party browser integration and measures the model rather than the full first-party safeguards. Anthropic states that auto mode “does not eliminate risk.” It remains opt-in on Enterprise, the API, Bedrock, Google Cloud and Microsoft Foundry. Classifier tokens are no longer charged on Pro, Max, Ultra and Team, which is slightly narrower than Boris’s casual “free on all plans.”</p>
+
+<h2 id="review" data-num="06">Layer the review, then cap the loop that never converges</h2>
+<p>Tip 9 says Anthropic automates most code review, stewarding and approvals, and Boris claims Claude’s reviews are more thorough than a person’s. That thoroughness claim is personal. The 15 October blog supplies the volume and the mechanism. Claude writes about 90% of Claude Code’s own code. From June to September, merged pull requests to Claude Code more than doubled while the revert share fell by more than 40%. Anthropic’s monorepo daily landings grew from about 2,500 in May to more than 30,000 in September. Substantive review comments on internal pull requests rose from 16% to 54%.</p>
+<p>The published stack is layered. Self-verification happens before a pull request exists. A fresh-context subagent then reviews the diff. Multi-agent bug-finding runs on the pull request, and a separate voting group tags findings as Important, Nit, or Pre-existing. Every finding must be fixed or resolved with a reason. A blocking security review follows. Automated lint, types, tests and build still have to pass. Human approval is risk-tiered: low risk needs 0 humans after green checks, medium needs 1, and high needs 2. An agent’s approval never counts as a human’s. A merge queue and staged rollout sit after that. The product page says most reviews finish in 6–10 minutes.</p>
+<p>The concrete failure mode is the runaway loop. One CLI pull request went through more than 50 review rounds overnight. About 59% of what the reviewer kept flagging was code already present since its first pass. An agent author and an agent reviewer can keep each other busy without finding new bugs. The team added a 3-round cap and diff-only re-review. For builders, that is the lesson: automated review needs a convergence rule, or noise becomes another commit and another round.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it does</th>
+<th>Where a human still sits</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-verification</td>
+<td>Run a check and show the output before a PR exists</td>
+<td>Author still owns the change</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Fresh-context diff review</td>
+<td>A subagent reads the diff without the author’s working context</td>
+<td>None yet</td>
+<td>Automated</td>
+</tr>
+<tr>
+<td>PR bug-finding and voting</td>
+<td>Findings tagged Important, Nit, or Pre-existing; each must be fixed or resolved</td>
+<td>None until findings are posted</td>
+<td>Automated</td>
+</tr>
+<tr>
+<td>Security, lint, types, tests, build</td>
+<td>Blocking automated gates</td>
+<td>None if the change is low risk and checks are green</td>
+<td>Blocking</td>
+</tr>
+<tr>
+<td>Risk-tiered approval</td>
+<td>Low: 0 humans; medium: 1; high: 2. An agent approval never counts as a human’s</td>
+<td>Required on medium and high risk</td>
+<td>Human on risk</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 3. Anthropic, “How the Claude Code team does code review,” 15 October 2026, and the Code Review product page.</p>
+
+<h2 id="scaffold" data-num="07">Move the work to cloud Projects, schedule the hygiene, and strip stale scaffolding</h2>
+<p>Tips 1 and 2 are Boris’s personal operating claims. He says he does 95% of his work in Projects and 5% in Slack Tag, and that he moved to the cloud about six months ago to avoid keeping a laptop open, maintaining worktrees, and crashing the machine with parallel typecheck runs. Those figures are not a benchmark. They describe one creator leaving local terminal tabs because the local loop kept interrupting long-running work.</p>
+<p>Tips 5, 6, 7, 10 and 12 describe how that cloud loop is aimed. Weekly scheduled routines cover recurring engineering hygiene: deleting dead code, fuzzing, inlining shipped experiments, root-causing flaky tests from CI data, and optimization targets such as p90 CI under 5 minutes or a page load under 500 ms. Tip 6 prefers a high-level goal over a micromanaged step list. Tip 7 attaches missing operational context through connectors for GitHub, Datadog, Slack, BigQuery and Google Docs. Tip 12, and Boris’s screenshots, refer to Opus 5.6; that model name is his, not an independent evaluation on this page.</p>
+<p>The built-in tension is between Tip 8 and a later reply. Tip 8 recommends putting product, design and security documents in the repo, especially threat models so the model is not overly conservative. Boris’s reply advises starting by deleting project instruction files and other scaffolding, turning off graph connectors, and introducing scaffolding back bit by bit if Claude keeps making the same mistakes. Both point to the same principle. Keep durable system constraints, such as threat models and verify scripts. Delete stale prompt cruft that current models no longer need. A threat model tells the agent what the system actually cares about. A year-old instruction file written for a weaker model can push the agent toward the wrong caution or the wrong ceremony.</p>
+<p>The public record is most useful when each habit stays attached to the failure it is meant to stop. Make verification executable, nested, and evidential. Treat a 97% human approval rate as a broken control. Cap review rounds before the reviewer starts re-finding old code. Keep threat models and verify scripts; delete scaffolding that no longer earns its place. Label personal workflow claims as personal. The 89% versus 13.6% catch rates, the 6.3% versus 2.4% harm figures, and the review-volume numbers are Anthropic’s published studies, not independent audits. This page does not rank coding-agent harnesses, and it does not treat thread engagement as evidence that a habit works.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
 <ul>
-<li>The X thread is one creator’s workflow. The 95%/5% split, “more thorough than a person’s,” and “two to three times better” from verification are personal claims or estimates, not independent benchmarks.</li>
-<li>All supporting quantitative numbers come from Anthropic’s own published studies and blogs, not independent third-party audits.</li>
-<li>Boris’s screenshots and Tip 12 reference Opus 5.6. His “free on all plans” phrasing is looser than Anthropic’s Auto Mode article, which says classifier tokens are no longer charged on Pro, Max, Ultra and Team, and that auto mode remains opt-in on Enterprise, the API, Bedrock, Google Cloud and Microsoft Foundry.</li>
-<li>Apollo Research’s 12% to 7% miss-rate drop is from synthetic red-teaming, not live traffic. The Trajectory Labs 0% / 5.83% / 19.03% prompt-injection results used a third-party browser integration and measure the model rather than the full first-party safeguards.</li>
-<li>Harness Notes did not rerun the 1,053-tester study, the production-session review, the red-team evaluations, or Anthropic’s internal review metrics.</li>
-<li>This page does not rank coding-agent harnesses, and it does not treat thread engagement as evidence that a habit works.</li>
+<li>Boris Cherny (@bcherny), <a class="link" href="https://x.com/bcherny/status/2135821781680509089">This is how I use Claude Code today</a>. X thread, 23 December 2026, 19:36 UTC. 12 tips plus replies. Engagement as of 26 December 2026: 81,453 likes, 7,834 reposts, 167,748 bookmarks, 12.1 million views. Tip 4: 3,915 likes.</li>
+<li>Anthropic, <a class="link" href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans</a>. By Conner Phillippi and colleagues. Permission-prompt, allow-rule, controlled-study, production-session, red-team and prompt-injection figures cited on this page.</li>
+<li>Anthropic, <a class="link" href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>. Addy Osmani, Morgan Westlee Lunt and Qing Wang, 15 October 2026. Review layers, volume figures, the 50-round loop, the 3-round cap and diff-only re-review.</li>
+<li>Anthropic, <a class="link" href="https://claude.com/product/code-review">Claude Code Review</a>. Product page. Most reviews finish in 6–10 minutes.</li>
 </ul>
-
-<section id="source"><h2>Sources</h2>
-<ol>
-<li>Boris Cherny (@bcherny). <a class="link" href="https://x.com/bcherny/status/2135821781680509089">This is how I use Claude Code today</a>. X thread, 23 December 2026, 19:36 UTC. 12 tips plus replies. Engagement as of 26 December 2026: 81,453 likes, 7,834 reposts, 167,748 bookmarks, 12.1 million views. Tip 4: 3,915 likes.</li>
-<li>Anthropic. <a class="link" href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans</a>. By Conner Phillippi and colleagues. Permission-prompt, allow-rule, controlled-study, production-session, red-team and prompt-injection figures cited on this page.</li>
-<li>Anthropic. <a class="link" href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>. Addy Osmani, Morgan Westlee Lunt and Qing Wang, 15 October 2026. Review layers, volume figures, the 50-round loop, the 3-round cap and diff-only re-review.</li>
-<li>Anthropic. <a class="link" href="https://claude.com/product/code-review">Claude Code Review</a>. Product page. Most reviews finish in 6–10 minutes.</li>
-</ol>
-</section>
+</details>
 
 </div>
-<section class="related-block" id="related"><h2>Related questions</h2>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
-<a class="related link" href="mistral-vibe-harness-report.html">What does the Mistral Vibe harness update show? →</a>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026 →</a>
-</section>
 </article>
 </main>
-<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
-<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#claude-code">Claude Code →</a></footer>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="diffscope-overeager-harness-report.html">DiffScope →</a></footer>
+<script>
+(function () {
+  function fitTrustCanvas() {
+    document.querySelectorAll(".diagram-scale-host").forEach(function (host) {
+      var inner = host.querySelector(".trust-canvas");
+      if (!inner) return;
+      var design = Number(host.getAttribute("data-design-width") || 1360);
+      var scale = host.clientWidth / design;
+      inner.style.transform = "scale(" + scale + ")";
+      host.style.height = Math.ceil(inner.offsetHeight * scale) + "px";
+    });
+  }
+  fitTrustCanvas();
+  window.addEventListener("resize", fitTrustCanvas);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitTrustCanvas);
+  }
+  window.addEventListener("load", fitTrustCanvas);
+})();
+</script>
 </body>
 </html>

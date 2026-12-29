@@ -5,134 +5,506 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/agent-venus-report.html">
 <link rel="icon" href="data:,">
-<title>What does the Agent-Venus report show? | Venus Team | Harness Notes</title>
+<title>Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows | Venus Team | Harness Notes</title>
 <meta name="description" content="Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/agent-venus-report.html">
-<meta property="og:title" content="What does the Agent-Venus report show? | Venus Team | Harness Notes">
+<meta property="og:title" content="Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows | Venus Team | Harness Notes">
 <meta property="og:description" content="Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/agent-venus-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent-Venus report card: 68.2 mean on 20 capability benchmarks, DeepSeek leads on Terminal-Bench 4.1, and token savings versus each backbone.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What does the Agent-Venus report show? | Venus Team | Harness Notes">
-<meta name="twitter:description" content="Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.">
+<meta name="twitter:title" content="Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows | Venus Team | Harness Notes">
+<meta name="twitter:description" content="Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each backbone.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/agent-venus-report.png">
 <meta name="twitter:image:alt" content="Agent-Venus report card: 68.2 mean on 20 capability benchmarks, DeepSeek leads on Terminal-Bench 4.1, and token savings versus each backbone.">
-<link rel="stylesheet" href="assets/site.css?v=20261228-instrument">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What does the Agent-Venus report show?","description":"Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.","articleSection":"Venus Team","inLanguage":"en","datePublished":"2026-12-25","dateModified":"2026-12-25","citation":["https://arxiv.org/abs/2612.39625","https://github.com/inclusionAI/Agent-Venus","https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/README.md","https://www.inclusion-ai.org/Agent-Venus/"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/agent-venus-report.html","mainEntityOfPage":"https://harnesscode.bar/agent-venus-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Venus Team","item":"https://harnesscode.bar/#venus-team"},{"@type":"ListItem","position":3,"name":"What does the Agent-Venus report show?","item":"https://harnesscode.bar/agent-venus-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What models does the Agent-Venus report introduce?","acceptedAnswer":{"@type":"Answer","text":"The 23 December 2026 report presents two open-weight multimodal mixture-of-experts agents: Agent-Venus-125BA6B, based on Qwen3.8-Flash-Next with 125B total and 6B active parameters, and Agent-Venus-35BA3B, based on Qwen4-35B-A3B with 35B total and 3B active parameters. The official repository licenses the models under Apache 2.0."}},{"@type":"Question","name":"Did Agent-Venus-125BA6B win all 20 capability benchmarks?","acceptedAnswer":{"@type":"Answer","text":"The official repository says Agent-Venus-125BA6B ranks first outright on 17 of 20 capability benchmarks and shares first place with Agent-Venus-35BA3B on Skill-Use at 76.3%. DeepSeek-V4.1-Flash-1017 leads Terminal-Bench 4.1 and ALE-CLI. The arXiv abstract says the 125B model outperforms all evaluated baselines on 18 of 20; this page treats the repository’s 17 outright wins plus the Skill-Use tie as the precise statement."}},{"@type":"Question","name":"Where does DeepSeek-V4.1-Flash-1017 still lead?","acceptedAnswer":{"@type":"Answer","text":"On the published capability table, DeepSeek-V4.1-Flash-1017 leads Terminal-Bench 4.1 at 39.4 against 34.3 for Agent-Venus-125BA6B, and ALE-CLI at 36.0 against 34.9. Agent-Venus-125BA6B still has the highest equal-weight mean, 68.2, ahead of DeepSeek at 64.7."}},{"@type":"Question","name":"Are the token-efficiency numbers a comparison with DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"The efficiency table compares each Agent-Venus model with its own backbone under the same harness: 125BA6B with Qwen3.8-Flash-Next, and 35BA3B with Qwen4-35B-A3B. Across 16 matched-harness benchmarks, 125BA6B improved all 16 scores and generated fewer tokens on 12. Those token changes are not a DeepSeek comparison."}},{"@type":"Question","name":"Did Harness Notes verify local serving of Agent-Venus?","acceptedAnswer":{"@type":"Answer","text":"The repository serving examples use a 256K context window and say they are based on configuration checks. The same README states that end-to-end GPU inference has not been verified. Harness Notes did not serve the models or rerun the benchmarks."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows","description":"Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.","articleSection":"Venus Team","inLanguage":"en","datePublished":"2026-12-25","dateModified":"2026-12-29","citation":["https://arxiv.org/abs/2612.39625","https://github.com/inclusionAI/Agent-Venus","https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/README.md","https://www.inclusion-ai.org/Agent-Venus/"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/agent-venus-report.html","mainEntityOfPage":"https://harnesscode.bar/agent-venus-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Venus Team","item":"https://harnesscode.bar/#venus-team"},{"@type":"ListItem","position":3,"name":"Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows","item":"https://harnesscode.bar/agent-venus-report.html"}]}]}</script>
+<style>
+.venus-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.venus-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.venus-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.venus-page .diagram-scale-host { width: 100%; overflow: hidden; position: relative; }
+.venus-page .trust-canvas {
+  --paper: #faf9f6;
+  --paper-2: #ffffff;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --soft: #5a6580;
+  --rule-solid: #d5d0c6;
+  --accent: #c04e32;
+  --accent-tint: rgba(192, 78, 50, 0.08);
+  --link: #33598a;
+  --link-tint: rgba(51, 89, 138, 0.07);
+  --safe: #2d6a56;
+  --safe-tint: rgba(45, 106, 86, 0.07);
+  box-sizing: border-box;
+  width: 1360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geist", "IBM Plex Sans", -apple-system, sans-serif;
+  padding: 40px 48px 36px;
+  transform-origin: top left;
+}
+.venus-page .trust-canvas *,
+.venus-page .trust-canvas *::before,
+.venus-page .trust-canvas *::after { box-sizing: border-box; }
+.venus-page .trust-canvas .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-solid);
+  margin-bottom: 24px;
+}
+.venus-page .trust-canvas .eyebrow {
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.venus-page article .trust-canvas h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--ink);
+  margin: 0;
+}
+.venus-page .prose .trust-canvas p.subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 640px;
+  line-height: 1.45;
+}
+.venus-page .trust-canvas .legend {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-items: center;
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--soft);
+}
+.venus-page .trust-canvas .legend-item { display: flex; align-items: center; gap: 7px; }
+.venus-page .trust-canvas .swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.venus-page .trust-canvas .swatch-accent { background: var(--accent-tint); border: 1.4px solid var(--accent); }
+.venus-page .trust-canvas .swatch-link { background: var(--link-tint); border: 1.4px solid var(--link); }
+.venus-page .trust-canvas .swatch-safe { background: var(--safe-tint); border: 1.4px solid var(--safe); }
+.venus-page .trust-canvas .swatch-dash { background: transparent; border: 1.3px dashed var(--muted); }
+.venus-page .trust-canvas .diagram-frame { background: var(--paper-2); border: 1px solid var(--rule-solid); padding: 16px; }
+.venus-page .trust-canvas .diagram-frame svg { display: block; width: 100%; height: auto; }
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 22px; font-weight: 600; color: #f4f7fb; }
+.kpi small { display: block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9aabbd; }
+.ibar {
+  display: grid;
+  grid-template-columns: 168px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #d5deea;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n { font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 12px; text-align: right; color: #eef3f8; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 56px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
+</style>
 </head>
-<body>
+<body class="venus-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
 <main class="layout">
 <aside><nav>
-<a href="/#venus-team">← Venus Team</a>
-<a href="#answer">Answer</a><a href="#report">What the report says</a><a href="#scores">Published scores</a><a href="#efficiency">Efficiency</a><a href="#analysis">Our analysis</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+<a href="/modules.html">← All modules</a>
+<a href="#report">What the report says</a>
+<a href="#scores">Published scores</a>
+<a href="#arch">Architecture comparison</a>
+<a href="#efficiency">Efficiency</a>
+<a href="#analysis">Harness, losses and token use</a>
+<a href="#sources">Sources</a>
 </nav></aside>
 <article>
 <div class="tag"><a href="/#venus-team">Venus Team</a> / Technical report</div>
-<h1>What does the Agent-Venus report show?</h1><p class="published">Published <time datetime="2026-12-25">25 December 2026</time></p>
+<h1>Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows</h1>
+<p class="published">Published <time datetime="2026-12-25">December 25, 2026</time></p>
 <aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Agent-Venus-125BA6B, a 6B-active open model, leads the 20-benchmark average at 68.2 against DeepSeek’s 64.7, yet DeepSeek still wins Terminal-Bench 4.1 and ALE-CLI.</p></aside>
 <div class="prose">
 
-<p class="lead" id="answer"><strong>Short answer.</strong> Ant Group’s 23 December 2026 Agent-Venus report presents two open-weight multimodal mixture-of-experts agents with 6B and 3B active parameters. On the team’s 20 capability benchmarks, the larger model has the highest mean, 68.2, ahead of DeepSeek-V4.1-Flash-1017 at 64.7, but DeepSeek leads Terminal-Bench 4.1 and ALE-CLI. Efficiency numbers compare each model with its own backbone under the same harness, and generated-token use falls on most of those comparisons but rises on some. For coding-agent readers, the useful reading is a compact agent model whose published scores sit inside named harnesses, not a ranking of harnesses.</p>
-<p class="credit">Independent analysis by Harness Notes. Scores and model claims come from the Agent-Venus technical report and the official inclusionAI repository. Harness Notes did not rerun the benchmarks.</p>
+<p class="credit">Scores and model claims come from the Agent-Venus technical report and the official inclusionAI repository. Harness Notes did not rerun the benchmarks.</p>
 
-<h2 id="report">What the report says</h2>
-<p>The <a class="link" href="https://arxiv.org/abs/2612.39625">arXiv abstract</a> for Agent-Venus was submitted on 23 December 2026. The listed title is <cite>Agent-Venus: Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence</cite>, and the authors are listed as Venus Team. The <a class="link" href="https://github.com/inclusionAI/Agent-Venus">official inclusionAI repository</a> identifies the work as coming from the Venus Team at Ant Group and links a <a class="link" href="https://www.inclusion-ai.org/Agent-Venus/">project page</a>.</p>
-<p>The repository describes Agent-Venus as a family of multimodal mixture-of-experts agents for tools, files, browsers and desktop applications. Two models are listed. <strong>Agent-Venus-125BA6B</strong> uses Qwen3.8-Flash-Next as its base, with 125B total parameters and 6B active. <strong>Agent-Venus-35BA3B</strong> uses Qwen4-35B-A3B as its base, with 35B total parameters and 3B active. Both are released under Apache 2.0.</p>
+<p class="lead" id="report">Ant Group’s 23 December 2026 Agent-Venus report presents two open-weight multimodal mixture-of-experts agents with 6B and 3B active parameters. On the team’s 20 capability benchmarks, the larger model has the highest mean, 68.2, ahead of DeepSeek-V4.1-Flash-1017 at 64.7, but DeepSeek leads Terminal-Bench 4.1 and ALE-CLI. Efficiency numbers compare each model with its own backbone under the same harness, and generated-token use falls on most of those comparisons but rises on some. For coding-agent readers, the useful reading is a compact agent model whose published scores sit inside named harnesses, not a ranking of harnesses.</p>
+
+<h2 id="models" data-num="01">Two open-weight multimodal agents, Apache 2.0</h2>
+<p>The arXiv abstract for Agent-Venus was submitted on 23 December 2026. The listed title is Agent-Venus: Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence, and the authors are listed as Venus Team. The official inclusionAI repository identifies the work as coming from the Venus Team at Ant Group and links a project page.</p>
+<p>The repository describes Agent-Venus as a family of multimodal mixture-of-experts agents for tools, files, browsers and desktop applications. Two models are listed. Agent-Venus-125BA6B uses Qwen3.8-Flash-Next as its base, with 125B total parameters and 6B active. Agent-Venus-35BA3B uses Qwen4-35B-A3B as its base, with 35B total parameters and 3B active. Both are released under Apache 2.0.</p>
 <p>The same repository also trains the models to stay within the authorization of a request. That safety work is part of what the report covers. This page does not reproduce attack procedures or exploit details. The repository’s optional aggregate, across 10 behavioral safety benchmarks, is 85.6 for 125BA6B and 81.6 for 35BA3B; both figures exceeded the highest baseline score of 80.5. Those safety numbers are the repository’s, not a Harness Notes rerun.</p>
 <p>Serving examples in the README use a 256K context window. The README says those examples are based on configuration checks and that end-to-end GPU inference has not been verified. Harness Notes did not serve the models.</p>
 <p>Capability results compare the two Agent-Venus models with DeepSeek-V4.1-Flash-1017, GLM-5.3-Flash, Hy4-Flash, Qwen3.8-Flash-Next and Qwen4-35B-A3B. Scores are percentages. The mean is an equal-weight average of 20 benchmarks. Workspace-Bench-Lite uses the English split only.</p>
 
-<h2 id="scores">Published scores</h2>
-<p>The <a class="link" href="https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/README.md">benchmark tables</a> publish the following equal-weight means. These are the team’s numbers. Harness Notes did not rerun them.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Model</th><th class="num">Mean of 20</th></tr></thead>
-<tbody>
-<tr class="hl"><td>Agent-Venus-125BA6B</td><td class="num">68.2</td></tr>
-<tr><td>DeepSeek-V4.1-Flash-1017</td><td class="num">64.7</td></tr>
-<tr><td>Agent-Venus-35BA3B</td><td class="num">64.3</td></tr>
-<tr><td>GLM-5.3-Flash</td><td class="num">61.3</td></tr>
-<tr><td>Qwen3.8-Flash-Next</td><td class="num">61.0</td></tr>
-<tr><td>Hy4-Flash</td><td class="num">60.8</td></tr>
-<tr><td>Qwen4-35B-A3B</td><td class="num">57.3</td></tr>
-</tbody></table></div>
-<p class="caption">Source: inclusionAI Agent-Venus repository, capability table. Equal-weight mean of 20 benchmarks, percentages.</p>
+<h2 id="scores" data-num="02">The mean lead does not erase two DeepSeek wins</h2>
+<p>The benchmark tables publish the following equal-weight means. These are the team’s numbers. Harness Notes did not rerun them.</p>
+
+<figure class="diagram-frame" id="fig-metrics">
+  <div class="instrument">
+    <div class="kicker">inclusionAI · equal-weight mean of 20 capability benchmarks · percentages</div>
+    <h2 class="fig-title">125BA6B leads the mean; token savings are a backbone comparison</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>125BA6B mean</span><b>68.2</b><small>highest in this comparison</small></div>
+      <div class="kpi"><span>DeepSeek mean</span><b>64.7</b><small>still leads two CLI rows</small></div>
+      <div class="kpi"><span>125B token rows</span><b>12 / 16</b><small>fewer generated tokens vs backbone</small></div>
+      <div class="kpi"><span>Safety aggregate</span><b>85.6</b><small>10 behavioral benchmarks · baseline 80.5</small></div>
+    </div>
+    <div class="ibar alt"><span>Agent-Venus-125BA6B</span><i><b style="width:100%"></b></i><span class="n">68.2</span></div>
+    <div class="ibar"><span>DeepSeek-V4.1-Flash</span><i><b style="width:94.9%"></b></i><span class="n">64.7</span></div>
+    <div class="ibar alt"><span>Agent-Venus-35BA3B</span><i><b style="width:94.3%"></b></i><span class="n">64.3</span></div>
+    <div class="ibar"><span>GLM-5.3-Flash</span><i><b style="width:89.9%"></b></i><span class="n">61.3</span></div>
+    <div class="ibar"><span>Qwen3.8-Flash-Next</span><i><b style="width:89.4%"></b></i><span class="n">61.0</span></div>
+    <div class="ibar"><span>Hy4-Flash</span><i><b style="width:89.1%"></b></i><span class="n">60.8</span></div>
+    <div class="ibar"><span>Qwen4-35B-A3B</span><i><b style="width:84.0%"></b></i><span class="n">57.3</span></div>
+    <div class="take-strip">DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 at 39.4 against 34.3, and ALE-CLI at 36.0 against 34.9. Efficiency figures compare each Agent-Venus model with its own backbone, not with DeepSeek.</div>
+  </div>
+  <figcaption><b>Fig. 1</b>Agent-Venus-125BA6B has the highest equal-weight mean, 68.2 against DeepSeek’s 64.7. DeepSeek still leads Terminal-Bench 4.1 and ALE-CLI, and the token table is a backbone comparison with mixed signs.</figcaption>
+</figure>
+
 <p>The README says Agent-Venus-125BA6B ranks first outright on 17 of 20 capability benchmarks and shares first place with Agent-Venus-35BA3B on Skill-Use (76.3%). The arXiv abstract says the 125B model outperforms all evaluated baselines on 18 of 20. This page treats the README’s 17 outright wins plus the Skill-Use tie as the precise statement. The 125B model does not win all 20 rows.</p>
 <p>The rows below are a selected subset of the official table, chosen because they speak to terminal, file and computer-use work. Each protocol note is taken from the repository’s evaluation section, so the harness stays attached to the score.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Benchmark</th><th class="num">125BA6B</th><th class="num">DeepSeek</th><th class="num">35BA3B</th></tr></thead>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>125BA6B</th>
+<th>DeepSeek</th>
+<th>35BA3B</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Terminal-Bench 2.1</td><td class="num">88.8</td><td class="num">87.6</td><td class="num">86.7</td></tr>
-<tr><td>Terminal-Bench 4.1</td><td class="num">34.3</td><td class="num">39.4</td><td class="num">12.1</td></tr>
-<tr><td>ALE-CLI</td><td class="num">34.9</td><td class="num">36.0</td><td class="num">33.7</td></tr>
-<tr><td>TUA-Bench</td><td class="num">69.5</td><td class="num">67.8</td><td class="num">67.8</td></tr>
-</tbody></table></div>
-<p class="caption">Source: inclusionAI Agent-Venus benchmark tables. DeepSeek is DeepSeek-V4.1-Flash-1017. Terminal-Bench 2.1 is mean Pass@1 over five runs with Terminus 2. Terminal-Bench 4.1 is average Pass@1 over three runs with mini-SWE-agent and a 256K-token context window; Qwen3.8-Flash-Next on this row uses an Artificial Analysis score, and GLM-5.3-Flash scored 25.3. ALE-CLI uses Claude Code on Agents’ Last Exam (CLI) v1.1. TUA-Bench reports, for each model, the higher of the Codex and Claude Code mean rewards.</p>
+<tr>
+<td>Terminal-Bench 2.1</td>
+<td>88.8</td>
+<td>87.6</td>
+<td>86.7</td>
+<td>125BA6B leads</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>34.3</td>
+<td>39.4</td>
+<td>12.1</td>
+<td>DeepSeek leads</td>
+</tr>
+<tr>
+<td>ALE-CLI</td>
+<td>34.9</td>
+<td>36.0</td>
+<td>33.7</td>
+<td>DeepSeek leads</td>
+</tr>
+<tr>
+<td>TUA-Bench</td>
+<td>69.5</td>
+<td>67.8</td>
+<td>67.8</td>
+<td>125BA6B leads</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. inclusionAI Agent-Venus benchmark tables. DeepSeek is DeepSeek-V4.1-Flash-1017. Terminal-Bench 2.1 is mean Pass@1 over five runs with Terminus 2. Terminal-Bench 4.1 is average Pass@1 over three runs with mini-SWE-agent and a 256K-token context window; Qwen3.8-Flash-Next on this row uses an Artificial Analysis score, and GLM-5.3-Flash scored 25.3. ALE-CLI uses Claude Code on Agents’ Last Exam (CLI) v1.1. TUA-Bench reports, for each model, the higher of the Codex and Claude Code mean rewards.</p>
 <p>SkillsBench, scored as the mean of three Codex runs, lists 73.2 for 125BA6B and 69.9 for 35BA3B. OSWorld-Verified lists 85.9 for 125BA6B, 83.1 for 35BA3B and 78.6 for GLM-5.3-Flash. Workspace-Bench-Lite, English only, with each model using the higher score from Claude Code and Codex, lists 71.7 for 125BA6B.</p>
 <p>On Terminal-Bench 2.1, Agent-Venus-125BA6B leads at 88.8, with DeepSeek-V4.1-Flash-1017 at 87.6 and Agent-Venus-35BA3B at 86.7. On Terminal-Bench 4.1 the order reverses: DeepSeek scores 39.4, 125BA6B scores 34.3, GLM-5.3-Flash scores 25.3 and 35BA3B scores 12.1. ALE-CLI also goes to DeepSeek, 36.0 against 34.9 for 125BA6B and 33.7 for 35BA3B. TUA-Bench puts 125BA6B at 69.5, with DeepSeek and 35BA3B both at 67.8.</p>
 <p>Other protocol notes in the same repository matter when a reader tries to line these rows up. SkillsBench and Skill-Use use Codex. SaaS-Bench and WebArena-Verified use Venus Browser for all models. On OSWorld 2.1, Agent-Venus and DeepSeek-V4.1-Flash-1017 use the official DeepSeek harness; Qwen4-35B-A3B uses Codex with the Qwen CUA driver; some other models’ scores are taken from Tencent’s Hy4-Flash model card.</p>
 
-<h2 id="efficiency">Efficiency against the backbone</h2>
+<h2 id="arch" data-num="03">Two Agent-Venus models, two backbones, named harnesses on every score</h2>
+<p>Fig. 2 is the architecture comparison: each Agent-Venus model sits on a named Qwen backbone, and each published score sits inside a named harness. The efficiency table compares a model with its backbone. The capability table compares models with each other. Those are different questions.</p>
+
+<figure class="diagram-frame" id="fig-arch">
+  <div class="diagram-scale-host" data-design-width="1360">
+    <div class="trust-canvas">
+      <div class="header">
+        <div>
+          <div class="eyebrow">ARCHITECTURE · MODEL FAMILY VERSUS NAMED HARNESS</div>
+          <h1>Scores sit inside harnesses</h1>
+          <p class="subtitle">Agent-Venus is a compact open-weight family. A coding-agent reader has to keep the model, the backbone, and the harness attached to every row.</p>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch swatch-accent"></span>DeepSeek still leads</div>
+          <div class="legend-item"><span class="swatch swatch-dash"></span>Harness boundary</div>
+          <div class="legend-item"><span class="swatch swatch-link"></span>Backbone comparison</div>
+          <div class="legend-item"><span class="swatch swatch-safe"></span>Agent-Venus lead</div>
+        </div>
+      </div>
+      <div class="diagram-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 560" width="1232" height="560">
+          <defs>
+            <marker id="v-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#33598a"/></marker>
+            <marker id="v-safe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2d6a56"/></marker>
+            <marker id="v-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#c04e32"/></marker>
+          </defs>
+          <rect width="1232" height="560" fill="#faf9f6"/>
+          <line x1="616" y1="16" x2="616" y2="500" stroke="rgba(45,49,66,0.12)"/>
+
+          <text x="24" y="36" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#2d6a56">01 · 125BA6B</text>
+          <text x="24" y="58" font-family="'Geist', sans-serif" font-size="18" font-weight="600" fill="#2d3142">125B total · 6B active</text>
+          <text x="24" y="76" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">backbone Qwen3.8-Flash-Next</text>
+
+          <text x="640" y="36" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#33598a">02 · 35BA3B</text>
+          <text x="640" y="58" font-family="'Geist', sans-serif" font-size="18" font-weight="600" fill="#2d3142">35B total · 3B active</text>
+          <text x="640" y="76" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">backbone Qwen4-35B-A3B</text>
+
+          <rect x="20" y="96" width="572" height="372" rx="4" fill="rgba(45,106,86,0.06)" stroke="#2d6a56" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <rect x="32" y="88" width="148" height="16" fill="#faf9f6"/>
+          <text x="38" y="100" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" fill="#2d6a56">LARGER AGENT</text>
+
+          <rect x="640" y="96" width="572" height="372" rx="4" fill="rgba(51,89,138,0.06)" stroke="#33598a" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <rect x="652" y="88" width="156" height="16" fill="#faf9f6"/>
+          <text x="658" y="100" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" fill="#33598a">SMALLER AGENT</text>
+
+          <path d="M 306,168 V 196" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#v-safe)"/>
+          <path d="M 306,268 V 296" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#v-link)"/>
+          <path d="M 306,368 V 396" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#v-accent)"/>
+
+          <path d="M 926,168 V 196" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#v-link)"/>
+          <path d="M 926,268 V 296" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#v-link)"/>
+          <path d="M 926,368 V 396" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#v-accent)"/>
+
+          <g>
+            <rect x="86" y="116" width="440" height="52" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+            <text x="306" y="138" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Qwen3.8-Flash-Next backbone</text>
+            <text x="306" y="156" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">capability mean 61.0 in this table</text>
+          </g>
+          <g>
+            <rect x="86" y="198" width="440" height="70" rx="3" fill="rgba(45,106,86,0.10)" stroke="#2d6a56" stroke-width="1.4"/>
+            <text x="306" y="224" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#111111">Agent-Venus-125BA6B</text>
+            <text x="306" y="244" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#2d6a56">mean 68.2 · 17 outright wins · Skill-Use tie</text>
+            <text x="306" y="258" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">Apache 2.0 · multimodal MoE</text>
+          </g>
+          <g>
+            <rect x="86" y="298" width="440" height="70" rx="3" fill="#ffffff" stroke="#33598a" stroke-width="1.3"/>
+            <text x="306" y="324" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Named harnesses on the rows</text>
+            <text x="306" y="344" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#33598a">Terminus 2 · mini-SWE-agent · Claude Code</text>
+            <text x="306" y="358" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">Codex · Venus Browser · DeepSeek harness</text>
+          </g>
+          <g>
+            <rect x="86" y="398" width="440" height="52" rx="3" fill="#c04e32" stroke="#c04e32"/>
+            <text x="306" y="420" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#ffffff">DeepSeek still leads two CLI rows</text>
+            <text x="306" y="438" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="rgba(255,255,255,0.9)">Terminal-Bench 4.1 39.4 · ALE-CLI 36.0</text>
+          </g>
+
+          <g>
+            <rect x="706" y="116" width="440" height="52" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+            <text x="926" y="138" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Qwen4-35B-A3B backbone</text>
+            <text x="926" y="156" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">capability mean 57.3 in this table</text>
+          </g>
+          <g>
+            <rect x="706" y="198" width="440" height="70" rx="3" fill="rgba(51,89,138,0.10)" stroke="#33598a" stroke-width="1.4"/>
+            <text x="926" y="224" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#111111">Agent-Venus-35BA3B</text>
+            <text x="926" y="244" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#33598a">mean 64.3 · Skill-Use tie at 76.3</text>
+            <text x="926" y="258" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">Apache 2.0 · multimodal MoE</text>
+          </g>
+          <g>
+            <rect x="706" y="298" width="440" height="70" rx="3" fill="#ffffff" stroke="#33598a" stroke-width="1.3"/>
+            <text x="926" y="324" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Efficiency is versus this backbone</text>
+            <text x="926" y="344" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#33598a">15 scores improved · WebArena tie</text>
+            <text x="926" y="358" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">fewer generated tokens on 11 of 16</text>
+          </g>
+          <g>
+            <rect x="706" y="398" width="440" height="52" rx="3" fill="#ffffff" stroke="#c04e32" stroke-width="1.3"/>
+            <text x="926" y="420" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Not a DeepSeek token comparison</text>
+            <text x="926" y="438" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#c04e32">125B tokens rose on 4 of 16 matched rows</text>
+          </g>
+
+          <line x1="24" y1="492" x2="1208" y2="492" stroke="#d5d0c6"/>
+          <rect x="24" y="508" width="572" height="36" rx="2" fill="rgba(45,106,86,0.10)"/>
+          <text x="310" y="531" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#2d6a56">MEAN LEAD: 68.2 VERSUS 64.7</text>
+          <rect x="640" y="508" width="568" height="36" rx="2" fill="rgba(51,89,138,0.10)"/>
+          <text x="924" y="531" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#33598a">READ EACH ROW WITH ITS HARNESS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 2</b>Each Agent-Venus model is a fine-tuned multimodal agent on a named Qwen backbone. Capability rows compare models; efficiency rows compare a model with its backbone under the same harness. Neither table ranks harnesses.</figcaption>
+</figure>
+
+<h2 id="efficiency" data-num="04">Efficiency against the backbone</h2>
 <p>The official efficiency table compares each Agent-Venus model with its own backbone under the same harness: 125BA6B with Qwen3.8-Flash-Next, and 35BA3B with Qwen4-35B-A3B. Score changes are percentage points. Token changes are relative changes in mean generated tokens per task. A negative token change means fewer generated tokens. This comparison is against the backbone, not against DeepSeek.</p>
 <p>The README says that across 16 benchmarks with the same harness as each backbone, 125BA6B improved all 16 scores and generated fewer tokens on 12. 35BA3B improved 15 scores, tied on WebArena-Verified, and generated fewer tokens on 11.</p>
 <p>On VisBrowse, the 125B model gained 5.4 percentage points and used 61.7% fewer generated tokens; the 35B model gained 8.3 percentage points and used 81.4% fewer generated tokens. On Terminal-Bench 2.1, 125BA6B gained 2.3 percentage points and used 60.6% fewer generated tokens than its backbone.</p>
 <p>The 125B generated-token increases named in the efficiency table are MCP-Atlas +30.8%, AutomationBench +105.3%, GAIA2 +3.7% and ALE-CLI +178.4%. Token use therefore falls on most matched-harness rows and rises on some, including one of the CLI rows where DeepSeek still leads the capability table.</p>
 
-<h2 id="analysis">Our analysis: harness, losses and token use</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Efficiency claim</th>
+<th>125BA6B vs backbone</th>
+<th>35BA3B vs backbone</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matched-harness scores</td>
+<td>Improved all 16</td>
+<td>Improved 15, tied on WebArena-Verified</td>
+<td>Score up</td>
+</tr>
+<tr>
+<td>Fewer generated tokens</td>
+<td>12 of 16</td>
+<td>11 of 16</td>
+<td>Not uniform</td>
+</tr>
+<tr>
+<td>VisBrowse</td>
+<td>+5.4 pt, −61.7% tokens</td>
+<td>+8.3 pt, −81.4% tokens</td>
+<td>Both cheaper</td>
+</tr>
+<tr>
+<td>Named 125B token increases</td>
+<td>MCP-Atlas, AutomationBench, GAIA2, ALE-CLI</td>
+<td>Not the 125B list</td>
+<td>Mixed signs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 2. Official efficiency table. Comparisons are against each model’s backbone under the same harness, not against DeepSeek.</p>
+
+<h2 id="analysis" data-num="05">Harness, losses and token use</h2>
 <p>The report is most useful when three conditions stay attached to every headline score.</p>
-<p><strong>The published scores sit inside named harnesses.</strong> A harness site has to keep model and harness apart. SkillsBench and Skill-Use use Codex. Terminal-Bench 2.1 uses Terminus 2. Terminal-Bench 4.1 uses mini-SWE-agent. ALE-CLI uses Claude Code. SaaS-Bench and WebArena-Verified use Venus Browser for every model. OSWorld 2.1 mixes the official DeepSeek harness, Codex with the Qwen CUA driver, and scores taken from Tencent’s Hy4-Flash model card. Those rows describe a model inside a named harness. They do not rank harnesses against each other, and they do not isolate a harness change.</p>
-<p><strong>The mean lead does not erase the two DeepSeek wins on terminal and CLI work.</strong> Agent-Venus-125BA6B has the highest equal-weight mean, 68.2 against 64.7. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. A reader who copies only the mean into a coding-agent comparison will miss those two rows. Terminal-Bench 2.1, run with Terminus 2, is a different protocol from Terminal-Bench 4.1, run with mini-SWE-agent, so the two terminal results should not be collapsed into one “terminal” claim.</p>
-<p><strong>Token savings are measured against the backbone, and they are not uniform.</strong> The efficiency table asks whether Agent-Venus is cheaper than Qwen3.8-Flash-Next or Qwen4-35B-A3B under the same harness. It does not ask whether Agent-Venus generates fewer tokens than DeepSeek. On 12 of 16 matched-harness rows, 125BA6B generated fewer tokens; on MCP-Atlas, AutomationBench, GAIA2 and ALE-CLI it generated more. A compact active-parameter count is not the same thing as a lower token bill on every task.</p>
-<p><strong>The abstract and the repository do not use the same win count.</strong> The arXiv abstract says 18 of 20. The README says 17 outright firsts plus a Skill-Use tie at 76.3%. The precise reading is the repository wording. Either count still leaves Terminal-Bench 4.1 and ALE-CLI with DeepSeek in front.</p>
+<p>The published scores sit inside named harnesses. A harness site has to keep model and harness apart. SkillsBench and Skill-Use use Codex. Terminal-Bench 2.1 uses Terminus 2. Terminal-Bench 4.1 uses mini-SWE-agent. ALE-CLI uses Claude Code. SaaS-Bench and WebArena-Verified use Venus Browser for every model. OSWorld 2.1 mixes the official DeepSeek harness, Codex with the Qwen CUA driver, and scores taken from Tencent’s Hy4-Flash model card. Those rows describe a model inside a named harness. They do not rank harnesses against each other, and they do not isolate a harness change.</p>
+<p>The mean lead does not erase the two DeepSeek wins on terminal and CLI work. Agent-Venus-125BA6B has the highest equal-weight mean, 68.2 against 64.7. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. A reader who copies only the mean into a coding-agent comparison will miss those two rows. Terminal-Bench 2.1, run with Terminus 2, is a different protocol from Terminal-Bench 4.1, run with mini-SWE-agent, so the two terminal results should not be collapsed into one “terminal” claim.</p>
+<p>Token savings are measured against the backbone, and they are not uniform. The efficiency table asks whether Agent-Venus is cheaper than Qwen3.8-Flash-Next or Qwen4-35B-A3B under the same harness. It does not ask whether Agent-Venus generates fewer tokens than DeepSeek. On 12 of 16 matched-harness rows, 125BA6B generated fewer tokens; on MCP-Atlas, AutomationBench, GAIA2 and ALE-CLI it generated more. A compact active-parameter count is not the same thing as a lower token bill on every task.</p>
+<p>The abstract and the repository do not use the same win count. The arXiv abstract says 18 of 20. The README says 17 outright firsts plus a Skill-Use tie at 76.3%. The precise reading is the repository wording. Either count still leaves Terminal-Bench 4.1 and ALE-CLI with DeepSeek in front.</p>
 <p>Taken together, the public record supports reading Agent-Venus as a compact open-weight agent family whose capability mean is the highest in this comparison, whose terminal and CLI rows still have to be read one harness at a time, and whose token story is a backbone comparison with mixed signs. It does not support treating the 20-benchmark mean as a harness ranking, or treating the efficiency table as a DeepSeek token comparison.</p>
+<p>Harness Notes did not rerun the Agent-Venus capability, safety or efficiency tables. Capability rows use different harnesses, and some comparison scores come from Artificial Analysis or Tencent’s Hy4-Flash model card. README serving examples use a 256K context window and remain unverified for end-to-end GPU inference, including by Harness Notes. This page does not rank coding-agent harnesses, and it does not reproduce safety attack procedures.</p>
 
-<h2 id="faq">FAQ</h2>
-<div class="faq">
-<h3>What models does the Agent-Venus report introduce?</h3>
-<p>The 23 December 2026 report presents two open-weight multimodal mixture-of-experts agents: Agent-Venus-125BA6B, based on Qwen3.8-Flash-Next with 125B total and 6B active parameters, and Agent-Venus-35BA3B, based on Qwen4-35B-A3B with 35B total and 3B active parameters. The official repository licenses the models under Apache 2.0.</p>
-<h3>Did Agent-Venus-125BA6B win all 20 capability benchmarks?</h3>
-<p>The official repository says Agent-Venus-125BA6B ranks first outright on 17 of 20 capability benchmarks and shares first place with Agent-Venus-35BA3B on Skill-Use at 76.3%. DeepSeek-V4.1-Flash-1017 leads Terminal-Bench 4.1 and ALE-CLI. The arXiv abstract says the 125B model outperforms all evaluated baselines on 18 of 20; this page treats the repository’s 17 outright wins plus the Skill-Use tie as the precise statement.</p>
-<h3>Where does DeepSeek-V4.1-Flash-1017 still lead?</h3>
-<p>On the published capability table, DeepSeek-V4.1-Flash-1017 leads Terminal-Bench 4.1 at 39.4 against 34.3 for Agent-Venus-125BA6B, and ALE-CLI at 36.0 against 34.9. Agent-Venus-125BA6B still has the highest equal-weight mean, 68.2, ahead of DeepSeek at 64.7.</p>
-<h3>Are the token-efficiency numbers a comparison with DeepSeek?</h3>
-<p>The efficiency table compares each Agent-Venus model with its own backbone under the same harness: 125BA6B with Qwen3.8-Flash-Next, and 35BA3B with Qwen4-35B-A3B. Across 16 matched-harness benchmarks, 125BA6B improved all 16 scores and generated fewer tokens on 12. Those token changes are not a DeepSeek comparison.</p>
-<h3>Did Harness Notes verify local serving of Agent-Venus?</h3>
-<p>The repository serving examples use a 256K context window and say they are based on configuration checks. The same README states that end-to-end GPU inference has not been verified. Harness Notes did not serve the models or rerun the benchmarks.</p>
-</div>
-
-<h2 id="limits">Limits of this reading</h2>
+<details class="receipt" id="sources">
+<summary>Sources</summary>
 <ul>
-<li>Harness Notes did not rerun the Agent-Venus capability, safety or efficiency tables.</li>
-<li>The arXiv abstract and the repository README use different win counts for the 125B model; this page follows the README.</li>
-<li>Capability rows use different harnesses, and some comparison scores come from Artificial Analysis or Tencent’s Hy4-Flash model card.</li>
-<li>Efficiency figures compare each Agent-Venus model with its backbone, not with DeepSeek-V4.1-Flash-1017.</li>
-<li>README serving examples use a 256K context window and remain unverified for end-to-end GPU inference, including by Harness Notes.</li>
-<li>This page does not rank coding-agent harnesses, and it does not reproduce safety attack procedures.</li>
+<li>Venus Team, <a class="link" href="https://arxiv.org/abs/2612.39625">Agent-Venus: Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence</a>. arXiv:2612.39625, submitted 23 December 2026.</li>
+<li>inclusionAI, <a class="link" href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus official repository</a>. Models, license, serving notes, capability summary and safety aggregate.</li>
+<li>inclusionAI, <a class="link" href="https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/README.md">Agent-Venus benchmark tables and evaluation protocols</a>.</li>
+<li>Venus Team, Ant Group, <a class="link" href="https://www.inclusion-ai.org/Agent-Venus/">Agent-Venus project page</a>.</li>
 </ul>
-
-<section id="source"><h2>Sources</h2>
-<ol>
-<li>Venus Team. <a class="link" href="https://arxiv.org/abs/2612.39625">Agent-Venus: Advancing the Capability–Safety Frontier in Efficient Agentic Intelligence</a>. arXiv:2612.39625, submitted 23 December 2026.</li>
-<li>inclusionAI. <a class="link" href="https://github.com/inclusionAI/Agent-Venus">Agent-Venus official repository</a>. Models, license, serving notes, capability summary and safety aggregate.</li>
-<li>inclusionAI. <a class="link" href="https://github.com/inclusionAI/Agent-Venus/blob/main/benchmarks/README.md">Agent-Venus benchmark tables and evaluation protocols</a>.</li>
-<li>Venus Team, Ant Group. <a class="link" href="https://www.inclusion-ai.org/Agent-Venus/">Agent-Venus project page</a>.</li>
-</ol>
-</section>
+</details>
 
 </div>
-<section class="related-block" id="related"><h2>Related questions</h2>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026 →</a>
-<a class="related link" href="kimi-k3-2-flash-report.html">What does the Kimi K3.2 Flash report show? →</a>
-</section>
 </article>
 </main>
-<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
-<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#venus-team">Venus Team →</a></footer>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="ling-harness-report.html">Ling-Harness →</a></footer>
+<script>
+(function () {
+  function fitTrustCanvas() {
+    document.querySelectorAll(".diagram-scale-host").forEach(function (host) {
+      var inner = host.querySelector(".trust-canvas");
+      if (!inner) return;
+      var design = Number(host.getAttribute("data-design-width") || 1360);
+      var scale = host.clientWidth / design;
+      inner.style.transform = "scale(" + scale + ")";
+      host.style.height = Math.ceil(inner.offsetHeight * scale) + "px";
+    });
+  }
+  fitTrustCanvas();
+  window.addEventListener("resize", fitTrustCanvas);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitTrustCanvas);
+  }
+  window.addEventListener("load", fitTrustCanvas);
+})();
+</script>
 </body>
 </html>
