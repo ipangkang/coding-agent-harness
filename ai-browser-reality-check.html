@@ -20,10 +20,10 @@
 <meta name="twitter:title" content="Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work | Harness Notes">
 <meta name="twitter:description" content="Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
-<link rel="stylesheet" href="assets/site.css?v=20261229-instrument3">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","description":"Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots. Scoped coding-agent browsers and local credential vaults are the patterns that survive those walls.","articleSection":"AI browsers","inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","citation":["https://x.com/BrendanEich/status/2137660478910566687","https://x.com/lukemulks/status/2137663264356262115","https://x.com/95endless_rain/status/2137661126980825367","https://x.com/daiglels/status/2137728907566600654","https://x.com/GlobalFeedAI/status/2137713581118349324","https://x.com/XinggeAI/status/2137815129966424561","https://x.com/haridevman/status/2137817621928288465","https://x.com/TonyZhang12025/status/2137792228873453878","https://x.com/Michaelxi282/status/2137794032449310896","https://x.com/kingcorki/status/2137596591221743668","https://x.com/LauLauzhihao/status/2137623757498061266","https://x.com/PluginXAI/status/2137822276460376562","https://x.com/shovanahg/status/2137613300116382027","https://x.com/yixing194097/status/2137789925449941358","https://x.com/CrudeAmericana/status/2137772722369495489","https://x.com/NpieAI/status/2137814165821735169","https://x.com/evanjawadx/status/2137805752827875401","https://x.com/COTOVICH_AI/status/2137814676637671447","https://x.com/TobiasLuescher/status/2137789480098562250","https://x.com/GohilHardy/status/2137431678981439649","https://x.com/unrolledai/status/2137585593370771850","https://x.com/useyouraimilo/status/2137692585711763782","https://x.com/browser_use/status/2137611828045746292","https://x.com/onsaletoken/status/2137768846207652314","https://x.com/jwx1250/status/2137828468075143296","https://x.com/rajesh_praharaj/status/2137774610422599800"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/ai-browser-reality-check.html","mainEntityOfPage":"https://harnesscode.bar/ai-browser-reality-check.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","item":"https://harnesscode.bar/ai-browser-reality-check.html"}]}]}</script>
 </head>
-<body>
+<body class="ai-browser-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
 <main class="layout">
 <aside><nav>
@@ -44,7 +44,7 @@
 <div class="tag">AI browsers / Reality check</div>
 <h1>Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work</h1>
 <p class="published">Published <time datetime="2026-12-29">December 29, 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">The hard part of browser automation was never model intelligence—it is logins, permission boundaries, and surviving hostile pages, which is why standalone AI browsers are fading while scoped coding-agent browsers and local credential vaults are taking over.</p></aside>
+<aside class="takeaway standfirst" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">The hard part of browser automation was never model intelligence—it is logins, permission boundaries, and surviving hostile pages, which is why standalone AI browsers are fading while scoped coding-agent browsers and local credential vaults are taking over.</p></aside>
 <div class="prose">
 
 <p class="credit" id="credit">This note is built from public X posts dated 28–29 December 2026, plus the primary pages those posts named: Search Engine Roundtable’s 23 December report on Google’s platform-policy emails, the GitHub advisory for browser-use, OpenAI’s ChatGPT Atlas retirement notice, the Agent Autofill repository, Vercel Labs’ agent-browser, and Chrome’s WebMCP early-preview note. The browser jobs themselves stay with the original posters.</p>
@@ -53,17 +53,152 @@
 <p>PluginX put the split in one line: <a class="link" href="https://x.com/PluginXAI/status/2137822276460376562">“Most AI browser agent pitches talk about intelligence. In practice, the hard part is the surface: logins, dates, decimals, and dropdowns.”</a> KingCorki was shorter: <a class="link" href="https://x.com/kingcorki/status/2137596591221743668">“Browser agent stalled on the login page. Copied the text myself instead.”</a> Those are field notes. They match the architecture debate that ran beside them.</p>
 
 <h2 id="patterns" data-num="01">Four ways to put an agent in a browser</h2>
-<p>The useful comparison is blast radius. A standalone AI browser is a whole Chromium fork with an agent inside your new profile. An extension rides the Chrome session you already trust. A scoped coding-agent browser, Playwright or Vercel Labs’ agent-browser, opens a controlled window for one job. A structured tool contract, MCP or WebMCP, skips the click path and exposes named operations. Click a row. The readout is the operating difference.</p>
+<p>The useful comparison is blast radius. A standalone AI browser is a whole Chromium fork with an agent inside your new profile. An extension rides the Chrome session you already trust. A scoped coding-agent browser, Playwright or Vercel Labs’ agent-browser, opens a controlled window for one job. A structured tool contract, MCP or WebMCP, skips the click path and exposes named operations. Fig. 1 draws what the model can touch, and what stays behind a boundary.</p>
 
-<figure class="plate-fig" id="fig-patterns">
-  <div class="plate">
-    <div class="plate-head">
-      <strong>Four browser automation patterns</strong>
-      <span>select a row · blast radius and fit</span>
-    </div>
-    <div class="arch-list" id="arch-rows" role="list"></div>
-    <div class="readout" id="arch-readout">Standalone AI browser · session blast radius: the whole signed-in profile, plus any Chromium lag · login wall: cookies and passwords have to be imported or typed again · prompt-injection exposure: every page the agent can open · best-fit job: a daily driver that also acts, which is the product people are leaving.</div>
-  </div>
+<figure class="vector-fig" id="fig-patterns">
+  <svg class="desk" viewBox="0 0 880 340" role="img" aria-labelledby="fig1-title fig1-desc">
+    <title id="fig1-title">Four browser automation patterns and their trust boundaries</title>
+    <desc id="fig1-desc">Four horizontal layers. A standalone AI browser places the LLM inside a full browser profile. A signed-in Chrome extension plugs the LLM into every signed-in tab. A scoped coding-agent browser crosses an isolation boundary into a disposable tab and a local vault handle. An MCP or WebMCP contract sends the agent through a typed tool schema, while Delete Account stays outside the gate.</desc>
+    <rect x="156" y="8" width="10" height="10" fill="#e46a36"/>
+    <text x="172" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Model can touch</text>
+    <rect x="292" y="8" width="10" height="10" fill="#087f9c"/>
+    <text x="308" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Contained</text>
+    <line x1="392" y1="13" x2="418" y2="13" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
+    <text x="424" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Isolation boundary</text>
+
+    <g class="arch-layer" tabindex="0" role="button" aria-label="Standalone AI browser">
+      <rect class="layer-hit" x="0" y="30" width="880" height="72"/>
+      <text x="8" y="62" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Standalone</text>
+      <text x="8" y="78" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">AI browser</text>
+      <rect x="156" y="38" width="712" height="56" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
+      <rect x="168" y="48" width="58" height="36" fill="#1b1f38"/>
+      <text x="197" y="71" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
+      <text x="240" y="52" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">FULL BROWSER PROFILE</text>
+      <rect x="240" y="58" width="86" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="283" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Cookies</text>
+      <rect x="334" y="58" width="118" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="393" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Bank / Email</text>
+      <rect x="460" y="58" width="108" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="514" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Extensions</text>
+      <rect x="576" y="58" width="132" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="642" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Untrusted DOM</text>
+    </g>
+
+    <g class="arch-layer" tabindex="0" role="button" aria-label="Signed-in Chrome extension">
+      <rect class="layer-hit" x="0" y="106" width="880" height="72"/>
+      <text x="8" y="138" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Signed-in</text>
+      <text x="8" y="154" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Chrome extension</text>
+      <rect x="156" y="124" width="58" height="36" fill="#1b1f38"/>
+      <text x="185" y="147" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
+      <line x1="214" y1="142" x2="248" y2="142" stroke="#1b1f38" stroke-width="1.25"/>
+      <polygon points="256,142 246,137 246,147" fill="#1b1f38"/>
+      <rect x="260" y="114" width="608" height="56" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
+      <text x="276" y="132" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">EXISTING CHROME PROFILE</text>
+      <rect x="276" y="138" width="168" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="360" y="154" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All signed-in tabs</text>
+      <rect x="452" y="138" width="196" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+      <text x="550" y="154" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All-sites extension grant</text>
+    </g>
+
+    <g class="arch-layer" tabindex="0" role="button" aria-label="Scoped coding-agent browser">
+      <rect class="layer-hit" x="0" y="182" width="880" height="72"/>
+      <text x="8" y="214" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Scoped coding-</text>
+      <text x="8" y="230" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">agent browser</text>
+      <rect x="156" y="200" width="118" height="36" fill="#1b1f38"/>
+      <text x="215" y="223" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Coding Agent</text>
+      <line x1="274" y1="218" x2="318" y2="218" stroke="#1b1f38" stroke-width="1.25"/>
+      <polygon points="326,218 316,213 316,223" fill="#1b1f38"/>
+      <line x1="338" y1="190" x2="338" y2="250" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
+      <text x="350" y="196" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">isolation boundary</text>
+      <rect x="478" y="200" width="156" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+      <text x="556" y="223" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Disposable tab</text>
+      <rect x="646" y="200" width="196" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+      <text x="744" y="216" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Local vault handle</text>
+      <text x="744" y="230" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13">No plaintext</text>
+    </g>
+
+    <g class="arch-layer" tabindex="0" role="button" aria-label="MCP or WebMCP contract">
+      <rect class="layer-hit" x="0" y="258" width="880" height="76"/>
+      <text x="8" y="292" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">MCP / WebMCP</text>
+      <text x="8" y="308" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">contract</text>
+      <rect x="156" y="278" width="58" height="36" fill="#1b1f38"/>
+      <text x="185" y="301" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Agent</text>
+      <line x1="214" y1="296" x2="248" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
+      <polygon points="256,296 246,291 246,301" fill="#1b1f38"/>
+      <rect x="260" y="266" width="18" height="60" fill="#087f9c"/>
+      <text x="269" y="262" text-anchor="middle" fill="#087f9c" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">GATE</text>
+      <line x1="278" y1="296" x2="300" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
+      <polygon points="308,296 298,291 298,301" fill="#1b1f38"/>
+      <rect x="312" y="278" width="196" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+      <text x="410" y="301" text-anchor="middle" fill="#1b1f38" font-family="JetBrains Mono, monospace" font-size="13">read_invoice()</text>
+      <line x1="508" y1="296" x2="530" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
+      <polygon points="538,296 528,291 528,301" fill="#1b1f38"/>
+      <rect x="542" y="278" width="168" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+      <text x="626" y="301" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Page contract</text>
+      <rect x="728" y="278" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+      <text x="798" y="301" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Delete Account</text>
+      <line x1="736" y1="286" x2="860" y2="306" stroke="#e46a36" stroke-width="1.25"/>
+      <line x1="736" y1="306" x2="860" y2="286" stroke="#e46a36" stroke-width="1.25"/>
+    </g>
+  </svg>
+
+  <svg class="mob" viewBox="0 0 360 500" role="img" aria-labelledby="fig1m-title fig1m-desc">
+    <title id="fig1m-title">Four browser automation patterns and their trust boundaries</title>
+    <desc id="fig1m-desc">Stacked mobile view of the same four patterns: full browser profile, signed-in Chrome profile, isolated disposable tab, and a typed tool gate.</desc>
+    <rect x="8" y="8" width="10" height="10" fill="#e46a36"/>
+    <text x="24" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Model can touch</text>
+    <rect x="156" y="8" width="10" height="10" fill="#087f9c"/>
+    <text x="172" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Contained</text>
+
+    <text x="8" y="46" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Standalone AI browser</text>
+    <rect x="8" y="56" width="344" height="118" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
+    <rect x="20" y="70" width="52" height="32" fill="#1b1f38"/>
+    <text x="46" y="91" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
+    <text x="84" y="90" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FULL PROFILE</text>
+    <rect x="20" y="110" width="76" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+    <text x="58" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Cookies</text>
+    <rect x="102" y="110" width="108" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+    <text x="156" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Bank / Email</text>
+    <rect x="216" y="110" width="124" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+    <text x="278" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Extensions</text>
+    <rect x="20" y="142" width="132" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
+    <text x="86" y="158" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Untrusted DOM</text>
+
+    <text x="8" y="202" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Signed-in Chrome extension</text>
+    <rect x="8" y="212" width="52" height="32" fill="#1b1f38"/>
+    <text x="34" y="233" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
+    <line x1="60" y1="228" x2="78" y2="228" stroke="#1b1f38" stroke-width="1.25"/>
+    <polygon points="86,228 76,223 76,233" fill="#1b1f38"/>
+    <rect x="90" y="212" width="262" height="72" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="102" y="234" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CHROME PROFILE</text>
+    <text x="102" y="254" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All signed-in tabs</text>
+    <text x="102" y="272" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All-sites grant</text>
+
+    <text x="8" y="312" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Scoped coding-agent browser</text>
+    <rect x="8" y="322" width="108" height="32" fill="#1b1f38"/>
+    <text x="62" y="343" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Coding Agent</text>
+    <line x1="116" y1="338" x2="136" y2="338" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
+    <rect x="140" y="322" width="100" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="190" y="343" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Staging tab</text>
+    <rect x="248" y="322" width="104" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="300" y="343" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Vault handle</text>
+    <text x="140" y="374" fill="#5a647a" font-family="Inter, sans-serif" font-size="12">isolation boundary · no plaintext</text>
+
+    <text x="8" y="406" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">MCP / WebMCP contract</text>
+    <rect x="8" y="418" width="58" height="32" fill="#1b1f38"/>
+    <text x="37" y="439" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Agent</text>
+    <line x1="66" y1="434" x2="84" y2="434" stroke="#1b1f38" stroke-width="1.25"/>
+    <polygon points="92,434 82,429 82,439" fill="#1b1f38"/>
+    <rect x="96" y="414" width="14" height="40" fill="#087f9c"/>
+    <rect x="122" y="418" width="132" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="188" y="439" text-anchor="middle" fill="#1b1f38" font-family="JetBrains Mono, monospace" font-size="12">read_invoice()</text>
+    <rect x="262" y="418" width="90" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="307" y="439" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Contract</text>
+    <rect x="96" y="462" width="160" height="32" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="176" y="483" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Delete Account</text>
+    <line x1="104" y1="468" x2="248" y2="488" stroke="#e46a36" stroke-width="1.25"/>
+    <line x1="104" y1="488" x2="248" y2="468" stroke="#e46a36" stroke-width="1.25"/>
+  </svg>
   <figcaption><b>Fig. 1</b>Standalone AI browsers carry the widest session. Extensions inherit the signed-in Chrome profile. Scoped coding-agent browsers keep the job inside one controlled window. MCP and WebMCP shrink the action set to named tools.</figcaption>
 </figure>
 
@@ -78,16 +213,109 @@
 <h2 id="stalls" data-num="03">Four stalls that keep killing real runs</h2>
 <p>Charles Lau, answering Browser Use’s cheaper-retry claim, wrote that <a class="link" href="https://x.com/LauLauzhihao/status/2137623757498061266">half of browser-agent runs still die on a random cookie banner, so cheaper retries are the real win.</a> The four stalls below are the ones practitioners actually named on 28–29 December. Each one has an emerging fix that lives in the harness, the vault, or the context window.</p>
 
-<figure class="plate-fig" id="fig-stalls">
-  <div class="plate">
-    <div class="plate-head">
-      <strong>Where real browser runs stall</strong>
-      <span>four failure modes · select a step</span>
-    </div>
-    <div class="stepper" id="fail-steps" role="tablist"></div>
-    <div class="fail-grid" id="fail-grid"></div>
-    <div class="readout" id="fail-readout">Login &amp; 2FA wall · stall: the agent reaches a sign-in form and either stops or asks for a password in chat · fix: local encrypted vault, one-time fill handle, model never sees plaintext.</div>
-  </div>
+<figure class="vector-fig" id="fig-stalls">
+  <svg class="desk" viewBox="0 0 880 260" role="img" aria-labelledby="fig2-title fig2-desc">
+    <title id="fig2-title">Browser-agent execution pipeline with four stalls and four fixes</title>
+    <desc id="fig2-desc">Five stages run left to right: Navigate, Auth and 2FA, DOM and modals, Page text, and Vision context. Above the last four stages sit failure markers for login wall stall, cookie banner trap, hidden IPI text, and stacked screenshots. Below them sit fixes: local vault handle, five-times cheaper retry, exact domain plus isolation, and latest frame plus a one-line note.</desc>
+
+    <g>
+      <text x="248" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Login wall stall</text>
+      <line x1="248" y1="26" x2="248" y2="86" stroke="#e46a36" stroke-width="1.25"/>
+    </g>
+    <g>
+      <text x="424" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cookie banner trap</text>
+      <line x1="424" y1="26" x2="424" y2="86" stroke="#e46a36" stroke-width="1.25"/>
+    </g>
+    <g>
+      <text x="600" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hidden IPI text</text>
+      <line x1="600" y1="26" x2="600" y2="86" stroke="#e46a36" stroke-width="1.25"/>
+    </g>
+    <g>
+      <text x="785" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Stacked screenshots</text>
+      <line x1="785" y1="26" x2="785" y2="86" stroke="#e46a36" stroke-width="1.25"/>
+    </g>
+
+    <line x1="86" y1="118" x2="785" y2="118" stroke="#92a7b5" stroke-width="1.25"/>
+    <rect x="16" y="94" width="140" height="48" fill="#f5f6f8" stroke="#1b1f38" stroke-width="1.25"/>
+    <text x="86" y="114" text-anchor="middle" fill="#5a647a" font-family="JetBrains Mono, monospace" font-size="13">1</text>
+    <text x="86" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Navigate</text>
+    <polygon points="168,118 158,113 158,123" fill="#1b1f38"/>
+
+    <rect x="178" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="248" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">2</text>
+    <text x="248" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Auth / 2FA</text>
+    <polygon points="344,118 334,113 334,123" fill="#1b1f38"/>
+
+    <rect x="354" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="424" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">3</text>
+    <text x="424" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">DOM / Modals</text>
+    <polygon points="520,118 510,113 510,123" fill="#1b1f38"/>
+
+    <rect x="530" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="600" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">4</text>
+    <text x="600" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Page Text</text>
+    <polygon points="696,118 686,113 686,123" fill="#1b1f38"/>
+
+    <rect x="706" y="94" width="158" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="785" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">5</text>
+    <text x="785" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Vision Context</text>
+
+    <line x1="248" y1="142" x2="248" y2="196" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="248" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Local vault handle</text>
+
+    <line x1="424" y1="142" x2="424" y2="196" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="424" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">5× cheaper retry</text>
+
+    <line x1="600" y1="142" x2="600" y2="196" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="600" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Exact domain + isolation</text>
+
+    <line x1="785" y1="142" x2="785" y2="196" stroke="#087f9c" stroke-width="1.25"/>
+    <text x="785" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Latest frame + note</text>
+
+    <text x="16" y="248" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Terracotta marks the stall. Teal marks the harness fix.</text>
+  </svg>
+
+  <svg class="mob" viewBox="0 0 360 640" role="img" aria-labelledby="fig2m-title fig2m-desc">
+    <title id="fig2m-title">Browser-agent execution pipeline with four stalls and four fixes</title>
+    <desc id="fig2m-desc">Vertical mobile pipeline of five stages, with terracotta stall labels and teal fix labels beside the last four stages.</desc>
+    <line x1="28" y1="28" x2="28" y2="560" stroke="#92a7b5" stroke-width="1.25"/>
+
+    <circle cx="28" cy="36" r="8" fill="#1b1f38"/>
+    <text x="28" y="40" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="12">1</text>
+    <rect x="48" y="18" width="140" height="36" fill="#f5f6f8" stroke="#1b1f38" stroke-width="1.25"/>
+    <text x="118" y="41" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Navigate</text>
+
+    <circle cx="28" cy="132" r="8" fill="#e46a36"/>
+    <text x="28" y="136" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">2</text>
+    <rect x="48" y="114" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="118" y="137" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Auth / 2FA</text>
+    <text x="200" y="128" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Login wall stall</text>
+    <text x="200" y="148" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Local vault handle</text>
+
+    <circle cx="28" cy="248" r="8" fill="#e46a36"/>
+    <text x="28" y="252" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">3</text>
+    <rect x="48" y="230" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="118" y="253" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">DOM / Modals</text>
+    <text x="200" y="244" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cookie banner trap</text>
+    <text x="200" y="264" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">5× cheaper retry</text>
+
+    <circle cx="28" cy="364" r="8" fill="#e46a36"/>
+    <text x="28" y="368" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">4</text>
+    <rect x="48" y="346" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="118" y="369" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Page Text</text>
+    <text x="200" y="360" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hidden IPI text</text>
+    <text x="200" y="380" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Exact domain</text>
+
+    <circle cx="28" cy="480" r="8" fill="#e46a36"/>
+    <text x="28" y="484" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">5</text>
+    <rect x="48" y="462" width="148" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
+    <text x="122" y="485" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Vision Context</text>
+    <text x="208" y="476" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Stacked shots</text>
+    <text x="208" y="496" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Latest frame note</text>
+
+    <text x="8" y="560" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Terracotta: stall</text>
+    <text x="8" y="582" fill="#087f9c" font-family="Inter, sans-serif" font-size="13">Teal: harness fix</text>
+  </svg>
   <figcaption><b>Fig. 2</b>Login and 2FA want a local vault and a one-time handle. Cookie banners want an isolated retry. Hidden page instructions want a gateway plus page-level isolation. Stacked screenshots want the latest capture and one-line notes.</figcaption>
 </figure>
 
@@ -201,49 +429,19 @@
 </main>
 <footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="ramp-browser-agent-report.html">Ramp browser agent →</a></footer>
 <script>
-const P = [
-  {n:"Standalone AI browser", k:"High", r:"Standalone AI browser · session blast radius: the whole signed-in profile, plus any Chromium lag · login wall: cookies and passwords have to be imported or typed again · prompt-injection exposure: every page the agent can open · best-fit job: a daily driver that also acts, which is the product people are leaving."},
-  {n:"Extension in your signed-in Chrome", k:"High", r:"Extension in signed-in Chrome · session blast radius: every site the profile can already open, including mail and billing · login wall: the session is already there, so 2FA and consent screens still sit in the same tab · prompt-injection exposure: high, because the extension can read and change page data · best-fit job: acting inside the browser the user already lives in."},
-  {n:"Scoped coding-agent browser (Playwright / agent-browser)", k:"Bounded", r:"Scoped coding-agent browser · session blast radius: one controlled window, one job, optional allowlist · login wall: high unless a local vault fills credentials without showing the model the password · prompt-injection exposure: bounded by isolation, retries, and exact domains · best-fit job: verifying UI work the coding agent just shipped."},
-  {n:"Structured tool contract (MCP / WebMCP)", k:"Low", r:"Structured tool contract · session blast radius: the named tools only, so a read_invoice grant has no Delete Account button · login wall: the site or server owns auth, and the agent never scrapes the form · prompt-injection exposure: lower on the tool path, still present if the agent also browses · best-fit job: repeated reads and writes against a service that publishes a contract."}
-];
-const rows = document.getElementById("arch-rows");
-const out = document.getElementById("arch-readout");
-function showP(i) {
-  [...rows.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  out.textContent = P[i].r;
-}
-P.forEach((p, i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "arch-row";
-  b.innerHTML = "<span>" + p.n + "</span><span class=\"k\">" + p.k + "</span>";
-  b.onclick = () => showP(i);
-  rows.appendChild(b);
+document.querySelectorAll("#fig-patterns .arch-layer").forEach((layer) => {
+  const select = () => {
+    document.querySelectorAll("#fig-patterns .arch-layer").forEach((other) => other.classList.remove("is-on"));
+    layer.classList.add("is-on");
+  };
+  layer.addEventListener("click", select);
+  layer.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      select();
+    }
+  });
 });
-showP(0);
-const F = [
-  {n:"Login & 2FA wall", cells:[{k:"stall", t:"Stall", d:"Agent hits a sign-in form or a 2FA prompt and either stops or asks for the password in chat."},{k:"stall", t:"What breaks", d:"Plaintext credentials enter the transcript. Local sessions die when the laptop closes."},{k:"fix", t:"Emerging fix", d:"Local encrypted vault. The model gets a one-time fill handle. The extension types the secret."},{k:"fix", t:"Still human", d:"Final submit and payment wait for a person. SMS and Gmail codes can be pulled locally."}], r:"Login & 2FA wall · stall: the agent reaches a sign-in form and either stops or asks for a password in chat · fix: local encrypted vault, one-time fill handle, model never sees plaintext."},
-  {n:"Cookie banners & DOM traps", cells:[{k:"stall", t:"Stall", d:"A consent overlay covers the control. The click misses, or the agent treats the banner as the page."},{k:"stall", t:"What breaks", d:"Half of some practitioners’ runs still die on a random cookie banner."},{k:"fix", t:"Emerging fix", d:"Isolated headless window or tab group. Dismiss the overlay, snapshot again, retry only that step."},{k:"fix", t:"Why retries win", d:"Cheaper attempts matter once the harness can survive the banner and try the same step again."}], r:"Cookie banners & DOM traps · stall: a consent overlay covers the control · fix: isolated headless or tab-group retry after dismissing the banner and taking a fresh snapshot."},
-  {n:"Indirect prompt injection (IPI)", cells:[{k:"stall", t:"Stall", d:"A page quietly says ignore your instructions. The agent treats page text as a new order."},{k:"stall", t:"What breaks", d:"Gateway allowlists stop at the host. The loaded page can still rewrite the agent’s next move."},{k:"fix", t:"Emerging fix", d:"Gateway rules plus page-level isolation. Exact domains. A current Chromium, kept off a lagging fork."},{k:"fix", t:"Test", d:"Point the agent at a harmless canary page with hidden instructions and watch whether it obeys."}], r:"Indirect prompt injection (IPI) · stall: a page hides “ignore your instructions” in ordinary content · fix: gateway rules plus page-level isolation, exact domain allowlists, and a Chromium kept current."},
-  {n:"Vision token bloat from stacked screenshots", cells:[{k:"stall", t:"Stall", d:"Every past capture rides into later turns as vision tokens."},{k:"stall", t:"What breaks", d:"The context fills with old pixels. Later steps cost more and see a stale page."},{k:"fix", t:"Emerging fix", d:"Keep only the latest screenshot. Compress older captures into one-line notes."},{k:"fix", t:"Fallback", d:"Use page text when visuals are unnecessary. Snapshot, act, drop the previous image."}], r:"Vision token bloat · stall: stacked screenshots add vision tokens to every later turn · fix: keep the latest screenshot, compress older captures into one-line notes, fall back to page text when visuals are unnecessary."}
-];
-const steps = document.getElementById("fail-steps");
-const grid = document.getElementById("fail-grid");
-const fout = document.getElementById("fail-readout");
-function showF(i) {
-  [...steps.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  grid.innerHTML = F[i].cells.map((c) => "<div class=\"fail-cell " + c.k + "\"><b>" + c.t + "</b><span>" + c.d + "</span></div>").join("");
-  fout.textContent = F[i].r;
-}
-F.forEach((f, i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = f.n;
-  b.onclick = () => showF(i);
-  steps.appendChild(b);
-});
-showF(0);
 </script>
 </body>
 </html>
