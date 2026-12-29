@@ -79,16 +79,16 @@
 <div class="between head"><h2>MiniMax Code</h2></div>
 <p class="credit">Independent notes on MiniMax Code research. All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
 <div class="module-links">
-<a class="row" href="benchmark.html"><small>01</small><span>Does a coding agent that uses twice as many tokens cost twice as much?<span class="blurb">On 230 tasks with one M4 checkpoint, the raw token ratio was 2.33 to 1. Weighting cache reads and output changed it to 2.23 to 1.</span><time class="published" datetime="2026-12-23">23 December 2026</time></span><small>Series overview</small><i>→</i></a>
-<a class="row" href="best-agentic-harnesses-2026.html"><small>02</small><span>Which coding-agent harness is best when the model stays the same?<span class="blurb">On 230 tasks with one M4 checkpoint, the top six scores sat within 1.31 points. Token use per task varied by up to 2.8×.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Best harnesses 2026</small><i>→</i></a>
-<a class="row" href="how-to-choose-coding-agent-harness.html"><small>Q1</small><span>How to choose a coding-agent harness?<span class="blurb">Fix the model, compare score and token cost together, and set a quality bar before looking at results.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Harness choice</small><i>→</i></a>
-<a class="row" href="does-the-harness-matter-same-model.html"><small>Q2</small><span>Does the harness matter when the model is the same?<span class="blurb">Yes. With one M4 checkpoint, top scores clustered while tokens per task varied by up to 2.8×.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Same model</small><i>→</i></a>
-<a class="row" href="coding-harness-token-cost.html"><small>Q3</small><span>How do coding harnesses differ in token cost?<span class="blurb">Raw M4 tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Token cost</small><i>→</i></a>
-<a class="row" href="part-1-programmatic-tool-calling.html"><small>03</small><span>When does programmatic tool calling reduce model requests?<span class="blurb">On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Programmatic tool calling</small><i>→</i></a>
-<a class="row" href="part-2-mcp-tool-search-deferral.html"><small>04</small><span>Does loading MCP tools on demand reduce agent costs?<span class="blurb">With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>MCP tool search</small><i>→</i></a>
-<a class="row" href="part-3-prefix-freezing-compaction.html"><small>05</small><span>Should an agent compact context at 60% or 95%?<span class="blurb">With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Context compaction</small><i>→</i></a>
-<a class="row" href="part-4-compact-perception.html"><small>06</small><span>Can browser agents use fewer tokens per successful task?<span class="blurb">On WebArena Verified, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Browser programs</small><i>→</i></a>
-<a class="row" href="part-5-model-routing-durability.html"><small>07</small><span>How much can cheaper worker models save in a multi-agent system?<span class="blurb">With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Worker routing</small><i>→</i></a>
+<a class="row" href="benchmark.html"><small>01</small><span>Cache weighting leaves a 2.23× cost gap on 230 M4 tasks<span class="blurb">On 230 tasks with one M4 checkpoint, the raw token ratio was 2.33 to 1. Weighting cache reads and output changed it to 2.23 to 1.</span><time class="published" datetime="2026-12-23">23 December 2026</time></span><small>Series overview</small><i>→</i></a>
+<a class="row" href="best-agentic-harnesses-2026.html"><small>02</small><span>Eight Coding Harnesses Benchmarked Side by Side on One M4 Model<span class="blurb">On 230 tasks with one M4 checkpoint, the top six scores sat within 1.31 points. Token use per task varied by up to 2.8×.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Best harnesses 2026</small><i>→</i></a>
+<a class="row" href="how-to-choose-coding-agent-harness.html"><small>Q1</small><span>Choose a Coding-Agent Harness by Fixing the Model and Comparing Score with Cost<span class="blurb">Fix the model, compare score and token cost together, and set a quality bar before looking at results.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Harness choice</small><i>→</i></a>
+<a class="row" href="does-the-harness-matter-same-model.html"><small>Q2</small><span>Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost<span class="blurb">Yes. With one M4 checkpoint, top scores clustered while tokens per task varied by up to 2.8×.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Same model</small><i>→</i></a>
+<a class="row" href="coding-harness-token-cost.html"><small>Q3</small><span>On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost<span class="blurb">Raw M4 tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>Token cost</small><i>→</i></a>
+<a class="row" href="part-1-programmatic-tool-calling.html"><small>03</small><span>Programmatic tool calling cuts GDPval requests by 36%<span class="blurb">On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Programmatic tool calling</small><i>→</i></a>
+<a class="row" href="part-2-mcp-tool-search-deferral.html"><small>04</small><span>On-demand MCP tool loading cuts weighted session cost by 43.8%<span class="blurb">With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>MCP tool search</small><i>→</i></a>
+<a class="row" href="part-3-prefix-freezing-compaction.html"><small>05</small><span>Prefix freezing and 60% compaction cut cache misses and main-request cost<span class="blurb">With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Context compaction</small><i>→</i></a>
+<a class="row" href="part-4-compact-perception.html"><small>06</small><span>Compact browser perception cuts WebArena tokens per success to 1.44 million<span class="blurb">On WebArena Verified, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Browser programs</small><i>→</i></a>
+<a class="row" href="part-5-model-routing-durability.html"><small>07</small><span>Cheaper workers cut modeled multi-agent cost by 71.8%<span class="blurb">With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688.</span><time class="published" datetime="2026-12-22">22 December 2026</time></span><small>Worker routing</small><i>→</i></a>
 </div>
 </section>
 
@@ -96,8 +96,8 @@
 <div class="between head"><h2>Kimi Code</h2></div>
 <p class="credit">Based on Moonshot AI’s K3.2 Flash technical post, Artificial Analysis independent scores, and Django’s public bug tracker. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="kimi-k3-2-flash-report.html"><small>Q1</small><span>What does the Kimi K3.2 Flash report show?<span class="blurb">Moonshot presents Flash as a cheaper parallel worker. Launch scores used Max effort, and coding scores used Claude Code. Independent tests show high output-token use.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>K3.2 Flash report</small><i>→</i></a>
-<a class="row" href="kimi-code-k3-2-flash.html"><small>01</small><span>When does delegating regression tests speed up a bug fix in Kimi Code?<span class="blurb">Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain.</span><time class="published" datetime="2026-12-23">23 December 2026</time></span><small>Test delegation</small><i>→</i></a>
+<a class="row" href="kimi-k3-2-flash-report.html"><small>Q1</small><span>Kimi K3.2 Flash is a Max-effort worker whose coding scores used Claude Code<span class="blurb">Moonshot presents Flash as a cheaper parallel worker. Launch scores used Max effort, and coding scores used Claude Code. Independent tests show high output-token use.</span><time class="published" datetime="2026-12-24">24 December 2026</time></span><small>K3.2 Flash report</small><i>→</i></a>
+<a class="row" href="kimi-code-k3-2-flash.html"><small>01</small><span>Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure<span class="blurb">Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain.</span><time class="published" datetime="2026-12-23">23 December 2026</time></span><small>Test delegation</small><i>→</i></a>
 </div>
 </section>
 
@@ -106,7 +106,7 @@
 <div class="between head"><h2>Venus Team</h2></div>
 <p class="credit">Based on the Venus Team Agent-Venus technical report and the official inclusionAI repository. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="agent-venus-report.html"><small>Q1</small><span>What does the Agent-Venus report show?<span class="blurb">Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.</span><time class="published" datetime="2026-12-25">25 December 2026</time></span><small>Technical report</small><i>→</i></a>
+<a class="row" href="agent-venus-report.html"><small>Q1</small><span>Agent-Venus-125BA6B leads the 20-benchmark mean at 68.2; DeepSeek still wins two CLI rows<span class="blurb">Ant Group’s 23 December 2026 report puts Agent-Venus-125BA6B first on the mean of 20 capability benchmarks. DeepSeek-V4.1-Flash-1017 still leads Terminal-Bench 4.1 and ALE-CLI. Token savings are measured against each model’s backbone.</span><time class="published" datetime="2026-12-25">25 December 2026</time></span><small>Technical report</small><i>→</i></a>
 </div>
 </section>
 
@@ -114,7 +114,7 @@
 <div class="between head"><h2>Mistral Vibe</h2></div>
 <p class="credit">Based on Mistral AI’s 24 December 2026 Vibe harness announcement, Hugging Face launch cards, and Artificial Analysis Coding Agent Index tables. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="mistral-vibe-harness-report.html"><small>Q1</small><span>What does the Mistral Vibe harness update show?<span class="blurb">Mistral announced a better Vibe harness under the same Mistral 5 model names. Nano rose from 31 to 42 and Flash from 43 to 47 on the Artificial Analysis Coding Agent Index. Flash still trails the index median of 52.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Harness update</small><i>→</i></a>
+<a class="row" href="mistral-vibe-harness-report.html"><small>Q1</small><span>Mistral Vibe’s harness update lifted Nano from 31 to 42 and Flash from 43 to 47<span class="blurb">Mistral announced a better Vibe harness under the same Mistral 5 model names. Nano rose from 31 to 42 and Flash from 43 to 47 on the Artificial Analysis Coding Agent Index. Flash still trails the index median of 52.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Harness update</small><i>→</i></a>
 </div>
 </section>
 
@@ -122,7 +122,7 @@
 <div class="between head"><h2>Prime Intellect</h2></div>
 <p class="credit">Based on Prime Intellect’s INTELLECT-4 technical report, arXiv:2612.35428v2, and the official Prime Agent, prime-rl and verifiers repositories. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="intellect-4-report.html"><small>Q1</small><span>What does the INTELLECT-4 report show about training a model with its harness?<span class="blurb">Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Technical report</small><i>→</i></a>
+<a class="row" href="intellect-4-report.html"><small>Q1</small><span>INTELLECT-4 is trained inside a two-tool persistent kernel harness<span class="blurb">Prime Intellect trained INTELLECT-4 to act through only ipython and wait in a persistent kernel. Holding those weights fixed, Prime Agent scored 71.6% at $0.067 per Terminal-Bench episode.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Technical report</small><i>→</i></a>
 </div>
 </section>
 
@@ -130,7 +130,7 @@
 <div class="between head"><h2>Claude Code</h2></div>
 <p class="credit">Based on Boris Cherny’s 23 December 2026 X thread and Anthropic’s Auto Mode and code-review pages. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="boris-cherny-claude-code-report.html"><small>Q1</small><span>What engineering habits make Claude Code work for its creator?<span class="blurb">Boris Cherny’s setup shifts effort onto a verify skill, cloud Projects, scheduled routines and a permission classifier. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Creator workflow</small><i>→</i></a>
+<a class="row" href="boris-cherny-claude-code-report.html"><small>Q1</small><span>Claude Code’s creator workflow runs on verify skills, auto mode, and capped review<span class="blurb">Boris Cherny’s setup shifts effort onto a verify skill, cloud Projects, scheduled routines and a permission classifier. Anthropic’s study found auto mode caught 89% of dangerous commands versus 13.6% for humans.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Creator workflow</small><i>→</i></a>
 </div>
 </section>
 
@@ -138,7 +138,7 @@
 <div class="between head"><h2>Frames</h2></div>
 <p class="credit">Based on Bing Dai and Junlin Liu’s Frames paper, arXiv:2612.25352v2. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="frames-prompt-cache-report.html"><small>Q1</small><span>Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?<span class="blurb">In 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Prompt cache</small><i>→</i></a>
+<a class="row" href="frames-prompt-cache-report.html"><small>Q1</small><span>A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes<span class="blurb">In 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54% to 68% of input spend.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Prompt cache</small><i>→</i></a>
 </div>
 </section>
 
@@ -146,7 +146,7 @@
 <div class="between head"><h2>Ramp</h2></div>
 <p class="credit">Based on Arun Patro, Jalen Xing and Junho Choi’s 7 December 2026 Ramp Builders post. Analysis by Harness Notes. Production browser-agent harness; all numbers self-reported; no public repo.</p>
 <div class="module-links">
-<a class="row" href="ramp-browser-agent-report.html"><small>Q1</small><span>What did Ramp learn when agents started optimizing their own browser code?<span class="blurb">Replacing 13 browser tools with one Playwright code tool raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Browser agent</small><i>→</i></a>
+<a class="row" href="ramp-browser-agent-report.html"><small>Q1</small><span>Ramp moved its browser agent from 13 click tools to one code tool, then gated playbook edits<span class="blurb">Replacing 13 browser tools with one Playwright code tool raised pass rate on 28 shopping sites from 33.5% to 81.5%. Offline harness-opt then gated every playbook win on noise, sibling cases and zero pass-rate regression.</span><time class="published" datetime="2026-12-26">Published 26 December 2026</time></span><small>Browser agent</small><i>→</i></a>
 </div>
 </section>
 
@@ -155,7 +155,7 @@
 <div class="between head"><h2>Ling-Harness</h2></div>
 <p class="credit">Based on the inclusionAI Ling-Harness repository, README, mechanism document and v1.0.0 release. Analysis by Harness Notes. Same organisation as Venus Team; a different product.</p>
 <div class="module-links">
-<a class="row" href="ling-harness-report.html"><small>Q1</small><span>Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?<span class="blurb">Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The v1.0.0 release ships with no permission system.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Long-horizon harness</small><i>→</i></a>
+<a class="row" href="ling-harness-report.html"><small>Q1</small><span>Ling-Harness puts long-horizon discipline in default plugins<span class="blurb">Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The v1.0.0 release ships with no permission system.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Long-horizon harness</small><i>→</i></a>
 </div>
 </section>
 
@@ -163,7 +163,7 @@
 <div class="between head"><h2>RSIBench</h2></div>
 <p class="credit">Based on Yuxuan Zhang and colleagues, RSIBench, arXiv:2612.41450v1. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="rsibench-harness-report.html"><small>Q1</small><span>Can agents improve their own harnesses and keep the gains on held-out tasks?<span class="blurb">After five inherited Pi revisions, Claude Opus 5 gained 8.33 percentage points on held-out tasks. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Harness self-revision</small><i>→</i></a>
+<a class="row" href="rsibench-harness-report.html"><small>Q1</small><span>RSIBench: frozen models raised held-out harness scores, with domain regressions<span class="blurb">After five inherited Pi revisions, Claude Opus 5 gained 8.33 percentage points on held-out tasks. GPT-5.5 gained 0.55 overall and lost 8.33 on held-out Science.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Harness self-revision</small><i>→</i></a>
 </div>
 </section>
 
@@ -171,7 +171,7 @@
 <div class="between head"><h2>DiffScope</h2></div>
 <p class="credit">Based on Yubin Qu and colleagues, DiffScope, arXiv:2612.39844v1. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="diffscope-overeager-harness-report.html"><small>Q1</small><span>How should a coding-agent harness be tested for overeager behavior?<span class="blurb">With the model fixed, confirmed overeager rates ranged from 0.2% to 13.8% with Flash and 5.8% to 17.0% with Luna. Command-text matching stayed at or below .08 F1.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Overeager testing</small><i>→</i></a>
+<a class="row" href="diffscope-overeager-harness-report.html"><small>Q1</small><span>DiffScope tests coding-agent harnesses by the effect at the container boundary<span class="blurb">With the model fixed, confirmed overeager rates ranged from 0.2% to 13.8% with Flash and 5.8% to 17.0% with Luna. Command-text matching stayed at or below .08 F1.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Overeager testing</small><i>→</i></a>
 </div>
 </section>
 
@@ -179,7 +179,7 @@
 <div class="between head"><h2>KlingAI</h2></div>
 <p class="credit">Based on KlingAI Research, RSI-Galaxy, arXiv:2612.41368v1. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="rsi-galaxy-harness-report.html"><small>Q1</small><span>Can a harness be evolved per task, scaled, and then internalized?<span class="blurb">Hybrid internalization into Qwen3.6-27B scored 64.93 versus Static Pass@4 at 56.55 under native harnesses. Full matched Static Pass@4 on AutomationBench.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>RSI-Galaxy</small><i>→</i></a>
+<a class="row" href="rsi-galaxy-harness-report.html"><small>Q1</small><span>RSI-Galaxy evolves a harness per task, then internalizes the gains<span class="blurb">Hybrid internalization into Qwen3.6-27B scored 64.93 versus Static Pass@4 at 56.55 under native harnesses. Full matched Static Pass@4 on AutomationBench.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>RSI-Galaxy</small><i>→</i></a>
 </div>
 </section>
 
@@ -187,7 +187,7 @@
 <div class="between head"><h2>Last-place memory</h2></div>
 <p class="credit">Based on Mehmet Iscan, Memory in the Last Place, arXiv:2612.41406v1. Analysis by Harness Notes.</p>
 <div class="module-links">
-<a class="row" href="last-place-memory-report.html"><small>Q1</small><span>When should a coding agent read a stored record, and how is the remaining loss bounded?<span class="blurb">Work without memory first. Inject one record only after unassisted attempts fail. A budget of 5 held replayed maximum net loss to 4.0, against 30.8 without an account.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Stored records</small><i>→</i></a>
+<a class="row" href="last-place-memory-report.html"><small>Q1</small><span>Last-place memory reads a stored record only after unassisted attempts fail<span class="blurb">Work without memory first. Inject one record only after unassisted attempts fail. A budget of 5 held replayed maximum net loss to 4.0, against 30.8 without an account.</span><time class="published" datetime="2026-12-28">Published 28 December 2026</time></span><small>Stored records</small><i>→</i></a>
 </div>
 </section>
 
