@@ -1,27 +1,368 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://harnesscode.bar/part-5-model-routing-durability.html"><link rel="icon" href="data:,"><title>How much can cheaper worker models save in a multi-agent system? | MiniMax Code | Harness Notes</title><meta name="description" content="With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688."><meta property="og:type" content="article"><meta property="og:site_name" content="Harness Notes"><meta property="og:url" content="https://harnesscode.bar/part-5-model-routing-durability.html"><meta property="og:title" content="How much can cheaper worker models save in a multi-agent system? | MiniMax Code | Harness Notes"><meta property="og:description" content="With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688."><meta property="og:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How much can cheaper worker models save in a multi-agent system? | MiniMax Code | Harness Notes"><meta name="twitter:description" content="With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688."><meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png"><meta name="twitter:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers."><link rel="stylesheet" href="assets/site.css?v=20261228-instrument"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How much can cheaper worker models save in a multi-agent system?","description":"With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S4.T10"},"url":"https://harnesscode.bar/part-5-model-routing-durability.html","mainEntityOfPage":"https://harnesscode.bar/part-5-model-routing-durability.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"How much can cheaper worker models save in a multi-agent system?","item":"https://harnesscode.bar/part-5-model-routing-durability.html"}]}]}</script></head><body><header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header><main class="layout"><aside><nav><a href="/#minimax">← MiniMax Code</a><a href="#answer">Answer</a><a href="#example">Evidence</a><a href="#decision">Application</a><a href="#source">References</a><a href="#related-geo">Related questions</a></nav></aside><article><div class="tag"><a href="/#minimax">MiniMax Code</a> / Worker routing</div><h1>How much can cheaper worker models save in a multi-agent system?</h1><p class="published">Published <time datetime="2026-12-22">22 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Keeping M4 High as coordinator and switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost by about 71.8% per task, while the mean score fell from 0.700 to 0.688.</p></aside><div class="prose" id="benchmark"><p class="lead" id="answer">The MiniMax Code team estimated a saving of 9.24 CNY per task, or about 71.8%, when it kept M4 High as coordinator and replaced M4 Medium workers with DeepSeek-V4.1-Flash-1017 High workers. Across a suite of 111 tasks, the mean benchmark score fell from 0.700 to 0.688. These estimates use API list prices with DeepSeek peak rates. They describe a substantial reduction in model charges alongside a small observed decline in average quality. Whether that decline is acceptable depends on which errors the application can tolerate <a class="note" href="#ref1">[1]</a>.</p><p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
-<h2 id="mechanism">Why the worker matters so much</h2>
-<p>A coordinator interprets the request, assigns work and evaluates what comes back. Workers may spend many turns examining evidence before returning a short answer. The length of that answer gives a poor indication of the volume of material processed along the way. In the delegated workloads discussed by the researchers, workers accounted for roughly nine tenths of token volume <a class="note" href="#ref1">[1]</a>. Thus most tokens could move to a cheaper model without changing the model responsible for the final decision.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/part-5-model-routing-durability.html">
+<link rel="icon" href="data:,">
+<title>Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes</title>
+<meta name="description" content="With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/part-5-model-routing-durability.html">
+<meta property="og:title" content="Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes">
+<meta property="og:description" content="With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png">
+<meta name="twitter:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cheaper workers cut modeled multi-agent cost by 71.8%","description":"With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S4.T10"},"url":"https://harnesscode.bar/part-5-model-routing-durability.html","mainEntityOfPage":"https://harnesscode.bar/part-5-model-routing-durability.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Cheaper workers cut modeled multi-agent cost by 71.8%","item":"https://harnesscode.bar/part-5-model-routing-durability.html"}]}]}</script>
+<style>
+.minimax-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.minimax-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.minimax-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.terminal {
+  background: #0d1117;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 18px 18px 16px;
+}
+.term-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.term-bar .r { background: #ef4444; }
+.term-bar .y { background: #eab308; }
+.term-bar .g { background: #10b981; }
+.term-bar strong {
+  margin-left: 6px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c5d0dc;
+}
+.lanes { display: grid; gap: 10px; }
+.lane {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  border: 1px solid #2a384c;
+  background: #131922;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-right: 1px solid #2a384c;
+}
+.lane.coord .lane-label { background: #1e1b4b; color: #c4b5fd; }
+.lane.work .lane-label { background: #1e3a5f; color: #93c5fd; }
+.lane.verify .lane-label { background: #2e1808; color: #fdba74; }
+.lane-body { padding: 12px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.node {
+  flex: 1 1 140px;
+  min-width: 0;
+  background: #0d1117;
+  border: 1px solid #3b4a5e;
+  padding: 8px 10px;
+}
+.node b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 13px; color: #f3f6fa; margin-bottom: 3px; }
+.node span { display: block; font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 11px; color: #9aabbd; line-height: 1.4; }
+.node.hot { border-color: #a855f7; }
+.node.cool { border-color: #3b82f6; }
+.node.warn { border-color: #f97316; }
+.share {
+  margin-top: 10px;
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  background: #1a2330;
+}
+.share .c { width: 10%; background: #a855f7; }
+.share .w { width: 90%; background: #3b82f6; }
+.share-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12.5px;
+  color: #c5d0dc;
+}
+.pill {
+  align-self: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #fde047;
+  border: 1px solid #854d0e;
+  background: #272006;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span { display: block; font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8aa0b8; margin-bottom: 4px; }
+.kpi b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 22px; font-weight: 600; color: #f4f7fb; }
+.kpi small { display: block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9aabbd; }
+.ibar {
+  display: grid;
+  grid-template-columns: 210px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n { font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 12px; text-align: right; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-label { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid #2a384c; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 58px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
+</style>
+</head>
+<body class="minimax-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#roles">Role split</a>
+<a href="#bill">Combined bill</a>
+<a href="#quality">Quality gap</a>
+<a href="#durable">What survives an upgrade</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / Worker routing</div>
+<h1>Cheaper workers cut modeled multi-agent cost by 71.8%</h1>
+<p class="published">Published <time datetime="2026-12-22">December 22, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Keeping M4 High as coordinator and switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost by about 71.8% per task, while the mean score fell from 0.700 to 0.688.</p></aside>
+<div class="prose">
+
+<p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
+
+<p class="lead">The MiniMax Code team estimated a saving of 9.24 CNY per task, or about 71.8%, when it kept M4 High as coordinator and replaced M4 Medium workers with DeepSeek-V4.1-Flash-1017 High workers. Across a suite of 111 tasks, the mean benchmark score fell from 0.700 to 0.688. These estimates use API list prices with DeepSeek peak rates. They describe a substantial reduction in model charges alongside a small observed decline in average quality. Whether that decline is acceptable depends on which errors the application can tolerate.</p>
+
+<h2 id="roles" data-num="01">Workers spend the tokens; the coordinator keeps the decision</h2>
+<p>A coordinator interprets the request, assigns work and evaluates what comes back. Workers may spend many turns examining evidence before returning a short answer. The length of that answer gives a poor indication of the volume of material processed along the way. In the delegated workloads discussed by the researchers, workers accounted for roughly nine tenths of token volume. Thus most tokens could move to a cheaper model without changing the model responsible for the final decision.</p>
 <p>Token share alone cannot predict the saving. A million tokens of cached input and a million tokens of generated output carry very different prices. A worker that reads large quantities of cached material may account for most of the tokens but a smaller fraction of expenditure. Another worker may generate lengthy responses or require several attempts to produce evidence the coordinator can verify.</p>
-<p>Holding M4 High fixed makes the comparison useful for a team already committed to that coordinator. It fixes the model and reasoning setting in that role, but the coordinator can still react differently to different worker responses. More requests for clarification, for example, would increase spending on M4 High even at an unchanged price. The relevant quantity is therefore the cost of both roles together. In particular, multiplying the original bill by a cheaper worker rate would incorrectly apply that discount to planning and review. It would also assume that the number of worker turns stayed constant, an assumption that the comparison does not require.</p>
-<h2 id="example">What the experiment measured</h2>
-<p>The study drew tasks from nine benchmarks. DeepSWE and GDPval contributed 25 tasks each, while GAIA2 contributed three and Async contributed one. Each task received equal weight, so the two largest sources together accounted for nearly half the benchmark mean. A deployment dominated by one of the smaller categories could face a different balance of quality and cost <a class="note" href="#ref1">[1]</a>.</p>
-<p>The researchers scheduled four rounds per task, giving 444 possible task rounds per configuration. Across the study, between 434 and 442 rounds per configuration remained valid after excluding platform faults. Execution failures received zero credit. Resource averages used runs with complete usage records and excluded calls made by simulated users and graders <a class="note" href="#ref1">[1]</a>. The resulting costs describe model usage per task attempted rather than expenditure per successful delivery.</p>
-<p>For every million tokens, the study priced ordinary input, cache reads and output at 5, 0.30 and 20 CNY respectively for M4. The corresponding DeepSeek peak prices were 2, 0.04 and 8 CNY. The comparison applied no subscription discount <a class="note" href="#ref1">[1]</a>. At these rates the estimated mean cost was 12.87 CNY per task with M4 Medium workers and 3.63 CNY with DeepSeek workers <a class="note" href="#ref1">[1]</a>.</p>
-<figure class="plot"><figcaption class="between"><small>CNY per task · M4 High coordinator</small></figcaption><div class="key">M4 Medium worker <b>12.87</b></div><div class="track"></div><div class="key">DeepSeek-V4.1-Flash-1017 High worker <b>3.63</b></div><div class="track alt" style="width:28.205128205128208%"></div></figure><math display="block"><mfrac><mrow><mn>12.87</mn><mo>−</mo><mn>3.63</mn></mrow><mn>12.87</mn></mfrac><mo>≈</mo><mn>71.8</mn><mo>%</mo></math>
-<h2 id="analysis">Reading the price difference</h2>
+<p>Holding M4 High fixed makes the comparison useful for a team already committed to that coordinator. It fixes the model and reasoning setting in that role, but the coordinator can still react differently to different worker responses. More requests for clarification would increase spending on M4 High even at an unchanged price. The relevant quantity is therefore the cost of both roles together. Multiplying the original bill by a cheaper worker rate would incorrectly apply that discount to planning and review.</p>
+
+<figure class="diagram-frame" id="fig-lanes">
+  <div class="terminal">
+    <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><strong>Coordinator, workers, and verification</strong></div>
+    <div class="lanes">
+      <div class="lane coord">
+        <div class="lane-label">COORDINATOR</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node hot"><b>M4 High stays here</b><span>about 10% of tokens</span></div>
+            <span class="pill">dispatch</span>
+            <div class="node hot"><b>Interpret and assign</b><span>constraints stay with the coordinator</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane work">
+        <div class="lane-label">WORKERS</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node cool"><b>Cheaper Flash workers</b><span>about 90% of tokens</span></div>
+            <div class="node cool"><b>Explore and execute</b><span>grep, read, edit loops</span></div>
+            <span class="pill">report</span>
+            <div class="node cool"><b>Return evidence</b><span>not the raw worker transcript</span></div>
+          </div>
+          <div class="share" aria-hidden="true"><span class="c"></span><span class="w"></span></div>
+          <div class="share-legend"><span>Coordinator ~10%</span><span>Workers ~90%</span></div>
+        </div>
+      </div>
+      <div class="lane verify">
+        <div class="lane-label">VERIFICATION</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node warn"><b>Check the deliverable</b><span>acceptance stays on the coordinator</span></div>
+            <div class="node warn"><b>Score 0.700 → 0.688</b><span>point estimates, not equivalence</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Workers consume about 90% of delegated tokens, so moving that volume to a cheaper model cuts the bill while M4 High remains on coordination and verification.</figcaption>
+</figure>
+
+<h2 id="bill" data-num="02">The published bill is a combined coordinator-plus-worker cost</h2>
+<p>The study drew tasks from nine benchmarks. DeepSWE and GDPval contributed 25 tasks each, while GAIA2 contributed three and Async contributed one. Each task received equal weight, so the two largest sources together accounted for nearly half the benchmark mean. A deployment dominated by one of the smaller categories could face a different balance of quality and cost.</p>
+<p>The researchers scheduled four rounds per task, giving 444 possible task rounds per configuration. Across the study, between 434 and 442 rounds per configuration remained valid after excluding platform faults. Execution failures received zero credit. Resource averages used runs with complete usage records and excluded calls made by simulated users and graders. The resulting costs describe model usage per task attempted rather than expenditure per successful delivery.</p>
+<p>For every million tokens, the study priced ordinary input, cache reads and output at 5, 0.30 and 20 CNY respectively for M4. The corresponding DeepSeek peak prices were 2, 0.04 and 8 CNY. M3.1-Flash rates were 1, 0.10 and 4 CNY. The comparison applied no subscription discount. At these rates the estimated mean cost was 12.87 CNY per task with M4 Medium workers and 3.63 CNY with DeepSeek workers.</p>
+
+<figure class="diagram-frame" id="fig-cost">
+  <div class="instrument">
+    <div class="kicker">111 tasks · API list prices · DeepSeek peak rates · M4 High coordinator</div>
+    <h2 class="fig-title">Combined bill after the worker switch</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Baseline</span><b>12.87</b><small>CNY / task · score 0.700</small></div>
+      <div class="kpi"><span>DeepSeek workers</span><b>3.63</b><small>CNY / task · score 0.688</small></div>
+      <div class="kpi"><span>Saving</span><b>−71.8%</b><small>9.24 CNY per task</small></div>
+      <div class="kpi"><span>Worker share</span><b>~90%</b><small>coordinator ~10%</small></div>
+    </div>
+    <div class="ibar"><span>M4 High + M4 Medium</span><i><b style="width:100%"></b></i><span class="n">12.87</span></div>
+    <div class="ibar alt"><span>M4 High + M3.1-Flash</span><i><b style="width:44.52%"></b></i><span class="n">5.73</span></div>
+    <div class="ibar alt"><span>M4 High + DeepSeek</span><i><b style="width:28.21%"></b></i><span class="n">3.63</span></div>
+    <div class="ibar alt"><span>M4 Medium + DeepSeek</span><i><b style="width:23.08%"></b></i><span class="n">2.97</span></div>
+    <div class="ibar"><span>DeepSeek + DeepSeek</span><i><b style="width:17.72%"></b></i><span class="n">2.28</span></div>
+    <div class="take-strip">Keeping M4 High on the coordinator and moving workers to DeepSeek cuts modeled cost from 12.87 to 3.63 CNY. Downgrading the coordinator as well saves more and drops score to 0.658.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>With M4 High coordinating, DeepSeek workers cut modeled cost from 12.87 to 3.63 CNY per task; putting DeepSeek on both roles reaches 2.28 CNY and a lower score of 0.658.</figcaption>
+</figure>
+
 <p>For ordinary input and output, the DeepSeek rates are 40% of the M4 rates. For cache reads, the fraction is about 13.3%. Consequently, even if the two workers processed identical token counts in each category, the percentage saving on worker charges would depend on the mix of those categories. The published averages alone cannot separate the effects of different prices from those of different model behavior.</p>
 <p>Consider an illustrative batch of 1,000 tasks with the same mean costs. The baseline would cost 12,870 CNY and the alternative 3,630 CNY. The difference of 9,240 CNY sets a budget for any additional review or correction attributable to the switch. This projection assumes the same task distribution and tariffs; it is not a separate experimental result.</p>
-<p>Suppose each additional specialist review costs 60 CNY. If the switch requires 100 extra reviews per thousand tasks, the remaining saving is 3,240 CNY. At 154 extra reviews, the entire saving disappears. This calculation deliberately counts only incremental reviews. Charging the alternative for checks that both configurations already require would understate the economic benefit of changing workers.</p>
-<h2 id="scope">Interpreting the quality gap</h2>
-<p>The observed difference of 0.012 corresponds to 1.2 points on a scale from zero to one hundred. It cannot be translated into twelve extra failures per thousand tasks. The study reports an average of benchmark scores across heterogeneous tasks, and intermediate scores can contribute to that average. The authors explicitly caution that the estimates do not establish equivalence <a class="note" href="#ref1">[1]</a>.</p>
+<p>Suppose each additional specialist review costs 60 CNY. If the switch requires 100 extra reviews per thousand tasks, the remaining saving is 3,240 CNY. At 154 extra reviews, the entire saving disappears. This calculation deliberately counts only incremental reviews.</p>
+<p>With M4 High coordinating, M3.1-Flash High workers cost 5.73 CNY per task at score 0.689, a 55% reduction. M4 Medium coordinating DeepSeek workers cost 2.97 CNY at score 0.681. DeepSeek on both roles cost 2.28 CNY at score 0.658; that last score retains the original online result and is not fully harmonized with the other pairings. Reversing the roles, DeepSeek coordinating M4 High workers, left over 94% of tokens on M4 High, raised cost to 1.08 times the baseline, and dropped quality to 0.654.</p>
+
+<h2 id="quality" data-num="03">A 0.012 score gap is not twelve failures per thousand</h2>
+<p>The observed difference of 0.012 corresponds to 1.2 points on a scale from zero to one hundred. It cannot be translated into twelve extra failures per thousand tasks. The study reports an average of benchmark scores across heterogeneous tasks, and intermediate scores can contribute to that average. The authors explicitly caution that the estimates do not establish equivalence.</p>
 <p>The same average difference could arise from modest losses on many tasks or from serious errors concentrated in a narrow category. These possibilities call for different decisions. A team might readily absorb minor corrections to research summaries while rejecting even occasional omissions of mandatory contractual terms. Neither the aggregate benchmark score nor the cost difference reveals which pattern a particular deployment should expect.</p>
-<h2 id="decision">Testing the decision locally</h2>
-<p>A useful local comparison would assign the same incoming tasks to both configurations and have reviewers assess the results without knowing which worker produced them. Before collecting scores, specify the largest acceptable decline for each consequential task category. Estimate uncertainty from paired differences across tasks, keeping repeated attempts on the same task together. This makes the quality criterion explicit before the savings can influence its interpretation.</p>
-<p>Record the cost of retries, coordinator follow-up and human review alongside the original model charges. For tasks with a clear acceptance criterion, divide total expenditure by the number of accepted results, including spending on rejected attempts in the numerator. This gives a team a way to detect workloads where lower charges per attempt conceal expensive remediation.</p>
-<p>The strongest candidates for a trial are assignments where the coordinator can check the returned evidence cheaply. Where verification requires repeating the entire assignment, the 9.24 CNY saving per task may leave little room for correction. The practical question is how much of that allowance survives once the team enforces its own standard of acceptance.</p></div><section id="source"><h2>References</h2><p id="ref1">[1] MiniMax Code team. <a class="link" href="https://arxiv.org/html/2612.13801v1#S4.T10"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Coordinator and worker pairings under API pricing.</p></section><a class="related link" href="benchmark.html">Read the benchmark overview →</a><section id="related-geo"><h2>Related questions</h2>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
-</section></article></main><aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside><footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="benchmark.html">MiniMax Code overview →</a></footer></body></html>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Pairing</th>
+<th>CNY / task</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M4 High + M3.1-Flash High</td>
+<td>5.73</td>
+<td>0.689</td>
+<td>−55%, score close</td>
+</tr>
+<tr>
+<td>M4 High + DeepSeek High</td>
+<td>3.63</td>
+<td>0.688</td>
+<td>−72%, score close</td>
+</tr>
+<tr>
+<td>DeepSeek High + DeepSeek High</td>
+<td>2.28</td>
+<td>0.658</td>
+<td>Cheapest, larger quality drop</td>
+</tr>
+<tr>
+<td>DeepSeek coordinator + M4 workers</td>
+<td>1.08× baseline</td>
+<td>0.654</td>
+<td>Worse on both axes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. The useful saving keeps a stronger coordinator. Putting the cheaper model on both roles, or reversing the roles, gives up more quality or raises cost.</p>
+
+<h2 id="durable" data-num="04">Context bounds survive upgrades; error shims fade</h2>
+<p>Testing harness mechanisms across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4 separates durable infrastructure from temporary model workarounds. Tool Search efficiency stayed in a 1.85 to 2.02 band. Prefix freezing cut post-change uncached input by 94.7% to 95.9%. Compact browser observations plus programs cut WA60 raw tokens by 2.37× to 3.58×.</p>
+<p>Argument-type repair is the contrasting case. On M3.1-Flash it dropped call errors from 3.15% to 0.46%. On DeepSeek-V4.1-Flash-1017 the rate moved from 0.45% to 0.51%, which was not significant. On M4 it moved from 0.41% to 0.31%. Newer models already format tool arguments cleanly, so the shim stops paying rent.</p>
+<p>A useful local comparison would assign the same incoming tasks to both configurations and have reviewers assess the results without knowing which worker produced them. Before collecting scores, specify the largest acceptable decline for each consequential task category. Record the cost of retries, coordinator follow-up and human review alongside the original model charges. The strongest candidates for a trial are assignments where the coordinator can check the returned evidence cheaply. Where verification requires repeating the entire assignment, the 9.24 CNY saving per task may leave little room for correction.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1">MiniMax Code: Harness Engineering for Agent Efficiency</a>, arXiv:2612.13801v1.</li>
+<li>Coordinator–worker pairings under API pricing: <a class="link" href="https://arxiv.org/html/2612.13801v1#S4.T10">Table 10 and Section 4.4</a>.</li>
+<li>Role asymmetry: workers roughly 90% of tokens, coordinator roughly 10%.</li>
+<li>111-task suite: DeepSWE 25, GDPval 25, DRACO 14, BrowseComp 14, π-Bench 14, Terminal-Bench 2.1 10, ProgramBench 5, GAIA2 3, Async 1.</li>
+<li>Upgrade durability: Section 6.4, Table 14. Argument repair, Tool Search, window freeze, and compact browser observations across three models.</li>
+<li>DeepSeek + DeepSeek score 0.658 retains the original online result without the BrowseComp delivery-extraction rerun used for the other pairings.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="part-4-compact-perception.html">Compact perception →</a><a href="benchmark.html">Benchmark overview →</a></footer>
+</body>
+</html>

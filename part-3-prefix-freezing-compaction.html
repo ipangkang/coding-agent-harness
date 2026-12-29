@@ -1,28 +1,376 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://harnesscode.bar/part-3-prefix-freezing-compaction.html"><link rel="icon" href="data:,"><title>Should an agent compact context at 60% or 95%? | MiniMax Code | Harness Notes</title><meta name="description" content="With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM."><meta property="og:type" content="article"><meta property="og:site_name" content="Harness Notes"><meta property="og:url" content="https://harnesscode.bar/part-3-prefix-freezing-compaction.html"><meta property="og:title" content="Should an agent compact context at 60% or 95%? | MiniMax Code | Harness Notes"><meta property="og:description" content="With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM."><meta property="og:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Should an agent compact context at 60% or 95%? | MiniMax Code | Harness Notes"><meta name="twitter:description" content="With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM."><meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png"><meta name="twitter:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds."><link rel="stylesheet" href="assets/site.css?v=20261228-instrument"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Should an agent compact context at 60% or 95%?","description":"With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T6"},"url":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html","mainEntityOfPage":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Should an agent compact context at 60% or 95%?","item":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"}]}]}</script></head><body><header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header><main class="layout"><aside><nav><a href="/#minimax">← MiniMax Code</a><a href="#answer">Answer</a><a href="#example">Evidence</a><a href="#decision">Application</a><a href="#source">References</a><a href="#related-geo">Related questions</a></nav></aside><article><div class="tag"><a href="/#minimax">MiniMax Code</a> / Context compaction</div><h1>Should an agent compact context at 60% or 95%?</h1><p class="published">Published <time datetime="2026-12-22">22 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">With retrieval available, compacting at 60% instead of 95% cut estimated main-request cost by about 28% on adapted BEAM.</p></aside><div class="prose" id="benchmark"><p class="lead" id="answer">With retrieval available, 60% is the better starting point for long conversations like those the MiniMax Code team studied. In an adapted BEAM experiment with M3.1-Flash, moving the trigger from 95% to 60% reduced estimated main-request cost by about 28%. Mean question score rose from 0.62 to 0.65, although the uncertainty interval also permits a small decline. The cost estimate covers only three conversations. The evidence for choosing 60% depends especially on whether the agent can recover details after it summarizes them <a class="note" href="#ref1">[1]</a>.</p><p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
-<h2 id="mechanism">What changes when an agent compacts earlier</h2>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/part-3-prefix-freezing-compaction.html">
+<link rel="icon" href="data:,">
+<title>Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes</title>
+<meta name="description" content="Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/part-3-prefix-freezing-compaction.html">
+<meta property="og:title" content="Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes">
+<meta property="og:description" content="Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png">
+<meta name="twitter:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Prefix freezing and 60% compaction cut cache misses and main-request cost","description":"Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T6"},"url":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html","mainEntityOfPage":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Prefix freezing and 60% compaction cut cache misses and main-request cost","item":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"}]}]}</script>
+<style>
+.minimax-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.minimax-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.minimax-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.terminal {
+  background: #0d1117;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 18px 18px 16px;
+}
+.term-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.term-bar .r { background: #ef4444; }
+.term-bar .y { background: #eab308; }
+.term-bar .g { background: #10b981; }
+.term-bar strong {
+  margin-left: 6px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c5d0dc;
+}
+.lanes { display: grid; gap: 10px; }
+.lane {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  border: 1px solid #2a384c;
+  background: #131922;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-right: 1px solid #2a384c;
+}
+.lane.prefix .lane-label { background: #1e1b4b; color: #c4b5fd; }
+.lane.window .lane-label { background: #1e3a5f; color: #93c5fd; }
+.lane.compact .lane-label { background: #2e1808; color: #fdba74; }
+.lane-body { padding: 12px; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.node {
+  flex: 1 1 140px;
+  min-width: 0;
+  background: #0d1117;
+  border: 1px solid #3b4a5e;
+  padding: 8px 10px;
+}
+.node b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 13px; color: #f3f6fa; margin-bottom: 3px; }
+.node span { display: block; font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 11px; color: #9aabbd; line-height: 1.4; }
+.node.hot { border-color: #a855f7; }
+.node.cool { border-color: #3b82f6; }
+.node.warn { border-color: #f97316; }
+.pill {
+  align-self: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #fde047;
+  border: 1px solid #854d0e;
+  background: #272006;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.timeline {
+  margin-top: 4px;
+  display: grid;
+  gap: 8px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12.5px;
+  color: #d5deea;
+}
+.tl-track {
+  position: relative;
+  height: 12px;
+  background: #1a2330;
+}
+.tl-track b { display: block; height: 100%; background: #3b82f6; }
+.tl-track i {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #f97316;
+}
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span { display: block; font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8aa0b8; margin-bottom: 4px; }
+.kpi b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 22px; font-weight: 600; color: #f4f7fb; }
+.kpi small { display: block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9aabbd; }
+.ibar {
+  display: grid;
+  grid-template-columns: 168px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n { font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 12px; text-align: right; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-label { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid #2a384c; }
+  .tl-row { grid-template-columns: 72px 1fr; }
+  .tl-row .mark { display: none; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 58px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
+</style>
+</head>
+<body class="minimax-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#freeze">Prefix freeze</a>
+<a href="#threshold">60% versus 95%</a>
+<a href="#retrieval">Retrieval control</a>
+<a href="#costs">Which costs count</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / Context compaction</div>
+<h1>Prefix freezing and 60% compaction cut cache misses and main-request cost</h1>
+<p class="published">Published <time datetime="2026-12-22">December 22, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4, and compacting at 60% instead of 95% with retrieval cut estimated main-request cost by about 28% on adapted BEAM.</p></aside>
+<div class="prose">
+
+<p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
+
+<p class="lead">Two context-lifecycle mistakes raise the bill even when the model stays the same. Mutating a system prompt or tool list mid-session invalidates the prefix cache. Waiting until the window is 95% full keeps later turns replaying a large history. With retrieval available, 60% is the better starting point for the long conversations the MiniMax Code team studied. In an adapted BEAM experiment with M3.1-Flash, moving the trigger from 95% to 60% reduced estimated main-request cost by about 28%. Mean question score rose from 0.62 to 0.65, although the uncertainty interval also permits a small decline.</p>
+
+<h2 id="freeze" data-num="01">A one-byte prefix edit can wipe the cache</h2>
+<p>Serving prefix caches match only up to the first differing byte. Every subsequent token then pays the uncached rate. MiniMax Code keeps session-mutable fields from preceding immutable prefix blocks. Unavoidable early catalogs, both the MCP tool list and the skill catalog in the system prompt, stay frozen for each compaction window. Mid-window changes arrive as trailing notices after the cached prefix.</p>
+<p>Replaying request assembly across 61 installed skills on a 512,000-token window showed the cost of skipping that freeze. Mutating skills without freezing altered the 6,800-token system prompt starting at token 863 to 4,531 and invalidated the conversation history. On a 150,000-token history, that miss adds about 120,000 weighted tokens at the 0.2 cache-read weight. Freezing kept the system prompt byte-identical in every scenario and appended a one-turn notice of 140 to 296 tokens.</p>
+<p>On live tool-change pairs, freezing raised byte-identical prefixes from 0% to 100% across 54 paired sessions and cut post-change uncached input by 95.9% on M4 and on DeepSeek-V4.1-Flash-1017. The same freeze cut uncached input by 94.7% on MiniMax M3.1-Flash. Pass rate did not move on the DeepSeek freeze suite.</p>
+
+<figure class="diagram-frame" id="fig-freeze">
+  <div class="terminal">
+    <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><strong>Prefix freeze boundary and compaction trigger</strong></div>
+    <div class="lanes">
+      <div class="lane prefix">
+        <div class="lane-label">PREFIX</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node hot"><b>Frozen system prompt</b><span>byte-identical until compaction</span></div>
+            <span class="pill">cache hit</span>
+            <div class="node hot"><b>Frozen tool catalog</b><span>core tools stay inline</span></div>
+            <div class="node"><b>Mid-window change</b><span>140–296 token tail notice</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane window">
+        <div class="lane-label">WINDOW</div>
+        <div class="lane-body">
+          <div class="timeline">
+            <div class="tl-row"><span>95% trigger</span><div class="tl-track"><b style="width:95%"></b><i style="left:95%"></i></div><span class="mark">late</span></div>
+            <div class="tl-row"><span>60% trigger</span><div class="tl-track"><b style="width:60%; background:#10b981"></b><i style="left:60%"></i></div><span class="mark">earlier</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane compact">
+        <div class="lane-label">COMPACT</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node warn"><b>Summarize covered turns</b><span>background, then swap header</span></div>
+            <span class="pill">retrieve later</span>
+            <div class="node warn"><b>Keep details searchable</b><span>without retrieval, score falls to 0.47</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>The prefix stays frozen until compaction, so a mid-window tool change becomes a short tail notice; compacting at 60% rather than 95% starts that rewrite earlier, and retrieval is what keeps later questions answerable.</figcaption>
+</figure>
+
+<h2 id="threshold" data-num="02">Two different baselines sit at 95%</h2>
 <p>A compaction threshold specifies how full the context window can become before the agent summarizes earlier exchanges. It says little about how much text the model reads on a typical turn. That depends on how quickly the conversation grows, how much material survives each summary, and how many turns follow. A detail carried through fifty subsequent requests contributes to the input fifty times, even if the agent consults it only once.</p>
-<p>Consider a user who changes a delivery date early in a project. The summary might faithfully record the new deadline while omitting the reason for the change. If the user later asks which dependency caused the delay, the shorter history has lost something important. Retrieval gives the agent a chance to recover the original explanation. The economic appeal of early compaction depends on how often the agent needs such details and how reliably it can find them.</p>
-<h2 id="example">Two different baselines at 95%</h2>
-<p>The team replayed eight conversations from the million-token tier of BEAM and assessed responses to 144 questions. The researchers audited roughly a fifth of the reference rubrics. This was an adapted memory evaluation, so its scores should not be compared directly with public BEAM leaderboard results. Mean scores and context lengths cover all eight conversations <a class="note" href="#ref1">[1]</a>.</p>
-<p>Default compaction at 95% had no on-demand retrieval. It averaged 185,000 tokens per turn and scored 0.47. The researchers assigned its main-request cost a reference value of 1.00. A separate coordinator configuration at the same threshold allowed retrieval during questioning. It averaged 181,000 tokens per turn, scored 0.62 and cost 1.03 times the reference amount <a class="note" href="#ref1">[1]</a>.</p>
-<p>To isolate the threshold comparison, start with that second configuration and retain retrieval throughout the sweep. At 80%, mean context fell to 164,000 tokens; at 70%, it reached 148,000. The corresponding cost ratios were 0.92 and 0.83, and scores were 0.66 and 0.65. At 60%, mean context reached 130,000 tokens and relative cost fell to 0.74 <a class="note" href="#ref1">[1]</a>.</p>
-<figure class="plot"><figcaption class="between"><small>Mean context tokens per turn · retrieval on</small></figcaption><div class="key">95% threshold <b>181k</b></div><div class="track"></div><div class="key">60% threshold <b>130k</b></div><div class="track alt" style="width:71.8232044198895%"></div></figure><math display="block"><mfrac><mrow><mn>181</mn><mo>−</mo><mn>130</mn></mrow><mn>181</mn></mfrac><mo>≈</mo><mn>28.2</mn><mo>%</mo></math>
+<p>Consider a user who changes a delivery date early in a project. The summary might faithfully record the new deadline while omitting the reason for the change. If the user later asks which dependency caused the delay, the shorter history has lost something important. Retrieval gives the agent a chance to recover the original explanation.</p>
+<p>The team replayed eight conversations from the million-token tier of BEAM and assessed responses to 144 questions. The researchers audited roughly a fifth of the reference rubrics. This was an adapted memory evaluation, so its scores should not be compared directly with public BEAM leaderboard results. Mean scores and context lengths cover all eight conversations.</p>
+<p>Default compaction at 95% had no on-demand retrieval. It averaged 185,000 tokens per turn and scored 0.47. The researchers assigned its main-request cost a reference value of 1.00. A separate coordinator configuration at the same threshold allowed retrieval during questioning. It averaged 181,000 tokens per turn, scored 0.62 and cost 1.03 times the reference amount.</p>
+<p>To isolate the threshold comparison, start with that second configuration and retain retrieval throughout the sweep. At 80%, mean context fell to 164,000 tokens; at 70%, it reached 148,000. The corresponding cost ratios were 0.92 and 0.83, and scores were 0.66 and 0.65. At 60%, mean context reached 130,000 tokens and relative cost fell to 0.74.</p>
+
+<figure class="diagram-frame" id="fig-cost">
+  <div class="instrument">
+    <div class="kicker">Adapted BEAM · M3.1-Flash · retrieval on unless noted</div>
+    <h2 class="fig-title">Earlier compaction shortens the working prefix</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Context, 95%</span><b>181k</b><small>score 0.62 · cost 1.03×</small></div>
+      <div class="kpi"><span>Context, 60%</span><b>130k</b><small>score 0.65 · cost 0.74×</small></div>
+      <div class="kpi"><span>Main-request cut</span><b>−28%</b><small>1.03× → 0.74×</small></div>
+      <div class="kpi"><span>Freeze, M4</span><b>−95.9%</b><small>post-change uncached input</small></div>
+    </div>
+    <div class="ibar"><span>95% + retrieval</span><i><b style="width:100%"></b></i><span class="n">181k</span></div>
+    <div class="ibar"><span>80% + retrieval</span><i><b style="width:90.61%"></b></i><span class="n">164k</span></div>
+    <div class="ibar"><span>70% + retrieval</span><i><b style="width:81.77%"></b></i><span class="n">148k</span></div>
+    <div class="ibar alt"><span>60% + retrieval</span><i><b style="width:71.82%"></b></i><span class="n">130k</span></div>
+    <div class="take-strip">With retrieval on, 60% had the lowest main-request cost of the thresholds tested. Without retrieval, the same 60% history scored 0.47.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>Holding retrieval on, mean context per turn falls from 181 thousand at 95% to 130 thousand at 60%, and estimated main-request cost falls from 1.03× to 0.74×.</figcaption>
+</figure>
+
 <p>The endpoints differ by 51,000 tokens per turn. For illustration, over twenty turns at those respective averages, the difference would amount to 1.02 million input tokens. That calculation counts repeated appearances of the same text. It cannot establish how much a provider would charge, because reading cached text may cost less than processing fresh input.</p>
-<h2 id="analysis">What the retrieval control establishes</h2>
-<p>At 60%, the researchers held the replay history fixed and changed whether the agent could retrieve earlier material while answering questions. Mean score fell from 0.65 with retrieval to 0.47 without it. Both conditions consequently share the same reported replay cost and context length. Their identical resource figures do not show that searching during a live conversation is free <a class="note" href="#ref1">[1]</a>.</p>
+
+<h2 id="retrieval" data-num="03">Retrieval is the condition that makes 60% usable</h2>
+<p>At 60%, the researchers held the replay history fixed and changed whether the agent could retrieve earlier material while answering questions. Mean score fell from 0.65 with retrieval to 0.47 without it. Both conditions consequently share the same reported replay cost and context length. Their identical resource figures do not show that searching during a live conversation is free.</p>
 <p>The 0.18 difference measures the value of access to earlier material during questioning on that particular history. The numerical match between the lower score and the default score of 0.47 can be misleading. Those configurations differ in more than their thresholds. The experiment does not establish that an agent without retrieval can safely move from 95% to 60% during live work.</p>
-<p>With retrieval enabled, the reported score difference for 60% relative to 95% was positive 0.033 before rounding, with a 95% confidence interval from negative 0.03 to positive 0.09 <a class="note" href="#ref1">[1]</a>. A team that could tolerate a loss of only 0.01 would still face meaningful uncertainty. Moreover, 144 questions drawn from eight conversations offer limited coverage of the different ways a long interaction can develop.</p>
-<h2 id="scope">Which costs belong in the comparison</h2>
-<p>The researchers estimated main-request charges from usage in three conversations, excluding background summarization and idle memory extraction. Scripted assistant responses put an upper bound on cache reuse <a class="note" href="#ref1">[1]</a>. A live agent may follow different paths after reading different summaries, changing both the number of requests and the fraction of input eligible for cheaper reads.</p>
+<p>With retrieval enabled, the reported score difference for 60% relative to 95% was positive 0.033 before rounding, with a 95% confidence interval from negative 0.03 to positive 0.09. A team that could tolerate a loss of only 0.01 would still face meaningful uncertainty. Moreover, 144 questions drawn from eight conversations offer limited coverage of the different ways a long interaction can develop.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Policy</th>
+<th>Retrieval</th>
+<th>Score</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default compact at 95%</td>
+<td>Off</td>
+<td>0.47</td>
+<td>Cheap recall fails</td>
+</tr>
+<tr>
+<td>Coordinator at 95%</td>
+<td>On</td>
+<td>0.62</td>
+<td>Baseline for the sweep</td>
+</tr>
+<tr>
+<td>Coordinator at 60%</td>
+<td>On</td>
+<td>0.65</td>
+<td>Lowest main-request cost</td>
+</tr>
+<tr>
+<td>Coordinator at 60%</td>
+<td>Off</td>
+<td>0.47</td>
+<td>Do not ship this pair</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Score depends on retrieval as much as on the threshold. The 60% setting is usable only when earlier details remain searchable.</p>
+
+<h2 id="costs" data-num="04">Main-request cost is not the whole bill</h2>
+<p>The researchers estimated main-request charges from usage in three conversations, excluding background summarization and idle memory extraction. Scripted assistant responses put an upper bound on cache reuse. A live agent may follow different paths after reading different summaries, changing both the number of requests and the fraction of input eligible for cheaper reads.</p>
 <p>Suppose default replay costs 100 units. The coordinator at 95% then costs 103 units, compared with 74 at 60%. Saving 29 of 103 units gives the roughly 28% reduction attributable to the threshold comparison. Saving 26 of 100 units gives the 26% reduction relative to default. Both calculations use the same endpoint, but they answer different budgeting questions.</p>
-<p>Earlier compaction also increased the average number of summaries per conversation from 4.25 under default compaction to 7.9 at 60%. Each summary covered a shorter segment. Pricing compactor input as uncached yielded upper estimates of $0.23 to $0.27 per conversation across thresholds. Including compaction brought the estimated replay and summarization saving to 23% relative to default, still excluding idle extraction <a class="note" href="#ref1">[1]</a>.</p>
-<h2 id="decision">Choosing a threshold for live work</h2>
-<p>A useful follow-up would compare both thresholds on the same set of initial tasks while allowing the agent to choose its subsequent actions. Include questions about superseded instructions, exact quotations and exceptions to general rules. Check whether the agent recognizes when a summary lacks evidence, then distinguish failures to search from failures to recover the right passage.</p>
-<p>Measure elapsed time as well as charges. A search that recovers the right evidence can still delay a response, especially when the user asks several related questions in succession. Such delays would be invisible in a comparison of replay costs alone.</p>
-<p>For workloads that pass those checks, 60% merits a trial because it had the lowest main-request cost among the thresholds tested with retrieval. Where exact recall matters and retrieval remains unreliable, retaining more history is a reasonable precaution. The experiment gives no estimate for thresholds below 60%, and it leaves open whether a different model would make the same tradeoff.</p></div><section id="source"><h2>References</h2><p id="ref1">[1] MiniMax Code team. <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T6"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Compaction thresholds on adapted BEAM.</p></section><a class="related link" href="benchmark.html">Read the benchmark overview →</a><section id="related-geo"><h2>Related questions</h2>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
-</section></article></main><aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside><footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="benchmark.html">MiniMax Code overview →</a></footer></body></html>
+<p>Earlier compaction also increased the average number of summaries per conversation from 4.25 under default compaction to 7.9 at 60%. Each summary covered a shorter segment. Pricing compactor input as uncached yielded upper estimates of $0.23 to $0.27 per conversation across thresholds. Including compaction brought the estimated replay and summarization saving to 23% relative to default, still excluding idle extraction.</p>
+<p>When coordinator input crosses 60% of the window, the runtime summarizes covered turns in the background, with the summary capped at the smaller of 20% of that soft limit or 25,000 tokens, and swaps the header before the next turn without rewriting the constraint ledger.</p>
+<p>A useful follow-up would compare both thresholds on the same set of initial tasks while allowing the agent to choose its subsequent actions. Measure elapsed time as well as charges. For workloads that pass those checks, 60% merits a trial because it had the lowest main-request cost among the thresholds tested with retrieval. Where exact recall matters and retrieval remains unreliable, retaining more history is a reasonable precaution. The experiment gives no estimate for thresholds below 60%.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1">MiniMax Code: Harness Engineering for Agent Efficiency</a>, arXiv:2612.13801v1.</li>
+<li>Prefix-cache-friendly design and skill-catalog replay: Section 3.4, Table 5.</li>
+<li>Compaction thresholds on adapted BEAM: <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T6">Table 6 and Section 3.5</a>.</li>
+<li>Cross-model freeze results: Section 6.4, Table 14. Byte-identical prefixes 0% to 100% on 54 changed-tool pairs; uncached input −95.9% on M4 and DeepSeek-V4.1-Flash-1017, −94.7% on M3.1-Flash.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="part-2-mcp-tool-search-deferral.html">MCP tool search →</a><a href="part-4-compact-perception.html">Compact perception →</a></footer>
+</body>
+</html>
