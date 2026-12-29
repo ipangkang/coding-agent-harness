@@ -1,27 +1,386 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://harnesscode.bar/part-1-programmatic-tool-calling.html"><link rel="icon" href="data:,"><title>When does programmatic tool calling reduce model requests? | MiniMax Code | Harness Notes</title><meta name="description" content="On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points."><meta property="og:type" content="article"><meta property="og:site_name" content="Harness Notes"><meta property="og:url" content="https://harnesscode.bar/part-1-programmatic-tool-calling.html"><meta property="og:title" content="When does programmatic tool calling reduce model requests? | MiniMax Code | Harness Notes"><meta property="og:description" content="On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points."><meta property="og:image" content="https://harnesscode.bar/assets/og/part-1-programmatic-tool-calling.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Programmatic tool calling card: 93.9 versus 59.7 model requests, 36 percent fewer requests and 1.7 points lower on GDPval."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="When does programmatic tool calling reduce model requests? | MiniMax Code | Harness Notes"><meta name="twitter:description" content="On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points."><meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-1-programmatic-tool-calling.png"><meta name="twitter:image:alt" content="Programmatic tool calling card: 93.9 versus 59.7 model requests, 36 percent fewer requests and 1.7 points lower on GDPval."><link rel="stylesheet" href="assets/site.css?v=20261228-instrument"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"When does programmatic tool calling reduce model requests?","description":"On GDPval, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T4"},"url":"https://harnesscode.bar/part-1-programmatic-tool-calling.html","mainEntityOfPage":"https://harnesscode.bar/part-1-programmatic-tool-calling.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"When does programmatic tool calling reduce model requests?","item":"https://harnesscode.bar/part-1-programmatic-tool-calling.html"}]}]}</script></head><body><header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header><main class="layout"><aside><nav><a href="/#minimax">← MiniMax Code</a><a href="#answer">Answer</a><a href="#example">Evidence</a><a href="#decision">Application</a><a href="#source">References</a><a href="#related-geo">Related questions</a></nav></aside><article><div class="tag"><a href="/#minimax">MiniMax Code</a> / Programmatic tool calling</div><h1>When does programmatic tool calling reduce model requests?</h1><p class="published">Published <time datetime="2026-12-22">22 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">On 63 GDPval tasks, programmatic tool calling cut mean model requests per completed run by 36%, while the average score across all scheduled runs fell by 1.7 points.</p></aside><div class="prose" id="benchmark"><p class="lead" id="answer">Programmatic tool calling can reduce model requests when an agent can specify several operations before seeing their individual results. On 63 GDPval tasks, the MiniMax Code team found that enabling it on an M4 checkpoint at maximum reasoning effort reduced mean model requests per completed run by 36%. The average score across all scheduled runs fell by 1.7 points. The experiment establishes a reduction in requests under these conditions, but leaves open whether the quality trade-off is acceptable <a class="note" href="#ref1">[1]</a>.</p><p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
-<h2 id="mechanism">Which decisions need the model?</h2>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/part-1-programmatic-tool-calling.html">
+<link rel="icon" href="data:,">
+<title>Programmatic tool calling cuts GDPval requests by 36% | MiniMax Code | Harness Notes</title>
+<meta name="description" content="On 63 GDPval tasks, programmatic tool calling cut mean model requests per completed run from 93.9 to 59.7. The score across all scheduled runs fell by 1.7 points.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/part-1-programmatic-tool-calling.html">
+<meta property="og:title" content="Programmatic tool calling cuts GDPval requests by 36% | MiniMax Code | Harness Notes">
+<meta property="og:description" content="On 63 GDPval tasks, programmatic tool calling cut mean model requests per completed run from 93.9 to 59.7. The score across all scheduled runs fell by 1.7 points.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/part-1-programmatic-tool-calling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Programmatic tool calling card: 93.9 versus 59.7 model requests, 36 percent fewer requests and 1.7 points lower on GDPval.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Programmatic tool calling cuts GDPval requests by 36% | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="On 63 GDPval tasks, requests per completed run fell by 36%. The score across all scheduled runs fell by 1.7 points.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-1-programmatic-tool-calling.png">
+<meta name="twitter:image:alt" content="Programmatic tool calling card: 93.9 versus 59.7 model requests, 36 percent fewer requests and 1.7 points lower on GDPval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Programmatic tool calling cuts GDPval requests by 36%","description":"On 63 GDPval tasks, programmatic tool calling cut mean model requests per completed run from 93.9 to 59.7. The score across all scheduled runs fell by 1.7 points.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T4"},"url":"https://harnesscode.bar/part-1-programmatic-tool-calling.html","mainEntityOfPage":"https://harnesscode.bar/part-1-programmatic-tool-calling.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Programmatic tool calling cuts GDPval requests by 36%","item":"https://harnesscode.bar/part-1-programmatic-tool-calling.html"}]}]}</script>
+<style>
+.minimax-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.minimax-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.minimax-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.terminal {
+  background: #0d1117;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 18px 18px 16px;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.term-bar .r { background: #ef4444; }
+.term-bar .y { background: #eab308; }
+.term-bar .g { background: #10b981; }
+.term-bar strong {
+  margin-left: 6px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c5d0dc;
+}
+.lanes { display: grid; gap: 10px; }
+.lane {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  border: 1px solid #2a384c;
+  background: #131922;
+  min-height: 0;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-right: 1px solid #2a384c;
+}
+.lane.model .lane-label { background: #1e1b4b; color: #c4b5fd; }
+.lane.tools .lane-label { background: #1e3a5f; color: #93c5fd; }
+.lane.hist .lane-label { background: #2e1808; color: #fdba74; }
+.lane-body { padding: 12px; }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.node {
+  flex: 1 1 120px;
+  min-width: 0;
+  background: #0d1117;
+  border: 1px solid #3b4a5e;
+  padding: 8px 10px;
+}
+.node b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #f3f6fa;
+  margin-bottom: 3px;
+}
+.node span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #9aabbd;
+  line-height: 1.4;
+}
+.node.hot { border-color: #a855f7; }
+.node.cool { border-color: #3b82f6; }
+.node.warn { border-color: #f97316; }
+.pill {
+  align-self: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #fde047;
+  border: 1px solid #854d0e;
+  background: #272006;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.split h3 {
+  margin: 0 0 8px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ec0d8;
+}
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+.kpi small {
+  display: block;
+  margin-top: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9aabbd;
+}
+.ibar {
+  display: grid;
+  grid-template-columns: 132px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-align: right;
+}
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-label { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid #2a384c; }
+  .split { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 58px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
+</style>
+</head>
+<body class="minimax-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#loop">Two execution loops</a>
+<a href="#gdpval">GDPval averages</a>
+<a href="#score">Score and timeouts</a>
+<a href="#when">When another turn is worth it</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / Programmatic tool calling</div>
+<h1>Programmatic tool calling cuts GDPval requests by 36%</h1>
+<p class="published">Published <time datetime="2026-12-22">December 22, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">On 63 GDPval tasks, programmatic tool calling cut mean model requests per completed run by 36%, while the average score across all scheduled runs fell by 1.7 points.</p></aside>
+<div class="prose">
+
+<p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
+
+<p class="lead">Programmatic tool calling can reduce model requests when an agent can specify several operations before seeing their individual results. On 63 GDPval tasks, the MiniMax Code team found that enabling it on an M4 checkpoint at maximum reasoning effort reduced mean model requests per completed run by 36%. The average score across all scheduled runs fell by 1.7 points. The experiment establishes a reduction in requests under these conditions, and leaves the quality trade-off open. Elapsed time was not reported.</p>
+
+<h2 id="loop" data-num="01">The model stops sitting between every lookup</h2>
 <p>Consider an analyst collecting prices for a list of products. Once the analyst has specified the products, currency and reporting date, finding the next price may involve little more than moving to the next item. Asking a model what to do after each lookup gives it repeated opportunities to make a decision whose answer is already known.</p>
-<p>With programmatic tool calling (PTC), the model can describe that sequence in advance and review the collected evidence together. The distinction matters for measurement. Looking up twenty prices may still require twenty calls to a data source. What disappears is the need to consult the model between lookups. Counting calls to the data source would miss the change entirely.</p>
-<p>The paper illustrates this distinction with a collection of 25 product records. The agent used 69 model requests for collection without PTC and three with it. Across the entire task, the corresponding counts were 93 and 14 <a class="note" href="#ref1">[1]</a>. Even in this unusually favorable example, most of the requests remaining with PTC came from work outside collection. The scope of the count changes the apparent gain.</p>
-<h2 id="example">What the GDPval averages measure</h2>
-<p>The researchers scheduled three runs per task in each condition, giving 189 runs per condition. They scored all scheduled runs, assigning zero to failures. For resource use, they counted 189 completed runs with PTC off and 188 with it on. The resource figures exclude the judge and include cached input in the token totals <a class="note" href="#ref1">[1]</a>.</p>
-<figure class="plot"><figcaption class="between"><small>Mean model requests per completed GDPval run</small></figcaption><div class="key">PTC off <b>93.9</b></div><div class="track"></div><div class="key">PTC on <b>59.7</b></div><div class="track alt" style="width:63.57827476038338%"></div></figure><math display="block"><mfrac><mrow><mn>93.9</mn><mo>−</mo><mn>59.7</mn></mrow><mn>93.9</mn></mfrac><mo>≈</mo><mn>36.4</mn><mo>%</mo></math>
-<p>The mean fell from 93.9 model requests with PTC off to 59.7 with it on. The gap of 34.2 requests is the expected change in model traffic per completed run if this task mix holds. It is not the number of tool operations the agent avoided. A single request can initiate work that previously required several decisions, while the operations themselves still have to run. This is a comparison of averages over slightly different sets of runs. It does not tell us how many individual tasks required fewer requests, or how much work the incomplete run consumed.</p>
-<p>Mean token use fell from 14.92 million to 8.36 million per completed run, a reduction of roughly 44%. The authors attribute much of the saving to fewer repeated reads of cached context <a class="note" href="#ref1">[1]</a>. Each time the model resumes work, it may have to read earlier instructions and observations again. A request eliminated late in a long task can therefore save considerably more tokens than one eliminated near the beginning.</p>
-<h2 id="analysis">A shorter run can conceal a score difference</h2>
-<p>One GDPval task involved preparing a procedure. The median request count across three runs fell from 96 to 44. The two runs selected for illustration because they had the median request counts both scored 0.87. Yet the average scores over all three runs were 0.875 without PTC and 0.845 with it <a class="note" href="#ref1">[1]</a>. Selecting a representative run by request count gives no guarantee that its score represents the condition equally well.</p>
-<p>Across the full GDPval sample, the mean score moved from 81.9 to 80.2 on a scale of 100. The reported 95% confidence interval for the change extended from a loss of 4.6 points to a gain of 0.7 <a class="note" href="#ref1">[1]</a>. A team that could tolerate at most a one-point loss would have reason to hesitate. The interval includes losses well beyond that hypothetical limit.</p>
-<p>The authors identified four zero-score runs with PTC and two without it that timed out or ended prematurely. Removing affected pairs after seeing the results left 184 matched pairs and narrowed the estimated loss to 0.7 points <a class="note" href="#ref1">[1]</a>. The comparison shows how sensitive the mean was to those runs. It cannot establish what the interrupted runs would have scored had they continued, or attribute the entire difference to timeouts.</p>
-<p>The distinction matters if the change itself affects the chance of finishing. In that case, excluding interruptions would remove part of the outcome a user experiences. The researchers had specified no acceptable quality margin in advance and retained the full score comparison in their assessment <a class="note" href="#ref1">[1]</a>.</p>
-<h2 id="scope">When another request is worth making</h2>
-<p>Suppose the price list includes two offers with different warranty terms. If the task requires choosing an equivalent replacement, the agent may need to interpret the terms before deciding which supplier to examine next. Collecting every available offer in advance could increase the volume of irrelevant evidence. Worse, a premature choice of comparison rule could apply the same mistake to every product.</p>
-<p>This example suggests a practical test for grouping operations. Ask what observation would change the next action. If the answer is a missing field with an agreed fallback, the agent can plan for it. If the answer depends on interpreting a new contractual condition, that observation marks a useful point to return to the model.</p>
-<h2 id="decision">How to evaluate a change in practice</h2>
-<p>A team considering PTC could classify tasks by how often intermediate results require judgment, then compare both conditions within each class. A useful prediction is that predictable sequences will show larger request savings than sequences dominated by exceptions. The GDPval averages alone cannot test that prediction. It requires classifying the work independently of the observed savings. Otherwise, a team might label a task predictable simply because the agent happened to finish it in few turns.</p>
-<p>Before running the comparison, the team should specify how much score loss it would accept and how interruptions will count. Recording requests, tokens and completion status together would help distinguish a shorter route to a finished answer from a run that simply stopped early. Where users care about turnaround time, measuring elapsed time separately is essential: a long series of operations can occupy a single model turn and still leave the user waiting.</p></div><section id="source"><h2>References</h2><p id="ref1">[1] MiniMax Code team. <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T4"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Programmatic tool calling on GDPval.</p></section><a class="related link" href="benchmark.html">Read the benchmark overview →</a><section id="related-geo"><h2>Related questions</h2>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
-</section></article></main><aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside><footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="benchmark.html">MiniMax Code overview →</a></footer></body></html>
+<p>With programmatic tool calling, the model can describe that sequence in advance and review the collected evidence together. Looking up twenty prices may still require twenty calls to a data source. What disappears is the need to consult the model between lookups. Counting calls to the data source would miss the change entirely.</p>
+<p>The paper illustrates this distinction with a collection of 25 product records. The agent used 69 model requests for collection without programmatic calling and three with it. Across the entire task, the corresponding counts were 93 and 14. Even in this unusually favorable example, most of the requests remaining with programmatic calling came from work outside collection. The scope of the count changes the apparent gain.</p>
+
+<figure class="diagram-frame" id="fig-loops">
+  <div class="terminal">
+    <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><strong>Sequential turns versus one batched program</strong></div>
+    <div class="split">
+      <div>
+        <h3>Sequential model turns</h3>
+        <div class="lanes">
+          <div class="lane model"><div class="lane-label">MODEL</div><div class="lane-body"><div class="flow"><div class="node hot"><b>Decide lookup 1</b><span>one tool, then wait</span></div><span class="pill">return</span><div class="node hot"><b>Decide lookup 2</b><span>history replayed</span></div></div></div></div>
+          <div class="lane tools"><div class="lane-label">TOOLS</div><div class="lane-body"><div class="flow"><div class="node cool"><b>Read one record</b><span>full dump enters history</span></div><div class="node cool"><b>Read next record</b><span>another dump appended</span></div></div></div></div>
+          <div class="lane hist"><div class="lane-label">HISTORY</div><div class="lane-body"><div class="flow"><div class="node warn"><b>Grows every turn</b><span>later requests re-read earlier dumps</span></div></div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>Batched programmatic execution</h3>
+        <div class="lanes">
+          <div class="lane model"><div class="lane-label">MODEL</div><div class="lane-body"><div class="flow"><div class="node hot"><b>Write one program</b><span>sequence specified in advance</span></div><span class="pill">review once</span><div class="node hot"><b>Read the summary</b><span>not each intermediate dump</span></div></div></div></div>
+          <div class="lane tools"><div class="lane-label">SANDBOX</div><div class="lane-body"><div class="flow"><div class="node cool"><b>Run the batch</b><span>lookups stay inside the worker</span></div><div class="node cool"><b>Filter noise</b><span>only the distilled result returns</span></div></div></div></div>
+          <div class="lane hist"><div class="lane-label">HISTORY</div><div class="lane-body"><div class="flow"><div class="node warn"><b>Fewer re-reads</b><span>25 records: 3 collection requests, 14 total</span></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Sequential calling consults the model after every lookup; a batched program keeps intermediate dumps inside the sandbox and returns one summary, which is why collection of 25 records fell from 69 model requests to 3.</figcaption>
+</figure>
+
+<h2 id="gdpval" data-num="02">GDPval averages count completed runs</h2>
+<p>The researchers scheduled three runs per task in each condition, giving 189 runs per condition. They scored all scheduled runs, assigning zero to failures. For resource use, they counted 189 completed runs with programmatic calling off and 188 with it on. The resource figures exclude the judge and include cached input in the token totals.</p>
+
+<figure class="diagram-frame" id="fig-kpi">
+  <div class="instrument">
+    <div class="kicker">M4 · max effort · 63 GDPval tasks · 3 runs each</div>
+    <h2 class="fig-title">Requests and tokens fall; score slips</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Requests</span><b>−36%</b><small>93.9 → 59.7</small></div>
+      <div class="kpi"><span>Tokens / run</span><b>−44%</b><small>14.92M → 8.36M</small></div>
+      <div class="kpi"><span>Score</span><b>−1.7 pt</b><small>81.9 → 80.2</small></div>
+      <div class="kpi"><span>Timeouts</span><b>4 vs 2</b><small>zero-score runs</small></div>
+    </div>
+    <div class="ibar"><span>Requests, off</span><i><b style="width:100%"></b></i><span class="n">93.9</span></div>
+    <div class="ibar alt"><span>Requests, on</span><i><b style="width:63.58%"></b></i><span class="n">59.7</span></div>
+    <div class="ibar"><span>Tokens, off</span><i><b style="width:100%"></b></i><span class="n">14.92M</span></div>
+    <div class="ibar alt"><span>Tokens, on</span><i><b style="width:56.03%"></b></i><span class="n">8.36M</span></div>
+    <div class="take-strip">The 34.2-request gap is a change in model traffic per completed run, not a count of tool operations avoided. Elapsed time was not measured.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>On GDPval, programmatic calling cut completed-run requests from 93.9 to 59.7 and tokens from 14.92 million to 8.36 million, while mean score moved from 81.9 to 80.2.</figcaption>
+</figure>
+
+<p>The mean fell from 93.9 model requests with programmatic calling off to 59.7 with it on. The gap of 34.2 requests is the expected change in model traffic per completed run if this task mix holds. It is not the number of tool operations the agent avoided. This is a comparison of averages over slightly different sets of runs. It does not tell us how many individual tasks required fewer requests, or how much work the incomplete run consumed.</p>
+<p>Mean token use fell from 14.92 million to 8.36 million per completed run, a reduction of roughly 44%. The authors attribute much of the saving to fewer repeated reads of cached context. Each time the model resumes work, it may have to read earlier instructions and observations again. A request eliminated late in a long task can therefore save considerably more tokens than one eliminated near the beginning.</p>
+<p>On the 150-task internal coding benchmark, the same M4 setting cut tokens from 8.08 million to 6.24 million per run and requests from 73.4 to 52.8. Score rose from 49.1 to 51.1, with a 95% interval from −0.2 to +4.7 and no pre-registered margin.</p>
+
+<h2 id="score" data-num="03">A shorter run can conceal a score difference</h2>
+<p>One GDPval task involved preparing a procedure. The median request count across three runs fell from 96 to 44. The two runs selected for illustration because they had the median request counts both scored 0.87. Yet the average scores over all three runs were 0.875 without programmatic calling and 0.845 with it. Selecting a representative run by request count gives no guarantee that its score represents the condition equally well.</p>
+<p>Across the full GDPval sample, the mean score moved from 81.9 to 80.2 on a scale of 100. The reported 95% confidence interval for the change extended from a loss of 4.6 points to a gain of 0.7. A team that could tolerate at most a one-point loss would have reason to hesitate. The interval includes losses well beyond that hypothetical limit.</p>
+<p>The authors identified four zero-score runs with programmatic calling and two without it that timed out or ended prematurely. Removing affected pairs after seeing the results left 184 matched pairs and narrowed the estimated loss to 0.7 points. The comparison shows how sensitive the mean was to those runs. It cannot establish what the interrupted runs would have scored had they continued, or attribute the entire difference to timeouts. The researchers had specified no acceptable quality margin in advance and retained the full score comparison in their assessment.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Suite</th>
+<th>What moved</th>
+<th>Quality reading</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal coding, 150 tasks</td>
+<td>Tokens −23%, requests −28%</td>
+<td>Score 49.1 to 51.1; interval includes a small loss</td>
+<td>Cost down, quality open</td>
+</tr>
+<tr>
+<td>GDPval, 63 tasks</td>
+<td>Tokens −44%, requests −36%</td>
+<td>Score 81.9 to 80.2; interval −4.6 to +0.7</td>
+<td>Trade-off, not a free win</td>
+</tr>
+<tr>
+<td>GDPval after dropping timeout pairs</td>
+<td>184 matched pairs remain</td>
+<td>Estimated loss narrows to 0.7 points</td>
+<td>Post-hoc, not the headline</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Programmatic calling saves requests on both suites. Only the coding suite shows a higher point score, and neither interval closes the quality question.</p>
+
+<h2 id="when" data-num="04">Return to the model when the next action needs judgment</h2>
+<p>Suppose the price list includes two offers with different warranty terms. If the task requires choosing an equivalent replacement, the agent may need to interpret the terms before deciding which supplier to examine next. Collecting every available offer in advance could increase the volume of irrelevant evidence. A premature choice of comparison rule could apply the same mistake to every product.</p>
+<p>A practical test for grouping operations is to ask what observation would change the next action. If the answer is a missing field with an agreed fallback, the agent can plan for it. If the answer depends on interpreting a new contractual condition, that observation marks a useful point to return to the model.</p>
+<p>A team considering the change could classify tasks by how often intermediate results require judgment, then compare both conditions within each class. Before running the comparison, the team should specify how much score loss it would accept and how interruptions will count. Where users care about turnaround time, measuring elapsed time separately is essential: a long series of operations can occupy a single model turn and still leave the user waiting.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1">MiniMax Code: Harness Engineering for Agent Efficiency</a>, arXiv:2612.13801v1.</li>
+<li>Programmatic tool calling on the 150-task coding suite and 63 GDPval tasks: <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T4">Table 4 and Section 3.3</a>.</li>
+<li>Median-request illustration: GDPval procedure task, median requests 96 to 44, three-run mean score 0.875 to 0.845.</li>
+<li>Timeout accounting: four zero-score interrupted runs with programmatic calling versus two without; 184 matched pairs after post-hoc exclusion.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="benchmark.html">Benchmark overview →</a><a href="part-2-mcp-tool-search-deferral.html">MCP tool search →</a></footer>
+</body>
+</html>

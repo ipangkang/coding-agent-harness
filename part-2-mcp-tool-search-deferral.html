@@ -1,28 +1,404 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"><link rel="icon" href="data:,"><title>Does loading MCP tools on demand reduce agent costs? | MiniMax Code | Harness Notes</title><meta name="description" content="With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session."><meta property="og:type" content="article"><meta property="og:site_name" content="Harness Notes"><meta property="og:url" content="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"><meta property="og:title" content="Does loading MCP tools on demand reduce agent costs? | MiniMax Code | Harness Notes"><meta property="og:description" content="With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session."><meta property="og:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Does loading MCP tools on demand reduce agent costs? | MiniMax Code | Harness Notes"><meta name="twitter:description" content="With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session."><meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png"><meta name="twitter:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost."><link rel="stylesheet" href="assets/site.css?v=20261228-instrument"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Does loading MCP tools on demand reduce agent costs?","description":"With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T3"},"url":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html","mainEntityOfPage":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Does loading MCP tools on demand reduce agent costs?","item":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"}]}]}</script></head><body><header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header><main class="layout"><aside><nav><a href="/#minimax">← MiniMax Code</a><a href="#answer">Answer</a><a href="#example">Evidence</a><a href="#decision">Application</a><a href="#source">References</a><a href="#related-geo">Related questions</a></nav></aside><article><div class="tag"><a href="/#minimax">MiniMax Code</a> / MCP tool search</div><h1>Does loading MCP tools on demand reduce agent costs?</h1><p class="published">Published <time datetime="2026-12-22">22 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8%, even as the agent made 3.5 more model requests per session.</p></aside><div class="prose" id="benchmark"><p class="lead" id="answer">For an M4 agent with a large MCP tool catalog, loading tool definitions on demand cut estimated weighted cost per session by 43.8% in the MiniMax Code team’s study. Mean input fell by about 46.4%, even though the agent made 3.5 more model requests per session. The main comparison used direct calls, with 36 of 40 tasks drawing on a pool of 162 tools. The savings came largely from reading fewer cached tokens, not from finishing in fewer turns <a class="note" href="#ref1">[1]</a>.</p><p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
-<h2 id="mechanism">What the agent pays for before it calls a tool</h2>
-<p>A developer asking an agent to look up one issue may have connected dozens of unrelated services. Through the Model Context Protocol (MCP), each service can expose tools with names, descriptions and rules for their arguments. The model needs enough information to choose a tool. It rarely needs every argument definition to make that first choice.</p>
-<p>An agent that sends the entire catalog with every request makes a bet: immediate access to any tool will save enough discovery work to justify the repeated input. In the research team’s inventory, 32 servers exposed 162 tools. Their declarations alone occupied an estimated 46,168 tokens. This is a measure of the catalog on one request, before counting the user’s message or any subsequent observations <a class="note" href="#ref1">[1]</a>.</p>
-<p>Tool Search changes when the model sees those details. It can discover a relevant tool and then consult its full definition. Frequently used core tools remain available. The agent pays for discovery on the occasions when it needs an extension, while avoiding a large block of unrelated text on subsequent requests. Whether this exchange pays off depends on the whole session.</p>
-<h2 id="example">What changed in the paired experiment</h2>
-<p>The team compared inline declarations with Tool Search using direct tool calls on the same M4 checkpoint. The main analysis covered 200 paired sessions across five repetitions of 40 gradable tasks. Four tasks used a smaller pool. These observations therefore describe a workload dominated by a large catalog, not 200 independent task designs <a class="note" href="#ref1">[1]</a>.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html">
+<link rel="icon" href="data:,">
+<title>On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes</title>
+<meta name="description" content="With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html">
+<meta property="og:title" content="On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes">
+<meta property="og:description" content="With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes">
+<meta name="twitter:description" content="With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png">
+<meta name="twitter:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"On-demand MCP tool loading cuts weighted session cost by 43.8%","description":"With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T3"},"url":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html","mainEntityOfPage":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"On-demand MCP tool loading cuts weighted session cost by 43.8%","item":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"}]}]}</script>
+<style>
+.minimax-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.minimax-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.minimax-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.editorial {
+  background: #faf9f6;
+  border: 1px solid #e4e0d8;
+  padding: 22px 22px 16px;
+}
+.editorial .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c04e32;
+  margin-bottom: 6px;
+}
+.editorial h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.12;
+  color: #2d3142;
+  margin: 0 0 8px;
+  max-width: none;
+}
+.editorial .sub {
+  margin: 0 0 16px;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #4f5d75;
+  max-width: 640px;
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ed-col h3 {
+  margin: 0 0 4px;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3142;
+}
+.ed-kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.ed-kicker.terra { color: #c04e32; }
+.ed-kicker.sage { color: #2d6a56; }
+.ed-zone {
+  border: 1.3px dashed #c04e32;
+  background: rgba(192,78,50,0.06);
+  padding: 14px 12px 12px;
+}
+.ed-zone.sage {
+  border-color: #2d6a56;
+  background: rgba(45,106,86,0.06);
+}
+.ed-zone .zone-label {
+  display: inline-block;
+  margin: -22px 0 10px;
+  padding: 0 6px;
+  background: #faf9f6;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.ed-zone.terra .zone-label { color: #c04e32; }
+.ed-zone.sage .zone-label { color: #2d6a56; }
+.ed-node {
+  background: #ffffff;
+  border: 1.3px solid #2d3142;
+  padding: 10px 12px;
+  margin: 0 0 8px;
+}
+.ed-node.hot { border-color: #c04e32; background: rgba(192,78,50,0.10); }
+.ed-node.slate { border-color: #33598a; }
+.ed-node.ok { border-color: #2d6a56; }
+.ed-node b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 14px;
+  color: #2d3142;
+}
+.ed-node span {
+  display: block;
+  margin-top: 3px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  color: #5a6580;
+  line-height: 1.4;
+}
+.ed-arrow {
+  text-align: center;
+  color: #4f5d75;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  margin: -2px 0 6px;
+}
+.ed-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ed-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d5d0c6;
+}
+.ed-strip div {
+  padding: 10px 8px;
+  text-align: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ed-strip .terra { background: rgba(192,78,50,0.10); color: #c04e32; }
+.ed-strip .sage { background: rgba(45,106,86,0.10); color: #2d6a56; }
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 22px; font-weight: 600; color: #f4f7fb; }
+.kpi small { display: block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9aabbd; }
+.ibar {
+  display: grid;
+  grid-template-columns: 148px 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n { font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 12px; text-align: right; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 64px; }
+  .ibar i { grid-column: 1 / -1; }
+  .editorial h2.fig-title, .instrument h2.fig-title { font-size: 24px; }
+  .ed-grid, .ed-strip, .ed-pair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="minimax-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#minimax">← MiniMax Code</a>
+<a href="#prefix">The catalog tax</a>
+<a href="#gate">Search-and-load gate</a>
+<a href="#cost">Input and weighted cost</a>
+<a href="#quality">Pass rate and discovery delay</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#minimax">MiniMax Code</a> / MCP tool search</div>
+<h1>On-demand MCP tool loading cuts weighted session cost by 43.8%</h1>
+<p class="published">Published <time datetime="2026-12-22">December 22, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8%, even as the agent made 3.5 more model requests per session.</p></aside>
+<div class="prose">
+
+<p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
+
+<p class="lead">For an M4 agent with a large MCP tool catalog, loading tool definitions on demand cut estimated weighted cost per session by 43.8% in the MiniMax Code team’s study. Mean input fell by about 46.4%, even though the agent made 3.5 more model requests per session. The main comparison used direct calls, with 36 of 40 tasks drawing on a pool of 162 tools. The savings came largely from reading fewer cached tokens, not from finishing in fewer turns.</p>
+
+<h2 id="prefix" data-num="01">The agent pays for unused schemas on every request</h2>
+<p>A developer asking an agent to look up one issue may have connected dozens of unrelated services. Through the Model Context Protocol, each service can expose tools with names, descriptions and rules for their arguments. The model needs enough information to choose a tool. It rarely needs every argument definition to make that first choice.</p>
+<p>An agent that sends the entire catalog with every request makes a bet: immediate access to any tool will save enough discovery work to justify the repeated input. In the research team’s inventory, 32 servers exposed 162 tools. Their declarations alone occupied an estimated 46,168 tokens. This is a measure of the catalog on one request, before counting the user’s message or any subsequent observations. With all tools inline, tool schemas accounted for roughly 60% of total input tokens and, at the 0.2 cache-read weight, remained the single largest share of weighted cost, about 40%.</p>
+<p>Core file, search, and shell tools used on nearly every turn stay inline. Extension tools stay inline while their schemas total at most 27,500 estimated tokens and at most 64 tools. Beyond either cap, the harness defers the extension tools together. Frequently used core tools remain available. The agent pays for discovery when it needs an extension, and avoids a large block of unrelated text on later requests.</p>
+
+<figure class="diagram-frame" id="fig-gate">
+  <div class="editorial">
+    <div class="kicker">Architecture · schema injection versus deferred load</div>
+    <h2 class="fig-title">Full schemas upfront, or a catalog plus a search gate</h2>
+    <p class="sub">Inline declarations put 46,168 tokens of unused tool text on every request. Deferral keeps a catalog under 2,000 tokens and loads a full definition only after search.</p>
+    <div class="ed-grid">
+      <div class="ed-col">
+        <div class="ed-kicker terra">01 · UPFRONT INJECTION</div>
+        <h3>Every schema on every turn</h3>
+        <div class="ed-zone terra">
+          <div class="zone-label">FULL CATALOG IN PREFIX</div>
+          <div class="ed-node"><b>Model request</b><span>user task + entire tool list</span></div>
+          <div class="ed-arrow">↓</div>
+          <div class="ed-node hot"><b>162 MCP tool schemas</b><span>46,168 estimated tokens, replayed later</span></div>
+          <div class="ed-arrow">↓</div>
+          <div class="ed-node"><b>First valid call around request 2.9</b><span>13.3 requests per session</span></div>
+        </div>
+      </div>
+      <div class="ed-col">
+        <div class="ed-kicker sage">02 · DEFERRED SEARCH AND LOAD</div>
+        <h3>Catalog first, definition later</h3>
+        <div class="ed-zone sage">
+          <div class="zone-label">SEARCH AND LOAD GATE</div>
+          <div class="ed-node"><b>Model request</b><span>core tools + compact catalog</span></div>
+          <div class="ed-arrow">↓</div>
+          <div class="ed-pair">
+            <div class="ed-node slate"><b>Catalog ≤ 2,000</b><span>names and summaries; needed for Chinese queries</span></div>
+            <div class="ed-node slate"><b>Search gate</b><span>rank deferred tools, then load one schema</span></div>
+          </div>
+          <div class="ed-arrow">↓</div>
+          <div class="ed-node ok"><b>First valid call around request 3.9</b><span>16.8 requests per session</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ed-strip">
+      <div class="terra">PREFIX TAX: 46,168 TOKENS EACH TURN</div>
+      <div class="sage">PREFIX TAX: CATALOG UNDER 2,000 TOKENS</div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Upfront injection puts the full 162-tool catalog on every request; deferred loading keeps a compact catalog and pays a search step before the full schema enters context.</figcaption>
+</figure>
+
+<h2 id="gate" data-num="02">Discovery moves the first valid call later</h2>
+<p>The team compared inline declarations with on-demand loading using direct tool calls on the same M4 checkpoint. The main analysis covered 200 paired sessions across five repetitions of 40 gradable tasks. Four tasks used a smaller pool. These observations therefore describe a workload dominated by a large catalog, not 200 independent task designs.</p>
 <p>With every definition available, the first valid tool call occurred around request 2.9 on average. Discovery moved it to request 3.9. Total model requests rose from 13.3 to 16.8, and mean call errors increased from 0.13 to 0.26 per session. A developer concerned with how quickly the agent begins acting has a reason to care about these changes. Request counts alone cannot establish elapsed time.</p>
-<figure class="plot"><figcaption class="between"><small>Mean input tokens per session</small></figcaption><div class="key">All definitions inline <b>1016k</b></div><div class="track"></div><div class="key">Tool Search on <b>545k</b></div><div class="track alt" style="width:53.64173228346457%"></div></figure><math display="block"><mfrac><mrow><mn>1016</mn><mo>−</mo><mn>545</mn></mrow><mn>1016</mn></mfrac><mo>≈</mo><mn>46.4</mn><mo>%</mo></math>
-<p>The calculation above uses the reported mean input in thousands of tokens. It measures the fraction of baseline session input removed by deferral. It does not describe how much shorter the catalog became. Multiplying a single catalog size by the original request count would ignore the extra requests and the definitions that the agent eventually retrieved.</p>
-<h2 id="analysis">Why the cost estimate differs from the input reduction</h2>
-<p>The study assigns one unit to an uncached input token, one fifth of a unit to a cache read and four units to an output token. For uncached input U, cache reads R and output O, the weighted total is:</p>
-<math display="block"><mi>τ</mi><mo>=</mo><mi>U</mi><mo>+</mo><mn>0.2</mn><mi>R</mi><mo>+</mo><mn>4</mn><mi>O</mi></math>
-<p>The distinction matters because the largest category by volume receives the smallest weight. The study reports mean uncached input of 34.9 thousand tokens inline and 29.0 thousand with search. That difference was statistically uncertain. Subtracting uncached input from total input gives approximately 981.1 thousand cached reads before deferral and 516 thousand afterward <a class="note" href="#ref1">[1]</a>.</p>
-<p>This reconstruction explains the result. Of roughly 471 thousand fewer input tokens, about 465 thousand were cache reads. At the study’s weights, that part of the reduction is worth about 93 thousand ordinary input units. The much smaller change in uncached input adds about 5.9 thousand units. Both calculations use rounded means and exclude output.</p>
+<p>Hiding tools completely without a lightweight catalog breaks search discovery. When developers prompt in Chinese while tool identifiers are written in English, blind search without a catalog saw Recall@5 collapse to 0.111, versus 24 of 24 exact-name hits. Spending under 2,000 tokens on a compact catalog gives the model enough vocabulary to query accurately.</p>
+
+<h2 id="cost" data-num="03">Most of the input saving is cached prefix</h2>
+<p>The study assigns one unit to an uncached input token, one fifth of a unit to a cache read and four units to an output token. The distinction matters because the largest category by volume receives the smallest weight. The study reports mean uncached input of 34.9 thousand tokens inline and 29.0 thousand with search. That difference was statistically uncertain. Subtracting uncached input from total input gives approximately 981.1 thousand cached reads before deferral and 516 thousand afterward.</p>
+<p>Of roughly 471 thousand fewer input tokens, about 465 thousand were cache reads. At the study’s weights, that part of the reduction is worth about 93 thousand ordinary input units. The much smaller change in uncached input adds about 5.9 thousand units. Both calculations use rounded means and exclude output. The first request carries 43 thousand fewer tool tokens while uncached input barely moves, because the saving comes from cached prefix that every request re-reads.</p>
+
+<figure class="diagram-frame" id="fig-overhead">
+  <div class="instrument">
+    <div class="kicker">M4 · direct calls · 162 tools · mean per session</div>
+    <h2 class="fig-title">Input halves; requests rise</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Input</span><b>−46.4%</b><small>1,016k → 545k</small></div>
+      <div class="kpi"><span>Weighted cost</span><b>−43.8%</b><small>95% CI −64.3 to −25.8</small></div>
+      <div class="kpi"><span>Requests</span><b>+3.5</b><small>13.3 → 16.8</small></div>
+      <div class="kpi"><span>Pass rate</span><b>+4.5 pt</b><small>88.5% → 93.0%</small></div>
+    </div>
+    <div class="ibar"><span>Input, inline</span><i><b style="width:100%"></b></i><span class="n">1,016k</span></div>
+    <div class="ibar alt"><span>Input, deferred</span><i><b style="width:53.64%"></b></i><span class="n">545k</span></div>
+    <div class="ibar"><span>Schema prefix</span><i><b style="width:100%"></b></i><span class="n">46,168</span></div>
+    <div class="ibar alt"><span>Catalog cap</span><i><b style="width:4.33%"></b></i><span class="n">≤2,000</span></div>
+    <div class="take-strip">Deferral pays for 3.5 extra requests because every later turn re-reads a much smaller cached prefix. The 1.87 efficiency ratio is passes per weighted unit, not a token cut.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>On-demand loading cut mean session input from 1,016 thousand to 545 thousand tokens and estimated weighted cost by 43.8%, while requests rose from 13.3 to 16.8.</figcaption>
+</figure>
+
 <p>To recover the percentage change in cost, one would also need output in both conditions and the weighted baseline as the denominator. The team reports a 95% confidence interval of 25.8% to 64.3% lower estimated cost. The estimate is conditional on those prices. If a provider made repeated reads free, the largest source of savings in this comparison would disappear from the bill. The extra work of discovery would remain.</p>
-<h2 id="scope">Did the agent still complete the task?</h2>
-<p>The team specified in advance that a pass-rate loss of five percentage points would be unacceptable. The observed pass rate moved from 88.5% to 93.0%. The 95% interval for the difference ran from a loss of 0.5 points to a gain of 10.5 points. The lower bound cleared the prespecified margin but did not clear zero. The experiment supports the narrower claim that deferral met this quality criterion, not that search improved accuracy <a class="note" href="#ref1">[1]</a>.</p>
-<p>This also explains why the study’s 1.87-fold efficiency figure cannot be read as a reduction in total tokens. It divides the pass-rate ratio by the weighted cost ratio. Using the published percentages, 93.0 divided by 88.5 gives about 1.051. Dividing by the remaining cost fraction of 0.562 gives 1.87 times as many passes per weighted unit. A gain in this ratio can occur even with unchanged token volume if more attempts pass. A team budgeting input capacity needs the input totals. A team planning a spending limit needs the weighted comparison. Neither can substitute the efficiency ratio for the quantity it actually buys.</p>
-<h2 id="decision">When would inline tools still make sense?</h2>
-<p>Consider a short workflow that always calls the same service and needs nearly every tool it exposes. Searching first would delay a predictable choice. A small, stable catalog gives the agent little repeated text to avoid. This is a counterexample to a blanket recommendation, not a measured crossover point in the study.</p>
-<p>For a deployment decision, replay the same mix of tasks under both policies, including sessions that never need an extension. Record the first valid call, completed outcomes and usage by billing category. Apply your contract rates to each session before comparing costs. Keep a separate limit on time to first action. If discovery clears the quality and timing limits, its value is the cost of repeated declarations avoided after paying for search.</p></div><section id="source"><h2>References</h2><p id="ref1">[1] MiniMax Code team. <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T3"><cite>MiniMax Code: Harness Engineering for Agent Efficiency</cite></a>. Tool Search with direct tool calls on M4.</p></section><a class="related link" href="benchmark.html">Read the benchmark overview →</a><section id="related-geo"><h2>Related questions</h2>
-<a class="related link" href="best-agentic-harnesses-2026.html">Best agentic harnesses 2026: eight coding harnesses on the same model →</a>
-<a class="related link" href="how-to-choose-coding-agent-harness.html">How to choose a coding-agent harness →</a>
-<a class="related link" href="does-the-harness-matter-same-model.html">Does the harness matter when the model is the same? →</a>
-<a class="related link" href="coding-harness-token-cost.html">How do coding harnesses differ in token cost? →</a>
-</section></article></main><aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside><footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="benchmark.html">MiniMax Code overview →</a></footer></body></html>
+
+<h2 id="quality" data-num="04">The quality gate was non-inferiority, not a proven gain</h2>
+<p>The team specified in advance that a pass-rate loss of five percentage points would be unacceptable. The observed pass rate moved from 88.5% to 93.0%. The 95% interval for the difference ran from a loss of 0.5 points to a gain of 10.5 points. The lower bound cleared the prespecified margin but did not clear zero. The experiment supports the narrower claim that deferral met this quality criterion, not that search improved accuracy.</p>
+<p>The study’s 1.87-fold efficiency figure cannot be read as a reduction in total tokens. It divides the pass-rate ratio by the weighted cost ratio. Using the published percentages, 93.0 divided by 88.5 gives about 1.051. Dividing by the remaining cost fraction of 0.562 gives 1.87 times as many passes per weighted unit. A team budgeting input capacity needs the input totals. A team planning a spending limit needs the weighted comparison.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Process measure</th>
+<th>Inline schemas</th>
+<th>On-demand load</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First valid tool call</td>
+<td>Request 2.9</td>
+<td>Request 3.9</td>
+<td>Starts later</td>
+</tr>
+<tr>
+<td>Call errors per session</td>
+<td>0.13</td>
+<td>0.26</td>
+<td>More errors</td>
+</tr>
+<tr>
+<td>Pass-rate interval</td>
+<td>Baseline 88.5%</td>
+<td>+4.5 pt, CI −0.5 to +10.5</td>
+<td>Clears −5 pt margin</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Discovery costs extra requests and call errors. The quality claim is that deferral stayed inside the pre-set five-point margin.</p>
+
+<p>A short workflow that always calls the same service and needs nearly every tool it exposes is a counterexample to a blanket recommendation, not a measured crossover point. For a deployment decision, replay the same mix of tasks under both policies, including sessions that never need an extension. Record the first valid call, completed outcomes and usage by billing category. Keep a separate limit on time to first action.</p>
+<p>The same deferral gain persisted across models: weighted-token efficiency was 2.02 on MiniMax M3.1-Flash, 1.85 on DeepSeek-V4.1-Flash-1017, and 1.87 on M4.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>MiniMax Code team, <a class="link" href="https://arxiv.org/html/2612.13801v1">MiniMax Code: Harness Engineering for Agent Efficiency</a>, arXiv:2612.13801v1.</li>
+<li>Tool Search with direct tool calls on M4: <a class="link" href="https://arxiv.org/html/2612.13801v1#S3.T3">Table 3 and Section 3.2</a>.</li>
+<li>Catalog size: 32 MCP servers, 162 tools, 46,168 estimated declaration tokens; compact catalog at most 2,000 tokens.</li>
+<li>Deferral caps: 27.5 thousand estimated tokens or 64 tools. Cross-lingual Recall@5 without a catalog: 0.111.</li>
+<li>Cross-model transfer of Tool Search efficiency: Section 6.4, Table 14.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="part-1-programmatic-tool-calling.html">Programmatic calling →</a><a href="part-3-prefix-freezing-compaction.html">Prefix freezing →</a></footer>
+</body>
+</html>
