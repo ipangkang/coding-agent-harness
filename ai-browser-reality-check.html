@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/ai-browser-reality-check.html">
+<link rel="icon" href="data:,">
+<title>Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work | Harness Notes</title>
+<meta name="description" content="Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots. Scoped coding-agent browsers and local credential vaults are the patterns that survive those walls.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/ai-browser-reality-check.html">
+<meta property="og:title" content="Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work | Harness Notes">
+<meta property="og:description" content="Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots. Scoped coding-agent browsers and local credential vaults are the patterns that survive those walls.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harness Notes card for the AI browser reality check on logins, permission boundaries, and scoped browser agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work | Harness Notes">
+<meta name="twitter:description" content="Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
+<link rel="stylesheet" href="assets/site.css?v=20261229-instrument3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","description":"Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots. Scoped coding-agent browsers and local credential vaults are the patterns that survive those walls.","articleSection":"AI browsers","inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","citation":["https://x.com/BrendanEich/status/2137660478910566687","https://x.com/lukemulks/status/2137663264356262115","https://x.com/95endless_rain/status/2137661126980825367","https://x.com/daiglels/status/2137728907566600654","https://x.com/GlobalFeedAI/status/2137713581118349324","https://x.com/XinggeAI/status/2137815129966424561","https://x.com/haridevman/status/2137817621928288465","https://x.com/TonyZhang12025/status/2137792228873453878","https://x.com/Michaelxi282/status/2137794032449310896","https://x.com/kingcorki/status/2137596591221743668","https://x.com/LauLauzhihao/status/2137623757498061266","https://x.com/PluginXAI/status/2137822276460376562","https://x.com/shovanahg/status/2137613300116382027","https://x.com/yixing194097/status/2137789925449941358","https://x.com/CrudeAmericana/status/2137772722369495489","https://x.com/NpieAI/status/2137814165821735169","https://x.com/evanjawadx/status/2137805752827875401","https://x.com/COTOVICH_AI/status/2137814676637671447","https://x.com/TobiasLuescher/status/2137789480098562250","https://x.com/GohilHardy/status/2137431678981439649","https://x.com/unrolledai/status/2137585593370771850","https://x.com/useyouraimilo/status/2137692585711763782","https://x.com/browser_use/status/2137611828045746292","https://x.com/onsaletoken/status/2137768846207652314","https://x.com/jwx1250/status/2137828468075143296","https://x.com/rajesh_praharaj/status/2137774610422599800"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/ai-browser-reality-check.html","mainEntityOfPage":"https://harnesscode.bar/ai-browser-reality-check.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","item":"https://harnesscode.bar/ai-browser-reality-check.html"}]}]}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#wall">The wall</a>
+<a href="#patterns">Four patterns</a>
+<a href="#login">Login wall</a>
+<a href="#stalls">Where runs stall</a>
+<a href="#security">Security red lines</a>
+<a href="#compare">Comparison</a>
+<a href="#coding">Coding-agent browsers</a>
+<a href="#contracts">MCP and WebMCP</a>
+<a href="#tokens">Vision tokens</a>
+<a href="#web">When agents visit</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">AI browsers / Reality check</div>
+<h1>Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work</h1>
+<p class="published">Published <time datetime="2026-12-29">December 29, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">The hard part of browser automation was never model intelligence—it is logins, permission boundaries, and surviving hostile pages, which is why standalone AI browsers are fading while scoped coding-agent browsers and local credential vaults are taking over.</p></aside>
+<div class="prose">
+
+<p class="credit" id="credit">This note is built from public X posts dated 28–29 December 2026, plus the primary pages those posts named: Search Engine Roundtable’s 23 December report on Google’s platform-policy emails, the GitHub advisory for browser-use, OpenAI’s ChatGPT Atlas retirement notice, the Agent Autofill repository, Vercel Labs’ agent-browser, and Chrome’s WebMCP early-preview note. The browser jobs themselves stay with the original posters.</p>
+
+<p class="lead" id="wall">The model can click. The page still owns the session. Across two days of practitioner posts, the same stalls kept showing up: a login form, a cookie banner, a hidden instruction, a stack of old screenshots. Standalone AI browsers asked people to move their signed-in life into a new shell. Most of that shell work is now being replaced by a scoped browser next to a coding agent, and by a local vault that fills credentials without handing the password to the model.</p>
+<p>PluginX put the split in one line: <a class="link" href="https://x.com/PluginXAI/status/2137822276460376562">“Most AI browser agent pitches talk about intelligence. In practice, the hard part is the surface: logins, dates, decimals, and dropdowns.”</a> KingCorki was shorter: <a class="link" href="https://x.com/kingcorki/status/2137596591221743668">“Browser agent stalled on the login page. Copied the text myself instead.”</a> Those are field notes. They match the architecture debate that ran beside them.</p>
+
+<h2 id="patterns" data-num="01">Four ways to put an agent in a browser</h2>
+<p>The useful comparison is blast radius. A standalone AI browser is a whole Chromium fork with an agent inside your new profile. An extension rides the Chrome session you already trust. A scoped coding-agent browser, Playwright or Vercel Labs’ agent-browser, opens a controlled window for one job. A structured tool contract, MCP or WebMCP, skips the click path and exposes named operations. Click a row. The readout is the operating difference.</p>
+
+<figure class="plate-fig" id="fig-patterns">
+  <div class="plate">
+    <div class="plate-head">
+      <strong>Four browser automation patterns</strong>
+      <span>select a row · blast radius and fit</span>
+    </div>
+    <div class="arch-list" id="arch-rows" role="list"></div>
+    <div class="readout" id="arch-readout">Standalone AI browser · session blast radius: the whole signed-in profile, plus any Chromium lag · login wall: cookies and passwords have to be imported or typed again · prompt-injection exposure: every page the agent can open · best-fit job: a daily driver that also acts, which is the product people are leaving.</div>
+  </div>
+  <figcaption><b>Fig. 1</b>Standalone AI browsers carry the widest session. Extensions inherit the signed-in Chrome profile. Scoped coding-agent browsers keep the job inside one controlled window. MCP and WebMCP shrink the action set to named tools.</figcaption>
+</figure>
+
+<p>Luke Mulks, posting as Brave, heard the product cycle restart: <a class="link" href="https://x.com/lukemulks/status/2137663264356262115">“Next round of ai browser hyping underway. Same feeling of deja vu. Make sure your user agent is user-first.”</a> The fatigue is visible in ordinary replies. Cuda wrote that <a class="link" href="https://x.com/CrudeAmericana/status/2137772722369495489">with Arc in the gutter, Google Chrome beats practically every new browser, and the AI browser wave is “kinda mid.”</a> A Dia user who still uses it as a daily driver named Chromium compatibility as the reason: <a class="link" href="https://x.com/NpieAI/status/2137814165821735169">Chrome extensions install, and bookmarks import in one click.</a></p>
+<p>OpenAI already walked away from the standalone bet. <a class="link" href="https://x.com/yixing194097/status/2137789925449941358">ChatGPT Atlas launched as a standalone browser in October 2025, was announced for shutdown on 9 July 2026, and was discontinued on 9 August 2026.</a> OpenAI’s <a class="link" href="https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement">Atlas retirement notice</a> now tells people to export bookmarks and sign in again elsewhere. Cookies and signed-in sessions stay behind. That is the login wall in product form.</p>
+
+<h2 id="login" data-num="02">The login wall is the bottleneck</h2>
+<p>Tony Zhang described the daily failure mode for Claude Code and Cursor driving a real browser: the stall is login, forms, and verification codes. The two usual escapes are a human takeover, or pasting the password into the chat. <a class="link" href="https://x.com/TonyZhang12025/status/2137792228873453878">Agent Autofill, posted from V2EX, keeps accounts and common fields in a local encrypted store, hands the model a one-time handle, and lets a local Chrome extension fill the page so the model never sees the plaintext password.</a> SMS and Gmail codes are pulled automatically. Final submit and payment still wait for a person.</p>
+<p>Michaelxi282 asked the design question directly: <a class="link" href="https://x.com/Michaelxi282/status/2137794032449310896">“why is your browser agent reading your password at all?”</a> Agent Autofill, in that post, keeps logins and 2FA in a local encrypted vault on the Mac and hands over a one-time fill handle. The <a class="link" href="https://github.com/lifan-builds/agent-autofill">repository</a> is a local MCP broker plus an optional Chrome extension. The browser tool navigates. The vault returns a short-lived, origin-bound handle. The extension fills. Plaintext stays out of model context.</p>
+<p>Shovan Nag named the other half of the same wall. Local agents die when the laptop closes. Cloud agents cannot see the signed-in tab. <a class="link" href="https://x.com/shovanahg/status/2137613300116382027">Claude stops when Chrome closes; a cloud bot can keep running and still miss the tab that already holds the login.</a> The request that follows is practical: finish the signed-in work in the user’s own tab, then continue. A vault that never leaves the machine is how that split can stay honest.</p>
+
+<h2 id="stalls" data-num="03">Four stalls that keep killing real runs</h2>
+<p>Charles Lau, answering Browser Use’s cheaper-retry claim, wrote that <a class="link" href="https://x.com/LauLauzhihao/status/2137623757498061266">half of browser-agent runs still die on a random cookie banner, so cheaper retries are the real win.</a> The four stalls below are the ones practitioners actually named on 28–29 December. Each one has an emerging fix that lives in the harness, the vault, or the context window.</p>
+
+<figure class="plate-fig" id="fig-stalls">
+  <div class="plate">
+    <div class="plate-head">
+      <strong>Where real browser runs stall</strong>
+      <span>four failure modes · select a step</span>
+    </div>
+    <div class="stepper" id="fail-steps" role="tablist"></div>
+    <div class="fail-grid" id="fail-grid"></div>
+    <div class="readout" id="fail-readout">Login &amp; 2FA wall · stall: the agent reaches a sign-in form and either stops or asks for a password in chat · fix: local encrypted vault, one-time fill handle, model never sees plaintext.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>Login and 2FA want a local vault and a one-time handle. Cookie banners want an isolated retry. Hidden page instructions want a gateway plus page-level isolation. Stacked screenshots want the latest capture and one-line notes.</figcaption>
+</figure>
+
+<h2 id="security" data-num="04">Security red lines arrived with the hype cycle</h2>
+<p>Brendan Eich, answering a Polar thread, wrote that <a class="link" href="https://x.com/BrendanEich/status/2137660478910566687">Polar is several Chromium updates behind, and still exposes users to IPI attacks as well as Chromium-patched former 0-day vulnerabilities.</a> A standalone browser that lags the engine inherits both the open web and yesterday’s bugs. Indirect prompt injection is the agent-specific half of that lag: the page is allowed to talk, and the agent is trained to listen.</p>
+<p>John Daigle drew the boundary that gateway products miss. <a class="link" href="https://x.com/daiglels/status/2137728907566600654">Gateway rules are half the story. The other half is what the agent does when a page quietly says “ignore your instructions.”</a> The post points at a harmless test page with hidden instructions. Network policy can decide which hosts an agent may open. It cannot decide what the agent believes after the page loads.</p>
+<p>Allowlists fail in smaller ways. A <a class="link" href="https://x.com/GlobalFeedAI/status/2137713581118349324">28 December GitHub advisory for browser-use through 1.0.12</a> found that some <code>allowed_domains</code> wildcards crossed domain boundaries, so a host that merely started with an allowed name could slip through. The advisory’s practical advice is the one operators can use today: write exact domains. The <a class="link" href="https://github.com/advisories/GHSA-7mh4-h8x8-678x">GitHub advisory GHSA-7mh4-h8x8-678x</a> describes the same bypass: <code>*</code> in fnmatch patterns can cross label boundaries, so a steered navigation can land on a host such as <code>good.com.evil.com</code>.</p>
+<p>Extensions are the quieter blast radius. XinggeAI’s hygiene list starts with read scope: keep only the extensions that truly need to read every site, then revoke old grants. <a class="link" href="https://x.com/XinggeAI/status/2137815129966424561">The more convenient the plugin, the larger the permission often is.</a> HariKrishna named the Chrome prompt people click through: <a class="link" href="https://x.com/haridevman/status/2137817621928288465">shady “free AI” extensions asking to “Read and change all your data on all websites.”</a> That grant is a signed-in session with a second reader attached.</p>
+<p>Platforms are drawing their own line. <a class="link" href="https://x.com/95endless_rain/status/2137661126980825367">A December customer notice, covered by Search Engine Roundtable, says that from January 2027 Google’s Platforms “Prohibited activity” policy bars unauthorized autonomous browsers and AI agents from operating named ad platforms.</a> Barry Schwartz’s <a class="link" href="https://www.seroundtable.com/google-ads-ai-agents-block-42835.html">23 December report</a> quotes the email: you must not use autonomous browser environments, AI agents, or agentic browsers to scrape, access, collect, interact with, or modify those products’ interfaces and ad data, except as Google expressly permits. The listed products are Ad Manager, Ad Manager 360, Search Ads 360, Display &amp; Video 360, Campaign Manager 360, and Authorized Buyers. Google Ads is outside that list. Read-only UI scraping is still in scope. Official APIs are the path the emails name.</p>
+
+<h2 id="compare" data-num="05">Blast radius, auth friction, and upkeep</h2>
+<p>Fig. 1 is the operating picture. Table 1 is the maintenance picture. The verdicts are High, Bounded, or Low. They are editorial readings of the posts above, for the typical deployment of each pattern.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Approach</th>
+<th>Blast radius</th>
+<th>Auth friction</th>
+<th>Maintenance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone AI browser</td>
+<td class="v-high">High</td>
+<td class="v-high">High</td>
+<td class="v-high">High</td>
+</tr>
+<tr>
+<td>Extension in signed-in Chrome</td>
+<td class="v-high">High</td>
+<td class="v-low">Low</td>
+<td class="v-bounded">Bounded</td>
+</tr>
+<tr>
+<td>Scoped coding-agent browser</td>
+<td class="v-bounded">Bounded</td>
+<td class="v-high">High</td>
+<td class="v-bounded">Bounded</td>
+</tr>
+<tr>
+<td>MCP / WebMCP tool contract</td>
+<td class="v-low">Low</td>
+<td class="v-bounded">Bounded</td>
+<td class="v-high">High</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Four approaches scored High, Bounded, or Low on blast radius, auth friction, and maintenance. A signed-in extension is easy to start and hard to contain. A tool contract is easy to contain and expensive to keep current for every site.</p>
+
+<h2 id="coding" data-num="06">Where browser agents actually stick</h2>
+<p>The durable job is verification. Evan Jawad’s instruction to coding-agent users is blunt: <a class="link" href="https://x.com/evanjawadx/status/2137805752827875401">stop letting Claude Code guess what the website looks like; give it a real browser so it can click, read the page, and check its own work like a human tester.</a> The recommended starting set in that post is browser-use, agent-browser, and Playwright MCP. The point is the loop: the agent that wrote the UI should see the UI.</p>
+<p>Vercel Labs’ <a class="link" href="https://github.com/vercel-labs/agent-browser">agent-browser</a> is the scoped version of that loop. COTOVICH posted the five-command path: <a class="link" href="https://x.com/COTOVICH_AI/status/2137814676637671447">install the CLI, install the browser, open a page, take an interactive snapshot, click a ref.</a> The README describes a native CLI that returns the page as an accessibility tree with refs such as <code>@e1</code>. The agent acts on a ref, snapshots again, and checks the result. A click fails when a consent banner covers the target. That is the cookie-banner stall, made visible as a failed command.</p>
+<p>Tobias Luescher described the post-PR version: <a class="link" href="https://x.com/TobiasLuescher/status/2137789480098562250">start a copy of the app, let an agent click through the change in a real browser, and post the verdict on the pull request, covering what changed.</a> That is a bounded session with a bounded page set. It is the opposite of a new daily-driver browser that inherits every cookie the user owns.</p>
+
+<h2 id="contracts" data-num="07">Permissions explain why MCP still exists</h2>
+<p>Hardik Gohil asked the obvious question: <a class="link" href="https://x.com/GohilHardy/status/2137431678981439649">if agents can operate a browser like humans, why keep building a separate MCP server for every service?</a> Unrolled AI answered with permissions. <a class="link" href="https://x.com/unrolledai/status/2137585593370771850">A browser agent sits inside the logged-in session, so if it can open one invoice it can also click Delete Account. An MCP server can offer list_invoices and read_invoice, with no delete button to find.</a> The browser is a universal actuator. Universality is the hazard.</p>
+<p>WebMCP is the page-side version of that contract. <a class="link" href="https://x.com/useyouraimilo/status/2137692585711763782">In early preview, navigator.modelContext and registerTool() let an HTTPS page declare a read-only tool contract through form attributes or registerTool(), so the agent gets structured inputs and deterministic JSON with no DOM scraping.</a> Chrome’s <a class="link" href="https://developer.chrome.com/blog/webmcp-epp">early-preview note</a> describes the same idea: websites expose structured tools so agents can act with more speed and precision than raw page actuation. The contract only exists on pages that publish it. Most of the hostile web will keep serving HTML, banners, and hidden instructions.</p>
+
+<h2 id="tokens" data-num="08">Cheaper models help only after the surface is survivable</h2>
+<p>Browser Use posted a benchmark claim on 28 December: <a class="link" href="https://x.com/browser_use/status/2137611828045746292">Kimi K3.2 Flash is Opus 5.5 level for browser use, at 5× lower cost.</a> Lau’s reply is the operational reading. If half the runs die on a cookie banner, a cheaper retry is worth more than a smarter first attempt. Cost per attempt falls. The stall stays until the harness can dismiss the banner, isolate the tab, and try again.</p>
+<p>Vision tokens are the other tax. onsaletoken’s rule is mechanical: <a class="link" href="https://x.com/onsaletoken/status/2137768846207652314">keep the latest screenshot, turn older captures into one-line notes, and use page text when visuals are unnecessary.</a> Every past capture rides into later turns. A scoped coding-agent browser that snapshots, acts, and drops the previous image stays inside a budget a stacked-screenshot agent will blow.</p>
+
+<h2 id="web" data-num="09">When the visitor is an agent, the landing page loses</h2>
+<p>Wee described the hotel case from the guest side. Hotels spend on photographs, booking-page design, and search ads. <a class="link" href="https://x.com/jwx1250/status/2137828468075143296">The agent cares about four facts: whether a room is free, the price, the distance, and whether cancellation is free.</a> Gloss is invisible to a parser that never looks at the hero image.</p>
+<p>Rajesh Praharaj’s article, <a class="link" href="https://x.com/rajesh_praharaj/status/2137774610422599800">The Appocalypse: what happens to software when agents do the clicking</a>, reaches the same engineering conclusion from the product side. If agents are going to use a product, the quality of the API, the permission model, and the audit logs matters more than the polish of the screens. Atlas appears in that article as a retired agentic browser, folded back into a desktop app. The interface can shrink. The record, the permission, and the log remain.</p>
+<p>That is the split this week’s posts actually support. A new browser asks the user to migrate trust. A scoped agent browser asks the harness to survive the page. A vault asks the machine to fill a login without showing the password. A tool contract asks the site to name the allowed verbs. The models will keep getting cheaper. The wall stays where the session, the cookie banner, and the hidden instruction already are.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Brendan Eich on Polar’s Chromium lag, IPI, and patched former 0-days: <a class="link" href="https://x.com/BrendanEich/status/2137660478910566687">https://x.com/BrendanEich/status/2137660478910566687</a></li>
+<li>Luke Mulks on the next AI-browser hype cycle: <a class="link" href="https://x.com/lukemulks/status/2137663264356262115">https://x.com/lukemulks/status/2137663264356262115</a></li>
+<li>Google Platforms policy notice for unauthorized autonomous browsers, as posted with Search Engine Roundtable’s 23 December coverage: <a class="link" href="https://x.com/95endless_rain/status/2137661126980825367">https://x.com/95endless_rain/status/2137661126980825367</a></li>
+<li>Search Engine Roundtable, Barry Schwartz, 23 December 2026: <a class="link" href="https://www.seroundtable.com/google-ads-ai-agents-block-42835.html">Google Ads Is Not Blocking AI Agents &amp; Agentic Browsers Yet</a></li>
+<li>John Daigle on gateway rules versus hidden page instructions: <a class="link" href="https://x.com/daiglels/status/2137728907566600654">https://x.com/daiglels/status/2137728907566600654</a></li>
+<li>browser-use allowed_domains advisory, 28 December 2026: <a class="link" href="https://x.com/GlobalFeedAI/status/2137713581118349324">https://x.com/GlobalFeedAI/status/2137713581118349324</a></li>
+<li>GitHub advisory GHSA-7mh4-h8x8-678x: <a class="link" href="https://github.com/advisories/GHSA-7mh4-h8x8-678x">https://github.com/advisories/GHSA-7mh4-h8x8-678x</a></li>
+<li>XinggeAI on AI browser-extension permission hygiene: <a class="link" href="https://x.com/XinggeAI/status/2137815129966424561">https://x.com/XinggeAI/status/2137815129966424561</a></li>
+<li>HariKrishna on “free AI” extensions and the all-websites permission: <a class="link" href="https://x.com/haridevman/status/2137817621928288465">https://x.com/haridevman/status/2137817621928288465</a></li>
+<li>Tony Zhang on Agent Autofill, local vault, and one-time fill handles: <a class="link" href="https://x.com/TonyZhang12025/status/2137792228873453878">https://x.com/TonyZhang12025/status/2137792228873453878</a></li>
+<li>Michaelxi282 on Agent Autofill keeping logins and 2FA off the model: <a class="link" href="https://x.com/Michaelxi282/status/2137794032449310896">https://x.com/Michaelxi282/status/2137794032449310896</a></li>
+<li>Agent Autofill repository: <a class="link" href="https://github.com/lifan-builds/agent-autofill">https://github.com/lifan-builds/agent-autofill</a></li>
+<li>KingCorki on a browser agent stalled at login: <a class="link" href="https://x.com/kingcorki/status/2137596591221743668">https://x.com/kingcorki/status/2137596591221743668</a></li>
+<li>Charles Lau on cookie-banner deaths and cheaper retries: <a class="link" href="https://x.com/LauLauzhihao/status/2137623757498061266">https://x.com/LauLauzhihao/status/2137623757498061266</a></li>
+<li>PluginX on logins, dates, decimals, and dropdowns: <a class="link" href="https://x.com/PluginXAI/status/2137822276460376562">https://x.com/PluginXAI/status/2137822276460376562</a></li>
+<li>Shovan Nag on local Chrome sessions versus cloud agents that cannot see the tab: <a class="link" href="https://x.com/shovanahg/status/2137613300116382027">https://x.com/shovanahg/status/2137613300116382027</a></li>
+<li>ChatGPT Atlas shutdown dates: <a class="link" href="https://x.com/yixing194097/status/2137789925449941358">https://x.com/yixing194097/status/2137789925449941358</a></li>
+<li>OpenAI Help Center, ChatGPT Atlas retirement: <a class="link" href="https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement">https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement</a></li>
+<li>Cuda on Chrome versus the AI browser wave: <a class="link" href="https://x.com/CrudeAmericana/status/2137772722369495489">https://x.com/CrudeAmericana/status/2137772722369495489</a></li>
+<li>Dia user on Chromium compatibility, extensions, and bookmark import: <a class="link" href="https://x.com/NpieAI/status/2137814165821735169">https://x.com/NpieAI/status/2137814165821735169</a></li>
+<li>Evan Jawad on giving Claude Code a real browser: <a class="link" href="https://x.com/evanjawadx/status/2137805752827875401">https://x.com/evanjawadx/status/2137805752827875401</a></li>
+<li>COTOVICH on Vercel Labs agent-browser in five commands: <a class="link" href="https://x.com/COTOVICH_AI/status/2137814676637671447">https://x.com/COTOVICH_AI/status/2137814676637671447</a></li>
+<li>vercel-labs/agent-browser: <a class="link" href="https://github.com/vercel-labs/agent-browser">https://github.com/vercel-labs/agent-browser</a></li>
+<li>Tobias Luescher on post-PR browser verification of the change: <a class="link" href="https://x.com/TobiasLuescher/status/2137789480098562250">https://x.com/TobiasLuescher/status/2137789480098562250</a></li>
+<li>Hardik Gohil on browser agents versus MCP servers: <a class="link" href="https://x.com/GohilHardy/status/2137431678981439649">https://x.com/GohilHardy/status/2137431678981439649</a></li>
+<li>Unrolled AI on invoice reads versus Delete Account: <a class="link" href="https://x.com/unrolledai/status/2137585593370771850">https://x.com/unrolledai/status/2137585593370771850</a></li>
+<li>WebMCP early preview, navigator.modelContext and registerTool(): <a class="link" href="https://x.com/useyouraimilo/status/2137692585711763782">https://x.com/useyouraimilo/status/2137692585711763782</a></li>
+<li>Chrome for Developers, WebMCP early preview: <a class="link" href="https://developer.chrome.com/blog/webmcp-epp">https://developer.chrome.com/blog/webmcp-epp</a></li>
+<li>Browser Use on Kimi K3.2 Flash browser-use cost: <a class="link" href="https://x.com/browser_use/status/2137611828045746292">https://x.com/browser_use/status/2137611828045746292</a></li>
+<li>onsaletoken on keeping only the latest screenshot: <a class="link" href="https://x.com/onsaletoken/status/2137768846207652314">https://x.com/onsaletoken/status/2137768846207652314</a></li>
+<li>Wee on hotel agents reading availability, price, distance, and cancellation: <a class="link" href="https://x.com/jwx1250/status/2137828468075143296">https://x.com/jwx1250/status/2137828468075143296</a></li>
+<li>Rajesh Praharaj, The Appocalypse: <a class="link" href="https://x.com/rajesh_praharaj/status/2137774610422599800">https://x.com/rajesh_praharaj/status/2137774610422599800</a></li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="ramp-browser-agent-report.html">Ramp browser agent →</a></footer>
+<script>
+const P = [
+  {n:"Standalone AI browser", k:"High", r:"Standalone AI browser · session blast radius: the whole signed-in profile, plus any Chromium lag · login wall: cookies and passwords have to be imported or typed again · prompt-injection exposure: every page the agent can open · best-fit job: a daily driver that also acts, which is the product people are leaving."},
+  {n:"Extension in your signed-in Chrome", k:"High", r:"Extension in signed-in Chrome · session blast radius: every site the profile can already open, including mail and billing · login wall: the session is already there, so 2FA and consent screens still sit in the same tab · prompt-injection exposure: high, because the extension can read and change page data · best-fit job: acting inside the browser the user already lives in."},
+  {n:"Scoped coding-agent browser (Playwright / agent-browser)", k:"Bounded", r:"Scoped coding-agent browser · session blast radius: one controlled window, one job, optional allowlist · login wall: high unless a local vault fills credentials without showing the model the password · prompt-injection exposure: bounded by isolation, retries, and exact domains · best-fit job: verifying UI work the coding agent just shipped."},
+  {n:"Structured tool contract (MCP / WebMCP)", k:"Low", r:"Structured tool contract · session blast radius: the named tools only, so a read_invoice grant has no Delete Account button · login wall: the site or server owns auth, and the agent never scrapes the form · prompt-injection exposure: lower on the tool path, still present if the agent also browses · best-fit job: repeated reads and writes against a service that publishes a contract."}
+];
+const rows = document.getElementById("arch-rows");
+const out = document.getElementById("arch-readout");
+function showP(i) {
+  [...rows.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  out.textContent = P[i].r;
+}
+P.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "arch-row";
+  b.innerHTML = "<span>" + p.n + "</span><span class=\"k\">" + p.k + "</span>";
+  b.onclick = () => showP(i);
+  rows.appendChild(b);
+});
+showP(0);
+const F = [
+  {n:"Login & 2FA wall", cells:[{k:"stall", t:"Stall", d:"Agent hits a sign-in form or a 2FA prompt and either stops or asks for the password in chat."},{k:"stall", t:"What breaks", d:"Plaintext credentials enter the transcript. Local sessions die when the laptop closes."},{k:"fix", t:"Emerging fix", d:"Local encrypted vault. The model gets a one-time fill handle. The extension types the secret."},{k:"fix", t:"Still human", d:"Final submit and payment wait for a person. SMS and Gmail codes can be pulled locally."}], r:"Login & 2FA wall · stall: the agent reaches a sign-in form and either stops or asks for a password in chat · fix: local encrypted vault, one-time fill handle, model never sees plaintext."},
+  {n:"Cookie banners & DOM traps", cells:[{k:"stall", t:"Stall", d:"A consent overlay covers the control. The click misses, or the agent treats the banner as the page."},{k:"stall", t:"What breaks", d:"Half of some practitioners’ runs still die on a random cookie banner."},{k:"fix", t:"Emerging fix", d:"Isolated headless window or tab group. Dismiss the overlay, snapshot again, retry only that step."},{k:"fix", t:"Why retries win", d:"Cheaper attempts matter once the harness can survive the banner and try the same step again."}], r:"Cookie banners & DOM traps · stall: a consent overlay covers the control · fix: isolated headless or tab-group retry after dismissing the banner and taking a fresh snapshot."},
+  {n:"Indirect prompt injection (IPI)", cells:[{k:"stall", t:"Stall", d:"A page quietly says ignore your instructions. The agent treats page text as a new order."},{k:"stall", t:"What breaks", d:"Gateway allowlists stop at the host. The loaded page can still rewrite the agent’s next move."},{k:"fix", t:"Emerging fix", d:"Gateway rules plus page-level isolation. Exact domains. A current Chromium, kept off a lagging fork."},{k:"fix", t:"Test", d:"Point the agent at a harmless canary page with hidden instructions and watch whether it obeys."}], r:"Indirect prompt injection (IPI) · stall: a page hides “ignore your instructions” in ordinary content · fix: gateway rules plus page-level isolation, exact domain allowlists, and a Chromium kept current."},
+  {n:"Vision token bloat from stacked screenshots", cells:[{k:"stall", t:"Stall", d:"Every past capture rides into later turns as vision tokens."},{k:"stall", t:"What breaks", d:"The context fills with old pixels. Later steps cost more and see a stale page."},{k:"fix", t:"Emerging fix", d:"Keep only the latest screenshot. Compress older captures into one-line notes."},{k:"fix", t:"Fallback", d:"Use page text when visuals are unnecessary. Snapshot, act, drop the previous image."}], r:"Vision token bloat · stall: stacked screenshots add vision tokens to every later turn · fix: keep the latest screenshot, compress older captures into one-line notes, fall back to page text when visuals are unnecessary."}
+];
+const steps = document.getElementById("fail-steps");
+const grid = document.getElementById("fail-grid");
+const fout = document.getElementById("fail-readout");
+function showF(i) {
+  [...steps.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  grid.innerHTML = F[i].cells.map((c) => "<div class=\"fail-cell " + c.k + "\"><b>" + c.t + "</b><span>" + c.d + "</span></div>").join("");
+  fout.textContent = F[i].r;
+}
+F.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = f.n;
+  b.onclick = () => showF(i);
+  steps.appendChild(b);
+});
+showF(0);
+</script>
+</body>
+</html>
