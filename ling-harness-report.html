@@ -5,265 +5,672 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/ling-harness-report.html">
 <link rel="icon" href="data:,">
-<title>Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? | Ling-Harness | Harness Notes</title>
-<meta name="description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The same release ships with no permission system.">
+<title>Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes</title>
+<meta name="description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/ling-harness-report.html">
-<meta property="og:title" content="Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? | Ling-Harness | Harness Notes">
-<meta property="og:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The same release ships with no permission system.">
+<meta property="og:title" content="Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes">
+<meta property="og:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/ling-harness-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ling-Harness card: seven compact-guard touchpoints, a 600 second bash timeout, and no built-in permission system.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? | Ling-Harness | Harness Notes">
-<meta name="twitter:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The same release ships with no permission system.">
+<meta name="twitter:title" content="Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes">
+<meta name="twitter:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/ling-harness-report.png">
 <meta name="twitter:image:alt" content="Ling-Harness card: seven compact-guard touchpoints, a 600 second bash timeout, and no built-in permission system.">
-<link rel="stylesheet" href="assets/site.css?v=20261228-instrument">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?","description":"Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. Compact-guard’s seven touchpoints pin the original task and keep both ends of tool results. The same release ships with no permission system.","articleSection":"Ling-Harness","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://github.com/inclusionAI/Ling-Harness","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md","https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/ling-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/ling-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Ling-Harness","item":"https://harnesscode.bar/#ling-harness"},{"@type":"ListItem","position":3,"name":"Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?","item":"https://harnesscode.bar/ling-harness-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Ling-Harness change relative to pi?","acceptedAnswer":{"@type":"Answer","text":"The README says Ling-Harness keeps pi’s agent loop and adds harness-level mechanisms for long runs. The first public release, v1.0.0, was published on 24 December 2026 as self-contained binaries. The mechanism document describes built-in plugins that are on by default, plus a verification loop that is opt-in. The fork tracks pi rather than freezing a vendored copy."}},{"@type":"Question","name":"What are compact-guard’s seven touchpoints?","acceptedAnswer":{"@type":"Answer","text":"When compact-guard is loaded, the documented touchpoints are: salvage a length-stopped summary by dropping a trailing partial section of at least 500 characters; fold a short turn prefix back into history when it is the whole compactable range or under 8,000 estimated tokens; turn summarization thinking off by default; pin the genesis task statement verbatim across generations; extend the summary outline with All User Messages and Files and Code Sections; keep 2,000 characters of head and 500 of tail on tool results; and append a transcript pointer only when LINGCODE_COMPACTION_TRANSCRIPT_PATH is set."}},{"@type":"Question","name":"How does output-anomaly-guard treat a literal tool-call frame?","acceptedAnswer":{"@type":"Answer","text":"If the assistant text contains a complete literal tool_call frame with closed tags and complete arguments, the guard synthesizes a structured tool call and submits it. The tool name need not be in the session table; an unknown-tool error then teaches the model. Parse failure leads to a guided retry, with a documented toollike budget of 2. Display and commit use separate channels: provisional preview streams live, and only an accepted attempt is committed."}},{"@type":"Question","name":"When is a background shell task actually done?","acceptedAnswer":{"@type":"Answer","text":"The bg-shell plugin treats shell exit as incomplete if the process group still has members. The task then enters a lingering state. Notifications, timeout and size limits stay armed. The task is marked done only when the group is empty. A single file over 256 MB is a size stop. Background timeout is unlimited unless the model sets one; a timeout sends SIGKILL to the tree and notifies exit 137."}},{"@type":"Question","name":"Does Ling-Harness include a permission system?","acceptedAnswer":{"@type":"Answer","text":"The README states that Ling-Harness does not include a built-in permission system for restricting filesystem, process, network or credential access. By default it runs with the permissions of the user and process that launched it. The project tells operators who need stronger boundaries to run it inside a container or sandbox of their choosing. Optional verification-v2 is a read-only review loop, not a permission gate."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ling-Harness puts long-horizon discipline in default plugins","description":"Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.","articleSection":"Ling-Harness","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-29","citation":["https://github.com/inclusionAI/Ling-Harness","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md","https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/ling-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/ling-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Ling-Harness","item":"https://harnesscode.bar/#ling-harness"},{"@type":"ListItem","position":3,"name":"Ling-Harness puts long-horizon discipline in default plugins","item":"https://harnesscode.bar/ling-harness-report.html"}]}]}</script>
 <style>
-.frame-figure { margin: 22px 0 8px; }
-.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-.frame-figure figcaption { margin-top: 8px; }
-.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
-.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
-.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
-.steal-card ul { margin: 0 0 10px; }
-@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+.ling-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.ling-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.ling-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.ling-page .diagram-scale-host {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.ling-page .trust-canvas {
+  --paper: #faf9f6;
+  --paper-2: #ffffff;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --soft: #5a6580;
+  --rule-solid: #d5d0c6;
+  --accent: #c04e32;
+  --accent-tint: rgba(192, 78, 50, 0.08);
+  --link: #33598a;
+  --link-tint: rgba(51, 89, 138, 0.07);
+  --safe: #2d6a56;
+  --safe-tint: rgba(45, 106, 86, 0.07);
+  box-sizing: border-box;
+  width: 1360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geist", "IBM Plex Sans", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 40px 48px 36px;
+  transform-origin: top left;
+}
+.ling-page .trust-canvas *,
+.ling-page .trust-canvas *::before,
+.ling-page .trust-canvas *::after { box-sizing: border-box; }
+.ling-page .trust-canvas .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-solid);
+  margin-bottom: 24px;
+}
+.ling-page .trust-canvas .eyebrow {
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.ling-page article .trust-canvas h1 {
+  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: unset;
+}
+.ling-page .prose .trust-canvas p.subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 640px;
+  line-height: 1.45;
+}
+.ling-page .trust-canvas .legend {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-items: center;
+  padding-bottom: 4px;
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--soft);
+}
+.ling-page .trust-canvas .legend-item { display: flex; align-items: center; gap: 7px; }
+.ling-page .trust-canvas .swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.ling-page .trust-canvas .swatch-accent { background: var(--accent-tint); border: 1.4px solid var(--accent); }
+.ling-page .trust-canvas .swatch-link { background: var(--link-tint); border: 1.4px solid var(--link); }
+.ling-page .trust-canvas .swatch-safe { background: var(--safe-tint); border: 1.4px solid var(--safe); }
+.ling-page .trust-canvas .swatch-dash { background: transparent; border: 1.3px dashed var(--muted); }
+.ling-page .trust-canvas .diagram-frame {
+  background: var(--paper-2);
+  border: 1px solid var(--rule-solid);
+  padding: 16px;
+}
+.ling-page .trust-canvas .diagram-frame svg { display: block; width: 100%; height: auto; }
+.ling-page .pipeline-canvas { width: 100%; background: #0d1117; line-height: 0; }
+.ling-page .pipeline-canvas svg { display: block; width: 100%; height: auto; }
+.ling-page .pipeline-canvas svg .mono { font-family: "Fira Code", "IBM Plex Mono", "Geist Mono", monospace; }
+.ling-page .pipeline-canvas svg .sans { font-family: "Geist", "IBM Plex Sans", sans-serif; }
 </style>
 </head>
-<body>
+<body class="ling-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
 <main class="layout">
 <aside><nav>
-<a href="/#ling-harness">← Ling-Harness</a>
-<a href="#answer">Answer</a><a href="#scope">What this is</a><a href="#diagram">Plugin architecture</a><a href="#compact">Seven compact touchpoints</a><a href="#output">Output-anomaly guard</a><a href="#shell">Background shells</a><a href="#verify">Optional verification</a><a href="#permissions">No permission system</a><a href="#compare">Compaction and Venus</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+<a href="/modules.html">← All modules</a>
+<a href="#scope">A pi fork for long runs</a>
+<a href="#loop">Execution loop</a>
+<a href="#contrast">Prompt versus harness</a>
+<a href="#compact">Compaction fidelity</a>
+<a href="#output">Degenerate output</a>
+<a href="#shell">Background shells</a>
+<a href="#verify">Optional verification</a>
+<a href="#permissions">No permission system</a>
+<a href="#compare">Neighbours</a>
+<a href="#sources">Sources</a>
 </nav></aside>
 <article>
 <div class="tag"><a href="/#ling-harness">Ling-Harness</a> / Long-horizon harness</div>
-<h1>Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?</h1><p class="published">Published <time datetime="2026-12-28">28 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Ling-Harness keeps pi’s agent loop and moves hours-long discipline into default plugins, with compact-guard’s seven touchpoints pinning the original task and the v1.0.0 release shipping with no permission system.</p></aside>
+<h1>Ling-Harness puts long-horizon discipline in default plugins</h1>
+<p class="published">Published <time datetime="2026-12-28">December 28, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Ling-Harness keeps pi’s agent loop and moves hours-long discipline into default plugins, with the compaction plugin pinning the original task and the v1.0.0 release shipping with no permission system.</p></aside>
 <div class="prose">
 
-<p class="lead" id="answer"><strong>Short answer.</strong> Because a long coding run fails in places a prompt cannot police. Ling-Harness, first published as v1.0.0 on 24 December 2026, is a terminal coding agent for jobs that last hours: many tool calls, many files, several context compactions. The README’s guiding principle is that the discipline those runs need belongs in the harness’s deterministic logic, not in prompts that rely on the model to comply. The product keeps pi’s agent loop. The fork adds default plugins for compaction fidelity, degenerate-output repair, background shells, tasks, workflow context and sub-agents. An independent read-only verification loop is opt-in. The same README states that the harness has no built-in permission system.</p>
-<p class="credit">Independent analysis by Harness Notes. Mechanisms and product claims come from the inclusionAI Ling-Harness repository, the English README, the Chinese mechanism document <cite>docs/lingcode.md</cite>, the English compaction page, and the v1.0.0 GitHub release. Harness Notes did not run the binary or the test suite. The mechanism document is in Chinese; the descriptions below are Harness Notes readings of that document, checked against the English README and compaction page where those pages overlap.</p>
+<p class="credit">Mechanisms and product claims come from the inclusionAI Ling-Harness repository, the English README, the Chinese mechanism document, the English compaction page, and the v1.0.0 GitHub release. Harness Notes did not run the binary or the test suite. Overlapping claims were checked against the English pages.</p>
 
-<h2 id="scope">A pi fork for jobs that cross several compactions</h2>
-<p>The <a class="link" href="https://github.com/inclusionAI/Ling-Harness">inclusionAI/Ling-Harness</a> repository describes the product as a long-horizon terminal coding-agent harness built on pi, with deterministic output guards, compaction fidelity and verification loops. The <a class="link" href="https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0">v1.0.0 release</a> is dated 24 December 2026 at 07:11:54 UTC and is marked as the first public release. It ships self-contained binaries for macOS, Linux and Windows on x64 and arm64, with bundled <code>fd</code> and <code>ripgrep</code>. The README says there is no npm package, no installer script and no self-update in this build.</p>
-<p>The <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md">English README</a> lists five capability groups: recovering from degenerate output; a guided explore–reproduce–fix–verify workflow; faithful compaction whose goal is not “shorter” but “does not lose the task”; deterministic tool semantics for timeout, working directory and exit codes; and sub-agents, with an optional verification loop in an independent read-only context. Built-in plugins are on by default and individually switchable. Verification is opt-in.</p>
-<p>The upstream note records that the tree was initialized from <code>earendil-works/pi</code> main on 27 July 2026 and re-imported from pi v0.84.2 on 15 August 2026. Ling-Harness keeps merging upstream. That is a maintenance choice with a harness consequence: every in-place edit has to survive the next re-import, which is why the long-horizon behaviour is mostly plugins plus a small set of core hooks.</p>
-<p>This site already covers another inclusionAI product, the <a class="link" href="agent-venus-report.html">Agent-Venus technical report</a>. Both sit under Ant Group / inclusionAI. They are not the same product. Agent-Venus is a family of open-weight multimodal agent models. Ling-Harness is a terminal coding harness. The Ling-Harness sources opened for this page do not mention Agent-Venus.</p>
+<p class="lead" id="scope">A long coding run fails in places a prompt cannot police. Ling-Harness, first published as v1.0.0 on 24 December 2026, is a terminal coding agent for jobs that last hours: many tool calls, many files, several context compactions. The README’s guiding principle is that the discipline those runs need belongs in the harness’s deterministic logic, rather than in prompts that rely on the model to comply. The product keeps pi’s agent loop. The fork adds default plugins for compaction fidelity, degenerate-output repair, background shells, tasks, workflow context and sub-agents. An independent read-only verification loop is opt-in. The same README states that the harness has no built-in permission system.</p>
 
-<h2 id="diagram">Core hooks, default plugins, one opt-in review loop</h2>
-<p>The mechanism document splits the fork into core changes that always apply, built-in plugins under <code>extensions/lingcode/</code>, and a small infrastructure layer those plugins ride on. Two core changes have no switch: bash timeout defaults to 600 seconds when the model omits <code>timeout</code>, and timing logs stay off unless <code>PI_TIMING=1</code>. The default plugin set, confirmed in the document’s startup example, is <code>bg-shell</code>, <code>compact-guard</code>, <code>output-anomaly-guard</code>, <code>subagent</code>, <code>task</code> and <code>workflow-prompt</code>. <code>verification-v2</code> is absent from that default set and from the “enable all built-ins” flag.</p>
-<figure class="frame-figure" id="diagram-figure">
-<svg viewBox="0 0 720 980" role="img" aria-labelledby="ling-arch-title ling-arch-desc">
-<title id="ling-arch-title">Ling-Harness plugin architecture for long-horizon runs</title>
-<desc id="ling-arch-desc">A user task enters the pi agent loop. Core hooks apply a 600 second bash timeout and an assistant-response buffer. Default plugins then handle output anomalies, compaction fidelity, background shells, tasks, workflow context and sub-agents. Optional verification-v2 runs a read-only audit. The README states there is no permission system, so the process keeps the launching user’s rights unless an outer sandbox is added.</desc>
-<rect x="0" y="0" width="720" height="980" fill="#ffffff"/>
-<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">LONG-HORIZON PATH</text>
-<rect x="16" y="40" width="688" height="56" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="360" y="74" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">User task · hours, many files, several compactions</text>
-<polygon points="360,112 352,100 368,100" fill="#0b5fff"/>
-<rect x="16" y="120" width="688" height="88" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
-<text x="360" y="154" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">pi agent loop + Ling-Harness core hooks</text>
-<text x="360" y="180" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">bash default timeout 600s · onAssistantResponse buffer · compact-guard bridge</text>
-<polygon points="360,224 352,212 368,212" fill="#0b5fff"/>
-<text x="20" y="248" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">DEFAULT PLUGINS</text>
-<rect x="16" y="260" width="220" height="92" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="126" y="292" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">output-anomaly-guard</text>
-<text x="126" y="316" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">rebuild literal tool calls</text>
-<text x="126" y="334" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">preview ≠ commit</text>
-<rect x="250" y="260" width="220" height="92" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="360" y="292" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">compact-guard</text>
-<text x="360" y="316" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">seven touchpoints</text>
-<text x="360" y="334" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">pinned task · head+tail</text>
-<rect x="484" y="260" width="220" height="92" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="594" y="292" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">bg-shell</text>
-<text x="594" y="316" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">exit ≠ process group empty</text>
-<text x="594" y="334" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">status projection notify</text>
-<rect x="16" y="368" width="220" height="80" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="126" y="400" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">task</text>
-<text x="126" y="424" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">TaskCreate / Get / Update / List</text>
-<rect x="250" y="368" width="220" height="80" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="360" y="400" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">workflow-prompt</text>
-<text x="360" y="424" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">env · git snapshot · workflow</text>
-<rect x="484" y="368" width="220" height="80" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="594" y="400" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">subagent</text>
-<text x="594" y="424" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12">isolated child sessions</text>
-<polygon points="360,464 352,452 368,452" fill="#9a3412"/>
-<rect x="16" y="472" width="688" height="88" rx="8" fill="#fff7ed" stroke="#9a3412"/>
-<text x="360" y="506" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">verification-v2 · opt-in only</text>
-<text x="360" y="532" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">read-only child: Read, Bash, SubmitReport · harness checks quotes and reruns witnesses</text>
-<polygon points="360,576 352,564 368,564" fill="#9a3412"/>
-<rect x="16" y="584" width="688" height="88" rx="8" fill="#9a3412"/>
-<text x="360" y="618" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">No built-in permission system</text>
-<text x="360" y="644" text-anchor="middle" fill="#ffedd5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">runs as the launching user · outer container or sandbox is the operator’s job</text>
-<rect x="16" y="696" width="688" height="256" rx="8" fill="#f8fafc" stroke="#d5dde6"/>
-<text x="36" y="728" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">WHAT THE HARNESS ENFORCES WITHOUT ASKING THE MODEL</text>
-<text x="36" y="760" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Genesis task text is re-pinned after every compaction, independent of model compliance.</text>
-<text x="36" y="788" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Tool-result tails survive: pytest summaries, compiler errors, persisted-output closers.</text>
-<text x="36" y="816" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">A complete literal tool-call frame is executed, not left as prose in the transcript.</text>
-<text x="36" y="844" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">A degenerate preview is discarded. Only an accepted attempt enters history.</text>
-<text x="36" y="872" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">A background command is unfinished while its process group still has members.</text>
-<text x="36" y="900" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Review can be requested. Authorization of filesystem, process and network is not gated.</text>
-<text x="36" y="928" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Diagram by Harness Notes, reconstructed from the README and docs/lingcode.md.</text>
-</svg>
-<figcaption>Ling-Harness keeps the pi loop and inserts deterministic plugins around the failure points of a long run. Verification is optional. Permission checks are absent. Diagram by Harness Notes.</figcaption>
+<h2 id="fork" data-num="01">A pi fork for jobs that cross several compactions</h2>
+<p>The inclusionAI repository describes the product as a long-horizon terminal coding-agent harness built on pi, with deterministic output guards, compaction fidelity and verification loops. The v1.0.0 release is dated 24 December 2026 at 07:11:54 UTC and is marked as the first public release. It ships self-contained binaries for macOS, Linux and Windows on x64 and arm64, with bundled file-find and search tools. The README says there is no npm package, no installer script and no self-update in this build.</p>
+<p>The English README lists five capability groups: recovering from degenerate output; a guided explore–reproduce–fix–verify workflow; faithful compaction whose goal is not “shorter” but “does not lose the task”; deterministic tool semantics for timeout, working directory and exit codes; and sub-agents, with an optional verification loop in an independent read-only context. Built-in plugins are on by default and individually switchable. Verification is opt-in.</p>
+<p>The upstream note records that the tree was initialized from pi main on 27 July 2026 and re-imported from pi v0.84.2 on 15 August 2026. Ling-Harness keeps merging upstream. That is a maintenance choice with a harness consequence: every in-place edit has to survive the next re-import, which is why the long-horizon behaviour is mostly plugins plus a small set of core hooks.</p>
+<p>This site already covers another inclusionAI product, the Agent-Venus technical report. Both sit under Ant Group / inclusionAI. They are not the same product. Agent-Venus is a family of open-weight multimodal agent models. Ling-Harness is a terminal coding harness. The Ling-Harness sources opened for this page do not mention Agent-Venus.</p>
+
+<h2 id="loop" data-num="02">Core hooks, default plugins, one opt-in review loop</h2>
+<p>The mechanism document splits the fork into core changes that always apply, built-in plugins, and a small infrastructure layer those plugins ride on. Two core changes have no switch: bash timeout defaults to 600 seconds when the model omits a timeout, and timing logs stay off unless an operator turns them on. The default plugin set, confirmed in the document’s startup example, covers background shells, compaction fidelity, output repair, sub-agents, tasks and workflow context. The verification plugin is absent from that default set and from the “enable all built-ins” flag.</p>
+
+<figure class="diagram-frame" id="fig-loop">
+  <div class="pipeline-canvas">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 760" width="1360" height="760" role="img" aria-labelledby="ling-fig1-title ling-fig1-desc">
+      <title id="ling-fig1-title">Ling-Harness long-horizon execution loop and discipline guardrails</title>
+      <desc id="ling-fig1-desc">Three swimlanes labeled CONTROL, EXECUTION, and GUARD. A user task enters the pi loop. Default plugins repair output, compact faithfully, and finish background shells only when the process group is empty. Optional verification is read-only. The README states there is no permission system.</desc>
+      <defs>
+        <pattern id="ling-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.9" fill="#334155" opacity="0.4"/>
+        </pattern>
+        <marker id="ling-arr-p" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#a855f7"/></marker>
+        <marker id="ling-arr-b" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#3b82f6"/></marker>
+        <marker id="ling-arr-o" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#f97316"/></marker>
+        <marker id="ling-arr-g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#eab308"/></marker>
+        <marker id="ling-arr-r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#ef4444"/></marker>
+      </defs>
+      <rect width="1360" height="760" fill="#0d1117"/>
+      <rect width="1360" height="760" fill="url(#ling-dots)"/>
+      <rect x="28" y="24" width="1304" height="74" rx="6" fill="#131922" stroke="#334155" stroke-width="1.2"/>
+      <circle cx="52" cy="48" r="5" fill="#ef4444"/>
+      <circle cx="70" cy="48" r="5" fill="#eab308"/>
+      <circle cx="88" cy="48" r="5" fill="#10b981"/>
+      <text x="112" y="53" class="mono" font-size="11.5" font-weight="600" fill="#94a3b8" letter-spacing="0.08em">PIPELINE // LONG-HORIZON HARNESS</text>
+      <text x="112" y="81" class="sans" font-size="22" font-weight="600" fill="#e2e8f0">Hours-long discipline lives in the harness, not the prompt</text>
+      <rect x="1088" y="44" width="222" height="32" rx="4" fill="#2b0b0e" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="1199" y="64" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#fca5a5">NO PERMISSION SYSTEM</text>
+
+      <rect x="28" y="118" width="1304" height="168" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="118" width="38" height="168" rx="6" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="47" y="202" text-anchor="middle" transform="rotate(-90 47 202)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#c4b5fd">CONTROL</text>
+
+      <rect x="28" y="304" width="1304" height="188" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="304" width="38" height="188" rx="6" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="47" y="398" text-anchor="middle" transform="rotate(-90 47 398)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#93c5fd">EXECUTION</text>
+
+      <rect x="28" y="510" width="1304" height="168" rx="6" fill="#131922" fill-opacity="0.92" stroke="#334155"/>
+      <rect x="28" y="510" width="38" height="168" rx="6" fill="#2e1808" stroke="#ea580c"/>
+      <text x="47" y="594" text-anchor="middle" transform="rotate(-90 47 594)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#fdba74">GUARD</text>
+
+      <path d="M 268,202 H 338" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#ling-arr-p)"/>
+      <rect x="276" y="180" width="54" height="18" rx="9" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="303" y="193" text-anchor="middle" class="mono" font-size="9.5" fill="#c4b5fd">task</text>
+
+      <path d="M 560,202 H 630" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#ling-arr-p)"/>
+      <rect x="568" y="180" width="54" height="18" rx="9" fill="#1e1b4b" stroke="#7c3aed"/>
+      <text x="595" y="193" text-anchor="middle" class="mono" font-size="9.5" fill="#c4b5fd">loop</text>
+
+      <path d="M 478,246 V 286 Q 478,294 470,294 H 250 Q 242,294 242,302 V 340" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#ling-arr-b)"/>
+      <rect x="268" y="278" width="128" height="18" rx="9" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="332" y="291" text-anchor="middle" class="mono" font-size="9.5" fill="#93c5fd">tool calls</text>
+
+      <path d="M 760,246 V 286 Q 760,294 768,294 H 900 Q 908,294 908,302 V 340" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#ling-arr-b)"/>
+      <rect x="792" y="278" width="128" height="18" rx="9" fill="#1e3a5f" stroke="#3b82f6"/>
+      <text x="856" y="291" text-anchor="middle" class="mono" font-size="9.5" fill="#93c5fd">shells / kids</text>
+
+      <path d="M 242,456 V 492 Q 242,500 250,500 H 430 Q 438,500 438,508 V 546" fill="none" stroke="#f97316" stroke-width="1.8" marker-end="url(#ling-arr-o)"/>
+      <rect x="268" y="484" width="132" height="18" rx="9" fill="#2e1808" stroke="#f97316"/>
+      <text x="334" y="497" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">compact / repair</text>
+
+      <path d="M 908,456 V 492 Q 908,500 900,500 H 760 Q 752,500 752,508 V 546" fill="none" stroke="#f97316" stroke-width="1.8" marker-end="url(#ling-arr-o)"/>
+      <rect x="792" y="484" width="118" height="18" rx="9" fill="#2e1808" stroke="#f97316"/>
+      <text x="851" y="497" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">empty group</text>
+
+      <path d="M 1188,594 H 1312 Q 1320,594 1320,586 V 210 Q 1320,202 1312,202 H 1146" fill="none" stroke="#eab308" stroke-width="2" marker-end="url(#ling-arr-g)"/>
+      <rect x="1154" y="168" width="150" height="18" rx="9" fill="#272006" stroke="#eab308"/>
+      <text x="1229" y="181" text-anchor="middle" class="mono" font-size="9.5" fill="#fde047">accepted attempt only</text>
+
+      <path d="M 438,620 H 392" fill="none" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#ling-arr-r)"/>
+
+      <g>
+        <rect x="84" y="148" width="184" height="108" rx="6" fill="#131922" stroke="#475569" stroke-width="1.4"/>
+        <text x="176" y="180" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#e2e8f0">User task</text>
+        <text x="176" y="202" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">hours · many files</text>
+        <text x="176" y="222" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">several compactions</text>
+      </g>
+      <g>
+        <rect x="342" y="142" width="218" height="120" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8"/>
+        <text x="451" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#f3e8ff">pi agent loop</text>
+        <text x="451" y="198" text-anchor="middle" class="mono" font-size="11" fill="#c4b5fd">kept from upstream</text>
+        <text x="451" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">bash default 600 s</text>
+        <text x="451" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">core hooks always on</text>
+      </g>
+      <g>
+        <rect x="634" y="142" width="230" height="120" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.6"/>
+        <text x="749" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#f3e8ff">Default plugins</text>
+        <text x="749" y="198" text-anchor="middle" class="mono" font-size="11" fill="#c4b5fd">on unless switched off</text>
+        <text x="749" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">compact · repair · shells</text>
+        <text x="749" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">tasks · workflow · kids</text>
+      </g>
+      <g>
+        <rect x="938" y="142" width="200" height="120" rx="6" fill="#131922" stroke="#eab308" stroke-width="1.5"/>
+        <text x="1038" y="176" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#fef9c3">Optional review</text>
+        <text x="1038" y="198" text-anchor="middle" class="mono" font-size="11" fill="#fde047">off by default</text>
+        <text x="1038" y="220" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">read-only child session</text>
+        <text x="1038" y="240" text-anchor="middle" class="mono" font-size="11" fill="#e2e8f0">never emits PASS</text>
+      </g>
+
+      <g>
+        <rect x="84" y="344" width="316" height="112" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="242" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#eff6ff">Foreground tools</text>
+        <text x="242" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">cwd persists · spill stays local</text>
+        <text x="242" y="424" text-anchor="middle" class="mono" font-size="11" fill="#dbeafe">omitted timeout becomes 600 s</text>
+      </g>
+      <g>
+        <rect x="430" y="344" width="316" height="112" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.6"/>
+        <text x="588" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#eff6ff">Background shells</text>
+        <text x="588" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">exit is not completion</text>
+        <text x="588" y="424" text-anchor="middle" class="mono" font-size="11" fill="#dbeafe">done only when group empty</text>
+      </g>
+      <g>
+        <rect x="776" y="344" width="412" height="112" rx="6" fill="#131922" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="982" y="378" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#e2e8f0">Sub-agents and tasks</text>
+        <text x="982" y="402" text-anchor="middle" class="mono" font-size="11" fill="#93c5fd">isolated child sessions</text>
+        <text x="982" y="424" text-anchor="middle" class="mono" font-size="11" fill="#cbd5e1">Explore role is read-only search, not a process gate</text>
+      </g>
+
+      <g>
+        <rect x="84" y="546" width="300" height="108" rx="6" fill="#2b0b0e" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="5,3"/>
+        <text x="234" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#fecaca">Discarded preview</text>
+        <text x="234" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fca5a5">retry withdraws the live stream</text>
+        <text x="234" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fca5a5">nothing from that attempt enters history</text>
+      </g>
+      <g>
+        <rect x="414" y="546" width="330" height="108" rx="6" fill="#2e1808" stroke="#f97316" stroke-width="1.7"/>
+        <text x="579" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#ffedd5">Compaction and output repair</text>
+        <text x="579" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fdba74">pin original task · keep both ends of tools</text>
+        <text x="579" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fed7aa">rebuild a complete leaked tool-call frame</text>
+      </g>
+      <g>
+        <rect x="774" y="546" width="414" height="108" rx="6" fill="#272006" stroke="#eab308" stroke-width="1.5"/>
+        <text x="981" y="580" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#fef9c3">Commit only an accepted attempt</text>
+        <text x="981" y="604" text-anchor="middle" class="mono" font-size="11" fill="#fde047">preview streams live · history waits</text>
+        <text x="981" y="626" text-anchor="middle" class="mono" font-size="11" fill="#fef08a">launching user still owns filesystem and network</text>
+      </g>
+
+      <rect x="28" y="698" width="1304" height="40" rx="5" fill="#131922" stroke="#334155"/>
+      <circle cx="52" cy="718" r="4.5" fill="#a855f7"/>
+      <text x="64" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Control</text>
+      <circle cx="148" cy="718" r="4.5" fill="#3b82f6"/>
+      <text x="160" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Execution</text>
+      <circle cx="268" cy="718" r="4.5" fill="#f97316"/>
+      <text x="280" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Guard</text>
+      <circle cx="360" cy="718" r="4.5" fill="#eab308"/>
+      <text x="372" y="722" class="mono" font-size="10.5" fill="#cbd5e1">Accepted commit</text>
+      <text x="1312" y="722" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">v1.0.0 · 24 December 2026</text>
+    </svg>
+  </div>
+  <figcaption><b>Fig. 1</b>Ling-Harness keeps the pi loop and inserts default plugins around the failure points of a long run. Verification is optional. Permission checks are absent, so the process keeps the launching user’s rights.</figcaption>
 </figure>
 
-<h2 id="compact">Compact-guard’s seven touchpoints keep the task, not just a shorter transcript</h2>
-<p>The English compaction page says core compaction follows upstream pi semantics, and that every Ling-Harness-specific compaction behaviour lives in <code>compact-guard</code>, which is in the default set. Disable it and the session falls back to pi behaviour: split turns always take the two-request flow, a length-stopped summary always fails, summaries carry no dedicated file or user-message sections, and no transcript pointer is appended. The mechanism document says a loaded plugin logs <code>[compact-guard] loaded (touchpoints=7, ...)</code>.</p>
-<p>The seven touchpoints are the compaction contract. They are listed below from the English compaction table, with the mechanism document’s matching names.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Touchpoint</th><th>Default compact-guard behaviour</th><th>Failure it is meant to stop</th></tr></thead>
-<tbody>
-<tr><td><code>resolveSummarization</code></td><td>Salvage a length-stopped summary by dropping the trailing partial section if at least 500 characters remain. Stray tool calls are still rejected.</td><td>A failed summary leaves the session stuck against the context wall.</td></tr>
-<tr><td><code>shouldFoldTurnPrefix</code></td><td>Fold the prefix back into the history input when there is no earlier history, or when the estimated prefix is under 8,000 tokens.</td><td>A second summarization round trip that does not pay for itself.</td></tr>
-<tr><td><code>summarizationThinkingLevel</code></td><td>Summarization thinking is off by default. <code>LINGCODE_COMPACTION_THINKING=on</code> restores the session level.</td><td>Reasoning tokens competing with the summary for the output budget, then being discarded.</td></tr>
-<tr class="hl"><td><code>enhanceSummary</code></td><td>Pin the session’s genesis task statement in a <code>&lt;pinned-user-instructions&gt;</code> block and re-pin it on every generation.</td><td>A later summary that paraphrases away the original request.</td></tr>
-<tr><td><code>getSummarizationPrompt</code></td><td>Extend the outline with <code>## All User Messages</code> kept verbatim, and <code>## Files and Code Sections</code> labelled READ or MODIFIED.</td><td>Mid-session user corrections and file identity disappearing into a generic recap.</td></tr>
-<tr class="hl"><td><code>serializeToolResult</code></td><td>Keep 2,000 characters of head and 500 of tail, with a truncation marker in the middle. Head-only truncation is the compact-guard-off path.</td><td>Pytest summaries, compiler errors and persisted-output closers sitting in the tail and never reaching the summarizer.</td></tr>
-<tr><td><code>appendTranscriptPointer</code></td><td>At assembly time, add a recovery pointer only when <code>LINGCODE_COMPACTION_TRANSCRIPT_PATH</code> is set. The stored summary stays unchanged. Session JSONL is not a fallback.</td><td>A compacted session with no way back to the pre-summary transcript, or a pointer injected when the operator never asked for one.</td></tr>
-</tbody></table></div>
-<p class="caption">Source: Ling-Harness compaction page, “Ling-Harness Compaction Customizations (compact-guard)”, and docs/lingcode.md §5.6. Harness Notes did not run compaction.</p>
-<p>Two design choices sit under that table. First, the pinned task anchor does not ask the summarizer to remember the request. The harness writes the genesis instruction back after every generation. Second, tool-result serialization is no longer a head slice. The compaction page states that bash <code>&lt;/persisted-output&gt;</code> closers, timeout and abort status lines, pytest summaries and compiler errors sit in the tail, while <code>Exit code N</code> and the persisted-output path sit in the head. Head-only 2,000-character truncation, the compact-guard-off path, drops the tail.</p>
-<p>The same compaction page records two core divergences that stay even if the plugin is off. Machine <code>&lt;read-files&gt;</code> / <code>&lt;modified-files&gt;</code> lists remain removed, because they tracked only Read, Write and Edit calls and missed edits made through the shell. Persisted task reminders remain conversation content rather than a snapshot replay.</p>
-<p>This site’s <a class="link" href="part-3-prefix-freezing-compaction.html">compaction-threshold note</a> asked a different question: with retrieval enabled, compacting at 60% instead of 95% reduced mean context from 181k to 130k tokens per turn on adapted BEAM. That experiment is about when to summarize. Ling-Harness is about what a summary is forbidden to drop. The two mechanisms compose. An earlier threshold still loses the task if the summary is allowed to rewrite the original instruction, or if the summarizer never sees the failing pytest tail.</p>
+<h2 id="contrast" data-num="03">A prompt can ask for discipline. The harness can refuse to drop it.</h2>
+<p>A prompt-only design tells the model to remember the original task, to keep the failing test tail, and to wait until background children finish. Those instructions sit in the same window the model is free to paraphrase, truncate, or ignore after a compaction. Ling-Harness writes the genesis instruction back after every summary, keeps both ends of tool results for the summarizer, and treats a background command as unfinished while its process group still has members. Fig. 2 is that structural contrast.</p>
 
-<h2 id="output">Output-anomaly-guard rebuilds literal tool calls and splits preview from commit</h2>
-<p>The mechanism document describes <code>output-anomaly-guard</code> as a default plugin whose job is to sanitize newlines, think tags and garbled output, rebuild leaked literal tool-call frames, retry talk-without-action and repetition, and resume after a length stop. Loading it puts the session into buffer mode.</p>
+<figure class="diagram-frame" id="fig-contrast">
+  <div class="diagram-scale-host" data-design-width="1360">
+    <div class="trust-canvas" id="fig2-canvas">
+      <div class="header">
+        <div>
+          <div class="eyebrow">STRUCTURE · PROMPT-ONLY VERSUS HARNESS-ENFORCED STATE</div>
+          <h1>Who is allowed to drop the task</h1>
+          <p class="subtitle">A prompt asks the model to remember. The harness re-pins the original request, keeps tool-result tails, and waits for an empty process group.</p>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch swatch-accent"></span>Model may drop</div>
+          <div class="legend-item"><span class="swatch swatch-dash"></span>Isolation boundary</div>
+          <div class="legend-item"><span class="swatch swatch-link"></span>Harness rewrite</div>
+          <div class="legend-item"><span class="swatch swatch-safe"></span>State that survives</div>
+        </div>
+      </div>
+      <div class="diagram-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 560" width="1232" height="560">
+          <defs>
+            <marker id="ling2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#4f5d75"/></marker>
+            <marker id="ling2-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#c04e32"/></marker>
+            <marker id="ling2-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#33598a"/></marker>
+            <marker id="ling2-safe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2d6a56"/></marker>
+          </defs>
+          <rect x="0" y="0" width="1232" height="560" fill="#faf9f6"/>
+          <line x1="616" y1="16" x2="616" y2="500" stroke="rgba(45,49,66,0.12)"/>
+
+          <text x="24" y="36" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#c04e32">01 · PROMPT-ONLY</text>
+          <text x="24" y="58" font-family="'Geist', sans-serif" font-size="18" font-weight="600" fill="#2d3142">Ask the model to remember</text>
+          <text x="24" y="76" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">compliance is a hope, not a write</text>
+
+          <text x="640" y="36" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#2d6a56">02 · HARNESS-ENFORCED</text>
+          <text x="640" y="58" font-family="'Geist', sans-serif" font-size="18" font-weight="600" fill="#2d3142">Rewrite state after every generation</text>
+          <text x="640" y="76" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">the model cannot drop the pin</text>
+
+          <rect x="20" y="96" width="572" height="372" rx="4" fill="rgba(192,78,50,0.06)" stroke="#c04e32" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <rect x="32" y="88" width="168" height="16" fill="#faf9f6"/>
+          <text x="38" y="100" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#c04e32">MODEL-COMPLIANT ZONE</text>
+
+          <rect x="640" y="96" width="572" height="372" rx="4" fill="rgba(45,106,86,0.06)" stroke="#2d6a56" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <rect x="652" y="88" width="196" height="16" fill="#faf9f6"/>
+          <text x="658" y="100" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#2d6a56">HARNESS-OWNED STATE</text>
+
+          <path d="M 306,168 V 196" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#ling2-accent)"/>
+          <path d="M 306,268 V 296" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#ling2-accent)"/>
+          <path d="M 306,368 V 396" fill="none" stroke="#c04e32" stroke-width="1.3" marker-end="url(#ling2-accent)"/>
+
+          <path d="M 926,168 V 196" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#ling2-safe)"/>
+          <path d="M 926,268 V 296" fill="none" stroke="#33598a" stroke-width="1.3" marker-end="url(#ling2-link)"/>
+          <path d="M 926,368 V 396" fill="none" stroke="#2d6a56" stroke-width="1.3" marker-end="url(#ling2-safe)"/>
+
+          <g>
+            <rect x="86" y="116" width="440" height="52" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+            <text x="306" y="138" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Original task in the first user message</text>
+            <text x="306" y="156" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#5a6580">later summary may paraphrase it away</text>
+          </g>
+          <g>
+            <rect x="86" y="198" width="440" height="70" rx="3" fill="rgba(192,78,50,0.10)" stroke="#c04e32" stroke-width="1.4"/>
+            <text x="306" y="224" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#111111">Head-only tool cut</text>
+            <text x="306" y="244" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#c04e32">pytest tail and compiler errors can vanish</text>
+            <text x="306" y="258" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">next turn treats a red suite as verified</text>
+          </g>
+          <g>
+            <rect x="86" y="298" width="440" height="70" rx="3" fill="#ffffff" stroke="#c04e32" stroke-width="1.3"/>
+            <text x="306" y="324" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Shell exit counted as done</text>
+            <text x="306" y="344" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#c04e32">children can still be writing</text>
+            <text x="306" y="358" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">sleep polls burn the rest of the job</text>
+          </g>
+          <g>
+            <rect x="86" y="398" width="440" height="52" rx="3" fill="#c04e32" stroke="#c04e32"/>
+            <text x="306" y="420" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#ffffff">State lives in the model’s last reply</text>
+            <text x="306" y="438" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="rgba(255,255,255,0.9)">a missed instruction is silent loss</text>
+          </g>
+
+          <g>
+            <rect x="706" y="116" width="440" height="52" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+            <text x="926" y="138" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Genesis task pinned and re-pinned</text>
+            <text x="926" y="156" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#2d6a56">8,000 characters · at most four anchors</text>
+          </g>
+          <g>
+            <rect x="706" y="198" width="440" height="70" rx="3" fill="rgba(51,89,138,0.08)" stroke="#33598a" stroke-width="1.4"/>
+            <text x="926" y="224" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Head 2,000 plus tail 500</text>
+            <text x="926" y="244" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#33598a">exit codes stay in the head</text>
+            <text x="926" y="258" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">failing summaries stay in the tail</text>
+          </g>
+          <g>
+            <rect x="706" y="298" width="440" height="70" rx="3" fill="#ffffff" stroke="#2d6a56" stroke-width="1.3"/>
+            <text x="926" y="324" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#2d3142">Done means an empty process group</text>
+            <text x="926" y="344" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="#2d6a56">lingering keeps timeout and size limits armed</text>
+            <text x="926" y="358" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" fill="#4f5d75">notify only when the notice enters context</text>
+          </g>
+          <g>
+            <rect x="706" y="398" width="440" height="52" rx="3" fill="#2d6a56" stroke="#2d6a56"/>
+            <text x="926" y="420" text-anchor="middle" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#ffffff">State lives in harness writes</text>
+            <text x="926" y="438" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" fill="rgba(255,255,255,0.9)">the next generation still sees the pin</text>
+          </g>
+
+          <line x1="24" y1="492" x2="1208" y2="492" stroke="#d5d0c6"/>
+          <rect x="24" y="508" width="572" height="36" rx="2" fill="rgba(192,78,50,0.10)"/>
+          <text x="310" y="531" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#c04e32">LOSS MODE: MODEL FORGETS OR TRUNCATES</text>
+          <rect x="640" y="508" width="568" height="36" rx="2" fill="rgba(45,106,86,0.10)"/>
+          <text x="924" y="531" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" fill="#2d6a56">SURVIVAL MODE: HARNESS REWRITES THE STATE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 2</b>Prompt-only discipline leaves the original task, the failing tool tail, and background completion inside the model’s last reply. Ling-Harness rewrites those three pieces of state after every generation.</figcaption>
+</figure>
+
+<h2 id="compact" data-num="04">The compaction plugin keeps the task, not just a shorter transcript</h2>
+<p>The English compaction page says core compaction follows upstream pi semantics, and that every Ling-Harness-specific compaction behaviour lives in the default compaction plugin. Disable it and the session falls back to pi behaviour: split turns always take the two-request flow, a length-stopped summary always fails, summaries carry no dedicated file or user-message sections, and no transcript pointer is appended. The mechanism document says a loaded plugin logs that seven touchpoints are active.</p>
+<p>The seven touchpoints are the compaction contract. A length-stopped summary is salvaged by dropping the trailing partial section if at least 500 characters remain; stray tool calls are still rejected. A short turn prefix is folded back into history when it is the whole compactable range or under 8,000 estimated tokens. Summarization thinking is off by default, with an environment override that restores the session level. The genesis task statement is pinned and re-pinned on every generation. The summary outline is extended with every user message kept verbatim, plus files and code sections labelled as read or modified. Tool results keep 2,000 characters of head and 500 of tail, with a truncation marker in the middle. A recovery pointer is appended only when the operator sets a transcript path; the stored summary stays unchanged, and session logs are not a fallback.</p>
+<p>Two design choices sit under that list. The pinned task anchor does not ask the summarizer to remember the request. The harness writes the genesis instruction back after every generation, capped at 8,000 characters and at most four anchors across generations. The pin is unconditional, because a skip-if-already-quoted filter would drop the block the next generation needs to parse. Tool-result serialization is no longer a head slice. Bash persisted-output closers, timeout and abort status lines, pytest summaries and compiler errors sit in the tail, while exit codes and the persisted-output path sit in the head. Head-only 2,000-character truncation, the plugin-off path, drops the tail. If a result already fits in 2,500 characters, the whole thing is kept. The tail is aligned to a newline unless that would walk back more than 200 characters.</p>
+<p>The same compaction page records two core divergences that stay even if the plugin is off. Machine lists of files read and modified remain removed, because they tracked only dedicated read, write and edit calls and missed edits made through the shell. Persisted task reminders remain conversation content rather than a snapshot replay. After a successful compact, Ling-Harness salvages a truncated summary when at least 500 characters remain. A summary response that contains a tool-call block is rejected. Hitting the context wall is treated as worse than losing the last section.</p>
+<p>This site’s compaction-threshold note asked a different question: with retrieval enabled, compacting at 60% instead of 95% reduced mean context from 181 thousand to 130 thousand tokens per turn on adapted BEAM. That experiment is about when to summarize. Ling-Harness is about what a summary is forbidden to drop. The two mechanisms compose. An earlier threshold still loses the task if the summary is allowed to rewrite the original instruction, or if the summarizer never sees the failing pytest tail.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Touchpoint</th>
+<th>Default behaviour</th>
+<th>Failure it stops</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length-stopped summary</td>
+<td>Drop the trailing partial section if 500 characters remain</td>
+<td>A failed summary leaves the session against the context wall</td>
+<td>Salvage</td>
+</tr>
+<tr>
+<td>Short turn prefix</td>
+<td>Fold back when it is the whole range or under 8,000 tokens</td>
+<td>A second summarization round trip that does not pay for itself</td>
+<td>Fold</td>
+</tr>
+<tr>
+<td>Summarization thinking</td>
+<td>Off by default; an override restores the session level</td>
+<td>Reasoning tokens competing with the summary, then discarded</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Genesis task</td>
+<td>Pin and re-pin the original request on every generation</td>
+<td>A later summary that paraphrases away the original request</td>
+<td>Pinned</td>
+</tr>
+<tr>
+<td>Summary outline</td>
+<td>Keep every user message, plus files labelled read or modified</td>
+<td>Mid-session corrections and file identity disappearing</td>
+<td>Extended</td>
+</tr>
+<tr>
+<td>Tool results</td>
+<td>Keep 2,000 characters of head and 500 of tail</td>
+<td>Pytest summaries and compiler errors never reaching the summarizer</td>
+<td>Both ends</td>
+</tr>
+<tr>
+<td>Transcript pointer</td>
+<td>Append only when the operator sets a transcript path</td>
+<td>A pointer injected when nobody asked for one</td>
+<td>Opt-in</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. The seven compaction touchpoints. Verdicts name the harness action, not a score.</p>
+
+<h2 id="output" data-num="05">Output repair rebuilds leaked tool calls and splits preview from commit</h2>
+<p>The mechanism document describes the output-repair plugin as a default whose job is to sanitize newlines, think tags and garbled output, rebuild leaked literal tool-call frames, retry talk-without-action and repetition, and resume after a length stop. Loading it puts the session into buffer mode.</p>
 <p>Sanitization strips unpaired think closing tags, collapses runs of two or more newlines to one, and trims. Only text blocks change. Tool-call blocks are left alone. History is not rewritten, and the document says the guard does not inject a coaching prompt; recovery relies on resampling.</p>
-<p>The literal-tool-call path is the deterministic repair. If the assistant text contains a complete <code>&lt;tool_call&gt;</code> frame with closed tags and complete arguments, the guard synthesizes a structured tool call and submits it. Ordinary text before the frame stays as content. The name need not be in the session tool table; an unknown-tool error then arrives as a tool result. That reconstruction does not consume retry budget. If parsing fails, the guard takes a guided retry, with a documented <code>toollikeMax</code> of 2. If the retry repeats the same anomaly fingerprint, or the budget is exhausted, the guard strips the frame text in place and submits, rather than leaving a raw frame in the session.</p>
-<p>Repetition uses a documented threshold: the same non-empty line more than 10 times and more than 20% of the text, in either the visible reply or the thinking block. The ratio is taken from the repeated line with the largest share, not from the line with the most repeats, so a short slogan cannot hide a long repeated sentence. Talk-without-action retries only on a normal stop that declared a next action, with a documented <code>prematureMax</code> of 1. Core <code>onAssistantResponseMaxRetries</code> defaults to 1 per turn.</p>
+<p>The literal-tool-call path is the deterministic repair. If the assistant text contains a complete tool-call frame with closed tags and complete arguments, the guard synthesizes a structured tool call and submits it. Ordinary text before the frame stays as content. The name need not be in the session tool table; an unknown-tool error then arrives as a tool result. That reconstruction does not consume retry budget. If parsing fails, the guard takes a guided retry, with a documented tool-like budget of 2. If the retry repeats the same anomaly fingerprint, or the budget is exhausted, the guard strips the frame text in place and submits, rather than leaving a raw frame in the session.</p>
+<p>Repetition uses a documented threshold: the same non-empty line more than 10 times and more than 20% of the text, in either the visible reply or the thinking block. The ratio is taken from the repeated line with the largest share, not from the line with the most repeats, so a short slogan cannot hide a long repeated sentence. Talk-without-action retries only on a normal stop that declared a next action, with a documented premature budget of 1. Core assistant-response retries default to 1 per turn.</p>
 <p>Length stops enter the same path. A truncated reply with no tool call is resampled, with a documented length budget of 2 and a resume hint. A truncated reply that already contains a tool call is not retried by the guard; the agent loop fails those tool calls so the model can resend them.</p>
-<p>The implementation section is the part operators of other harnesses should copy. With the guard loaded, streaming uses two channels. Provisional preview events render live and are never pushed into <code>context.messages</code>. Only an accepted attempt is committed, replayed from the buffered deltas, and written once at <code>message_end</code>. A retry emits <code>message_discard</code>, which withdraws the preview. Extensions and older RPC clients that ignore the preview channel still see the same commit stream as before the guard. JSON traces and default RPC filter the preview unless <code>PI_LOG_STREAMING=1</code>. Sub-agent sessions and one-shot summarization calls are covered through an output-guard bridge when the plugin is loaded.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Assistant outcome</th><th>Guard action</th><th>What enters history</th></tr></thead>
+<p>With the guard loaded, streaming uses two channels. Provisional preview events render live and are never pushed into conversation history. Only an accepted attempt is committed, replayed from the buffered deltas, and written once at the end of the message. A retry withdraws the preview. Extensions and older clients that ignore the preview channel still see the same commit stream as before the guard. Sub-agent sessions and one-shot summarization calls are covered through an output-guard bridge when the plugin is loaded.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Assistant outcome</th>
+<th>Guard action</th>
+<th>What enters history</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Complete literal tool-call frame</td><td>Rebuild a structured tool call and submit</td><td>The reconstructed call, plus any leading prose</td></tr>
-<tr><td>Unparseable tool-like leak</td><td>Guided retry, then strip the frame if the fingerprint repeats</td><td>A later accepted sample, or the stripped text</td></tr>
-<tr class="hl"><td>Repeated line above the 10-count and 20% share bar</td><td>Resample</td><td>Nothing from the discarded preview</td></tr>
-<tr><td>Sanitized but otherwise acceptable</td><td>Replace the final message in place</td><td>The sanitized text; preview may still show the raw stream</td></tr>
-<tr><td>Accepted unchanged</td><td>Pass through</td><td>The original final message</td></tr>
-</tbody></table></div>
-<p class="caption">Source: docs/lingcode.md §5.1 and §6. Thresholds and budgets are the document’s. Harness Notes did not replay degenerate model outputs.</p>
+<tr>
+<td>Complete leaked tool-call frame</td>
+<td>Rebuild a structured call and submit</td>
+<td>The reconstructed call, plus any leading prose</td>
+<td>Execute</td>
+</tr>
+<tr>
+<td>Unparseable tool-like leak</td>
+<td>Guided retry, then strip if the fingerprint repeats</td>
+<td>A later accepted sample, or the stripped text</td>
+<td>Retry</td>
+</tr>
+<tr>
+<td>Repeated line above the 10-count and 20% share bar</td>
+<td>Resample</td>
+<td>Nothing from the discarded preview</td>
+<td>Discard</td>
+</tr>
+<tr>
+<td>Sanitized but otherwise acceptable</td>
+<td>Replace the final message in place</td>
+<td>The sanitized text; preview may still show the raw stream</td>
+<td>Rewrite</td>
+</tr>
+<tr>
+<td>Accepted unchanged</td>
+<td>Pass through</td>
+<td>The original final message</td>
+<td>Commit</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 2. Output-repair outcomes. Thresholds and budgets are the documentation’s. Harness Notes did not replay degenerate model outputs.</p>
 
-<h2 id="shell">A background shell is done when the process group is empty</h2>
-<p>The README’s long-run claim depends on not burning wall time in sleep polls. The <code>bg-shell</code> plugin is the tool for that. Core bash calls the extension only when <code>run_in_background: true</code>. Foreground bash, working-directory persistence and spill stay on the original path. The extension registers <code>BashBgStatus</code> and <code>BashBgStop</code>.</p>
-<p>Completion is a state projection, the same pattern the sub-agent plugin uses. A notification is pending when the task is done, not yet delivered, and not yet consumed. Three injection points query that set: <code>turn_end</code> as a steer before the next model call, <code>agent_settled</code> at a run boundary, and an immediate follow-up if the session is idle when the task finishes. Delivery is marked only when the notification actually enters context, so a failed inject can be retried.</p>
-<p>The completion rule is the operational detail. Shell exit is not the end of output. If the process group still has members, the task moves to <code>lingering</code>. Notifications, timeout and size limits stay armed. The task is marked done only when the group is empty. A single file over 256 MB is a size stop. Background timeout is unlimited unless the model sets one; a timeout SIGKILLs the tree and notifies exit 137. Custom or remote exec backends silently ignore the background field and run in the foreground. Concurrent background tasks are capped at 32. Logs are swept at session start after a default 72-hour TTL, skipping active tasks.</p>
-<p>Foreground bash, by contrast, now has a 600,000 ms default when the model omits timeout. An explicit model value is honoured even above the 900,000 ms figure the tool description suggests as a ceiling. Illegal or non-positive values throw. That default is a core change, not a plugin.</p>
+<h2 id="shell" data-num="06">A background shell is done when the process group is empty</h2>
+<p>The README’s long-run claim depends on not burning wall time in sleep polls. The background-shell plugin is the tool for that. Core bash calls the extension only when the model asks to run in the background. Foreground bash, working-directory persistence and spill stay on the original path. The extension also registers status and stop tools.</p>
+<p>Completion is a state projection, the same pattern the sub-agent plugin uses. A notification is pending when the task is done, not yet delivered, and not yet consumed. Three injection points query that set: at turn end as a steer before the next model call, at a run boundary, and as an immediate follow-up if the session is idle when the task finishes. Delivery is marked only when the notification actually enters context, so a failed inject can be retried.</p>
+<p>The completion rule is the operational detail. Shell exit is not the end of output. If the process group still has members, the task moves to a lingering state. Notifications, timeout and size limits stay armed. The task is marked done only when the group is empty. A single file over 256 MB is a size stop. Background timeout is unlimited unless the model sets one; a timeout kills the tree and notifies exit 137. Custom or remote exec backends silently ignore the background field and run in the foreground. Concurrent background tasks are capped at 32. Logs are swept at session start after a default 72-hour lifetime, skipping active tasks.</p>
+<p>Foreground bash, by contrast, now has a 600,000 millisecond default when the model omits timeout. An explicit model value is honoured even above the 900,000 millisecond figure the tool description suggests as a ceiling. Illegal or non-positive values throw. That default is a core change, not a plugin.</p>
 
-<h2 id="verify">Optional verification is a read-only audit, not a completion gate</h2>
-<p>The README says the optional verification loop runs a review in an independent read-only context whose conclusions are mechanically checkable. The mechanism document is more precise. <code>verification-v2</code> is opt-in. The all-built-ins flag does not load it. The stated goal is to give the model one independent self-review, not to keep adding checkers. The harness does not emit PASS. Judgment stays outside the model.</p>
-<p>After a non-trivial change, the main agent may call <code>AuditSpec</code>. The harness supplies the original request, the change set and a base ref. The child session’s tools are only <code>Read</code>, <code>Bash</code> and <code>SubmitReport</code>. There is no Write or Edit. The report schema asks the model to restate the goal, list its own checks, declare what it did not check, record findings, and name targeted tests it actually ran. Quote sources must appear verbatim in the original request. Authority citations must sit outside the change set, or be written as a <code>git show</code> reference. The harness reruns witness commands and compares output. Targeted-test outcomes are checked against the real exit code; swallowing the exit code with <code>|| true</code> is a shape violation.</p>
-<p>Weak evidence is downgraded to advisory rather than used as a repair list. Only P0 or P1 findings with a citation or a reproducible witness continue into one repair round, and the documented rework cap defaults to 1. A single audit has a 45-minute hard limit. The per-user-run wall-clock budget defaults to 5,400 seconds. If the reviewer mutates the workspace or commits, the audit is blocked and reported, not silently restored. Explore sub-agents are documented as forbidden for code review; independent review is a general-purpose read-only brief, or this optional plugin.</p>
+<h2 id="verify" data-num="07">Optional verification is a read-only audit, not a completion gate</h2>
+<p>The README says the optional verification loop runs a review in an independent read-only context whose conclusions are mechanically checkable. The mechanism document is more precise. The plugin is opt-in. The all-built-ins flag does not load it. The stated goal is to give the model one independent self-review, not to keep adding checkers. The harness does not emit a pass. Judgment stays outside the model.</p>
+<p>After a non-trivial change, the main agent may request an audit. The harness supplies the original request, the change set and a base ref. The child session can read, run a shell, and submit a report. There is no write or edit. The report schema asks the model to restate the goal, list its own checks, declare what it did not check, record findings, and name targeted tests it actually ran. Quote sources must appear verbatim in the original request. Authority citations must sit outside the change set, or be written as a git-show reference. The harness reruns witness commands and compares output. Targeted-test outcomes are checked against the real exit code; swallowing the exit code is a shape violation.</p>
+<p>Weak evidence is downgraded to advisory rather than used as a repair list. Only the highest-severity findings with a citation or a reproducible witness continue into one repair round, and the documented rework cap defaults to 1. A single audit has a 45-minute hard limit. The per-user-run wall-clock budget defaults to 5,400 seconds. If the reviewer mutates the workspace or commits, the audit is blocked and reported, not silently restored. Explore sub-agents are documented as forbidden for code review; independent review is a general-purpose read-only brief, or this optional plugin.</p>
 <p>The workflow plugin still injects a recommended analyse–reproduce–fix–verify sequence into the system prompt. That is prompt guidance. The verification plugin is the mechanical check. Ling-Harness ships both, and only the first is on by default.</p>
 
-<h2 id="permissions">The README is explicit: there is no permission system</h2>
-<p>The permissions section of the README is short and unambiguous. Ling-Harness does not include a built-in permission system for restricting filesystem, process, network or credential access. By default it runs with the permissions of the user and process that launched it. Operators who need stronger boundaries are told to run it inside a container or sandbox of their choosing. Network access is limited to configured model providers and downloads the operator triggers. There is no telemetry endpoint and no hosted service of its own. <code>PI_OFFLINE=1</code> disables those downloads and does not affect provider requests.</p>
-<p>That absence is a product decision, not an omitted paragraph. A long-horizon harness that can edit files and run shells for hours, with background process groups and sub-agents, is exactly the setting in which a missing approval layer matters. This site’s <a class="link" href="boris-cherny-claude-code-report.html">Claude Code workflow note</a> records Anthropic’s published auto-mode study: humans caught 13.6% of dangerous commands and auto mode caught 89%. Ling-Harness does not claim an equivalent classifier. Sub-agent write access is constrained by role allow-lists and prompts. The Explore role is documented as read-only search. Those are role conventions, not a process-wide permission system.</p>
-<p>The <a class="link" href="diffscope-overeager-harness-report.html">DiffScope overeager-testing note</a> is the measurement counterpart: with the model fixed, confirmed overeager rates still differed across harnesses, and command-text matching missed effects the command string did not name. Ling-Harness’s missing permission layer means those effects would be decided by the launching user’s rights.</p>
+<h2 id="permissions" data-num="08">The README is explicit: there is no permission system</h2>
+<p>The permissions section of the README is short and unambiguous. Ling-Harness does not include a built-in permission system for restricting filesystem, process, network or credential access. By default it runs with the permissions of the user and process that launched it. Operators who need stronger boundaries are told to run it inside a container or sandbox of their choosing. Network access is limited to configured model providers and downloads the operator triggers. There is no telemetry endpoint and no hosted service of its own. An offline flag disables those downloads and does not affect provider requests.</p>
+<p>That absence is a product decision, not an omitted paragraph. A long-horizon harness that can edit files and run shells for hours, with background process groups and sub-agents, is exactly the setting in which a missing approval layer matters. This site’s Claude Code workflow note records Anthropic’s published auto-mode study: humans caught 13.6% of dangerous commands and auto mode caught 89%. Ling-Harness does not claim an equivalent classifier. Sub-agent write access is constrained by role allow-lists and prompts. The Explore role is documented as read-only search. Those are role conventions, not a process-wide permission system.</p>
+<p>The DiffScope overeager-testing note is the measurement counterpart: with the model fixed, confirmed overeager rates still differed across harnesses, and command-text matching missed effects the command string did not name. Ling-Harness’s missing permission layer means those effects would be decided by the launching user’s rights.</p>
 
-<h2 id="compare">What this changes relative to threshold compaction, and what it does not share with Agent-Venus</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Question</th><th>MiniMax Code compaction note</th><th>Ling-Harness compact-guard</th><th>Agent-Venus report</th></tr></thead>
+<h2 id="compare" data-num="09">What this changes relative to threshold compaction, and what it does not share with Agent-Venus</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>MiniMax compaction note</th>
+<th>Ling-Harness compaction plugin</th>
+<th>Agent-Venus report</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Object under study</td><td>When to compact, with retrieval on or off</td><td>What a summary must keep after compaction</td><td>Open-weight agent models and their published scores</td></tr>
-<tr><td>Primary published figure</td><td>Mean context 181k → 130k tokens per turn, 95% vs 60%, retrieval on</td><td>Seven documented touchpoints; 2,000 head + 500 tail on tool results</td><td>Mean of 20 capability benchmarks: 68.2 for Agent-Venus-125BA6B</td></tr>
-<tr class="hl"><td>Task identity</td><td>Retrieval can recover details a summary dropped</td><td>Genesis task text is pinned and re-pinned by the harness</td><td>Not a compaction harness</td></tr>
-<tr><td>Permission model</td><td>Not the subject of that note</td><td>README: no built-in permission system</td><td>Report includes authorization-bounded behaviour on the models</td></tr>
-<tr><td>Same organisation?</td><td>MiniMax Code team</td><td>Ant Group / inclusionAI</td><td>Venus Team, Ant Group / inclusionAI</td></tr>
-</tbody></table></div>
-<p class="caption">Harness Notes comparison. Compaction figures are from this site’s MiniMax Code note. Ling-Harness figures are from the v1.0.0 documentation. Agent-Venus figures are from this site’s Agent-Venus note. The two inclusionAI products are not interchangeable.</p>
-<p>The useful transfer is narrow. If a harness already retrieves after compaction, Ling-Harness still argues that retrieval is a backstop, not a licence to drop the original task or the tail of a failing test. If a team copies compact-guard’s pinned anchor, it still has to decide who may run the shell that produced that tail. Ling-Harness answers the first question in plugins and leaves the second to the operator’s sandbox.</p>
+<tr>
+<td>Object under study</td>
+<td>When to compact, with retrieval on or off</td>
+<td>What a summary must keep after compaction</td>
+<td>Open-weight agent models and published scores</td>
+<td>Different objects</td>
+</tr>
+<tr>
+<td>Primary published figure</td>
+<td>Mean context 181k to 130k tokens per turn</td>
+<td>Seven touchpoints; 2,000 head plus 500 tail</td>
+<td>Mean of 20 capability benchmarks: 68.2</td>
+<td>Not comparable scores</td>
+</tr>
+<tr>
+<td>Task identity</td>
+<td>Retrieval can recover details a summary dropped</td>
+<td>Genesis task text is pinned by the harness</td>
+<td>Not a compaction harness</td>
+<td>Pin, then retrieve</td>
+</tr>
+<tr>
+<td>Permission model</td>
+<td>Not the subject of that note</td>
+<td>README: no built-in permission system</td>
+<td>Report includes authorization-bounded behaviour</td>
+<td>Operator sandbox</td>
+</tr>
+<tr>
+<td>Same organisation?</td>
+<td>MiniMax Code team</td>
+<td>Ant Group / inclusionAI</td>
+<td>Venus Team, Ant Group / inclusionAI</td>
+<td>Same org, different product</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 3. Neighbour comparison. Compaction figures are from this site’s MiniMax Code note. Ling-Harness figures are from the v1.0.0 documentation. Agent-Venus figures are from this site’s Agent-Venus note.</p>
+<p>The useful transfer is narrow. If a harness already retrieves after compaction, Ling-Harness still argues that retrieval is a backstop, not a licence to drop the original task or the tail of a failing test. If a team copies the pinned anchor, it still has to decide who may run the shell that produced that tail. Ling-Harness answers the first question in plugins and leaves the second to the operator’s sandbox.</p>
+<p>The repository published no benchmark table on the pages opened for this article. This page therefore reports mechanisms, not scores. The GitHub repository page showed 0 stars and 0 forks at the time of reading. That is a distribution fact, not evidence about the harness. Harness Notes did not download the binaries, verify checksums, run the test script, or execute a long-horizon coding task. Plugin budgets, timeouts and thresholds are the documentation’s defaults. A local settings file or environment variable can change some of them.</p>
 
-<h2 id="steal">What to steal, and what to avoid</h2>
-<p>The points below are Harness Notes analysis of the published Ling-Harness sources. They are written for builders of long-horizon coding harnesses. They are not a score ranking. The repository published no benchmark table on the pages opened for this article.</p>
-<div class="steal-grid">
-<div class="steal-card">
-<h3>What to steal</h3>
+<details class="receipt" id="sources">
+<summary>Sources</summary>
 <ul>
-<li>Treat long-horizon discipline as harness code. Pin the original task after every compaction instead of asking the summarizer to remember it.</li>
-<li>Keep both ends of tool results. Pytest summaries, compiler errors and persisted-output closers sit in the tail; exit codes and spill paths sit in the head.</li>
-<li>Salvage a truncated summary that still has a usable body. A hard fail against the context wall is worse than losing the last partial section.</li>
-<li>Skip a second summarization round trip when the turn prefix is the whole compactable range or under 8,000 estimated tokens.</li>
-<li>Rebuild a complete literal tool-call frame into a structured call. Do not leave the frame as prose and hope the next turn notices.</li>
-<li>Split preview from commit. Stream a provisional reply, discard it on retry, and write history only after the guard accepts the attempt.</li>
-<li>Define background completion as an empty process group, not as shell exit. Keep timeout and size limits armed while the group lingers.</li>
-<li>Default an omitted bash timeout. Ling-Harness uses 600 seconds. A command with no timeout can consume the rest of a long job.</li>
-<li>If you add review, make the reviewer read-only and check its quotes and witnesses mechanically. Do not let the reviewer declare PASS.</li>
-<li>Keep plugin switches exact. Disabling compact-guard silently restores pi compaction semantics, including head-only tool-result truncation.</li>
+<li>inclusionAI, <a class="link" href="https://github.com/inclusionAI/Ling-Harness">Ling-Harness</a>. Repository opened for this article. Description: long-horizon terminal coding agent harness built on pi.</li>
+<li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md">Ling-Harness README</a>. Product principle, default plugins, verification opt-in, and the explicit absence of a permission system.</li>
+<li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md">mechanism document</a>, in Chinese: plugin inventory, compaction touchpoints, output repair, preview versus commit, background-shell completion, optional verification.</li>
+<li>inclusionAI, <a class="link" href="https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0">Ling-Harness v1.0.0</a>. Published 24 December 2026, 07:11:54 UTC. First public release; self-contained binaries for macOS, Linux and Windows.</li>
+<li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md">compaction and branch summarization</a>. English table of compaction touchpoints, head-plus-tail tool-result retention, and pinned task anchors.</li>
+<li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-upstream.md">upstream baseline</a> and <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-divergence.md">divergence from upstream</a>. Pi fork dates and package-level change counts against pi v0.84.2.</li>
+<li>Harness Notes, <a class="link" href="part-3-prefix-freezing-compaction.html">compaction at 60% or 95%</a>. Threshold and retrieval experiment. Complementary to the compaction plugin’s fidelity rules.</li>
+<li>Harness Notes, <a class="link" href="agent-venus-report.html">Agent-Venus report</a>. Same organisation, different product: open-weight agent models, not this harness.</li>
 </ul>
-</div>
-<div class="steal-card">
-<h3>What to avoid</h3>
-<ul>
-<li>Reading Ling-Harness as a scored coding-agent result. The v1.0.0 sources opened here document mechanisms, not a public leaderboard.</li>
-<li>Collapsing Ling-Harness into Agent-Venus because both are inclusionAI releases. One is a harness. The other is a model family.</li>
-<li>Copying the 60% versus 95% compaction result onto this fork. That BEAM experiment is a different study, about threshold and retrieval.</li>
-<li>Assuming a recommended workflow prompt is a verification loop. The workflow plugin injects text. <code>verification-v2</code> is opt-in and off by default.</li>
-<li>Treating role allow-lists as a permission system. The README says filesystem, process, network and credential access are unrestricted by the harness.</li>
-<li>Running the binary on a shared machine without an outer sandbox. Background shells and sub-agents inherit the launching user’s rights.</li>
-<li>Head-only truncation of tool results before summarization. The documented failure is a lost pytest tail or compiler error.</li>
-<li>Letting a length-stopped summary fail closed with no salvage. The session then sits against the context wall.</li>
-<li>Counting a background command as finished when the shell exits. Child processes can still be writing.</li>
-<li>Citing these mechanisms as independently reproduced. Harness Notes read the public repository and release notes and did not run <code>lingcode</code>.</li>
-</ul>
-</div>
-</div>
-
-<h2 id="faq">FAQ</h2>
-<div class="faq">
-<h3>What does Ling-Harness change relative to pi?</h3>
-<p>The README says Ling-Harness keeps pi’s agent loop and adds harness-level mechanisms for long runs. The first public release, v1.0.0, was published on 24 December 2026 as self-contained binaries. The mechanism document describes built-in plugins that are on by default, plus a verification loop that is opt-in. The fork tracks pi rather than freezing a vendored copy.</p>
-<h3>What are compact-guard’s seven touchpoints?</h3>
-<p>When compact-guard is loaded, the documented touchpoints are: salvage a length-stopped summary by dropping a trailing partial section of at least 500 characters; fold a short turn prefix back into history when it is the whole compactable range or under 8,000 estimated tokens; turn summarization thinking off by default; pin the genesis task statement verbatim across generations; extend the summary outline with All User Messages and Files and Code Sections; keep 2,000 characters of head and 500 of tail on tool results; and append a transcript pointer only when <code>LINGCODE_COMPACTION_TRANSCRIPT_PATH</code> is set.</p>
-<h3>How does output-anomaly-guard treat a literal tool-call frame?</h3>
-<p>If the assistant text contains a complete literal tool-call frame with closed tags and complete arguments, the guard synthesizes a structured tool call and submits it. The tool name need not be in the session table; an unknown-tool error then teaches the model. Parse failure leads to a guided retry, with a documented toollike budget of 2. Display and commit use separate channels: provisional preview streams live, and only an accepted attempt is committed.</p>
-<h3>When is a background shell task actually done?</h3>
-<p>The bg-shell plugin treats shell exit as incomplete if the process group still has members. The task then enters a lingering state. Notifications, timeout and size limits stay armed. The task is marked done only when the group is empty. A single file over 256 MB is a size stop. Background timeout is unlimited unless the model sets one; a timeout sends SIGKILL to the tree and notifies exit 137.</p>
-<h3>Does Ling-Harness include a permission system?</h3>
-<p>The README states that Ling-Harness does not include a built-in permission system for restricting filesystem, process, network or credential access. By default it runs with the permissions of the user and process that launched it. The project tells operators who need stronger boundaries to run it inside a container or sandbox of their choosing. Optional verification-v2 is a read-only review loop, not a permission gate.</p>
-</div>
-
-<h2 id="limits">Limits of this reading</h2>
-<ul>
-<li>The mechanism document <code>docs/lingcode.md</code> is in Chinese. Harness Notes translated and analysed it. Overlapping claims were checked against the English README and the English compaction page.</li>
-<li>No public benchmark table was present on the repository pages, README, mechanism document or v1.0.0 release notes opened for this article. This page therefore reports mechanisms, not scores.</li>
-<li>Plugin budgets, timeouts and thresholds are the documentation’s defaults. A local settings file or environment variable can change some of them.</li>
-<li>The GitHub repository page showed 0 stars and 0 forks at the time of reading. That is a distribution fact, not evidence about the harness.</li>
-<li>Harness Notes did not download the binaries, verify <code>SHA256SUMS</code>, run <code>./test.sh</code>, or execute a long-horizon coding task.</li>
-<li>Agent-Venus is cited only to mark the organisational relationship. The Ling-Harness sources do not describe a shared runtime with Agent-Venus.</li>
-</ul>
-
-<section id="source"><h2>Sources</h2>
-<ol>
-<li>inclusionAI. <a class="link" href="https://github.com/inclusionAI/Ling-Harness">Ling-Harness</a>. Repository opened for this article. Description: long-horizon terminal coding agent harness built on pi.</li>
-<li>inclusionAI. <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md">Ling-Harness README</a>. Product principle, default plugins, verification opt-in, and the explicit absence of a permission system.</li>
-<li>inclusionAI. <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md">docs/lingcode.md</a>. Mechanism document, in Chinese: plugin inventory, compact-guard’s seven touchpoints, output-anomaly-guard, preview versus commit, bg-shell completion, verification-v2.</li>
-<li>inclusionAI. <a class="link" href="https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0">Ling-Harness v1.0.0</a>. Published 24 December 2026, 07:11:54 UTC. First public release; self-contained binaries for macOS, Linux and Windows.</li>
-<li>inclusionAI. <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md">Compaction and branch summarization</a>. English table of compact-guard touchpoints, head+tail tool-result retention, and pinned task anchors.</li>
-<li>inclusionAI. <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-upstream.md">Upstream baseline</a> and <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-divergence.md">divergence from upstream</a>. Pi fork dates and package-level change counts against pi v0.84.2.</li>
-<li>Harness Notes. <a class="link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%?</a> Threshold and retrieval experiment. Complementary to compact-guard’s fidelity rules.</li>
-<li>Harness Notes. <a class="link" href="agent-venus-report.html">What does the Agent-Venus report show?</a> Same organisation, different product: open-weight agent models, not this harness.</li>
-</ol>
-</section>
+</details>
 
 </div>
-<section class="related-block" id="related"><h2>Related questions</h2>
-<a class="related link" href="part-3-prefix-freezing-compaction.html">Should an agent compact context at 60% or 95%? →</a>
-<a class="related link" href="agent-venus-report.html">What does the Agent-Venus report show? →</a>
-<a class="related link" href="boris-cherny-claude-code-report.html">What engineering habits make Claude Code work for its creator? →</a>
-<a class="related link" href="diffscope-overeager-harness-report.html">How should a coding-agent harness be tested for overeager behavior? →</a>
-<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
-</section>
 </article>
 </main>
-<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
-<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#ling-harness">Ling-Harness →</a></footer>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="agent-venus-report.html">Agent-Venus →</a></footer>
+<script>
+(function () {
+  function fitTrustCanvas() {
+    document.querySelectorAll(".diagram-scale-host").forEach(function (host) {
+      var inner = host.querySelector(".trust-canvas");
+      if (!inner) return;
+      var design = Number(host.getAttribute("data-design-width") || 1360);
+      var scale = host.clientWidth / design;
+      inner.style.transform = "scale(" + scale + ")";
+      host.style.height = Math.ceil(inner.offsetHeight * scale) + "px";
+    });
+  }
+  fitTrustCanvas();
+  window.addEventListener("resize", fitTrustCanvas);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitTrustCanvas);
+  }
+  window.addEventListener("load", fitTrustCanvas);
+})();
+</script>
 </body>
 </html>
