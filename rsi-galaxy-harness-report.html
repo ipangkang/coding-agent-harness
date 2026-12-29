@@ -5,268 +5,451 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/rsi-galaxy-harness-report.html">
 <link rel="icon" href="data:,">
-<title>Can a harness be evolved per task, scaled, and then internalized? | KlingAI | Harness Notes</title>
-<meta name="description" content="KlingAI Research’s RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules (three optional) per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.">
+<title>RSI-Galaxy evolves a harness per task, then internalizes the gains | KlingAI | Harness Notes</title>
+<meta name="description" content="KlingAI Research pins a Fixed Main Loop and evolves five policy modules per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/rsi-galaxy-harness-report.html">
-<meta property="og:title" content="Can a harness be evolved per task, scaled, and then internalized? | KlingAI | Harness Notes">
-<meta property="og:description" content="KlingAI Research’s RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules (three optional) per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.">
+<meta property="og:title" content="RSI-Galaxy evolves a harness per task, then internalizes the gains | KlingAI | Harness Notes">
+<meta property="og:description" content="KlingAI Research pins a Fixed Main Loop and evolves five policy modules per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/rsi-galaxy-harness-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KlingAI RSI-Galaxy card: Hybrid average 64.93 versus Static Pass@4 56.55, and ReAct test-time gain +5.55 percentage points.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Can a harness be evolved per task, scaled, and then internalized? | KlingAI | Harness Notes">
-<meta name="twitter:description" content="KlingAI Research’s RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules (three optional) per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.">
+<meta name="twitter:title" content="RSI-Galaxy evolves a harness per task, then internalizes the gains | KlingAI | Harness Notes">
+<meta name="twitter:description" content="KlingAI Research pins a Fixed Main Loop and evolves five policy modules per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/rsi-galaxy-harness-report.png">
 <meta name="twitter:image:alt" content="KlingAI RSI-Galaxy card: Hybrid average 64.93 versus Static Pass@4 56.55, and ReAct test-time gain +5.55 percentage points.">
-<link rel="stylesheet" href="assets/site.css?v=20261228-instrument">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Can a harness be evolved per task, scaled, and then internalized?","description":"KlingAI Research’s RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules (three optional) per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.","articleSection":"KlingAI","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://arxiv.org/abs/2612.41368","https://arxiv.org/html/2612.41368","https://arxiv.org/pdf/2612.41368"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/rsi-galaxy-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/rsi-galaxy-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"KlingAI","item":"https://harnesscode.bar/#klingai"},{"@type":"ListItem","position":3,"name":"Can a harness be evolved per task, scaled, and then internalized?","item":"https://harnesscode.bar/rsi-galaxy-harness-report.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What stays fixed, and what is allowed to evolve?","acceptedAnswer":{"@type":"Answer","text":"RSI-Galaxy pins invariant execution mechanics in a Fixed Main Loop that adapters bind to Codex, Claude Code, DeepSeek Harness, Pi and ReAct. Evolutionary edits are restricted to five policy modules: Prompt, Plan, Tool, Memory and Compact. Plan, Tool and Memory may be omitted. Prompt is always active. Compact governs summary schemas and verbatim retention under context caps."}},{"@type":"Question","name":"How does the bounded Generate–Analyze–Evolve loop avoid reward hacking?","acceptedAnswer":{"@type":"Answer","text":"Generate, Execute, Score, Analyze and Evolve each run in a freshly provisioned sandbox. Private graders, reference solutions and hidden tests mount only in the scoring sandbox. Across that boundary the pipeline emits only a scalar outcome reward. The read-only Analyst must diagnose from the public trace and that scalar. Formal revisions are capped at K, which is 5 in the reported experiments. In-session preflight checks do not consume that budget."}},{"@type":"Question","name":"What did test-time evolution change with the executor held fixed?","acceptedAnswer":{"@type":"Answer","text":"On DeepSeek-V4.1-Flash-1017, frozen evolved harnesses raised the three-benchmark macro average from 73.55% to 79.10% on ReAct (+5.55 pp) and from 71.68% to 76.15% on Codex (+4.48 pp). The selected harness was re-executed once in a fresh sandbox and compared with the same arm’s clean base harness, not with evolution-time scores."}},{"@type":"Question","name":"What did internalization into Qwen3.6-27B show?","acceptedAnswer":{"@type":"Answer","text":"Under native evaluation harnesses, with task-specific collection harnesses stripped away, Static Pass@4 averaged 56.55, Full averaged 60.98, and Hybrid averaged 64.93. Hybrid scored 79.53 on MCPMark Verified, 62.92 on SkillsBench and 52.33 on AutomationBench, against Static Pass@4 at 73.23, 49.26 and 47.17. Full matched Static Pass@4 on AutomationBench at 47.17."}},{"@type":"Question","name":"How is RSI-Galaxy different from RSIBench?","acceptedAnswer":{"@type":"Answer","text":"RSIBench measures whether a frozen model can revise its inherited Pi harness and keep the gain on held-out tasks. RSI-Galaxy engineers a modular per-task evolution loop, scales it across 10,000+ MCP tasks, and distills passing traces into one student that is later evaluated without the custom harness. The two papers should not be collapsed into one leaderboard."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"RSI-Galaxy evolves a harness per task, then internalizes the gains","description":"KlingAI Research pins a Fixed Main Loop and evolves five policy modules per task under a scalar-only grader. After internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.","articleSection":"KlingAI","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://arxiv.org/abs/2612.41368","https://arxiv.org/html/2612.41368","https://arxiv.org/pdf/2612.41368"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/rsi-galaxy-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/rsi-galaxy-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"KlingAI","item":"https://harnesscode.bar/#klingai"},{"@type":"ListItem","position":3,"name":"RSI-Galaxy evolves a harness per task, then internalizes the gains","item":"https://harnesscode.bar/rsi-galaxy-harness-report.html"}]}]}</script>
 <style>
-.frame-figure { margin: 22px 0 8px; }
-.frame-figure svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-.frame-figure figcaption { margin-top: 8px; }
-.steal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
-.steal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
-.steal-card h3 { margin: 0 0 8px; font-size: 18px; }
-.steal-card ul { margin: 0 0 10px; }
-@media (max-width: 850px) { .steal-grid { grid-template-columns: 1fr; } }
+.galaxy-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.galaxy-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.galaxy-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.terminal {
+  background: #0d1117;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 18px 18px 16px;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.term-bar .r { background: #ef4444; }
+.term-bar .y { background: #eab308; }
+.term-bar .g { background: #10b981; }
+.term-bar strong {
+  margin-left: 6px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c5d0dc;
+}
+.lanes { display: grid; gap: 10px; }
+.lane {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  border: 1px solid #2a384c;
+  background: #131922;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-right: 1px solid #2a384c;
+}
+.lane.evolve .lane-label { background: #1e1b4b; color: #c4b5fd; }
+.lane.scale .lane-label { background: #1e3a5f; color: #93c5fd; }
+.lane.train .lane-label { background: #2e1808; color: #fdba74; }
+.lane-body { padding: 12px; }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.node {
+  flex: 1 1 140px;
+  min-width: 0;
+  background: #0d1117;
+  border: 1px solid #3b4a5e;
+  padding: 8px 10px;
+}
+.node b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #f3f6fa;
+  margin-bottom: 3px;
+}
+.node span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #9aabbd;
+  line-height: 1.4;
+}
+.node.hot { border-color: #a855f7; }
+.node.cool { border-color: #3b82f6; }
+.node.warn { border-color: #f97316; }
+.pill {
+  align-self: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #fde047;
+  border: 1px solid #854d0e;
+  background: #272006;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+.kpi small {
+  display: block;
+  margin-top: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9aabbd;
+}
+.ibar {
+  display: grid;
+  grid-template-columns: 148px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar.win i b { background: #3dba8a; }
+.ibar .n {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-align: right;
+}
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-label { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid #2a384c; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 58px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
 </style>
 </head>
-<body>
+<body class="galaxy-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
 <main class="layout">
 <aside><nav>
 <a href="/#klingai">← KlingAI</a>
-<a href="#answer">Answer</a><a href="#scope">What this is</a><a href="#diagram">Evolve, Scale, Internalize</a><a href="#modules">Five modules</a><a href="#guard">Anti-hack guardrails</a><a href="#test">Test-time evolution</a><a href="#internalize">Internalization</a><a href="#compare">Versus RSIBench</a><a href="#steal">What to steal</a><a href="#faq">FAQ</a><a href="#source">Sources</a>
+<a href="#pipeline">Evolve, scale, internalize</a>
+<a href="#modules">Five policy modules</a>
+<a href="#guard">Scalar grader vault</a>
+<a href="#test">Test-time evolution</a>
+<a href="#internalize">Internalization</a>
+<a href="#compare">Versus RSIBench</a>
+<a href="#sources">Sources</a>
 </nav></aside>
 <article>
 <div class="tag"><a href="/#klingai">KlingAI</a> / RSI-Galaxy</div>
-<h1>Can a harness be evolved per task, scaled, and then internalized?</h1><p class="published">Published <time datetime="2026-12-28">28 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules (three optional) per task under a scalar-only grader, and after internalization into Qwen3.6-27B Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.</p></aside>
+<h1>RSI-Galaxy evolves a harness per task, then internalizes the gains</h1>
+<p class="published">Published <time datetime="2026-12-28">December 28, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">RSI-Galaxy pins a Fixed Main Loop and evolves five selectively activated modules per task under a scalar-only grader; after internalization into Qwen3.6-27B, Hybrid scored 64.93 versus Static Pass@4 at 56.55 under native harnesses.</p></aside>
 <div class="prose">
 
-<p class="lead" id="answer"><strong>Short answer.</strong> KlingAI Research’s RSI-Galaxy paper says yes, if the runtime stays fixed, the policy modules stay small, the grader stays private, and the evolved traces are later distilled into weights. The paper, arXiv:2612.41368v1 dated 24 December 2026, is an engineering pipeline with three stages. Evolve specializes Prompt, Plan, Tool, Memory and Compact around a Fixed Main Loop. Scale runs that loop across 1,000+ MCP services and 10,000+ tasks. Internalize supervised-fine-tunes one student on the passing traces and evaluates it under native harnesses, without the custom scaffold. The published student numbers beat pure task scaling. They do not answer RSIBench’s question, which is whether a frozen model’s self-revised harness generalizes to held-out tasks.</p>
-<p class="credit">Independent analysis by Harness Notes. Architecture, guardrails and scores come from Yingxin Li, Mingqiao Liu, Kaiyu Jiang and colleagues at KlingAI Research, <cite>RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</cite>, arXiv:2612.41368v1. The corresponding author is listed as Bin Wen. Harness Notes did not rerun the evolution chains or the SFT jobs. The HTML conversion of the paper truncated Table 2; internalization scores on this page were read from the PDF.</p>
+<p class="credit">Architecture, guardrails and scores come from Yingxin Li, Mingqiao Liu, Kaiyu Jiang and colleagues at KlingAI Research, RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents, arXiv:2612.41368v1, 24 December 2026. The corresponding author is listed as Bin Wen. Harness Notes did not rerun the evolution chains or the fine-tuning jobs. The HTML conversion of the paper truncated Table 2; internalization scores on this page were read from the PDF.</p>
 
-<h2 id="scope">A general-agent harness pipeline, published by KlingAI Research</h2>
-<p>The <a class="link" href="https://arxiv.org/abs/2612.41368">arXiv record</a> lists v1 on 24 December 2026. The authors’ affiliation is KlingAI Research. This site therefore files the note under KlingAI, not under the paper acronym alone. The HTML and PDF were both opened. The HTML page ended during Table 2; the PDF supplied the missing internalization rows.</p>
+<p class="lead">KlingAI Research’s RSI-Galaxy paper is an engineering pipeline with three stages. Evolve specializes Prompt, Plan, Tool, Memory and Compact around a Fixed Main Loop. Scale runs that loop across 1,000+ MCP services and 10,000+ tasks. Internalize supervised-fine-tunes one student on the passing traces and evaluates it under native harnesses, without the custom scaffold. The published student numbers beat pure task scaling. They do not answer RSIBench’s question, which is whether a frozen model’s self-revised harness generalizes to held-out tasks.</p>
+
+<h2 id="pipeline" data-num="01">Three stages, one private grader, no custom harness at student eval</h2>
 <p>The paper’s diagnosis is that real tasks impose conflicting harness demands. An investigative workflow wants state persistence and lossless summaries. A high-stakes operational task wants mutation boundaries and pre-handoff checks. A short scoped task pays latency for heavy planning or compaction. A single static scaffold compromises. Prior automated harness optimization, the authors argue, either evolves one shared scaffold over a fixed benchmark or samples from a finite hand-authored pool.</p>
-<p>RSI-Galaxy’s thesis is to push task-specificity to the extreme at collection time, then internalize. At test time, a dedicated harness can match horizon, tool granularity, state-retention demand and mutation boundary. At train time, thousands of independent evolutions recover passing traces on hard cases where static retries fail, and those traces become SFT data for one general agent.</p>
-
-<h2 id="diagram">Three stages, one private grader, no custom harness at student eval</h2>
+<p>RSI-Galaxy pushes task-specificity to the extreme at collection time, then internalizes. At test time, a dedicated harness can match horizon, tool granularity, state-retention demand and mutation boundary. At train time, thousands of independent evolutions recover passing traces on hard cases where static retries fail, and those traces become fine-tuning data for one general agent.</p>
 <p>The Fixed Main Loop owns turn mechanics, tool dispatch, permission enforcement, compaction triggers and trace serialization. Adapters bind that loop to Codex, Claude Code, DeepSeek Harness, Pi and ReAct. The reported benchmark and Galaxy rollouts ran atop ReAct and Codex. Evolutionary edits cannot rewrite the runtime. They can only change the five policy modules.</p>
-<figure class="frame-figure" id="diagram-figure">
-<svg viewBox="0 0 720 1120" role="img" aria-labelledby="galaxy-arch-title galaxy-arch-desc">
-<title id="galaxy-arch-title">RSI-Galaxy Evolve, Scale and Internalize pipeline</title>
-<desc id="galaxy-arch-desc">Evolve: a Generator drafts five selectively activated modules (three optional) atop a Fixed Main Loop; a sandbox run returns only a scalar reward; a read-only Analyst diagnoses from the public trace; an Evolver patches modules for up to five revisions. Scale: 1,000 plus MCP services and 10,000 plus tasks grow a Harness Galaxy of 7,185 distinct five-module combinations. Internalize: passing traces fine-tune Qwen3.6-27B, which is later evaluated under native harnesses without the custom scaffold. Hybrid scored 64.93 versus Static Pass@4 at 56.55.</desc>
-<rect x="0" y="0" width="720" height="1120" fill="#ffffff"/>
-<text x="20" y="28" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">EVOLVE · PER TASK</text>
-<rect x="16" y="40" width="688" height="64" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="360" y="68" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Fixed Main Loop · Codex, Claude Code, DeepSeek Harness, Pi, ReAct</text>
-<text x="360" y="90" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Runtime plumbing stays invariant · adapters only</text>
-<polygon points="360,120 352,108 368,108" fill="#0b5fff"/>
-<rect x="16" y="128" width="128" height="72" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
-<text x="80" y="170" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Prompt</text>
-<rect x="152" y="128" width="128" height="72" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="216" y="170" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Plan?</text>
-<rect x="288" y="128" width="128" height="72" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="352" y="170" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Tool?</text>
-<rect x="424" y="128" width="128" height="72" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="488" y="170" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Memory?</text>
-<rect x="560" y="128" width="144" height="72" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
-<text x="632" y="170" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Compact</text>
-<polygon points="360,216 352,204 368,204" fill="#0b5fff"/>
-<rect x="16" y="224" width="688" height="88" rx="8" fill="#fff7ed" stroke="#9a3412"/>
-<text x="360" y="258" text-anchor="middle" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Five-stage sandbox · scalar reward only</text>
-<text x="360" y="284" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Generate → Execute → Score → Analyze → Evolve · K = 5 · preflight checks are free</text>
-<text x="20" y="344" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">SCALE · TASK GALAXY TO HARNESS GALAXY</text>
-<rect x="16" y="356" width="336" height="88" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="184" y="390" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">1,000+ MCP services</text>
-<text x="184" y="414" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">12 named domains · live probe</text>
-<rect x="368" y="356" width="336" height="88" rx="8" fill="#ffffff" stroke="#0b5fff"/>
-<text x="536" y="390" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">10,000+ tasks</text>
-<text x="536" y="414" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">replay · MCP-necessity · cascade probe</text>
-<polygon points="360,460 352,448 368,448" fill="#0b5fff"/>
-<rect x="16" y="468" width="688" height="72" rx="8" fill="#eaf1ff" stroke="#0b5fff"/>
-<text x="360" y="500" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">7,185 distinct five-module combinations / 7,245 classified harnesses</text>
-<text x="360" y="524" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">99.2% distinct · Top-10 share 0.3% · coverage 52.4% → 79.5%</text>
-<text x="20" y="572" fill="#0847c7" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">INTERNALIZE · STRIP THE CUSTOM HARNESS</text>
-<rect x="16" y="584" width="688" height="88" rx="8" fill="#0b5fff"/>
-<text x="360" y="620" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">SFT Qwen3.6-27B on passing traces τ*</text>
-<text x="360" y="646" text-anchor="middle" fill="#dbe7ff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Eval under native harnesses · no task-specific h* · no evolution history</text>
-<polygon points="360,688 352,676 368,676" fill="#0b5fff"/>
-<rect x="16" y="696" width="220" height="88" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="126" y="730" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Static Pass@4</text>
-<text x="126" y="756" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">avg 56.55</text>
-<rect x="250" y="696" width="220" height="88" rx="8" fill="#ffffff" stroke="#8aa0b8"/>
-<text x="360" y="730" text-anchor="middle" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Full</text>
-<text x="360" y="756" text-anchor="middle" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">avg 60.98</text>
-<rect x="484" y="696" width="220" height="88" rx="8" fill="#0f7a4a"/>
-<text x="594" y="730" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="15" font-weight="700">Hybrid</text>
-<text x="594" y="756" text-anchor="middle" fill="#d1fae5" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">avg 64.93</text>
-<rect x="16" y="808" width="688" height="284" rx="8" fill="#f8fafc" stroke="#d5dde6"/>
-<text x="36" y="840" fill="#9a3412" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">WHAT THIS PIPELINE IS NOT</text>
-<text x="36" y="872" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Not RSIBench: the reviser is not scored on held-out self-revision of Pi.</text>
-<text x="36" y="900" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Not a claim that one evolved harness should ship to every task.</text>
-<text x="36" y="928" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Student eval strips the custom scaffold. Collection used that scaffold.</text>
-<text x="36" y="956" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Full matched Static Pass@4 on AutomationBench at 47.17.</text>
-<text x="36" y="984" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Hybrid is Static Pass@4 plus evolved traces from 0/4 hard tasks.</text>
-<text x="36" y="1012" fill="#0f1720" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14">Test-time ReAct gain +5.55 pp is a different track from student SFT.</text>
-<text x="36" y="1040" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Same-task scalar scoring still adapts to that task. Isolation stops grader leakage.</text>
-<text x="36" y="1068" fill="#3d4b59" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">Diagram by Harness Notes, reconstructed from arXiv:2612.41368v1.</text>
-</svg>
-<figcaption>RSI-Galaxy’s three stages. Evolution may specialize a harness per task. Internalization is scored only after that scaffold is removed. Diagram by Harness Notes.</figcaption>
+
+<figure class="diagram-frame" id="fig-pipeline">
+  <div class="terminal">
+    <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><strong>Evolve per task, scale the galaxy, then strip the scaffold</strong></div>
+    <div class="lanes">
+      <div class="lane evolve">
+        <div class="lane-label">EVOLVE</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node hot"><b>Fixed Main Loop</b><span>runtime stays invariant</span></div>
+            <span class="pill">modules only</span>
+            <div class="node hot"><b>Five policy modules</b><span>Plan, Tool, Memory optional</span></div>
+            <div class="node hot"><b>Scalar grader vault</b><span>K = 5 formal revisions</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane scale">
+        <div class="lane-label">SCALE</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node cool"><b>1,000+ MCP services</b><span>12 named domains, live probe</span></div>
+            <div class="node cool"><b>10,000+ tasks</b><span>replay, MCP-necessity, cascade</span></div>
+            <span class="pill">classify</span>
+            <div class="node cool"><b>7,185 distinct recipes</b><span>of 7,245 classified harnesses</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane train">
+        <div class="lane-label">INTERNALIZE</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node warn"><b>Fine-tune Qwen3.6-27B</b><span>passing traces only</span></div>
+            <span class="pill">strip scaffold</span>
+            <div class="node warn"><b>Native harness eval</b><span>no task-specific scaffold</span></div>
+            <div class="node warn"><b>Hybrid 64.93</b><span>Static Pass@4 56.55</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Evolution may specialize a harness per task; internalization is scored only after that scaffold is removed, and Hybrid’s 64.93 is a student score, not a test-time harness gain.</figcaption>
 </figure>
 
-<h2 id="modules">Five modules, three of them optional</h2>
+<h2 id="modules" data-num="02">Five modules, three of them optional</h2>
 <p>Section 3.1.1 defines the harness as a Fixed Main Loop plus five policy modules. Prompt is always active: decision criteria, source-of-truth precedence, mutation guardrails, stopping conditions and deliverable formatting. Plan is selective: subgoal decomposition, dependency order, evidence-triggered replanning and pre-handoff completion gates. Tool is selective: synthesized helper tools that compose base MCP calls, local transforms or batch validation, with live test cases. Memory is selective: working-state persistence and cross-turn recall. Compact governs summary schemas, required fact sections and verbatim retention under context caps. Omitting Plan, Tool or Memory is a first-class choice, so a short task need not pay for a planner.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Module</th><th>Activation</th><th>What evolution is allowed to change</th></tr></thead>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Module</th>
+<th>Activation</th>
+<th>What evolution may change</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr class="hl"><td>Prompt</td><td>Always on</td><td>Decision criteria, source-of-truth order, mutation guardrails, stopping, deliverable format</td></tr>
-<tr><td>Plan</td><td>Optional</td><td>Subgoals, dependency order, evidence-triggered replanning, pre-handoff gates</td></tr>
-<tr><td>Tool</td><td>Optional</td><td>Executable helpers with preflight <code>test_cases</code></td></tr>
-<tr><td>Memory</td><td>Optional</td><td>Entity IDs, pagination cursors, confirmed side effects, recall protocol</td></tr>
-<tr><td>Compact</td><td>On, as a policy</td><td>Summary schema, required facts, verbatim retention under context caps</td></tr>
-</tbody></table></div>
-<p class="caption">Source: RSI-Galaxy Section 3.1.1. Selective activation is the paper’s mechanism for avoiding a single compromise scaffold.</p>
-<p>Galaxy collection starts each task from a generator that sees only the public instruction and base tool schemas. Test-time evaluation skips that generator and initializes from the unmodified ReAct or Codex harness, so the reported gains are trace-driven revisions of a production loop. After a failed or unclean run, a read-only Analyst writes a call-indexed diagnosis, and an Evolver applies a minimal module-scoped patch. The revision ledger stores prior diagnoses, diffs and scores to prevent cyclic regressions. Formal revisions are capped at <code>K</code>. In the reported experiments, <code>K = 5</code>, and the optional one-more-loop refinement after a first clean pass was omitted.</p>
-<p>In-session Check-as-You-Build uses three host utilities: <code>harness-lint</code> for schema and source-quote grounding, <code>harness-check</code> for helper tests, and <code>harness-submit</code>. Defects caught there do not increment the formal revision index. That split keeps the scarce rollout budget for execution-strategy changes rather than schema repairs.</p>
+<tr>
+<td>Prompt</td>
+<td>Always on</td>
+<td>Criteria, source order, mutation guards, stopping, format</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Optional</td>
+<td>Subgoals, order, evidence-triggered replanning, handoff gates</td>
+<td>Skip on short tasks</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>Optional</td>
+<td>Executable helpers with live preflight tests</td>
+<td>Skip when unused</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Optional</td>
+<td>Entity IDs, cursors, confirmed side effects, recall</td>
+<td>Skip when unused</td>
+</tr>
+<tr>
+<td>Compact</td>
+<td>On, as a policy</td>
+<td>Summary schema, required facts, verbatim retention</td>
+<td>Policy, not optional skip</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Selective activation is the paper’s mechanism for avoiding a single compromise scaffold. Source: RSI-Galaxy Section 3.1.1.</p>
+<p>Galaxy collection starts each task from a generator that sees only the public instruction and base tool schemas. Test-time evaluation skips that generator and initializes from the unmodified ReAct or Codex harness, so the reported gains are trace-driven revisions of a production loop. After a failed or unclean run, a read-only Analyst writes a call-indexed diagnosis, and an Evolver applies a minimal module-scoped patch. The revision ledger stores prior diagnoses, diffs and scores to prevent cyclic regressions. Formal revisions are capped at K. In the reported experiments, K = 5, and the optional one-more-loop refinement after a first clean pass was omitted.</p>
+<p>In-session Check-as-You-Build uses three host utilities: a schema and source-quote linter, a helper-test checker, and a submit gate. Defects caught there do not increment the formal revision index. That split keeps the scarce rollout budget for execution-strategy changes rather than schema repairs.</p>
 
-<h2 id="guard">Anti-hack guardrails: private grader, scalar reward, public trace</h2>
+<h2 id="guard" data-num="03">Private grader, scalar reward, public trace</h2>
 <p>Section 3.1.3 names the hazard directly. If generation or diagnostic agents can read private grading scripts, hidden assertions or gold answers, evolution collapses onto answer-specific shortcuts. RSI-Galaxy’s two structural guardrails are per-stage sandbox isolation and a scalar outcome-feedback boundary.</p>
-<p>Generate, Execute, Score, Analyze and Evolve each run in a freshly provisioned sandbox, forwarding only the minimal artifact the next stage needs. Private grading code, reference solutions and hidden tests mount only inside the Stage 03 scoring sandbox. They remain unreachable from the filesystem and network of the other stages. Across that vault boundary the standard pipeline emits only a scalar reward in [0, 1]. Public traces — <code>trajectory.md</code>, call-indexed tool receipts and workspace deliverables — come from Stage 02. The Analyst must cite call indices and may not condition on the grader.</p>
+<p>Generate, Execute, Score, Analyze and Evolve each run in a freshly provisioned sandbox, forwarding only the minimal artifact the next stage needs. Private grading code, reference solutions and hidden tests mount only inside the scoring sandbox. They remain unreachable from the filesystem and network of the other stages. Across that vault boundary the standard pipeline emits only a scalar reward in the unit interval. Public traces — the trajectory write-up, call-indexed tool receipts and workspace deliverables — come from the execute stage. The Analyst must cite call indices and may not condition on the grader.</p>
 <p>The paper is honest about the remaining signal. Same-task scalar scoring still supplies an outcome adaptation signal during evolution. Isolation stops grader leakage. It does not turn the loop into a held-out generalization test of the kind RSIBench runs after the revision process ends. A harness that overfits one task’s public trace can still score 1 on that task. Internalization is the paper’s proposed answer: distill many such traces, then evaluate the student without the custom harness.</p>
-<p>Task admission is also mechanical. Every MCP service must pass dependency installation, sandbox handshake and live tool-surface probing. Every candidate task must fail on the initial state, pass under the reference solution, fail when the target MCP server is disabled, and survive a model-cascade probe that prunes trivial or unsolvable instances. Formal evaluation tasks and near-duplicate workflows are excluded from the training pool before SFT.</p>
+<p>Task admission is also mechanical. Every MCP service must pass dependency installation, sandbox handshake and live tool-surface probing. Every candidate task must fail on the initial state, pass under the reference solution, fail when the target MCP server is disabled, and survive a model-cascade probe that prunes trivial or unsolvable instances. Formal evaluation tasks and near-duplicate workflows are excluded from the training pool before fine-tuning.</p>
 
-<h2 id="test">Test-time evolution raised all six harness–benchmark pairs</h2>
+<h2 id="test" data-num="04">Test-time evolution raised all six harness–benchmark pairs</h2>
 <p>Section 4.1 holds the executor fixed at DeepSeek-V4.1-Flash-1017 with reasoning effort max. The suites are AutomationBench v1.0.6 public-600 (600 tasks), MCPMark Verified (127) and SkillsBench v1.1 (87), totaling 814 tasks. Metrics are strict full-pass on AutomationBench and MCPMark, and official full-set mean reward on SkillsBench. The selected harness is frozen and re-executed once in a fresh sandbox. The comparison is against the same arm’s clean base harness, not against evolution-time scores.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Base harness</th><th>Benchmark</th><th class="num">h0</th><th class="num">Frozen h*</th><th class="num">Gain</th></tr></thead>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Arm</th>
+<th>Base macro avg</th>
+<th>Frozen evolved</th>
+<th>Verdict</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>ReAct</td><td>AutomationBench pass</td><td class="num">60.00</td><td class="num">66.33</td><td class="num">+6.33 pp</td></tr>
-<tr><td>ReAct</td><td>MCPMark Verified pass</td><td class="num">85.04</td><td class="num">90.55</td><td class="num">+5.51 pp</td></tr>
-<tr><td>ReAct</td><td>SkillsBench mean</td><td class="num">75.61</td><td class="num">80.40</td><td class="num">+4.79 pp</td></tr>
-<tr class="hl"><td>ReAct</td><td>Three-benchmark macro avg</td><td class="num">73.55%</td><td class="num">79.10%</td><td class="num">+5.55 pp</td></tr>
-<tr><td>Codex</td><td>AutomationBench pass</td><td class="num">55.33</td><td class="num">60.67</td><td class="num">+5.33 pp</td></tr>
-<tr><td>Codex</td><td>MCPMark Verified pass</td><td class="num">85.04</td><td class="num">88.19</td><td class="num">+3.15 pp</td></tr>
-<tr><td>Codex</td><td>SkillsBench mean</td><td class="num">74.66</td><td class="num">79.60</td><td class="num">+4.94 pp</td></tr>
-<tr class="hl"><td>Codex</td><td>Three-benchmark macro avg</td><td class="num">71.68%</td><td class="num">76.15%</td><td class="num">+4.48 pp</td></tr>
-</tbody></table></div>
-<p class="caption">Source: RSI-Galaxy Section 4.1.2 and Figure 5. Executor: DeepSeek-V4.1-Flash-1017. Frozen h* re-executed once. Harness Notes did not rerun the suites.</p>
-<p>The paper stratifies difficulty with two independent reference models. Every one of the 18 harness–benchmark–difficulty strata had a non-negative change. Gains concentrated beyond the Easy tier. MCPMark Hard has n = 12, and SkillsBench Mid/Hard have n = 20–23, so those stratum percentages need their denominators. Frozen ReAct harnesses evolved on DeepSeek transferred zero-shot to GLM-5.3-Flash and Qwen4-35B-A3B, lifting all six model–benchmark pairs, with three-benchmark average gains of +5.89 and +7.42. That transfer is of a frozen evolved harness, not of a student model.</p>
-<p>At collection scale, full-score coverage rose from 52.4% at <code>h0</code> to 79.5% by <code>h5</code>, a +27.1 point lift, against 47.8% for static harness pass@4. On the 0/4 hard stratum, 52.2% of the training pool, coverage rose from 41.1% at <code>h0</code> to 65.4%. On matched tasks solved by both methods, median assistant turns fell from 40 to 24, and median SFT length from 155.9k to 126.6k tokens. Those efficiency figures exclude failed retries and evolution overhead.</p>
+<tr>
+<td>ReAct, three-benchmark</td>
+<td>73.55%</td>
+<td>79.10%</td>
+<td>+5.55 pp</td>
+</tr>
+<tr>
+<td>Codex, three-benchmark</td>
+<td>71.68%</td>
+<td>76.15%</td>
+<td>+4.48 pp</td>
+</tr>
+<tr>
+<td>ReAct AutomationBench</td>
+<td>60.00</td>
+<td>66.33</td>
+<td>+6.33 pp</td>
+</tr>
+<tr>
+<td>Codex MCPMark Verified</td>
+<td>85.04</td>
+<td>88.19</td>
+<td>+3.15 pp</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 2. Test-time gains with the executor held fixed. Source: RSI-Galaxy Section 4.1.2 and Figure 5. Frozen evolved harnesses were re-executed once. Harness Notes did not rerun the suites.</p>
+<p>The remaining four cells also rose. ReAct MCPMark moved from 85.04 to 90.55 (+5.51 pp). ReAct SkillsBench moved from 75.61 to 80.40 (+4.79 pp). Codex AutomationBench moved from 55.33 to 60.67 (+5.33 pp). Codex SkillsBench moved from 74.66 to 79.60 (+4.94 pp). The paper stratifies difficulty with two independent reference models. Every one of the 18 harness–benchmark–difficulty strata had a non-negative change. Gains concentrated beyond the Easy tier. MCPMark Hard has n = 12, and SkillsBench Mid/Hard have n = 20–23, so those stratum percentages need their denominators. Frozen ReAct harnesses evolved on DeepSeek transferred zero-shot to GLM-5.3-Flash and Qwen4-35B-A3B, lifting all six model–benchmark pairs, with three-benchmark average gains of +5.89 and +7.42. That transfer is of a frozen evolved harness, not of a student model.</p>
+<p>At collection scale, full-score coverage rose from 52.4% at the base harness to 79.5% by the fifth revision, a +27.1 point lift, against 47.8% for static harness pass@4. On the 0/4 hard stratum, 52.2% of the training pool, coverage rose from 41.1% to 65.4%. On matched tasks solved by both methods, median assistant turns fell from 40 to 24, and median fine-tuning length from 155.9k to 126.6k tokens. Those efficiency figures exclude failed retries and evolution overhead.</p>
 
-<h2 id="internalize">Internalization is scored after the custom harness is removed</h2>
+<h2 id="internalize" data-num="05">Internalization is scored after the custom harness is removed</h2>
 <p>The student starts from Qwen3.6-27B. The teacher is DeepSeek-V4.1-Flash-1017. Evaluation uses each benchmark’s native harness, with identical tools, scoring and inference budget, and with neither task-specific collection harnesses nor evolution history. SkillsBench uses OpenCode with a 3-hour per-task limit. AutomationBench uses a 50-step cap.</p>
 <p>Four controlled arms are reported. Base is the untrained Qwen3.6-27B checkpoint. Static Pass@4 keeps the first full-score static-harness trace within four attempts. Full uses evolved RSI-Galaxy trajectories, including recovered 0/4 hard tasks. Hybrid keeps Static Pass@4 traces on shared tasks and adds evolved traces only from 0/4 hard tasks recovered by evolution. The paper reports each arm’s strongest evaluated checkpoint: Step 60 for Static Pass@4, where MCPMark peaks before declining, Step 149 for Full, and Step 150 for Hybrid, truncated to match Full’s one-epoch horizon.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Arm</th><th class="num">MCPMark Verified</th><th class="num">SkillsBench</th><th class="num">AutomationBench</th><th class="num">Avg.</th></tr></thead>
-<tbody>
-<tr><td>Qwen3.6-27B Base</td><td class="num">58.27</td><td class="num">40.37</td><td class="num">14.17</td><td class="num">37.60</td></tr>
-<tr><td>Task Galaxy (Static Pass@4)</td><td class="num">73.23</td><td class="num">49.26</td><td class="num">47.17</td><td class="num">56.55</td></tr>
-<tr><td>Task × Harness Galaxy (Full)</td><td class="num">77.95</td><td class="num">57.83</td><td class="num">47.17</td><td class="num">60.98</td></tr>
-<tr class="hl"><td>Task × Harness Galaxy (Hybrid)</td><td class="num">79.53</td><td class="num">62.92</td><td class="num">52.33</td><td class="num">64.93</td></tr>
-</tbody></table></div>
-<p class="caption">Source: RSI-Galaxy Table 2, controlled Qwen3.6-27B rows, read from the PDF after the HTML conversion truncated the table. Unmarked scores are the paper’s in-house evaluations. Harness Notes did not rerun SFT or the benchmarks.</p>
-<p>Hybrid beat Static Pass@4 on every column: +6.30 on MCPMark, +13.66 on SkillsBench, +5.17 on AutomationBench, and +8.37 on the average. Full beat Static Pass@4 on MCPMark and SkillsBench and matched it on AutomationBench at 47.17. The abstract’s headline comparison, 64.93 versus 56.55, is Hybrid versus Static Pass@4. Full’s average is 60.98. Reporting only Hybrid would hide that the fully evolved mixture did not move AutomationBench past the static baseline.</p>
+
+<figure class="diagram-frame" id="fig-scores">
+  <div class="instrument">
+    <div class="kicker">Qwen3.6-27B · native harnesses · custom scaffold stripped</div>
+    <h2 class="fig-title">Hybrid leads after internalization</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Base</span><b>37.60</b><small>untrained checkpoint</small></div>
+      <div class="kpi"><span>Static Pass@4</span><b>56.55</b><small>task-only scaling</small></div>
+      <div class="kpi"><span>Full</span><b>60.98</b><small>evolved traces</small></div>
+      <div class="kpi"><span>Hybrid</span><b>64.93</b><small>+8.37 vs Static Pass@4</small></div>
+    </div>
+    <div class="ibar"><span>Base</span><i><b style="width:57.91%"></b></i><span class="n">37.60</span></div>
+    <div class="ibar"><span>Static Pass@4</span><i><b style="width:87.09%"></b></i><span class="n">56.55</span></div>
+    <div class="ibar alt"><span>Full</span><i><b style="width:93.92%"></b></i><span class="n">60.98</span></div>
+    <div class="ibar win"><span>Hybrid</span><i><b style="width:100%"></b></i><span class="n">64.93</span></div>
+    <div class="take-strip">Hybrid beat Static Pass@4 on every column. Full matched Static Pass@4 on AutomationBench at 47.17, so quoting only Hybrid hides that tie.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>Under native harnesses, Hybrid averaged 64.93 against Static Pass@4 at 56.55; Full reached 60.98 and did not move AutomationBench past the static baseline.</figcaption>
+</figure>
+
+<p>On the three suites, Hybrid scored 79.53 on MCPMark Verified, 62.92 on SkillsBench and 52.33 on AutomationBench, against Static Pass@4 at 73.23, 49.26 and 47.17. Full scored 77.95, 57.83 and 47.17. The untrained base scored 58.27, 40.37 and 14.17. Hybrid beat Static Pass@4 by +6.30 on MCPMark, +13.66 on SkillsBench, +5.17 on AutomationBench, and +8.37 on the average. The abstract’s headline comparison, 64.93 versus 56.55, is Hybrid versus Static Pass@4. Full’s average is 60.98.</p>
 <p>Step-matched MCPMark curves are the saturation argument. Static Pass@4 peaked at Step 60 at 73.23 and fell to 70.87 by Step 120. Hybrid reached 77.95 at Step 120 and 79.53 at Step 150. The paper also reports discipline changes versus Static Pass@4, including fewer MCPMark compactions and fewer AutomationBench step-cap failures. Those are the paper’s internalization diagnostics, not a substitute for the three-benchmark scores.</p>
 <p>The Harness Galaxy diversity figures are collection statistics, not student scores. Across 7,245 classified harnesses, 7,185 five-module combinations were distinct (99.2%), with 98.4% one-of-a-kind. The Top-10 combinations covered 0.3%. Individual modules still concentrated on reusable strategies. The claim is that joint recipes do not collapse onto a small hand-authored grid.</p>
 
-<h2 id="compare">RSIBench measures generalization. RSI-Galaxy engineers a pipeline</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Question</th><th>RSIBench</th><th>RSI-Galaxy</th></tr></thead>
-<tbody>
-<tr><td>Publisher</td><td>Multi-university author list; benchmark name RSIBench</td><td>KlingAI Research</td></tr>
-<tr><td>What changes</td><td>18 Pi modules; inherited self-revision; weights frozen</td><td>Five policy modules; runtime frozen; later SFT of a student</td></tr>
-<tr><td>Who proposes the edit</td><td>The same harness that solves the tasks</td><td>Separate Generator, Analyst and Evolver CLI agents</td></tr>
-<tr class="hl"><td>What decides success</td><td>Held-out RSI lift after training-only selection</td><td>Scalar private-grader reward during evolution; native-harness scores after internalization</td></tr>
-<tr><td>Headline published result</td><td>Opus 5 +8.33 pp overall; GPT-5.5 Science −8.33 pp</td><td>Hybrid 64.93 vs Static Pass@4 56.55; ReAct test-time +5.55 pp</td></tr>
-<tr><td>Failure the paper itself records</td><td>Training-gate pass with held-out regression; misattributed bugfix</td><td>Full matches Static Pass@4 on AutomationBench; same-task scalar still adapts to that task</td></tr>
-</tbody></table></div>
-<p class="caption">Harness Notes comparison. RSIBench figures are from arXiv:2612.41450v1. RSI-Galaxy figures are from arXiv:2612.41368v1. The two score scales are not comparable.</p>
+<h2 id="compare" data-num="06">RSIBench measures generalization; RSI-Galaxy engineers a pipeline</h2>
+<p>RSIBench, from a multi-university author list, measures whether a frozen model can revise 18 parts of its inherited Pi harness and keep the gain on held-out tasks. RSI-Galaxy engineers a modular per-task evolution loop, scales it across 10,000+ MCP tasks, and distills passing traces into one student that is later evaluated without the custom harness. The two score scales are not comparable. RSIBench’s headline published result is Opus 5 +8.33 pp overall and GPT-5.5 Science −8.33 pp. RSI-Galaxy’s headline is Hybrid 64.93 versus Static Pass@4 56.55, plus ReAct test-time +5.55 pp.</p>
 <p>The <a class="link" href="rsibench-harness-report.html">RSIBench note</a> is the measurement paper. Its training gate can accept a revision that later loses held-out points. RSI-Galaxy’s scoring vault prevents the evolver from reading the grader, then still selects on the same task’s scalar. Those are different hygiene problems. RSIBench asks whether self-revision generalizes. RSI-Galaxy asks whether per-task specialization, scaled and distilled, produces a better general agent under a native harness.</p>
 <p>The <a class="link" href="ramp-browser-agent-report.html">Ramp note</a> and the <a class="link" href="intellect-4-report.html">INTELLECT-4 note</a> sit on the same map. Ramp gates offline playbook edits with sibling cases and zero pass-rate regression. INTELLECT-4 trains a model to inhabit a narrow harness. RSI-Galaxy borrows the language of recursive self-improvement and then spends most of its evidence on a collection-and-distillation pipeline. Builders should steal the module boundary and the scalar vault. They should not paste RSI-Galaxy’s student average next to RSIBench’s held-out lift.</p>
+<p>What to steal: pin runtime plumbing; make Plan, Tool and Memory optional; require synthesized helpers to carry live tests; split Analyst from Evolver; seal private graders and return only a scalar; keep formal revision budgets small; re-execute the selected harness once in a fresh sandbox; evaluate an internalized student without the custom collection harness; keep a static-retry baseline; report Full as well as Hybrid. What to avoid: collapsing the two papers into one leaderboard; treating same-task scalar reward as held-out generalization; shipping a per-task evolved harness as if it were the student result; reading 99.2% distinct combinations as proof of quality; assuming frozen-harness transfer to GLM or Qwen is the same as internalization.</p>
+<p>Every quantitative figure on this page is the paper’s. External rows in Table 2 use superscripts and, in some averages, mix published harnesses. This page’s comparison uses the unmarked in-house Qwen3.6-27B arms. Test-time gains, collection coverage and student scores are three different tracks. They should not be averaged together.</p>
 
-<h2 id="steal">What to steal, and what to avoid</h2>
-<p>The points below are Harness Notes analysis of RSI-Galaxy. Scores support claims about what the pipeline changed, and where a mixture failed to move a benchmark.</p>
-<div class="steal-grid">
-<div class="steal-card">
-<h3>What to steal</h3>
+<details class="receipt" id="sources">
+<summary>Sources</summary>
 <ul>
-<li>Pin runtime plumbing. Evolve prompts, plans, helpers, memory and compaction, not the turn loop.</li>
-<li>Make Plan, Tool and Memory optional. A short task should be able to skip them.</li>
-<li>Require synthesized helpers to carry live tests, and run those tests before a formal revision counts.</li>
-<li>Split Analyst from Evolver. Diagnosis and patching in one prompt produce broad, poorly attributed rewrites.</li>
-<li>Seal private graders in a scoring sandbox and return only a scalar. Diagnosis should cite public call indices.</li>
-<li>Keep formal revision budgets small. RSI-Galaxy used K = 5 and stopped at the first clean full score during collection.</li>
-<li>Re-execute the selected harness once in a fresh sandbox before claiming a test-time gain.</li>
-<li>Evaluate an internalized student without the custom collection harness. Otherwise the gain may be the scaffold, not the weights.</li>
-<li>Keep a static-retry baseline. RSI-Galaxy’s Static Pass@4 is the comparison that makes Hybrid’s 64.93 interpretable.</li>
-<li>Report Full as well as Hybrid. Full did not beat Static Pass@4 on AutomationBench.</li>
-</ul>
-</div>
-<div class="steal-card">
-<h3>What to avoid</h3>
-<ul>
-<li>Collapsing RSI-Galaxy and RSIBench into one recursive-self-improvement leaderboard.</li>
-<li>Letting the evolver read hidden tests or reference solutions. The paper’s guardrail exists because that shortcut is available.</li>
-<li>Treating same-task scalar reward as held-out generalization. Isolation stops leakage; it does not create a held-out split.</li>
-<li>Shipping a per-task evolved harness as if it were the student result. Student eval strips that harness.</li>
-<li>Quoting only the Hybrid average. Full’s 60.98 and the AutomationBench tie are part of the record.</li>
-<li>Comparing RSI-Galaxy’s in-house student scores with external leaderboard rows that used different harnesses. The paper marks those rows as external.</li>
-<li>Reading 99.2% distinct combinations as proof of quality. Diversity is a collection statistic.</li>
-<li>Ignoring small-n difficulty strata. MCPMark Hard has 12 tasks.</li>
-<li>Assuming frozen-harness transfer to GLM or Qwen is the same as internalization. Those are separate tracks.</li>
-<li>Citing these numbers as independently reproduced. Harness Notes read the paper and did not rerun the Galaxy.</li>
-</ul>
-</div>
-</div>
-
-<h2 id="faq">FAQ</h2>
-<div class="faq">
-<h3>What stays fixed, and what is allowed to evolve?</h3>
-<p>RSI-Galaxy pins invariant execution mechanics in a Fixed Main Loop that adapters bind to Codex, Claude Code, DeepSeek Harness, Pi and ReAct. Evolutionary edits are restricted to five policy modules: Prompt, Plan, Tool, Memory and Compact. Plan, Tool and Memory may be omitted. Prompt is always active. Compact governs summary schemas and verbatim retention under context caps.</p>
-<h3>How does the bounded Generate–Analyze–Evolve loop avoid reward hacking?</h3>
-<p>Generate, Execute, Score, Analyze and Evolve each run in a freshly provisioned sandbox. Private graders, reference solutions and hidden tests mount only in the scoring sandbox. Across that boundary the pipeline emits only a scalar outcome reward. The read-only Analyst must diagnose from the public trace and that scalar. Formal revisions are capped at K, which is 5 in the reported experiments. In-session preflight checks do not consume that budget.</p>
-<h3>What did test-time evolution change with the executor held fixed?</h3>
-<p>On DeepSeek-V4.1-Flash-1017, frozen evolved harnesses raised the three-benchmark macro average from 73.55% to 79.10% on ReAct (+5.55 pp) and from 71.68% to 76.15% on Codex (+4.48 pp). The selected harness was re-executed once in a fresh sandbox and compared with the same arm’s clean base harness, not with evolution-time scores.</p>
-<h3>What did internalization into Qwen3.6-27B show?</h3>
-<p>Under native evaluation harnesses, with task-specific collection harnesses stripped away, Static Pass@4 averaged 56.55, Full averaged 60.98, and Hybrid averaged 64.93. Hybrid scored 79.53 on MCPMark Verified, 62.92 on SkillsBench and 52.33 on AutomationBench, against Static Pass@4 at 73.23, 49.26 and 47.17. Full matched Static Pass@4 on AutomationBench at 47.17.</p>
-<h3>How is RSI-Galaxy different from RSIBench?</h3>
-<p>RSIBench measures whether a frozen model can revise its inherited Pi harness and keep the gain on held-out tasks. RSI-Galaxy engineers a modular per-task evolution loop, scales it across 10,000+ MCP tasks, and distills passing traces into one student that is later evaluated without the custom harness. The two papers should not be collapsed into one leaderboard.</p>
-</div>
-
-<h2 id="limits">Limits of this reading</h2>
-<ul>
-<li>Every quantitative figure on this page is the paper’s. Harness Notes did not rerun evolution, collection or SFT.</li>
-<li>The arXiv HTML conversion truncated Table 2. Internalization rows were read from the PDF of the same v1 paper.</li>
-<li>External rows in Table 2 use superscripts and, in some averages, mix published harnesses. This page’s comparison uses the unmarked in-house Qwen3.6-27B arms.</li>
-<li>Test-time gains, collection coverage and student scores are three different tracks. They should not be averaged together.</li>
-<li>The paper’s HTML and PDF were opened. No separate project repository was required to verify the figures cited here.</li>
-</ul>
-
-<section id="source"><h2>Sources</h2>
-<ol>
 <li>Yingxin Li, Mingqiao Liu, Kaiyu Jiang, Yiyang Fan, Muxi Diao, Lele Yang, Chunyang Li, Xikai Liu, Xiaohui Chen, Bin Wen and Tingting Gao, KlingAI Research. <a class="link" href="https://arxiv.org/abs/2612.41368">RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</a>. arXiv:2612.41368v1, 24 December 2026. <a class="link" href="https://arxiv.org/html/2612.41368">HTML</a> and <a class="link" href="https://arxiv.org/pdf/2612.41368">PDF</a>. Method, guardrails, test-time tables, collection coverage, Table 2 internalization rows.</li>
-<li>Harness Notes. <a class="link" href="rsibench-harness-report.html">Can agents improve their own harnesses and keep the gains on held-out tasks?</a> Held-out measurement of inherited Pi self-revision. Not the same experiment as RSI-Galaxy.</li>
-<li>Harness Notes. <a class="link" href="ramp-browser-agent-report.html">What did Ramp learn when agents started optimizing their own browser code?</a> Offline harness-opt gated playbook wins on noise, siblings and zero pass-rate regression.</li>
-<li>Harness Notes. <a class="link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness?</a> Co-training a model with a narrow harness, then comparing harnesses with weights held fixed.</li>
-</ol>
-</section>
+<li>Harness Notes. <a class="link" href="rsibench-harness-report.html">RSIBench: frozen models can raise held-out harness scores, with domain regressions</a>. Held-out measurement of inherited Pi self-revision. Not the same experiment as RSI-Galaxy.</li>
+<li>Harness Notes. <a class="link" href="ramp-browser-agent-report.html">Ramp browser-agent report</a>. Offline harness-opt gated playbook wins on noise, siblings and zero pass-rate regression.</li>
+<li>Harness Notes. <a class="link" href="intellect-4-report.html">INTELLECT-4 report</a>. Co-training a model with a narrow harness, then comparing harnesses with weights held fixed.</li>
+</ul>
+</details>
 
 </div>
-<section class="related-block" id="related"><h2>Related questions</h2>
-<a class="related link" href="rsibench-harness-report.html">Can agents improve their own harnesses and keep the gains on held-out tasks? →</a>
-<a class="related link" href="ramp-browser-agent-report.html">What did Ramp learn when agents started optimizing their own browser code? →</a>
-<a class="related link" href="intellect-4-report.html">What does the INTELLECT-4 report show about training a model with its harness? →</a>
-<a class="related link" href="ling-harness-report.html">Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt? →</a>
-</section>
 </article>
 </main>
-<aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside>
-<footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#klingai">KlingAI →</a></footer>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="rsibench-harness-report.html">RSIBench →</a></footer>
 </body>
 </html>

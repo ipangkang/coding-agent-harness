@@ -1,29 +1,409 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://harnesscode.bar/kimi-code-k3-2-flash.html"><link rel="icon" href="data:,"><title>When does delegating regression tests speed up a bug fix in Kimi Code? | Kimi Code | Harness Notes</title><meta name="description" content="Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain."><meta property="og:type" content="article"><meta property="og:site_name" content="Harness Notes"><meta property="og:url" content="https://harnesscode.bar/kimi-code-k3-2-flash.html"><meta property="og:title" content="When does delegating regression tests speed up a bug fix in Kimi Code? | Kimi Code | Harness Notes"><meta property="og:description" content="Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain."><meta property="og:image" content="https://harnesscode.bar/assets/og/kimi-code-k3-2-flash.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kimi Code card comparing sequential R plus D with parallel max of R and D plus H on the Django bug-fix case."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="When does delegating regression tests speed up a bug fix in Kimi Code? | Kimi Code | Harness Notes"><meta name="twitter:description" content="Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain."><meta name="twitter:image" content="https://harnesscode.bar/assets/og/kimi-code-k3-2-flash.png"><meta name="twitter:image:alt" content="Kimi Code card comparing sequential R plus D with parallel max of R and D plus H on the Django bug-fix case."><link rel="stylesheet" href="assets/site.css?v=20261228-instrument"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"When does delegating regression tests speed up a bug fix in Kimi Code?","description":"Can K3.2 Flash write a regression test while K3.1 Pro diagnoses a bug? A Django case shows when parallel work saves time and when review absorbs the gain.","articleSection":"Kimi Code","inLanguage":"en","datePublished":"2026-12-23","citation":["https://www.kimi.com/en/blog/kimi-k3-2-flash","https://www.kimi.com/en/blog/","https://www.kimi.com/code","https://code.djangoproject.com/ticket/35665","https://docs.djangoproject.com/en/5.1/releases/5.1.1/"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/kimi-code-k3-2-flash.html","mainEntityOfPage":"https://harnesscode.bar/kimi-code-k3-2-flash.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Kimi Code","item":"https://harnesscode.bar/#kimi"},{"@type":"ListItem","position":3,"name":"When does delegating regression tests speed up a bug fix in Kimi Code?","item":"https://harnesscode.bar/kimi-code-k3-2-flash.html"}]}]}</script></head><body><header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header><main class="layout"><aside><nav><a href="/#kimi">← Kimi Code</a><a href="#answer">Answer</a><a href="#official">Moonshot’s proposal</a><a href="#case">Django case</a><a href="#analysis">Time analysis</a><a href="#source">References</a></nav></aside><article><div class="tag"><a href="/#kimi">Kimi Code</a> / Test delegation</div><h1>When does delegating regression tests speed up a bug fix in Kimi Code?</h1><p class="published">Published <time datetime="2026-12-23">23 December 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Hand K3.2 Flash the regression test only when the bug report already says what must fail, so K3.1 Pro can diagnose the cause without waiting for that test.</p></aside><p class="credit">Independent analysis by Harness Notes · Product details from Moonshot AI. The Django example draws on the project’s public ticket and release notes. The timing model is our analysis, not a measured speedup.</p><div class="prose">
-<p class="lead" id="answer"><strong>Delegate the regression test when the bug report already specifies what must fail and the main agent can investigate the cause without waiting for that test.</strong> In Kimi Code, this gives K3.2 Flash and K3.1 Pro independent work. If Pro has to decide what the test should assert before Flash can start, much of the opportunity for parallel execution disappears.</p>
-<p>The distinction matters because an earlier test result need not produce an earlier fix. A developer reviewing a patch needs to know whether the test preserves the original request, whether it fails for the reported reason, and whether the patch covers every affected entry point. Each question can put work back on the critical path.</p>
-<h2 id="official">What Moonshot proposes</h2>
-<p>Moonshot’s December 22, 2026 <a class="link" href="https://www.kimi.com/en/blog/kimi-k3-2-flash">technical post</a> describes K3.2 Flash as a smaller model designed for speed and cost efficiency. It still favors K3.1 Pro for demanding tasks. Under “Agentic Coding,” the authors propose that Pro decompose the task and review changes while Flash subagents explore the repository, implement changes or run tests in parallel. The <a class="link" href="https://www.kimi.com/en/blog/">research blog index</a> dates the release.</p>
-<p>Two distinct operations follow from that account. Selecting Flash with <code>/model</code> changes which model responds in a session. Delegating a test also changes who does the work and when it starts. <a class="link" href="https://www.kimi.com/code">Kimi Code</a> supplies the tools to search files, edit them and execute commands. The model chooses which behavior to exercise and interprets the resulting traceback. The launch post describes a division of labor; it does not establish that selecting Flash automatically creates that division.</p>
-<p>Moonshot also reports that Flash may explore files beyond the requested scope. For a test author, that limitation has a practical consequence: a worker that edits production code can make its own test pass before anyone has observed the failure. We would restrict its writes to tests and run the proposed test against an untouched copy of the failing revision.</p>
-<h2 id="case">What can the test author establish independently?</h2>
-<p><a class="link" href="https://code.djangoproject.com/ticket/35665">Django ticket #35665</a> describes a query for up to ten products per store. The reporter cleared default ordering with <code>order_by()</code>, sliced the queryset with <code>[:10]</code> and passed it to <code>Prefetch()</code>. Evaluating the query worked in Django 5.0.7, according to the report. In 5.1 it raised <code>OrderByList requires at least one expression</code>.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/kimi-code-k3-2-flash.html">
+<link rel="icon" href="data:,">
+<title>Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure | Harness Notes</title>
+<meta name="description" content="K3.2 Flash can write a regression test while K3.1 Pro diagnoses a bug only when the report already says what must fail. A Django case shows when parallel work saves time and when review absorbs the gain. The timing model is analysis, not a measured speedup.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/kimi-code-k3-2-flash.html">
+<meta property="og:title" content="Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure | Harness Notes">
+<meta property="og:description" content="K3.2 Flash can write a regression test while K3.1 Pro diagnoses a bug only when the report already says what must fail. A Django case shows when parallel work saves time and when review absorbs the gain.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/kimi-code-k3-2-flash.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kimi Code card comparing sequential R plus D with parallel max of R and D plus H on the Django bug-fix case.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure | Harness Notes">
+<meta name="twitter:description" content="K3.2 Flash can write a regression test while K3.1 Pro diagnoses a bug only when the report already says what must fail. The timing model is analysis, not a measured speedup.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/kimi-code-k3-2-flash.png">
+<meta name="twitter:image:alt" content="Kimi Code card comparing sequential R plus D with parallel max of R and D plus H on the Django bug-fix case.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure","description":"K3.2 Flash can write a regression test while K3.1 Pro diagnoses a bug only when the report already says what must fail. A Django case shows when parallel work saves time and when review absorbs the gain. The timing model is analysis, not a measured speedup.","articleSection":"Kimi Code","inLanguage":"en","datePublished":"2026-12-23","citation":["https://www.kimi.com/en/blog/kimi-k3-2-flash","https://www.kimi.com/en/blog/","https://www.kimi.com/code","https://code.djangoproject.com/ticket/35665","https://docs.djangoproject.com/en/5.1/releases/5.1.1/"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/kimi-code-k3-2-flash.html","mainEntityOfPage":"https://harnesscode.bar/kimi-code-k3-2-flash.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Kimi Code","item":"https://harnesscode.bar/#kimi"},{"@type":"ListItem","position":3,"name":"Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure","item":"https://harnesscode.bar/kimi-code-k3-2-flash.html"}]}]}</script>
+<style>
+.kimi-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.kimi-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.kimi-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.terminal {
+  background: #0d1117;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 18px 18px 16px;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.term-bar .r { background: #ef4444; }
+.term-bar .y { background: #eab308; }
+.term-bar .g { background: #10b981; }
+.term-bar strong {
+  margin-left: 6px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #c5d0dc;
+}
+.lanes { display: grid; gap: 10px; }
+.lane {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  border: 1px solid #2a384c;
+  background: #131922;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-right: 1px solid #2a384c;
+}
+.lane.pro .lane-label { background: #1e1b4b; color: #c4b5fd; }
+.lane.flash .lane-label { background: #1e3a5f; color: #93c5fd; }
+.lane.review .lane-label { background: #2e1808; color: #fdba74; }
+.lane-body { padding: 12px; }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.node {
+  flex: 1 1 140px;
+  min-width: 0;
+  background: #0d1117;
+  border: 1px solid #3b4a5e;
+  padding: 8px 10px;
+}
+.node b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #f3f6fa;
+  margin-bottom: 3px;
+}
+.node span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #9aabbd;
+  line-height: 1.4;
+}
+.node.hot { border-color: #a855f7; }
+.node.cool { border-color: #3b82f6; }
+.node.warn { border-color: #f97316; }
+.pill {
+  align-self: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  color: #fde047;
+  border: 1px solid #854d0e;
+  background: #272006;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+.kpi small {
+  display: block;
+  margin-top: 4px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9aabbd;
+}
+.sched {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.sched-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.track {
+  display: flex;
+  height: 28px;
+  background: #1a2330;
+  overflow: hidden;
+}
+.track span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #0e1218;
+  font-weight: 600;
+}
+.track .r { background: #4ea3c4; }
+.track .d { background: #d08a4c; }
+.track .h { background: #c4b5fd; color: #1e1b4b; }
+.track .wait { background: #243041; color: #9aabbd; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-label { writing-mode: horizontal-tb; transform: none; padding: 6px 10px; justify-content: flex-start; border-right: 0; border-bottom: 1px solid #2a384c; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .sched-row { grid-template-columns: 1fr; }
+  .instrument h2.fig-title { font-size: 24px; }
+}
+</style>
+</head>
+<body class="kimi-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/#kimi">← Kimi Code</a>
+<a href="#official">Moonshot’s proposal</a>
+<a href="#loop">Main fix versus test worker</a>
+<a href="#case">Django case</a>
+<a href="#analysis">Time analysis</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag"><a href="/#kimi">Kimi Code</a> / Test delegation</div>
+<h1>Delegating a regression test speeds a Kimi Code bug fix only when the report already names the failure</h1>
+<p class="published">Published <time datetime="2026-12-23">December 23, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Hand K3.2 Flash the regression test only when the bug report already says what must fail, so K3.1 Pro can diagnose the cause without waiting for that test.</p></aside>
+<div class="prose">
+
+<p class="credit">Product details from Moonshot AI. The Django example draws on the project’s public ticket and release notes. The timing model is our analysis, not a measured speedup.</p>
+
+<p class="lead">Delegate the regression test when the bug report already specifies what must fail and the main agent can investigate the cause without waiting for that test. In Kimi Code, this gives K3.2 Flash and K3.1 Pro independent work. If Pro has to decide what the test should assert before Flash can start, much of the opportunity for parallel execution disappears. An earlier test result need not produce an earlier fix. A developer reviewing a patch needs to know whether the test preserves the original request, whether it fails for the reported reason, and whether the patch covers every affected entry point. Each question can put work back on the critical path.</p>
+
+<h2 id="official" data-num="01">What Moonshot proposes</h2>
+<p>Moonshot’s December 22, 2026 technical post describes K3.2 Flash as a smaller model designed for speed and cost efficiency. It still favors K3.1 Pro for demanding tasks. Under Agentic Coding, the authors propose that Pro decompose the task and review changes while Flash subagents explore the repository, implement changes or run tests in parallel. The research blog index dates the release.</p>
+<p>Two distinct operations follow from that account. Selecting Flash with the model switch changes which model responds in a session. Delegating a test also changes who does the work and when it starts. Kimi Code supplies the tools to search files, edit them and execute commands. The model chooses which behavior to exercise and interprets the resulting traceback. The launch post describes a division of labor; it does not establish that selecting Flash automatically creates that division.</p>
+<p>Moonshot also reports that Flash may explore files beyond the requested scope. For a test author, that limitation has a practical consequence: a worker that edits production code can make its own test pass before anyone has observed the failure. Restrict its writes to tests and run the proposed test against an untouched copy of the failing revision.</p>
+
+<h2 id="loop" data-num="02">The main fix loop and the delegated test worker</h2>
+<p>The useful split is temporal. Pro owns diagnosis, the patch, and the final review. Flash owns a test that can be written from the report alone. The worker must not wait on Pro’s diagnosis, and Pro must not wait on a test whose assertion still has to be invented.</p>
+
+<figure class="diagram-frame" id="fig-loop">
+  <div class="terminal">
+    <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><strong>Main fix loop versus delegated regression-test worker</strong></div>
+    <div class="lanes">
+      <div class="lane pro">
+        <div class="lane-label">PRO</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node hot"><b>Read the bug report</b><span>Django ticket 35665</span></div>
+            <span class="pill">diagnose D</span>
+            <div class="node hot"><b>Trace empty ordering</b><span>prefetch and window callers</span></div>
+            <div class="node hot"><b>Patch the cause</b><span>starts after max(R, D)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane flash">
+        <div class="lane-label">FLASH</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node cool"><b>Write the regression test</b><span>only if the report names the fail</span></div>
+            <span class="pill">repro R</span>
+            <div class="node cool"><b>Run on untouched code</b><span>must fail for the reported reason</span></div>
+            <div class="node cool"><b>Writes limited to tests</b><span>no production edits</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lane review">
+        <div class="lane-label">REVIEW</div>
+        <div class="lane-body">
+          <div class="flow">
+            <div class="node warn"><b>Check the assertion</b><span>did the test change the input?</span></div>
+            <div class="node warn"><b>Keep the second crash</b><span>window caller is a separate case</span></div>
+            <span class="pill">H</span>
+            <div class="node warn"><b>Coordination and review</b><span>time that cannot overlap</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Flash can write the regression test in parallel only when the report already specifies the failure; review of a questionable assertion, or a second crash the first test misses, puts work back on the critical path.</figcaption>
+</figure>
+
+<h2 id="case" data-num="03">What the test author can establish independently</h2>
+<p>Django ticket 35665 describes a query for up to ten products per store. The reporter cleared default ordering, sliced the queryset to ten rows, and passed it to a prefetch. Evaluating the query worked in Django 5.0.7, according to the report. In 5.1 it raised an error that an ordering list requires at least one expression.</p>
 <p>That report contains enough information to write a regression test before diagnosing the implementation. Give each of two stores more than ten products. Evaluate the original query. For each store, require ten distinct products belonging to that store. Leave their identities unspecified. Without an ordering, the request gives the test no basis for choosing a particular ten.</p>
-<p>A tempting shortcut is to add <code>order_by(&quot;name&quot;)</code> so that the expected rows are predictable. This changes the input that triggered the failure. The resulting test could pass on the broken revision. A reviewer should therefore ask Flash for two artifacts: the test diff and the failure it produced against the original code. A green result on the proposed patch alone cannot distinguish a repair from a test that never exercised the defect.</p>
-<p>Meanwhile, Pro can trace the empty ordering through the query implementation. There is an independent check on the scope of that investigation. <a class="link" href="https://docs.djangoproject.com/en/5.1/releases/5.1.1/">Django’s 5.1.1 release notes</a> associate the same ticket with a second crash: passing an empty ordering sequence directly to <code>Window()</code>. A workaround confined to <code>Prefetch()</code> could satisfy the first test while leaving the second failure intact. Keep the direct <code>Window()</code> case as a separate acceptance test. In a retrospective evaluation, withhold the release notes from both agents so the answer is not part of the prompt.</p>
-<h2 id="analysis">How much time can parallel execution save?</h2>
-<p>Consider a simplified schedule. Let <strong>R</strong> be the time to produce a valid reproducer and <strong>D</strong> the time to diagnose the affected code. Assume both tasks can start immediately, their durations stay fixed, and patching and final verification take the same time in either workflow. Sequential execution takes <code>R + D</code> before patching. Parallel execution takes <code>max(R, D) + H</code>, where <strong>H</strong> is the extra coordination and review time that cannot overlap either task.</p>
-<p>Under those assumptions, the net saving is <strong><code>min(R, D) − H</code></strong>. The shorter task sets the upper bound on the time saved by overlap. Once the reproducer is ready before diagnosis finishes, making it faster still has no effect on the start of patching. Reducing the time Pro spends checking a questionable assertion can matter more.</p>
+<p>A tempting shortcut is to add an explicit name ordering so that the expected rows are predictable. This changes the input that triggered the failure. The resulting test could pass on the broken revision. A reviewer should therefore ask Flash for two artifacts: the test diff and the failure it produced against the original code. A green result on the proposed patch alone cannot distinguish a repair from a test that never exercised the defect.</p>
+<p>Meanwhile, Pro can trace the empty ordering through the query implementation. There is an independent check on the scope of that investigation. Django’s 5.1.1 release notes associate the same ticket with a second crash: passing an empty ordering sequence directly to a window expression. A workaround confined to prefetch could satisfy the first test while leaving the second failure intact. Keep the direct window case as a separate acceptance test. In a retrospective evaluation, withhold the release notes from both agents so the answer is not part of the prompt.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Condition</th>
+<th>Who can start</th>
+<th>What review must check</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Report already names the failure</td>
+<td>Flash writes the test; Pro diagnoses</td>
+<td>Test fails on the untouched revision</td>
+<td>Delegate</td>
+</tr>
+<tr>
+<td>Pro must invent the assertion first</td>
+<td>Flash waits on Pro</td>
+<td>Whether overlap still exists</td>
+<td>Little parallel gain</td>
+</tr>
+<tr>
+<td>Test adds an ordering the report lacked</td>
+<td>Flash can still finish quickly</td>
+<td>Whether the original input was changed</td>
+<td>Reject the shortcut</td>
+</tr>
+<tr>
+<td>Patch covers only the prefetch caller</td>
+<td>First test may go green</td>
+<td>Direct window crash from 5.1.1 notes</td>
+<td>Keep a second test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Delegation is justified by the report, not by selecting Flash. The second Django crash is an acceptance check, not a measured timing.</p>
+
+<h2 id="analysis" data-num="04">How much time parallel execution can save</h2>
+<p>Consider a simplified schedule. Let R be the time to produce a valid reproducer and D the time to diagnose the affected code. Assume both tasks can start immediately, their durations stay fixed, and patching and final verification take the same time in either workflow. Sequential execution takes R + D before patching. Parallel execution takes max(R, D) + H, where H is the extra coordination and review time that cannot overlap either task.</p>
+<p>Under those assumptions, the net saving is min(R, D) − H. The shorter task sets the upper bound on the time saved by overlap. Once the reproducer is ready before diagnosis finishes, making it faster still has no effect on the start of patching. Reducing the time Pro spends checking a questionable assertion can matter more.</p>
+
+<figure class="diagram-frame" id="fig-sched">
+  <div class="instrument">
+    <div class="kicker">Scheduling analysis · not a measured Kimi Code speedup · Django ticket 35665</div>
+    <h2 class="fig-title">Overlap saves min(R, D) minus review</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Sequential</span><b>R + D</b><small>reproducer then diagnosis</small></div>
+      <div class="kpi"><span>Parallel</span><b>max(R, D) + H</b><small>plus non-overlapping review</small></div>
+      <div class="kpi"><span>Net saving</span><b>min(R, D) − H</b><small>shorter task is the cap</small></div>
+      <div class="kpi"><span>Measured speedup</span><b>None published</b><small>this page does not invent one</small></div>
+    </div>
+    <div class="sched">
+      <div class="sched-row"><span>Sequential</span><div class="track"><span class="r" style="width:38%">R</span><span class="d" style="width:62%">D</span></div></div>
+      <div class="sched-row"><span>Parallel</span><div class="track"><span class="d" style="width:62%">max(R, D)</span><span class="h" style="width:18%">H</span><span class="wait" style="width:20%">saved</span></div></div>
+    </div>
+    <div class="take-strip">The bars are a schematic of the identities, not timed runs. No elapsed-time or cost measurement for this Django case has been published.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>Under the stated assumptions, parallel work saves min(R, D) − H; this is a scheduling identity, not a measured Kimi Code speedup or cost reduction.</figcaption>
+</figure>
+
 <p>This is our scheduling analysis, not a measured Kimi Code speedup. To test it, first compare sequential and parallel runs with the same assignments: Flash writes the test and Pro diagnoses the defect. Then keep the parallel schedule and substitute Pro for Flash as test author. The first comparison estimates the effect of overlap. The second estimates the effect of changing the worker model under that schedule.</p>
 <p>Use fresh sessions, the same checkout, database, permissions and time limit, and fixed acceptance tests outside the agents’ control. Repeat each condition. Report the fraction of runs that pass both cases within budget alongside the median elapsed time for successful runs. Otherwise a workflow that quickly solves only the easy cases can look faster.</p>
 <p>For this Django regression, the original report makes the first test a reasonable candidate for delegation. The decision about where to fix the bug still depends on tracing the second caller. Measure the time until both cases pass, including review. That is the interval a developer stands to recover.</p>
-</div><section id="source"><h2>References</h2>
-<ol>
-<li><a class="link" href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Moonshot AI · Kimi K3.2 Flash — Agentic Coding, Known Limitations, Availability (technical blog)</a></li>
-<li><a class="link" href="https://www.kimi.com/en/blog/">Moonshot AI · Kimi Research Blog — December 22, 2026 entry (publication index)</a></li>
-<li><a class="link" href="https://www.kimi.com/code">Moonshot AI · Kimi Code — repository and command tools (product page, Chinese)</a></li>
-<li><a class="link" href="https://code.djangoproject.com/ticket/35665">Django · Ticket #35665 — sliced Prefetch without ordering (original report)</a></li>
-<li><a class="link" href="https://docs.djangoproject.com/en/5.1/releases/5.1.1/">Django · 5.1.1 release notes — Bugfixes, #35665 (upstream resolution)</a></li>
-</ol>
 
-</section><a class="related link" href="/#kimi">Back to Kimi Code →</a></article></main><aside class="arena-callout"><span class="tag">Arena</span><p>See the published leaderboard and replays for five models across Texas Hold’em, Connect Four, Dice Race and Tank Duel.</p><a class="link" href="arena/">Open Arena →</a><a class="link" href="arena/texas-holdem/">Hold’em</a><a class="link" href="arena/connect-four/">Connect Four</a><a class="link" href="arena/dice-race/">Dice Race</a><a class="link" href="arena/tank-duel/">Tank Duel</a></aside><footer><a href="/">Harness Notes</a><a href="arena/">Arena →</a><a href="/#minimax">MiniMax Code →</a></footer></body></html>
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Moonshot AI. <a class="link" href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi K3.2 Flash — Agentic Coding, Known Limitations, Availability</a>. Technical blog, 22 December 2026.</li>
+<li>Moonshot AI. <a class="link" href="https://www.kimi.com/en/blog/">Kimi Research Blog</a>. December 22, 2026 entry.</li>
+<li>Moonshot AI. <a class="link" href="https://www.kimi.com/code">Kimi Code</a>. Repository and command tools.</li>
+<li>Django. <a class="link" href="https://code.djangoproject.com/ticket/35665">Ticket 35665 — sliced Prefetch without ordering</a>.</li>
+<li>Django. <a class="link" href="https://docs.djangoproject.com/en/5.1/releases/5.1.1/">5.1.1 release notes — Bugfixes, ticket 35665</a>.</li>
+<li>Harness Notes. <a class="link" href="kimi-k3-2-flash-report.html">Kimi K3.2 Flash is a Max-effort worker whose coding scores used Claude Code</a>.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="kimi-k3-2-flash-report.html">K3.2 Flash report →</a></footer>
+</body>
+</html>
