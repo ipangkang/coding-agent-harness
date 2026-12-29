@@ -20,8 +20,148 @@
 <meta name="twitter:title" content="Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work | Harness Notes">
 <meta name="twitter:description" content="Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","description":"Standalone AI browsers are fading. Browser agents still stall on logins, cookie banners, hidden page instructions, and stacked screenshots. Scoped coding-agent browsers and local credential vaults are the patterns that survive those walls.","articleSection":"AI browsers","inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","citation":["https://x.com/BrendanEich/status/2137660478910566687","https://x.com/lukemulks/status/2137663264356262115","https://x.com/95endless_rain/status/2137661126980825367","https://x.com/daiglels/status/2137728907566600654","https://x.com/GlobalFeedAI/status/2137713581118349324","https://x.com/XinggeAI/status/2137815129966424561","https://x.com/haridevman/status/2137817621928288465","https://x.com/TonyZhang12025/status/2137792228873453878","https://x.com/Michaelxi282/status/2137794032449310896","https://x.com/kingcorki/status/2137596591221743668","https://x.com/LauLauzhihao/status/2137623757498061266","https://x.com/PluginXAI/status/2137822276460376562","https://x.com/shovanahg/status/2137613300116382027","https://x.com/yixing194097/status/2137789925449941358","https://x.com/CrudeAmericana/status/2137772722369495489","https://x.com/NpieAI/status/2137814165821735169","https://x.com/evanjawadx/status/2137805752827875401","https://x.com/COTOVICH_AI/status/2137814676637671447","https://x.com/TobiasLuescher/status/2137789480098562250","https://x.com/GohilHardy/status/2137431678981439649","https://x.com/unrolledai/status/2137585593370771850","https://x.com/useyouraimilo/status/2137692585711763782","https://x.com/browser_use/status/2137611828045746292","https://x.com/onsaletoken/status/2137768846207652314","https://x.com/jwx1250/status/2137828468075143296","https://x.com/rajesh_praharaj/status/2137774610422599800"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/ai-browser-reality-check.html","mainEntityOfPage":"https://harnesscode.bar/ai-browser-reality-check.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"Why AI Browsers Hit a Wall—and Where Browser Agents Actually Work","item":"https://harnesscode.bar/ai-browser-reality-check.html"}]}]}</script>
+<style>
+.ai-browser-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.ai-browser-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.ai-browser-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.ai-browser-page .diagram-scale-host {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.ai-browser-page .trust-canvas {
+  --paper: #f5f5f5;
+  --paper-2: #ececec;
+  --ink: #2d3142;
+  --ink-strong: #111111;
+  --muted: #4f5d75;
+  --soft: #5a6580;
+  --rule: rgba(45, 49, 66, 0.12);
+  --rule-solid: #bfc0c0;
+  --accent: #bf4520;
+  --accent-tint: rgba(191, 69, 32, 0.08);
+  --link: #2e5aa8;
+  --link-tint: rgba(46, 90, 168, 0.07);
+  --safe: #1f6f54;
+  --safe-tint: rgba(31, 111, 84, 0.07);
+  box-sizing: border-box;
+  width: 1360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Geist', 'IBM Plex Sans', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 40px 48px 36px;
+  transform-origin: top left;
+}
+.ai-browser-page .trust-canvas *,
+.ai-browser-page .trust-canvas *::before,
+.ai-browser-page .trust-canvas *::after { box-sizing: border-box; }
+.ai-browser-page .trust-canvas .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-solid);
+  margin-bottom: 24px;
+}
+.ai-browser-page .trust-canvas .eyebrow {
+  font-family: 'Geist Mono', 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.ai-browser-page article .trust-canvas h1 {
+  font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: unset;
+}
+.ai-browser-page .prose .trust-canvas p.subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.45;
+}
+.ai-browser-page .trust-canvas .legend {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-items: center;
+  padding-bottom: 4px;
+  font-family: 'Geist Mono', 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--soft);
+}
+.ai-browser-page .trust-canvas .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ai-browser-page .trust-canvas .swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.ai-browser-page .trust-canvas .swatch-accent { background: var(--accent-tint); border: 1.4px solid var(--accent); }
+.ai-browser-page .trust-canvas .swatch-link { background: var(--link-tint); border: 1.4px solid var(--link); }
+.ai-browser-page .trust-canvas .swatch-safe { background: var(--safe-tint); border: 1.4px solid var(--safe); }
+.ai-browser-page .trust-canvas .swatch-dash { background: transparent; border: 1.3px dashed var(--muted); }
+.ai-browser-page .trust-canvas .diagram-frame {
+  background: var(--paper-2);
+  border: 1px solid var(--rule-solid);
+  padding: 16px;
+}
+.ai-browser-page .trust-canvas .diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ai-browser-page .pipeline-canvas {
+  width: 100%;
+  background: #0f0f1a;
+  line-height: 0;
+}
+.ai-browser-page .pipeline-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ai-browser-page .pipeline-canvas svg .mono { font-family: 'Fira Code', 'IBM Plex Mono', 'Geist Mono', monospace; }
+.ai-browser-page .pipeline-canvas svg .sans { font-family: 'Geist', 'IBM Plex Sans', sans-serif; }
+</style>
 </head>
 <body class="ai-browser-page">
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
@@ -55,151 +195,282 @@
 <h2 id="patterns" data-num="01">Four ways to put an agent in a browser</h2>
 <p>The useful comparison is blast radius. A standalone AI browser is a whole Chromium fork with an agent inside your new profile. An extension rides the Chrome session you already trust. A scoped coding-agent browser, Playwright or Vercel Labs’ agent-browser, opens a controlled window for one job. A structured tool contract, MCP or WebMCP, skips the click path and exposes named operations. Fig. 1 draws what the model can touch, and what stays behind a boundary.</p>
 
-<figure class="vector-fig" id="fig-patterns">
-  <svg class="desk" viewBox="0 0 880 340" role="img" aria-labelledby="fig1-title fig1-desc">
-    <title id="fig1-title">Four browser automation patterns and their trust boundaries</title>
-    <desc id="fig1-desc">Four horizontal layers. A standalone AI browser places the LLM inside a full browser profile. A signed-in Chrome extension plugs the LLM into every signed-in tab. A scoped coding-agent browser crosses an isolation boundary into a disposable tab and a local vault handle. An MCP or WebMCP contract sends the agent through a typed tool schema, while Delete Account stays outside the gate.</desc>
-    <rect x="156" y="8" width="10" height="10" fill="#e46a36"/>
-    <text x="172" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Model can touch</text>
-    <rect x="292" y="8" width="10" height="10" fill="#087f9c"/>
-    <text x="308" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Contained</text>
-    <line x1="392" y1="13" x2="418" y2="13" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
-    <text x="424" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Isolation boundary</text>
+<figure class="diagram-frame" id="fig-patterns">
+  <div class="diagram-scale-host" data-design-width="1360">
+    <div class="trust-canvas" id="fig1-canvas">
 
-    <g class="arch-layer" tabindex="0" role="button" aria-label="Standalone AI browser">
-      <rect class="layer-hit" x="0" y="30" width="880" height="72"/>
-      <text x="8" y="62" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Standalone</text>
-      <text x="8" y="78" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">AI browser</text>
-      <rect x="156" y="38" width="712" height="56" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
-      <rect x="168" y="48" width="58" height="36" fill="#1b1f38"/>
-      <text x="197" y="71" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
-      <text x="240" y="52" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">FULL BROWSER PROFILE</text>
-      <rect x="240" y="58" width="86" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="283" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Cookies</text>
-      <rect x="334" y="58" width="118" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="393" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Bank / Email</text>
-      <rect x="460" y="58" width="108" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="514" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Extensions</text>
-      <rect x="576" y="58" width="132" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="642" y="75" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Untrusted DOM</text>
-    </g>
+  <div class="header">
+    <div>
+      <div class="eyebrow">ARCHITECTURE · TRUST BOUNDARY SPECTRUM</div>
+      <h1>AI Browser Trust Boundaries</h1>
+      <p class="subtitle" style="max-width:600px">Moving from a shared personal browser to a typed tool gate shrinks what an untrusted webpage—or a single indirect prompt injection—can actually reach.</p>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch swatch-accent"></span>Blast Radius / Unchecked</div>
+      <div class="legend-item"><span class="swatch swatch-dash"></span>Isolation Boundary</div>
+      <div class="legend-item"><span class="swatch swatch-link"></span>Scoped / Typed Call</div>
+      <div class="legend-item"><span class="swatch swatch-safe"></span>Allowed Read Gate</div>
+    </div>
+  </div>
 
-    <g class="arch-layer" tabindex="0" role="button" aria-label="Signed-in Chrome extension">
-      <rect class="layer-hit" x="0" y="106" width="880" height="72"/>
-      <text x="8" y="138" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Signed-in</text>
-      <text x="8" y="154" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Chrome extension</text>
-      <rect x="156" y="124" width="58" height="36" fill="#1b1f38"/>
-      <text x="185" y="147" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
-      <line x1="214" y1="142" x2="248" y2="142" stroke="#1b1f38" stroke-width="1.25"/>
-      <polygon points="256,142 246,137 246,147" fill="#1b1f38"/>
-      <rect x="260" y="114" width="608" height="56" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
-      <text x="276" y="132" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">EXISTING CHROME PROFILE</text>
-      <rect x="276" y="138" width="168" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="360" y="154" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All signed-in tabs</text>
-      <rect x="452" y="138" width="196" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-      <text x="550" y="154" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All-sites extension grant</text>
-    </g>
+  <div class="diagram-frame">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 612" width="1232" height="612">
+      <defs>
+        <marker id="fig1-arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#4f5d75"/>
+        </marker>
+        <marker id="fig1-arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#bf4520"/>
+        </marker>
+        <marker id="fig1-arr-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#2e5aa8"/>
+        </marker>
+        <marker id="fig1-arr-safe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1f6f54"/>
+        </marker>
+      </defs>
 
-    <g class="arch-layer" tabindex="0" role="button" aria-label="Scoped coding-agent browser">
-      <rect class="layer-hit" x="0" y="182" width="880" height="72"/>
-      <text x="8" y="214" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">Scoped coding-</text>
-      <text x="8" y="230" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">agent browser</text>
-      <rect x="156" y="200" width="118" height="36" fill="#1b1f38"/>
-      <text x="215" y="223" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Coding Agent</text>
-      <line x1="274" y1="218" x2="318" y2="218" stroke="#1b1f38" stroke-width="1.25"/>
-      <polygon points="326,218 316,213 316,223" fill="#1b1f38"/>
-      <line x1="338" y1="190" x2="338" y2="250" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
-      <text x="350" y="196" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">isolation boundary</text>
-      <rect x="478" y="200" width="156" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-      <text x="556" y="223" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Disposable tab</text>
-      <rect x="646" y="200" width="196" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-      <text x="744" y="216" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Local vault handle</text>
-      <text x="744" y="230" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13">No plaintext</text>
-    </g>
+      <!-- Paper canvas inside container -->
+      <rect x="0" y="0" width="1232" height="612" fill="#f5f5f5"/>
 
-    <g class="arch-layer" tabindex="0" role="button" aria-label="MCP or WebMCP contract">
-      <rect class="layer-hit" x="0" y="258" width="880" height="76"/>
-      <text x="8" y="292" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">MCP / WebMCP</text>
-      <text x="8" y="308" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="700">contract</text>
-      <rect x="156" y="278" width="58" height="36" fill="#1b1f38"/>
-      <text x="185" y="301" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Agent</text>
-      <line x1="214" y1="296" x2="248" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
-      <polygon points="256,296 246,291 246,301" fill="#1b1f38"/>
-      <rect x="260" y="266" width="18" height="60" fill="#087f9c"/>
-      <text x="269" y="262" text-anchor="middle" fill="#087f9c" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">GATE</text>
-      <line x1="278" y1="296" x2="300" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
-      <polygon points="308,296 298,291 298,301" fill="#1b1f38"/>
-      <rect x="312" y="278" width="196" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-      <text x="410" y="301" text-anchor="middle" fill="#1b1f38" font-family="JetBrains Mono, monospace" font-size="13">read_invoice()</text>
-      <line x1="508" y1="296" x2="530" y2="296" stroke="#1b1f38" stroke-width="1.25"/>
-      <polygon points="538,296 528,291 528,301" fill="#1b1f38"/>
-      <rect x="542" y="278" width="168" height="36" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-      <text x="626" y="301" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">Page contract</text>
-      <rect x="728" y="278" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-      <text x="798" y="301" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Delete Account</text>
-      <line x1="736" y1="286" x2="860" y2="306" stroke="#e46a36" stroke-width="1.25"/>
-      <line x1="736" y1="306" x2="860" y2="286" stroke="#e46a36" stroke-width="1.25"/>
-    </g>
-  </svg>
+      <!-- 4 Column vertical hairlines -->
+      <line x1="308" y1="16" x2="308" y2="596" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+      <line x1="616" y1="16" x2="616" y2="596" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+      <line x1="924" y1="16" x2="924" y2="596" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
 
-  <svg class="mob" viewBox="0 0 360 500" role="img" aria-labelledby="fig1m-title fig1m-desc">
-    <title id="fig1m-title">Four browser automation patterns and their trust boundaries</title>
-    <desc id="fig1m-desc">Stacked mobile view of the same four patterns: full browser profile, signed-in Chrome profile, isolated disposable tab, and a typed tool gate.</desc>
-    <rect x="8" y="8" width="10" height="10" fill="#e46a36"/>
-    <text x="24" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Model can touch</text>
-    <rect x="156" y="8" width="10" height="10" fill="#087f9c"/>
-    <text x="172" y="17" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Contained</text>
+      <!-- ==================== COLUMN HEADERS ==================== -->
+      <!-- Col 1 -->
+      <text x="24" y="34" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#bf4520">01 · HIGHEST RISK</text>
+      <text x="24" y="56" font-family="'Geist', sans-serif" font-size="16" font-weight="600" fill="#2d3142">Standalone AI Browser</text>
+      <text x="24" y="73" font-family="'Geist Mono', monospace" font-size="10.5" fill="#5a6580">shared cookie jar · full DOM</text>
 
-    <text x="8" y="46" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Standalone AI browser</text>
-    <rect x="8" y="56" width="344" height="118" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
-    <rect x="20" y="70" width="52" height="32" fill="#1b1f38"/>
-    <text x="46" y="91" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
-    <text x="84" y="90" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FULL PROFILE</text>
-    <rect x="20" y="110" width="76" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-    <text x="58" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Cookies</text>
-    <rect x="102" y="110" width="108" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-    <text x="156" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Bank / Email</text>
-    <rect x="216" y="110" width="124" height="26" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-    <text x="278" y="127" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Extensions</text>
-    <rect x="20" y="142" width="132" height="24" fill="#fff" stroke="#e46a36" stroke-width="1"/>
-    <text x="86" y="158" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Untrusted DOM</text>
+      <!-- Col 2 -->
+      <text x="332" y="34" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#bf4520">02 · HIGH RISK</text>
+      <text x="332" y="56" font-family="'Geist', sans-serif" font-size="16" font-weight="600" fill="#2d3142">Chrome Extension Agent</text>
+      <text x="332" y="73" font-family="'Geist Mono', monospace" font-size="10.5" fill="#5a6580">live Chrome profile · tab attach</text>
 
-    <text x="8" y="202" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Signed-in Chrome extension</text>
-    <rect x="8" y="212" width="52" height="32" fill="#1b1f38"/>
-    <text x="34" y="233" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LLM</text>
-    <line x1="60" y1="228" x2="78" y2="228" stroke="#1b1f38" stroke-width="1.25"/>
-    <polygon points="86,228 76,223 76,233" fill="#1b1f38"/>
-    <rect x="90" y="212" width="262" height="72" fill="rgba(228,106,54,0.13)" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="102" y="234" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CHROME PROFILE</text>
-    <text x="102" y="254" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All signed-in tabs</text>
-    <text x="102" y="272" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13">All-sites grant</text>
+      <!-- Col 3 -->
+      <text x="640" y="34" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#2e5aa8">03 · CONTAINED</text>
+      <text x="640" y="56" font-family="'Geist', sans-serif" font-size="16" font-weight="600" fill="#2d3142">Scoped Coding Browser</text>
+      <text x="640" y="73" font-family="'Geist Mono', monospace" font-size="10.5" fill="#5a6580">ephemeral · allowlist · handle</text>
 
-    <text x="8" y="312" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">Scoped coding-agent browser</text>
-    <rect x="8" y="322" width="108" height="32" fill="#1b1f38"/>
-    <text x="62" y="343" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Coding Agent</text>
-    <line x1="116" y1="338" x2="136" y2="338" stroke="#1b1f38" stroke-width="1.25" stroke-dasharray="3.5 3"/>
-    <rect x="140" y="322" width="100" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="190" y="343" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Staging tab</text>
-    <rect x="248" y="322" width="104" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="300" y="343" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Vault handle</text>
-    <text x="140" y="374" fill="#5a647a" font-family="Inter, sans-serif" font-size="12">isolation boundary · no plaintext</text>
+      <!-- Col 4 -->
+      <text x="948" y="34" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.1em" fill="#1f6f54">04 · MINIMAL SURFACE</text>
+      <text x="948" y="56" font-family="'Geist', sans-serif" font-size="16" font-weight="600" fill="#2d3142">MCP / WebMCP Tool Gate</text>
+      <text x="948" y="73" font-family="'Geist Mono', monospace" font-size="10.5" fill="#5a6580">typed schema · zero raw DOM</text>
 
-    <text x="8" y="406" fill="#1b1f38" font-family="Space Grotesk, Inter, sans-serif" font-size="14" font-weight="700">MCP / WebMCP contract</text>
-    <rect x="8" y="418" width="58" height="32" fill="#1b1f38"/>
-    <text x="37" y="439" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Agent</text>
-    <line x1="66" y1="434" x2="84" y2="434" stroke="#1b1f38" stroke-width="1.25"/>
-    <polygon points="92,434 82,429 82,439" fill="#1b1f38"/>
-    <rect x="96" y="414" width="14" height="40" fill="#087f9c"/>
-    <rect x="122" y="418" width="132" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="188" y="439" text-anchor="middle" fill="#1b1f38" font-family="JetBrains Mono, monospace" font-size="12">read_invoice()</text>
-    <rect x="262" y="418" width="90" height="32" fill="rgba(8,127,156,0.10)" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="307" y="439" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="12">Contract</text>
-    <rect x="96" y="462" width="160" height="32" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="176" y="483" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Delete Account</text>
-    <line x1="104" y1="468" x2="248" y2="488" stroke="#e46a36" stroke-width="1.25"/>
-    <line x1="104" y1="488" x2="248" y2="468" stroke="#e46a36" stroke-width="1.25"/>
-  </svg>
-  <figcaption><b>Fig. 1</b>Standalone AI browsers carry the widest session. Extensions inherit the signed-in Chrome profile. Scoped coding-agent browsers keep the job inside one controlled window. MCP and WebMCP shrink the action set to named tools.</figcaption>
+      <!-- ==================== TRUST BOUNDARY ZONES (behind arrows & boxes) ==================== -->
+      <!-- Col 1: One huge red/tangerine blast-radius zone containing Agent + Untrusted DOM + Personal Tabs -->
+      <rect x="20" y="102" width="268" height="414" rx="4" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1.3" stroke-dasharray="5,4"/>
+      <rect x="30" y="94" width="194" height="16" fill="#f5f5f5"/>
+      <text x="36" y="106" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#bf4520">UNRESTRICTED SESSION ZONE</text>
+
+      <!-- Col 2: Agent + Live Chrome Profile shared zone -->
+      <rect x="328" y="182" width="268" height="334" rx="4" fill="rgba(191,69,32,0.05)" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <rect x="336" y="174" width="114" height="16" fill="#f5f5f5"/>
+      <text x="341" y="186" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#bf4520">CHROME PROFILE</text>
+
+      <!-- Col 3: Isolated Ephemeral Sandbox zone -->
+      <rect x="636" y="206" width="268" height="202" rx="4" fill="rgba(46,90,168,0.05)" stroke="#2e5aa8" stroke-width="1.3" stroke-dasharray="5,4"/>
+      <rect x="644" y="198" width="116" height="16" fill="#f5f5f5"/>
+      <text x="649" y="210" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#2e5aa8">EPHEMERAL ZONE</text>
+
+      <!-- Col 3: Outside-boundary personal profile (unreachable) -->
+      <rect x="636" y="432" width="268" height="84" rx="4" fill="#ececec" stroke="#bfc0c0" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <rect x="646" y="424" width="178" height="16" fill="#f5f5f5"/>
+      <text x="652" y="436" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#5a6580">UNREACHABLE HOST STATE</text>
+
+      <!-- Col 4: Strict Typed Tool Gate zone -->
+      <rect x="944" y="206" width="268" height="148" rx="4" fill="rgba(31,111,84,0.05)" stroke="#1f6f54" stroke-width="1.3" stroke-dasharray="5,4"/>
+      <rect x="952" y="198" width="114" height="16" fill="#f5f5f5"/>
+      <text x="957" y="210" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.06em" fill="#1f6f54">TYPED TOOL GATE</text>
+
+      <!-- Col 4: Backend App / Auth State -->
+      <rect x="944" y="382" width="268" height="134" rx="4" fill="#ececec" stroke="#bfc0c0" stroke-width="1.1"/>
+      <rect x="954" y="374" width="160" height="16" fill="#f5f5f5"/>
+      <text x="960" y="386" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#4f5d75">SERVER-SIDE RESOURCES</text>
+
+      <!-- ==================== ORTHOGONAL CONNECTORS (drawn BEFORE boxes!) ==================== -->
+      <!-- Col 1 arrows -->
+      <!-- Agent -> Untrusted DOM -->
+      <line x1="154" y1="176" x2="154" y2="218" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <!-- Untrusted DOM -> Bank/Email (left branch) & SaaS Admin (right branch) via orthogonal r=8 -->
+      <path d="M 154,284 V 300 Q 154,308 146,308 H 96 Q 88,308 88,316 V 332" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <path d="M 154,284 V 300 Q 154,308 162,308 H 212 Q 220,308 220,316 V 332" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <!-- Both -> delete_account() -->
+      <path d="M 88,396 V 412 Q 88,420 96,420 H 146 Q 154,420 154,428 V 440" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <path d="M 220,396 V 412 Q 220,420 212,420 H 162 Q 154,420 154,428 V 440" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+
+      <!-- Col 2 arrows -->
+      <!-- Agent -> Extension Bridge -->
+      <line x1="462" y1="158" x2="462" y2="202" stroke="#4f5d75" stroke-width="1.3" marker-end="url(#fig1-arr-muted)"/>
+      <!-- Extension Bridge -> Active Tab & Cookie Jar -->
+      <path d="M 462,258 V 278 Q 462,286 454,286 H 404 Q 396,286 396,294 V 314" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <path d="M 462,258 V 278 Q 462,286 470,286 H 520 Q 528,286 528,294 V 314" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+      <!-- Active Tab / Cookies -> Same-Origin Actions -->
+      <path d="M 396,386 V 410 Q 396,418 404,418 H 454 Q 462,418 462,426 V 440" fill="none" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#fig1-arr-accent)"/>
+      <path d="M 528,386 V 410 Q 528,418 520,418 H 470 Q 462,418 462,426 V 440" fill="none" stroke="#bf4520" stroke-width="1.3" marker-end="url(#fig1-arr-accent)"/>
+
+      <!-- Col 3 arrows -->
+      <!-- Coding Agent -> Ephemeral Browser -->
+      <line x1="770" y1="158" x2="770" y2="226" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#fig1-arr-link)"/>
+      <!-- Ephemeral Browser -> Allowlist + Handle -->
+      <line x1="770" y1="292" x2="770" y2="328" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#fig1-arr-link)"/>
+      <!-- Blocked gap line to Host State -->
+      <line x1="770" y1="394" x2="770" y2="452" stroke="#bfc0c0" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <!-- Red X block badge on gap -->
+      <rect x="734" y="406" width="72" height="16" rx="2" fill="#f5f5f5" stroke="#bf4520" stroke-width="1"/>
+      <text x="770" y="417" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" fill="#bf4520">NO COOKIES</text>
+
+      <!-- Col 4 arrows -->
+      <!-- Agent -> Typed Gate -->
+      <line x1="1078" y1="158" x2="1078" y2="226" stroke="#2e5aa8" stroke-width="1.3" marker-end="url(#fig1-arr-link)"/>
+      <!-- Left branch: read_invoice() ALLOWED -> Invoice API -->
+      <line x1="1014" y1="336" x2="1014" y2="408" stroke="#1f6f54" stroke-width="1.4" marker-end="url(#fig1-arr-safe)"/>
+      <!-- Right branch: delete_account() BLOCKED before server -->
+      <line x1="1142" y1="336" x2="1142" y2="366" stroke="#bf4520" stroke-width="1.3" stroke-dasharray="3,3"/>
+      <line x1="1132" y1="366" x2="1152" y2="366" stroke="#bf4520" stroke-width="2"/>
+      <rect x="1108" y="346" width="68" height="16" rx="2" fill="#f5f5f5" stroke="#bf4520" stroke-width="1"/>
+      <text x="1142" y="357" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" fill="#bf4520">DENIED</text>
+
+      <!-- ==================== NODES ==================== -->
+      <!-- COL 1 NODES -->
+      <g>
+        <rect x="44" y="122" width="220" height="54" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+        <text x="154" y="145" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Built-in Browser Agent</text>
+        <text x="154" y="163" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#5a6580">full click + type + read</text>
+      </g>
+      <g>
+        <rect x="44" y="220" width="220" height="64" rx="3" fill="rgba(191,69,32,0.10)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="154" y="244" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#111111">Untrusted Webpage DOM</text>
+        <text x="154" y="262" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#bf4520">hidden IPI instructions</text>
+        <text x="154" y="276" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#4f5d75">mixed directly into prompt</text>
+      </g>
+      <g>
+        <rect x="34" y="334" width="110" height="62" rx="3" fill="#ffffff" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="89" y="357" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Bank &amp; Email</text>
+        <text x="89" y="374" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">open tabs</text>
+        <text x="89" y="388" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#bf4520">live cookies</text>
+      </g>
+      <g>
+        <rect x="164" y="334" width="110" height="62" rx="3" fill="#ffffff" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="219" y="357" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">SaaS Admin</text>
+        <text x="219" y="374" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">billing / IAM</text>
+        <text x="219" y="388" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#bf4520">SSO session</text>
+      </g>
+      <g>
+        <rect x="44" y="442" width="220" height="54" rx="3" fill="#bf4520" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="154" y="465" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">delete_account()</text>
+        <text x="154" y="483" text-anchor="middle" font-family="'Geist', sans-serif" font-size="11" fill="rgba(255,255,255,0.88)">Reachable in same session</text>
+      </g>
+
+      <!-- COL 2 NODES -->
+      <g>
+        <rect x="352" y="104" width="220" height="54" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+        <text x="462" y="127" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Side-Panel Agent</text>
+        <text x="462" y="145" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#5a6580">chrome.debugger / tabs</text>
+      </g>
+      <g>
+        <rect x="352" y="204" width="220" height="54" rx="3" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+        <text x="462" y="227" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Extension Host Bridge</text>
+        <text x="462" y="245" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#5a6580">narrower tab focus, broad perms</text>
+      </g>
+      <g>
+        <rect x="342" y="316" width="110" height="70" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="397" y="339" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Active Tab</text>
+        <text x="397" y="356" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#bf4520">untrusted DOM</text>
+        <text x="397" y="372" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">content script</text>
+      </g>
+      <g>
+        <rect x="472" y="316" width="110" height="70" rx="3" fill="#ffffff" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="527" y="339" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Live Cookies</text>
+        <text x="527" y="356" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#bf4520">all logged-in</text>
+        <text x="527" y="372" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">user origins</text>
+      </g>
+      <g>
+        <rect x="352" y="442" width="220" height="54" rx="3" fill="rgba(191,69,32,0.10)" stroke="#bf4520" stroke-width="1.4"/>
+        <text x="462" y="465" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13" font-weight="600" fill="#111111">Same-Origin Destructive UI</text>
+        <text x="462" y="483" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#bf4520">invoice read = account delete</text>
+      </g>
+
+      <!-- COL 3 NODES -->
+      <g>
+        <rect x="660" y="104" width="220" height="54" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+        <text x="770" y="127" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Coding Agent Harness</text>
+        <text x="770" y="145" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#2e5aa8">PR check · staging QA</text>
+      </g>
+      <g>
+        <rect x="660" y="228" width="220" height="64" rx="3" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.4"/>
+        <text x="770" y="251" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Headless Chromium</text>
+        <text x="770" y="269" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#2e5aa8">fresh profile per task</text>
+        <text x="770" y="283" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">exact domain allowlist</text>
+      </g>
+      <g>
+        <rect x="660" y="330" width="220" height="64" rx="3" fill="rgba(46,90,168,0.08)" stroke="#2e5aa8" stroke-width="1.3"/>
+        <text x="770" y="353" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13" font-weight="600" fill="#2d3142">Opaque Autofill Handle</text>
+        <text x="770" y="371" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#2e5aa8">zero plaintext secret in LLM</text>
+        <text x="770" y="385" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">local vault fills login field</text>
+      </g>
+      <g>
+        <rect x="660" y="454" width="220" height="48" rx="3" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1.2"/>
+        <text x="770" y="475" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="500" fill="#5a6580">Personal Bank / Mail / SSO</text>
+        <text x="770" y="492" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">physically absent from sandbox</text>
+      </g>
+
+      <!-- COL 4 NODES -->
+      <g>
+        <rect x="968" y="104" width="220" height="54" rx="3" fill="#ffffff" stroke="#2d3142" stroke-width="1.3"/>
+        <text x="1078" y="127" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13.5" font-weight="600" fill="#2d3142">Model / Tool Caller</text>
+        <text x="1078" y="145" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#1f6f54">structured JSON args only</text>
+      </g>
+      <g>
+        <rect x="968" y="228" width="220" height="44" rx="3" fill="#ffffff" stroke="#1f6f54" stroke-width="1.4"/>
+        <text x="1078" y="248" text-anchor="middle" font-family="'Geist', sans-serif" font-size="13" font-weight="600" fill="#2d3142">MCP / WebMCP Schema</text>
+        <text x="1078" y="263" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#1f6f54">explicit capability allowlist</text>
+      </g>
+      <!-- Allowed vs Denied tool chips inside Gate -->
+      <g>
+        <rect x="958" y="286" width="112" height="50" rx="3" fill="rgba(31,111,84,0.10)" stroke="#1f6f54" stroke-width="1.4"/>
+        <text x="1014" y="307" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#1f6f54">read_invoice()</text>
+        <text x="1014" y="325" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9" fill="#2d3142">READ-ONLY · OK</text>
+      </g>
+      <g>
+        <rect x="1082" y="286" width="118" height="50" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="1141" y="307" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" fill="#bf4520" text-decoration="line-through">delete_account()</text>
+        <text x="1141" y="325" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9" fill="#bf4520">NOT EXPOSED</text>
+      </g>
+      <!-- Server side -->
+      <g>
+        <rect x="958" y="410" width="112" height="86" rx="3" fill="#ffffff" stroke="#1f6f54" stroke-width="1.3"/>
+        <text x="1014" y="438" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Billing Read</text>
+        <text x="1014" y="456" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#1f6f54">scoped OAuth</text>
+        <text x="1014" y="474" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">audit logged</text>
+      </g>
+      <g>
+        <rect x="1082" y="410" width="118" height="86" rx="3" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1.2"/>
+        <text x="1141" y="438" text-anchor="middle" font-family="'Geist', sans-serif" font-size="12.5" font-weight="500" fill="#5a6580">Admin / IAM</text>
+        <text x="1141" y="456" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">no route</text>
+        <text x="1141" y="474" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="9.5" fill="#5a6580">zero blast</text>
+      </g>
+
+      <!-- ==================== BOTTOM SPECTRUM BAR ==================== -->
+      <line x1="24" y1="546" x2="1208" y2="546" stroke="#bfc0c0" stroke-width="1"/>
+      <rect x="24" y="558" width="260" height="32" rx="2" fill="rgba(191,69,32,0.10)"/>
+      <text x="154" y="578" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#bf4520">BLAST RADIUS: ENTIRE DIGITAL LIFE</text>
+
+      <rect x="332" y="558" width="260" height="32" rx="2" fill="rgba(191,69,32,0.07)"/>
+      <text x="462" y="578" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#bf4520">BLAST RADIUS: LOGGED-IN CHROME</text>
+
+      <rect x="640" y="558" width="260" height="32" rx="2" fill="rgba(46,90,168,0.09)"/>
+      <text x="770" y="578" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#2e5aa8">BLAST RADIUS: STAGING / ONE APP</text>
+
+      <rect x="948" y="558" width="260" height="32" rx="2" fill="rgba(31,111,84,0.10)"/>
+      <text x="1078" y="578" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" fill="#1f6f54">BLAST RADIUS: SINGLE READ TOOL</text>
+    </svg>
+  </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Trust-boundary comparison across four browser-automation architectures. Blast radius shrinks from a shared personal session to a typed tool gate.</figcaption>
 </figure>
 
 <p>Luke Mulks, posting as Brave, heard the product cycle restart: <a class="link" href="https://x.com/lukemulks/status/2137663264356262115">“Next round of ai browser hyping underway. Same feeling of deja vu. Make sure your user agent is user-first.”</a> The fatigue is visible in ordinary replies. Cuda wrote that <a class="link" href="https://x.com/CrudeAmericana/status/2137772722369495489">with Arc in the gutter, Google Chrome beats practically every new browser, and the AI browser wave is “kinda mid.”</a> A Dia user who still uses it as a daily driver named Chromium compatibility as the reason: <a class="link" href="https://x.com/NpieAI/status/2137814165821735169">Chrome extensions install, and bookmarks import in one click.</a></p>
@@ -213,110 +484,265 @@
 <h2 id="stalls" data-num="03">Four stalls that keep killing real runs</h2>
 <p>Charles Lau, answering Browser Use’s cheaper-retry claim, wrote that <a class="link" href="https://x.com/LauLauzhihao/status/2137623757498061266">half of browser-agent runs still die on a random cookie banner, so cheaper retries are the real win.</a> The four stalls below are the ones practitioners actually named on 28–29 December. Each one has an emerging fix that lives in the harness, the vault, or the context window.</p>
 
-<figure class="vector-fig" id="fig-stalls">
-  <svg class="desk" viewBox="0 0 880 260" role="img" aria-labelledby="fig2-title fig2-desc">
-    <title id="fig2-title">Browser-agent execution pipeline with four stalls and four fixes</title>
-    <desc id="fig2-desc">Five stages run left to right: Navigate, Auth and 2FA, DOM and modals, Page text, and Vision context. Above the last four stages sit failure markers for login wall stall, cookie banner trap, hidden IPI text, and stacked screenshots. Below them sit fixes: local vault handle, five-times cheaper retry, exact domain plus isolation, and latest frame plus a one-line note.</desc>
+<figure class="diagram-frame" id="fig-stalls">
+  <div class="pipeline-canvas">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 760" width="1360" height="760" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">How a Coding Agent Runs a Scoped Browser Safely</title>
+  <desc id="fig2-desc">Three swimlanes labeled CONTROL, SANDBOX, and GUARD. The flow runs from a local encrypted vault through an isolated headless browser and an exact domain allowlist, then a page-level IPI guard and a visual context compactor.</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0f1a"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <filter id="glow-purple" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-green" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-orange" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-purple" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#a855f7"/>
+    </marker>
+    <marker id="arr-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-orange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#eab308"/>
+    </marker>
+    <marker id="arr-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#ef4444"/>
+    </marker>
+  </defs>
 
-    <g>
-      <text x="248" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Login wall stall</text>
-      <line x1="248" y1="26" x2="248" y2="86" stroke="#e46a36" stroke-width="1.25"/>
-    </g>
-    <g>
-      <text x="424" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cookie banner trap</text>
-      <line x1="424" y1="26" x2="424" y2="86" stroke="#e46a36" stroke-width="1.25"/>
-    </g>
-    <g>
-      <text x="600" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hidden IPI text</text>
-      <line x1="600" y1="26" x2="600" y2="86" stroke="#e46a36" stroke-width="1.25"/>
-    </g>
-    <g>
-      <text x="785" y="18" text-anchor="middle" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Stacked screenshots</text>
-      <line x1="785" y1="26" x2="785" y2="86" stroke="#e46a36" stroke-width="1.25"/>
-    </g>
+  <style>
+    .mono { font-family: 'Fira Code', 'IBM Plex Mono', 'Geist Mono', monospace; }
+    .sans { font-family: 'Geist', 'IBM Plex Sans', sans-serif; }
+  </style>
 
-    <line x1="86" y1="118" x2="785" y2="118" stroke="#92a7b5" stroke-width="1.25"/>
-    <rect x="16" y="94" width="140" height="48" fill="#f5f6f8" stroke="#1b1f38" stroke-width="1.25"/>
-    <text x="86" y="114" text-anchor="middle" fill="#5a647a" font-family="JetBrains Mono, monospace" font-size="13">1</text>
-    <text x="86" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Navigate</text>
-    <polygon points="168,118 158,113 158,123" fill="#1b1f38"/>
+  <!-- Canvas background + subtle dot grid -->
+  <rect width="1360" height="760" fill="url(#bg-grad)"/>
+  <rect width="1360" height="760" fill="url(#dot-grid)"/>
 
-    <rect x="178" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="248" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">2</text>
-    <text x="248" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Auth / 2FA</text>
-    <polygon points="344,118 334,113 334,123" fill="#1b1f38"/>
+  <!-- Top Terminal Header Bar -->
+  <rect x="28" y="24" width="1304" height="74" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <circle cx="52" cy="48" r="5" fill="#ef4444"/>
+  <circle cx="70" cy="48" r="5" fill="#eab308"/>
+  <circle cx="88" cy="48" r="5" fill="#10b981"/>
+  <text x="112" y="53" class="mono" font-size="11.5" font-weight="600" fill="#94a3b8" letter-spacing="0.08em">PIPELINE // SCOPED-BROWSER-HARNESS · STYLE-2 DARK TERMINAL</text>
+  <text x="112" y="81" class="mono" font-size="21" font-weight="700" fill="#e2e8f0" letter-spacing="0.01em">How a Coding Agent Runs a Scoped Browser Safely</text>
+  <rect x="1096" y="44" width="214" height="32" rx="4" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="1203" y="64" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#c4b5fd">ZERO PLAINTEXT SECRETS</text>
 
-    <rect x="354" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="424" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">3</text>
-    <text x="424" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">DOM / Modals</text>
-    <polygon points="520,118 510,113 510,123" fill="#1b1f38"/>
+  <!-- ==================== SWIMLANE BANDS ==================== -->
+  <!-- Lane 1: Control Plane (top left -> right) -->
+  <rect x="28" y="118" width="1304" height="176" rx="6" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+  <rect x="28" y="118" width="38" height="176" rx="6" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1"/>
+  <text x="47" y="206" text-anchor="middle" transform="rotate(-90 47 206)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#c4b5fd">CONTROL</text>
 
-    <rect x="530" y="94" width="140" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="600" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">4</text>
-    <text x="600" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Page Text</text>
-    <polygon points="696,118 686,113 686,123" fill="#1b1f38"/>
+  <!-- Lane 2: Credential & Execution Plane (middle) -->
+  <rect x="28" y="312" width="1304" height="206" rx="6" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+  <rect x="28" y="312" width="38" height="206" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+  <text x="47" y="415" text-anchor="middle" transform="rotate(-90 47 415)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#93c5fd">SANDBOX</text>
 
-    <rect x="706" y="94" width="158" height="48" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="785" y="114" text-anchor="middle" fill="#e46a36" font-family="JetBrains Mono, monospace" font-size="13">5</text>
-    <text x="785" y="132" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="13" font-weight="600">Vision Context</text>
+  <!-- Lane 3: Guard & Context Plane (bottom) -->
+  <rect x="28" y="536" width="1304" height="148" rx="6" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+  <rect x="28" y="536" width="38" height="148" rx="6" fill="#2e1808" stroke="#ea580c" stroke-width="1"/>
+  <text x="47" y="610" text-anchor="middle" transform="rotate(-90 47 610)" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.14em" fill="#fdba74">GUARD</text>
 
-    <line x1="248" y1="142" x2="248" y2="196" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="248" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Local vault handle</text>
+  <!-- ==================== CONNECTORS (drawn behind nodes) ==================== -->
+  <!-- 1. User -> Coding Agent -->
+  <path d="M 272,206 H 346" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <rect x="280" y="183" width="60" height="18" rx="3" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+  <text x="310" y="195" text-anchor="middle" class="mono" font-size="9.5" fill="#c4b5fd">PR task</text>
 
-    <line x1="424" y1="142" x2="424" y2="196" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="424" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">5× cheaper retry</text>
+  <!-- 2. Coding Agent -> Local Encrypted Vault (down-left) -->
+  <path d="M 432,262 V 298 Q 432,306 424,306 H 256 Q 248,306 248,314 V 348" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="272" y="294" width="144" height="20" rx="3" fill="#052e16" stroke="#059669" stroke-width="1"/>
+  <text x="344" y="308" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#6ee7b7">request_handle(origin)</text>
 
-    <line x1="600" y1="142" x2="600" y2="196" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="600" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Exact domain + isolation</text>
+  <!-- 3. Vault -> Coding Agent (returns opaque token, dashed) -->
+  <path d="M 326,352 V 326 Q 326,318 334,318 H 458 Q 466,318 466,310 V 266" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+  <rect x="366" y="322" width="114" height="18" rx="3" fill="#0f172a" stroke="#059669" stroke-width="0.8"/>
+  <text x="423" y="334" text-anchor="middle" class="mono" font-size="9.5" fill="#6ee7b7">handle: tok_8f3a</text>
 
-    <line x1="785" y1="142" x2="785" y2="196" stroke="#087f9c" stroke-width="1.25"/>
-    <text x="785" y="212" text-anchor="middle" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Latest frame + note</text>
+  <!-- 4. Coding Agent -> Isolated Headless Browser (action + handle) -->
+  <path d="M 550,262 V 298 Q 550,306 558,306 H 684 Q 692,306 692,314 V 348" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <rect x="572" y="294" width="110" height="20" rx="3" fill="#1e1b4b" stroke="#7c3aed" stroke-width="1"/>
+  <text x="627" y="308" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#d8b4fe">fill(tok_8f3a)</text>
 
-    <text x="16" y="248" fill="#5a647a" font-family="Inter, sans-serif" font-size="13">Terracotta marks the stall. Teal marks the harness fix.</text>
-  </svg>
+  <!-- 5. Vault -> Headless Browser (direct local autofill channel, secret never touches LLM) -->
+  <path d="M 412,418 H 558" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="424" y="393" width="124" height="20" rx="3" fill="#052e16" stroke="#10b981" stroke-width="1"/>
+  <text x="486" y="407" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#6ee7b7">local secret inject</text>
+  <text x="486" y="434" text-anchor="middle" class="mono" font-size="9" fill="#94a3b8">bypasses LLM context</text>
 
-  <svg class="mob" viewBox="0 0 360 640" role="img" aria-labelledby="fig2m-title fig2m-desc">
-    <title id="fig2m-title">Browser-agent execution pipeline with four stalls and four fixes</title>
-    <desc id="fig2m-desc">Vertical mobile pipeline of five stages, with terracotta stall labels and teal fix labels beside the last four stages.</desc>
-    <line x1="28" y1="28" x2="28" y2="560" stroke="#92a7b5" stroke-width="1.25"/>
+  <!-- 6. Headless Browser -> Exact Domain Allowlist -->
+  <path d="M 852,418 H 956" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="862" y="393" width="84" height="20" rx="3" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+  <text x="904" y="407" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#93c5fd">HTTP / nav</text>
 
-    <circle cx="28" cy="36" r="8" fill="#1b1f38"/>
-    <text x="28" y="40" text-anchor="middle" fill="#f5f6f8" font-family="JetBrains Mono, monospace" font-size="12">1</text>
-    <rect x="48" y="18" width="140" height="36" fill="#f5f6f8" stroke="#1b1f38" stroke-width="1.25"/>
-    <text x="118" y="41" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Navigate</text>
+  <!-- 7. Headless Browser -> Page-Level IPI Guard (down into Guard lane) -->
+  <path d="M 706,486 V 554" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect x="716" y="506" width="126" height="18" rx="3" fill="#0f172a" stroke="#ea580c" stroke-width="0.9"/>
+  <text x="779" y="518" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">raw DOM + frame</text>
 
-    <circle cx="28" cy="132" r="8" fill="#e46a36"/>
-    <text x="28" y="136" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">2</text>
-    <rect x="48" y="114" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="118" y="137" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Auth / 2FA</text>
-    <text x="200" y="128" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Login wall stall</text>
-    <text x="200" y="148" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Local vault handle</text>
+  <!-- 8. Page-Level IPI Guard -> Latest-Frame Visual Compactor -->
+  <path d="M 848,610 H 956" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect x="858" y="586" width="90" height="18" rx="3" fill="#2e1808" stroke="#f97316" stroke-width="0.9"/>
+  <text x="903" y="598" text-anchor="middle" class="mono" font-size="9.5" fill="#fdba74">sanitized</text>
 
-    <circle cx="28" cy="248" r="8" fill="#e46a36"/>
-    <text x="28" y="252" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">3</text>
-    <rect x="48" y="230" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="118" y="253" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">DOM / Modals</text>
-    <text x="200" y="244" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Cookie banner trap</text>
-    <text x="200" y="264" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">5× cheaper retry</text>
+  <!-- 9. Visual Compactor -> Coding Agent (return observation loop up right side) -->
+  <path d="M 1306,610 H 1312 Q 1320,610 1320,602 V 214 Q 1320,206 1312,206 H 628" fill="none" stroke="#eab308" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <rect x="802" y="184" width="234" height="20" rx="3" fill="#272006" stroke="#eab308" stroke-width="1"/>
+  <text x="919" y="198" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#fde047">1 latest screenshot + 1-line history</text>
 
-    <circle cx="28" cy="364" r="8" fill="#e46a36"/>
-    <text x="28" y="368" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">4</text>
-    <rect x="48" y="346" width="140" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="118" y="369" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Page Text</text>
-    <text x="200" y="360" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Hidden IPI text</text>
-    <text x="200" y="380" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Exact domain</text>
+  <!-- 10. Quarantine / Drop branch out of IPI Guard -->
+  <path d="M 558,610 H 416" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="430" y="586" width="114" height="18" rx="3" fill="#2b0b0e" stroke="#ef4444" stroke-width="0.9"/>
+  <text x="487" y="598" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#fca5a5">quarantine IPI</text>
 
-    <circle cx="28" cy="480" r="8" fill="#e46a36"/>
-    <text x="28" y="484" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="12">5</text>
-    <rect x="48" y="462" width="148" height="36" fill="#fff" stroke="#e46a36" stroke-width="1.25"/>
-    <text x="122" y="485" text-anchor="middle" fill="#1b1f38" font-family="Inter, sans-serif" font-size="14" font-weight="600">Vision Context</text>
-    <text x="208" y="476" fill="#e46a36" font-family="Inter, sans-serif" font-size="13" font-weight="600">Stacked shots</text>
-    <text x="208" y="496" fill="#087f9c" font-family="Inter, sans-serif" font-size="13" font-weight="600">Latest frame note</text>
+  <!-- ==================== NODES ==================== -->
 
-    <text x="8" y="560" fill="#e46a36" font-family="Inter, sans-serif" font-size="13">Terracotta: stall</text>
-    <text x="8" y="582" fill="#087f9c" font-family="Inter, sans-serif" font-size="13">Teal: harness fix</text>
-  </svg>
-  <figcaption><b>Fig. 2</b>Login and 2FA want a local vault and a one-time handle. Cookie banners want an isolated retry. Hidden page instructions want a gateway plus page-level isolation. Stacked screenshots want the latest capture and one-line notes.</figcaption>
+  <!-- NODE 1: User / CI Trigger (Lane 1) -->
+  <g>
+    <rect x="92" y="150" width="180" height="112" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.4"/>
+    <rect x="106" y="164" width="28" height="28" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <!-- Terminal prompt icon -->
+    <path d="M 114,173 L 120,178 L 114,183 M 122,183 H 128" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="144" y="177" class="mono" font-size="13" font-weight="700" fill="#e2e8f0">Developer</text>
+    <text x="144" y="193" class="mono" font-size="10" fill="#94a3b8">CLI / PR check</text>
+    <line x1="106" y1="206" x2="258" y2="206" stroke="#1e293b" stroke-width="1"/>
+    <text x="106" y="226" class="mono" font-size="10.5" fill="#cbd5e1">"Verify checkout UI</text>
+    <text x="106" y="244" class="mono" font-size="10.5" fill="#cbd5e1"> on staging PR #412"</text>
+  </g>
+
+  <!-- NODE 2: Coding Agent Harness (Lane 1, Purple Glow) -->
+  <g>
+    <rect x="350" y="148" width="272" height="114" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8" filter="url(#glow-purple)"/>
+    <rect x="366" y="164" width="28" height="28" rx="5" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <!-- CPU / Spark icon -->
+    <rect x="374" y="172" width="12" height="12" rx="2" fill="none" stroke="#d8b4fe" stroke-width="1.5"/>
+    <circle cx="380" cy="178" r="2.2" fill="#d8b4fe"/>
+    <text x="404" y="177" class="mono" font-size="14" font-weight="700" fill="#f3e8ff">Coding Agent Harness</text>
+    <text x="404" y="193" class="mono" font-size="10" fill="#c4b5fd">LLM planner · typed browser tools</text>
+    <line x1="366" y1="206" x2="606" y2="206" stroke="#4c1d95" stroke-width="1"/>
+    <text x="366" y="226" class="mono" font-size="10.5" fill="#e2e8f0">· Sees opaque handles only</text>
+    <text x="366" y="244" class="mono" font-size="10.5" fill="#e2e8f0">· Never sees passwords or 2FA</text>
+  </g>
+
+  <!-- NODE 3: Local Encrypted Vault (Lane 2, Green Glow) -->
+  <g>
+    <rect x="92" y="352" width="320" height="134" rx="6" fill="#052e16" stroke="#10b981" stroke-width="1.8" filter="url(#glow-green)"/>
+    <rect x="108" y="368" width="28" height="28" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <!-- Lock icon -->
+    <rect x="116" y="381" width="12" height="9" rx="1.5" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+    <path d="M 118.5,381 V 377.5 A 3.5,3.5 0 0 1 125.5,377.5 V 381" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="146" y="381" class="mono" font-size="14" font-weight="700" fill="#ecfdf5">Local Encrypted Vault</text>
+    <text x="146" y="397" class="mono" font-size="10" fill="#6ee7b7">OS Keychain · TOTP · SMS/Gmail OTP</text>
+    <line x1="108" y1="410" x2="396" y2="410" stroke="#065f46" stroke-width="1"/>
+    <text x="108" y="430" class="mono" font-size="10.5" fill="#d1fae5">· Mints 1-time handle: tok_8f3a</text>
+    <text x="108" y="448" class="mono" font-size="10.5" fill="#d1fae5">· Bound to exact staging origin</text>
+    <text x="108" y="466" class="mono" font-size="10.5" fill="#6ee7b7">· Plaintext password never leaves host</text>
+  </g>
+
+  <!-- NODE 4: Isolated Headless Browser (Lane 2, Blue) -->
+  <g>
+    <rect x="562" y="352" width="290" height="134" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="578" y="368" width="28" height="28" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+    <!-- Browser window icon -->
+    <rect x="585" y="375" width="14" height="13" rx="2" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
+    <line x1="585" y1="380" x2="599" y2="380" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="616" y="381" class="mono" font-size="14" font-weight="700" fill="#eff6ff">Isolated Headless Browser</text>
+    <text x="616" y="397" class="mono" font-size="10" fill="#93c5fd">ephemeral Chromium · fresh tmpdir</text>
+    <line x1="578" y1="410" x2="836" y2="410" stroke="#1e40af" stroke-width="1"/>
+    <text x="578" y="430" class="mono" font-size="10.5" fill="#dbeafe">· Zero personal cookies / tabs</text>
+    <text x="578" y="448" class="mono" font-size="10.5" fill="#dbeafe">· Extension redeems tok_8f3a</text>
+    <text x="578" y="466" class="mono" font-size="10.5" fill="#93c5fd">· Destroyed on task exit</text>
+  </g>
+
+  <!-- NODE 5: Exact Domain Allowlist (Lane 2, Right) -->
+  <g>
+    <rect x="960" y="352" width="346" height="134" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="976" y="368" width="28" height="28" rx="5" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+    <!-- Shield check icon -->
+    <path d="M 990,374 L 997,377 V 383 C 997,387 990,390 990,390 C 990,390 983,387 983,383 V 377 Z" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="1014" y="381" class="mono" font-size="14" font-weight="700" fill="#e2e8f0">Exact Domain Allowlist</text>
+    <text x="1014" y="397" class="mono" font-size="10" fill="#93c5fd">network egress policy · no mid-wildcards</text>
+    <line x1="976" y1="410" x2="1290" y2="410" stroke="#1e293b" stroke-width="1"/>
+    <text x="976" y="430" class="mono" font-size="10.5" fill="#6ee7b7">ALLOW  staging-pr412.acme.dev</text>
+    <text x="976" y="448" class="mono" font-size="10.5" fill="#6ee7b7">ALLOW  auth.staging.acme.dev</text>
+    <text x="976" y="466" class="mono" font-size="10.5" fill="#fca5a5">DENY   * (incl. a.*.com bypasses)</text>
+  </g>
+
+  <!-- NODE 6: Quarantined Payloads (Lane 3, Left, Red) -->
+  <g>
+    <rect x="92" y="556" width="320" height="108" rx="6" fill="#2b0b0e" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="110" y="582" class="mono" font-size="13" font-weight="700" fill="#fecaca">Blocked / Quarantined</text>
+    <text x="110" y="600" class="mono" font-size="10" fill="#fca5a5">dropped before model sees page</text>
+    <line x1="110" y1="612" x2="394" y2="612" stroke="#7f1d1d" stroke-width="1"/>
+    <text x="110" y="632" class="mono" font-size="10.5" fill="#fca5a5">× hidden white-on-white prompts</text>
+    <text x="110" y="650" class="mono" font-size="10.5" fill="#fca5a5">× off-origin data exfil attempts</text>
+  </g>
+
+  <!-- NODE 7: Page-Level IPI Guard (Lane 3, Center, Orange Glow) -->
+  <g>
+    <rect x="562" y="556" width="290" height="108" rx="6" fill="#2e1808" stroke="#f97316" stroke-width="1.8" filter="url(#glow-orange)"/>
+    <rect x="578" y="570" width="28" height="28" rx="5" fill="#431407" stroke="#f97316" stroke-width="1"/>
+    <!-- Filter / Eye-slash icon -->
+    <polygon points="585,577 599,577 594,584 594,591 590,589 590,584" fill="none" stroke="#fdba74" stroke-width="1.4"/>
+    <text x="616" y="583" class="mono" font-size="13.5" font-weight="700" fill="#ffedd5">Page-Level IPI Guard</text>
+    <text x="616" y="599" class="mono" font-size="10" fill="#fdba74">content firewall · untrusted tagger</text>
+    <line x1="578" y1="611" x2="836" y2="611" stroke="#7c2d12" stroke-width="1"/>
+    <text x="578" y="631" class="mono" font-size="10.5" fill="#fed7aa">· Strips display:none / aria traps</text>
+    <text x="578" y="649" class="mono" font-size="10.5" fill="#fed7aa">· Wraps DOM as data, not instructions</text>
+  </g>
+
+  <!-- NODE 8: Latest-Frame Visual Compactor (Lane 3, Right, Gold) -->
+  <g>
+    <rect x="960" y="556" width="346" height="108" rx="6" fill="#272006" stroke="#eab308" stroke-width="1.6"/>
+    <rect x="976" y="570" width="28" height="28" rx="5" fill="#422006" stroke="#eab308" stroke-width="1"/>
+    <!-- Stack / Compress icon -->
+    <rect x="983" y="576" width="14" height="5" rx="1" fill="none" stroke="#fde047" stroke-width="1.4"/>
+    <line x1="983" y1="585" x2="997" y2="585" stroke="#fde047" stroke-width="1.4"/>
+    <line x1="983" y1="589" x2="993" y2="589" stroke="#fde047" stroke-width="1.4"/>
+    <text x="1014" y="583" class="mono" font-size="13.5" font-weight="700" fill="#fef9c3">Visual Context Compactor</text>
+    <text x="1014" y="599" class="mono" font-size="10" fill="#fde047">token budget guard · 1 live frame</text>
+    <line x1="976" y1="611" x2="1290" y2="611" stroke="#713f12" stroke-width="1"/>
+    <text x="976" y="631" class="mono" font-size="10.5" fill="#fef08a">· Keeps only newest PNG screenshot</text>
+    <text x="976" y="649" class="mono" font-size="10.5" fill="#fef08a">· Collapses prior steps → 1-line log</text>
+  </g>
+
+  <!-- ==================== BOTTOM LEGEND / STATUS BAR ==================== -->
+  <rect x="28" y="700" width="1304" height="38" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <circle cx="52" cy="719" r="4.5" fill="#a855f7"/>
+  <text x="64" y="723" class="mono" font-size="10.5" fill="#cbd5e1">Agent Control</text>
+  <circle cx="188" cy="719" r="4.5" fill="#10b981"/>
+  <text x="200" y="723" class="mono" font-size="10.5" fill="#cbd5e1">Local Secret Vault</text>
+  <circle cx="354" cy="719" r="4.5" fill="#3b82f6"/>
+  <text x="366" y="723" class="mono" font-size="10.5" fill="#cbd5e1">Isolated Browser / Allowlist</text>
+  <circle cx="584" cy="719" r="4.5" fill="#f97316"/>
+  <text x="596" y="723" class="mono" font-size="10.5" fill="#cbd5e1">IPI Content Guard</text>
+  <circle cx="744" cy="719" r="4.5" fill="#eab308"/>
+  <text x="756" y="723" class="mono" font-size="10.5" fill="#cbd5e1">Compacted Observation</text>
+  <text x="1312" y="723" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">SKILL: yizhiyanhua-ai/fireworks-tech-graph</text>
+</svg>
+  </div>
+  <figcaption><b>Fig. 2</b>How a coding agent runs a scoped browser safely: a local encrypted vault, an isolated headless browser, an exact domain allowlist, a page-level IPI guard, and a visual context compactor.</figcaption>
 </figure>
 
 <h2 id="security" data-num="04">Security red lines arrived with the hype cycle</h2>
@@ -429,19 +855,24 @@
 </main>
 <footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="ramp-browser-agent-report.html">Ramp browser agent →</a></footer>
 <script>
-document.querySelectorAll("#fig-patterns .arch-layer").forEach((layer) => {
-  const select = () => {
-    document.querySelectorAll("#fig-patterns .arch-layer").forEach((other) => other.classList.remove("is-on"));
-    layer.classList.add("is-on");
-  };
-  layer.addEventListener("click", select);
-  layer.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      select();
-    }
-  });
-});
+(function () {
+  function fitTrustCanvas() {
+    document.querySelectorAll(".diagram-scale-host").forEach(function (host) {
+      var inner = host.querySelector(".trust-canvas");
+      if (!inner) return;
+      var design = Number(host.getAttribute("data-design-width") || 1360);
+      var scale = host.clientWidth / design;
+      inner.style.transform = "scale(" + scale + ")";
+      host.style.height = Math.ceil(inner.offsetHeight * scale) + "px";
+    });
+  }
+  fitTrustCanvas();
+  window.addEventListener("resize", fitTrustCanvas);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitTrustCanvas);
+  }
+  window.addEventListener("load", fitTrustCanvas);
+})();
 </script>
 </body>
 </html>
