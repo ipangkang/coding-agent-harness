@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/part-5-model-routing-durability.html">
 <link rel="icon" href="data:,">
-<title>Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes</title>
-<meta name="description" content="With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.">
+<title>MiniMax Code Model Routing: Cheaper Workers, Lower Cost</title>
+<meta name="description" content="MiniMax Code cut modeled multi-agent cost by 71.8% with cheaper worker models across 111 tasks. The mean score fell from 0.700 to 0.688; see the trade-off.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/part-5-model-routing-durability.html">
-<meta property="og:title" content="Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes">
-<meta property="og:description" content="With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.">
+<meta property="og:title" content="MiniMax Code Model Routing: Cheaper Workers, Lower Cost">
+<meta property="og:description" content="MiniMax Code cut modeled multi-agent cost by 71.8% with cheaper worker models across 111 tasks. The mean score fell from 0.700 to 0.688; see the trade-off.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cheaper workers cut modeled multi-agent cost by 71.8% | MiniMax Code | Harness Notes">
-<meta name="twitter:description" content="With M4 High coordinating, changing workers cut modeled cost by 71.8% per task. The mean score fell from 0.700 to 0.688.">
+<meta name="twitter:title" content="MiniMax Code Model Routing: Cheaper Workers, Lower Cost">
+<meta name="twitter:description" content="MiniMax Code cut modeled multi-agent cost by 71.8% with cheaper worker models across 111 tasks. The mean score fell from 0.700 to 0.688; see the trade-off.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-5-model-routing-durability.png">
 <meta name="twitter:image:alt" content="Worker routing card: 12.87 versus 3.63 CNY per task, a 71.8 percent modeled cost reduction with cheaper workers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cheaper workers cut modeled multi-agent cost by 71.8%","description":"With M4 High coordinating, switching workers to DeepSeek-V4.1-Flash-1017 cut modeled cost from 12.87 to 3.63 CNY per task. The mean score fell from 0.700 to 0.688. Context-bounding mechanisms survived model upgrades; argument-repair shims did not.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S4.T10"},"url":"https://harnesscode.bar/part-5-model-routing-durability.html","mainEntityOfPage":"https://harnesscode.bar/part-5-model-routing-durability.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Cheaper workers cut modeled multi-agent cost by 71.8%","item":"https://harnesscode.bar/part-5-model-routing-durability.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cheaper workers cut modeled multi-agent cost by 71.8%","description":"MiniMax Code cut modeled multi-agent cost by 71.8% with cheaper worker models across 111 tasks. The mean score fell from 0.700 to 0.688; see the trade-off.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S4.T10"},"url":"https://harnesscode.bar/part-5-model-routing-durability.html","mainEntityOfPage":"https://harnesscode.bar/part-5-model-routing-durability.html","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Cheaper workers cut modeled multi-agent cost by 71.8%","item":"https://harnesscode.bar/part-5-model-routing-durability.html"}]}]}</script>
 <style>
 .minimax-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -347,6 +347,11 @@
 <p>Testing harness mechanisms across MiniMax M3.1-Flash, DeepSeek-V4.1-Flash-1017, and MiniMax M4 separates durable infrastructure from temporary model workarounds. Tool Search efficiency stayed in a 1.85 to 2.02 band. Prefix freezing cut post-change uncached input by 94.7% to 95.9%. Compact browser observations plus programs cut WA60 raw tokens by 2.37× to 3.58×.</p>
 <p>Argument-type repair is the contrasting case. On M3.1-Flash it dropped call errors from 3.15% to 0.46%. On DeepSeek-V4.1-Flash-1017 the rate moved from 0.45% to 0.51%, which was not significant. On M4 it moved from 0.41% to 0.31%. Newer models already format tool arguments cleanly, so the shim stops paying rent.</p>
 <p>A useful local comparison would assign the same incoming tasks to both configurations and have reviewers assess the results without knowing which worker produced them. Before collecting scores, specify the largest acceptable decline for each consequential task category. Record the cost of retries, coordinator follow-up and human review alongside the original model charges. The strongest candidates for a trial are assignments where the coordinator can check the returned evidence cheaply. Where verification requires repeating the entire assignment, the 9.24 CNY saving per task may leave little room for correction.</p>
+
+<p>For a comparison in which the model itself is fixed, read <a href="does-the-harness-matter-same-model.html">how harness choice affects scores and token use on the same model</a>.</p>
+<p>For another approach to limiting context, read <a href="last-place-memory-report.html">last-place memory for coding agents</a>.</p>
+<p>Some systems change the harness itself for each task; read <a href="rsi-galaxy-harness-report.html">how RSI-Galaxy evolves and internalizes task-specific harnesses</a>.</p>
+<p>Held-out regression is also visible when models revise their own harness; see <a href="rsibench-harness-report.html">RSIBench's results on frozen models improving agent harnesses</a>.</p>
 
 <details class="receipt" id="sources">
 <summary>Sources</summary>

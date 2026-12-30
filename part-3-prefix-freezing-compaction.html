@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/part-3-prefix-freezing-compaction.html">
 <link rel="icon" href="data:,">
-<title>Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes</title>
-<meta name="description" content="Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.">
+<title>MiniMax Code Context Compaction and Prefix Caching</title>
+<meta name="description" content="MiniMax Code cut uncached input by 95.9% after tool changes by freezing prefixes. Compacting at 60% with retrieval cut estimated main-request cost by 28%.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/part-3-prefix-freezing-compaction.html">
-<meta property="og:title" content="Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes">
-<meta property="og:description" content="Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.">
+<meta property="og:title" content="MiniMax Code Context Compaction and Prefix Caching">
+<meta property="og:description" content="MiniMax Code cut uncached input by 95.9% after tool changes by freezing prefixes. Compacting at 60% with retrieval cut estimated main-request cost by 28%.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Prefix freezing and 60% compaction cut cache misses and main-request cost | MiniMax Code | Harness Notes">
-<meta name="twitter:description" content="With retrieval enabled at both thresholds, earlier compaction reduced mean context from 181k to 130k tokens per turn on adapted BEAM.">
+<meta name="twitter:title" content="MiniMax Code Context Compaction and Prefix Caching">
+<meta name="twitter:description" content="MiniMax Code cut uncached input by 95.9% after tool changes by freezing prefixes. Compacting at 60% with retrieval cut estimated main-request cost by 28%.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-3-prefix-freezing-compaction.png">
 <meta name="twitter:image:alt" content="Context compaction card: 181 thousand versus 130 thousand mean context tokens at 95 percent versus 60 percent thresholds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Prefix freezing and 60% compaction cut cache misses and main-request cost","description":"Freezing the prefix inside a compaction window cut post-change uncached input by 95.9% on M4. With retrieval enabled, moving compaction from 95% to 60% cut estimated main-request cost by about 28% on adapted BEAM.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T6"},"url":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html","mainEntityOfPage":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Prefix freezing and 60% compaction cut cache misses and main-request cost","item":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Prefix freezing and 60% compaction cut cache misses and main-request cost","description":"MiniMax Code cut uncached input by 95.9% after tool changes by freezing prefixes. Compacting at 60% with retrieval cut estimated main-request cost by 28%.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T6"},"url":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html","mainEntityOfPage":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Prefix freezing and 60% compaction cut cache misses and main-request cost","item":"https://harnesscode.bar/part-3-prefix-freezing-compaction.html"}]}]}</script>
 <style>
 .minimax-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -278,6 +278,8 @@
   <figcaption><b>Fig. 1</b>The prefix stays frozen until compaction, so a mid-window tool change becomes a short tail notice; compacting at 60% rather than 95% starts that rewrite earlier, and retrieval is what keeps later questions answerable.</figcaption>
 </figure>
 
+<p>Production data shows a related cost on the write side; read <a href="frames-prompt-cache-report.html">why prompt cache writes can dominate input spend even with a high hit rate</a>.</p>
+
 <h2 id="threshold" data-num="02">Two different baselines sit at 95%</h2>
 <p>A compaction threshold specifies how full the context window can become before the agent summarizes earlier exchanges. It says little about how much text the model reads on a typical turn. That depends on how quickly the conversation grows, how much material survives each summary, and how many turns follow. A detail carried through fifty subsequent requests contributes to the input fifty times, even if the agent consults it only once.</p>
 <p>Consider a user who changes a delivery date early in a project. The summary might faithfully record the new deadline while omitting the reason for the change. If the user later asks which dependency caused the delay, the shorter history has lost something important. Retrieval gives the agent a chance to recover the original explanation.</p>
@@ -305,6 +307,9 @@
 </figure>
 
 <p>The endpoints differ by 51,000 tokens per turn. For illustration, over twenty turns at those respective averages, the difference would amount to 1.02 million input tokens. That calculation counts repeated appearances of the same text. It cannot establish how much a provider would charge, because reading cached text may cost less than processing fresh input.</p>
+<p><a href="ling-harness-report.html">Ling-Harness's long-running task plugins</a> take a different approach by pinning the original task through compaction.</p>
+
+<p>Other agents choose different triggers and retain different material; compare <a href="compaction-source-code-comparison.html">context compaction in five open-source coding agents</a>.</p>
 
 <h2 id="retrieval" data-num="03">Retrieval is the condition that makes 60% usable</h2>
 <p>At 60%, the researchers held the replay history fixed and changed whether the agent could retrieve earlier material while answering questions. Mean score fell from 0.65 with retrieval to 0.47 without it. Both conditions consequently share the same reported replay cost and context length. Their identical resource figures do not show that searching during a live conversation is free.</p>
@@ -350,6 +355,8 @@
 </table>
 </div>
 <p class="caption">Table 1. Score depends on retrieval as much as on the threshold. The 60% setting is usable only when earlier details remain searchable.</p>
+
+<p>Retrieving stored information can also hurt an agent; see <a href="last-place-memory-report.html">when coding agents should read memory after unassisted attempts fail</a>.</p>
 
 <h2 id="costs" data-num="04">Main-request cost is not the whole bill</h2>
 <p>The researchers estimated main-request charges from usage in three conversations, excluding background summarization and idle memory extraction. Scripted assistant responses put an upper bound on cache reuse. A live agent may follow different paths after reading different summaries, changing both the number of requests and the fraction of input eligible for cheaper reads.</p>

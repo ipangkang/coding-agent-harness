@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/astra-visual-token-compression.html">
 <link rel="icon" href="data:,">
-<title>How GPT-6.3 Astra compresses visual context | Harness Notes</title>
-<meta name="description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.">
+<title>GPT-6.3 Astra Visual Token Compression: How It Works</title>
+<meta name="description" content="A 126-call LMMs-Lab study shows how GPT-6.3 Astra compresses repeated visual frames, which patches it keeps, and which visual changes the method can miss.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/astra-visual-token-compression.html">
-<meta property="og:title" content="How GPT-6.3 Astra compresses visual context | Harness Notes">
-<meta property="og:description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.">
+<meta property="og:title" content="GPT-6.3 Astra Visual Token Compression: How It Works">
+<meta property="og:description" content="A 126-call LMMs-Lab study shows how GPT-6.3 Astra compresses repeated visual frames, which patches it keeps, and which visual changes the method can miss.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Harness Notes card for the LMMs-Lab GPT-6.3 Astra visual token compression study.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How GPT-6.3 Astra compresses visual context | Harness Notes">
-<meta name="twitter:description" content="LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners.">
+<meta name="twitter:title" content="GPT-6.3 Astra Visual Token Compression: How It Works">
+<meta name="twitter:description" content="A 126-call LMMs-Lab study shows how GPT-6.3 Astra compresses repeated visual frames, which patches it keeps, and which visual changes the method can miss.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
 <link rel="stylesheet" href="assets/site.css?v=20261228-instrument2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How GPT-6.3 Astra compresses visual context","description":"LMMs-Lab’s 126-call study shows GPT-6.3 Astra pairing adjacent frames and keeping changed 32×32 patches plus two forced corners. Eight identical 512×512 frames fell from 3,008 to 1,788 input tokens.","articleSection":"LMMs-Lab","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://www.lmms-lab.com/posts/openai-visual-token-compression/"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/astra-visual-token-compression.html","mainEntityOfPage":"https://harnesscode.bar/astra-visual-token-compression.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How GPT-6.3 Astra compresses visual context","item":"https://harnesscode.bar/astra-visual-token-compression.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How GPT-6.3 Astra compresses visual context","description":"A 126-call LMMs-Lab study shows how GPT-6.3 Astra compresses repeated visual frames, which patches it keeps, and which visual changes the method can miss.","articleSection":"LMMs-Lab","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-30","citation":["https://www.lmms-lab.com/posts/openai-visual-token-compression/"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/astra-visual-token-compression.html","mainEntityOfPage":"https://harnesscode.bar/astra-visual-token-compression.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How GPT-6.3 Astra compresses visual context","item":"https://harnesscode.bar/astra-visual-token-compression.html"}]}]}</script>
 </head>
 <body>
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/frames-prompt-cache-report.html">
 <link rel="icon" href="data:,">
-<title>A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes | Harness Notes</title>
-<meta name="description" content="In a production harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54.0% to 68.4% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.">
+<title>Prompt Cache Costs: Why Cache Writes Dominate Spend</title>
+<meta name="description" content="Across 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes took 54.0% to 68.4% of input spend. See how Frames helps.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/frames-prompt-cache-report.html">
-<meta property="og:title" content="A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes | Harness Notes">
-<meta property="og:description" content="In a production harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54.0% to 68.4% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.">
+<meta property="og:title" content="Prompt Cache Costs: Why Cache Writes Dominate Spend">
+<meta property="og:description" content="Across 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes took 54.0% to 68.4% of input spend. See how Frames helps.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/frames-prompt-cache-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Frames prompt-cache card: 89.9% cache reads by token share, cache writes at 54% to 68% of input spend, and 59% of write spend from warm rewrites.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes | Harness Notes">
-<meta name="twitter:description" content="In a production harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54.0% to 68.4% of input spend.">
+<meta name="twitter:title" content="Prompt Cache Costs: Why Cache Writes Dominate Spend">
+<meta name="twitter:description" content="Across 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes took 54.0% to 68.4% of input spend. See how Frames helps.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/frames-prompt-cache-report.png">
 <meta name="twitter:image:alt" content="Frames prompt-cache card: 89.9% cache reads by token share, cache writes at 54% to 68% of input spend, and 59% of write spend from warm rewrites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes","description":"In a production harness with 206,753 calls, 89.9% of prompt tokens came from cache, yet cache writes still consumed 54.0% to 68.4% of input spend. Frames treats the prompt prefix as a named, versioned, replay-priced object.","articleSection":"Frames","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","citation":["https://arxiv.org/abs/2612.25352","https://arxiv.org/pdf/2612.25352","https://arxiv.org/html/2612.25352v2"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/frames-prompt-cache-report.html","mainEntityOfPage":"https://harnesscode.bar/frames-prompt-cache-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Frames","item":"https://harnesscode.bar/#frames"},{"@type":"ListItem","position":3,"name":"A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes","item":"https://harnesscode.bar/frames-prompt-cache-report.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes","description":"Across 206,753 production calls, 89.9% of prompt tokens came from cache, yet cache writes took 54.0% to 68.4% of input spend. See how Frames helps.","articleSection":"Frames","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-30","citation":["https://arxiv.org/abs/2612.25352","https://arxiv.org/pdf/2612.25352","https://arxiv.org/html/2612.25352v2"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/frames-prompt-cache-report.html","mainEntityOfPage":"https://harnesscode.bar/frames-prompt-cache-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Frames","item":"https://harnesscode.bar/#frames"},{"@type":"ListItem","position":3,"name":"A 90% Prompt Cache Hit Rate Can Still Spend Most of the Input Budget on Writes","item":"https://harnesscode.bar/frames-prompt-cache-report.html"}]}]}</script>
 <style>
 .frames-page figure.diagram-frame {
   margin: 36px 0 42px;

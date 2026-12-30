@@ -6,23 +6,23 @@
 
 Benchmark data: MiniMax Code team, [Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801).
 
-- [Does a coding agent that uses twice as many tokens cost twice as much?](https://harnesscode.bar/benchmark.html)
-- [Best Agentic Harnesses 2026: Eight Coding Harnesses on the Same Model](https://harnesscode.bar/best-agentic-harnesses-2026.html)
-- [How to choose a coding-agent harness](https://harnesscode.bar/how-to-choose-coding-agent-harness.html)
-- [Does the harness matter when the model is the same?](https://harnesscode.bar/does-the-harness-matter-same-model.html)
-- [How do coding harnesses differ in token cost?](https://harnesscode.bar/coding-harness-token-cost.html)
-- [When does programmatic tool calling reduce model requests?](https://harnesscode.bar/part-1-programmatic-tool-calling.html)
-- [Does loading MCP tools on demand reduce agent costs?](https://harnesscode.bar/part-2-mcp-tool-search-deferral.html)
-- [Should an agent compact context at 60% or 95%?](https://harnesscode.bar/part-3-prefix-freezing-compaction.html)
-- [Can browser agents use fewer tokens per successful task?](https://harnesscode.bar/part-4-compact-perception.html)
-- [How much can cheaper worker models save in a multi-agent system?](https://harnesscode.bar/part-5-model-routing-durability.html)
+- [MiniMax Code vs Claude Code: Token Use on 230 Tasks](https://harnesscode.bar/benchmark.html)
+- [Best Agentic Coding Harnesses in 2026: Eight Compared](https://harnesscode.bar/best-agentic-harnesses-2026.html)
+- [How to Choose a Coding Agent Harness for Your Team](https://harnesscode.bar/how-to-choose-coding-agent-harness.html)
+- [Does the Harness Matter When the Model Is the Same?](https://harnesscode.bar/does-the-harness-matter-same-model.html)
+- [Coding Agent Token Cost Across Eight Harnesses](https://harnesscode.bar/coding-harness-token-cost.html)
+- [MiniMax Code Programmatic Tool Calling: Results and Limits](https://harnesscode.bar/part-1-programmatic-tool-calling.html)
+- [MiniMax Code MCP Tool Deferral: Search and Load on Demand](https://harnesscode.bar/part-2-mcp-tool-search-deferral.html)
+- [MiniMax Code Context Compaction and Prefix Caching](https://harnesscode.bar/part-3-prefix-freezing-compaction.html)
+- [MiniMax Code Browser Agent: Fewer Tokens on WebArena](https://harnesscode.bar/part-4-compact-perception.html)
+- [MiniMax Code Model Routing: Cheaper Workers, Lower Cost](https://harnesscode.bar/part-5-model-routing-durability.html)
 
 ## Kimi Code
 
 Product source: Moonshot AI. Independent evaluation: Artificial Analysis. Worked example: Django. Analysis: Harness Notes.
 
-- [What does the Kimi K3.2 Flash report show?](https://harnesscode.bar/kimi-k3-2-flash-report.html)
-- [When does delegating regression tests speed up a bug fix in Kimi Code?](https://harnesscode.bar/kimi-code-k3-2-flash.html)
+- [Kimi K3.2 Flash Benchmarks, Pricing, and Token Use](https://harnesscode.bar/kimi-k3-2-flash-report.html)
+- [Kimi Code K3.2 Flash: Delegating Regression Test Work](https://harnesscode.bar/kimi-code-k3-2-flash.html)
 
 ## Venus Team
 
@@ -34,73 +34,73 @@ Product source: Venus Team, Ant Group / inclusionAI. Analysis: Harness Notes.
 
 Product source: Mistral AI. Independent scores: Artificial Analysis. Analysis: Harness Notes.
 
-- [What does the Mistral Vibe harness update show?](https://harnesscode.bar/mistral-vibe-harness-report.html)
+- [Mistral Vibe Harness Update: Nano and Flash Scores](https://harnesscode.bar/mistral-vibe-harness-report.html)
 
 ## Prime Intellect
 
 Product source: Prime Intellect. Analysis: Harness Notes.
 
-- [What does the INTELLECT-4 report show about training a model with its harness?](https://harnesscode.bar/intellect-4-report.html)
+- [INTELLECT-4 Harness: Persistent Kernel and Two Tools](https://harnesscode.bar/intellect-4-report.html)
 
 ## Claude Code
 
 Product source: Boris Cherny’s 23 December 2026 X thread, Anthropic Auto Mode and code-review pages. Analysis: Harness Notes.
 
-- [What engineering habits make Claude Code work for its creator?](https://harnesscode.bar/boris-cherny-claude-code-report.html)
+- [Boris Cherny's Claude Code Workflow: Skills and Auto Mode](https://harnesscode.bar/boris-cherny-claude-code-report.html)
 
 ## Frames
 
 Product source: Bing Dai and Junlin Liu, Google, arXiv:2612.25352v2. Analysis: Harness Notes.
 
-- [Why does an agent with a 90% cache hit rate still spend most of its input budget rewriting the cache?](https://harnesscode.bar/frames-prompt-cache-report.html)
+- [Prompt Cache Costs: Why Cache Writes Dominate Spend](https://harnesscode.bar/frames-prompt-cache-report.html)
 
 ## Ramp
 
 Product source: Arun Patro, Jalen Xing and Junho Choi, Ramp Builders Blog, 7 December 2026. Analysis: Harness Notes.
 
-- [What did Ramp learn when agents started optimizing their own browser code?](https://harnesscode.bar/ramp-browser-agent-report.html)
+- [Ramp Browser Agent: One Playwright Tool vs 13 Clicks](https://harnesscode.bar/ramp-browser-agent-report.html)
 
 
 ## Ling-Harness
 
 Product source: inclusionAI / Ant Group. Analysis: Harness Notes. Same organisation as Venus Team; a different product.
 
-- [Why does Ling-Harness put long-horizon discipline in the harness instead of the prompt?](https://harnesscode.bar/ling-harness-report.html)
+- [Ling-Harness Review: Long-Running Tasks and Compaction](https://harnesscode.bar/ling-harness-report.html)
 
 ## RSIBench
 
 Product source: Yuxuan Zhang and colleagues, arXiv:2612.41450v1. Analysis: Harness Notes.
 
-- [Can agents improve their own harnesses and keep the gains on held-out tasks?](https://harnesscode.bar/rsibench-harness-report.html)
+- [RSIBench: Can Frozen Models Improve Agent Harnesses?](https://harnesscode.bar/rsibench-harness-report.html)
 
 ## DiffScope
 
 Product source: Yubin Qu and colleagues, arXiv:2612.39844v1. Analysis: Harness Notes.
 
-- [How should a coding-agent harness be tested for overeager behavior?](https://harnesscode.bar/diffscope-overeager-harness-report.html)
+- [DiffScope: Testing Overeager Actions by Coding Agents](https://harnesscode.bar/diffscope-overeager-harness-report.html)
 
 ## KlingAI
 
 Product source: KlingAI Research, RSI-Galaxy, arXiv:2612.41368v1. Analysis: Harness Notes.
 
-- [Can a harness be evolved per task, scaled, and then internalized?](https://harnesscode.bar/rsi-galaxy-harness-report.html)
+- [RSI-Galaxy: How KlingAI Evolves Task-Specific Harnesses](https://harnesscode.bar/rsi-galaxy-harness-report.html)
 
 ## Last-place memory
 
 Product source: Mehmet Iscan, arXiv:2612.41406v1. Analysis: Harness Notes.
 
-- [When should a coding agent read a stored record, and how is the remaining loss bounded?](https://harnesscode.bar/last-place-memory-report.html)
+- [Coding Agent Memory: When Should an Agent Read Records?](https://harnesscode.bar/last-place-memory-report.html)
 
 ## LMMs-Lab
 
 Product source: LMMs-Lab, How Does Astra Compress Visual Context? Analysis: Harness Notes.
 
-- [How GPT-6.3 Astra compresses visual context](https://harnesscode.bar/astra-visual-token-compression.html)
+- [GPT-6.3 Astra Visual Token Compression: How It Works](https://harnesscode.bar/astra-visual-token-compression.html)
 
 ## Interactive demo
 
 - [Arena](https://harnesscode.bar/arena/): Published OpenRouter model leaderboard and match replays. This edition publishes 23 completed matches, with all five models at reasoning effort max.
-- [Texas Hold’em](https://harnesscode.bar/arena/texas-holdem/): Incomplete-information betting, with published model replays.
+- [Texas Hold'em AI Arena: Watch LLM Poker Match Replays](https://harnesscode.bar/arena/texas-holdem/): Incomplete-information betting, with published model replays.
 - [Connect Four](https://harnesscode.bar/arena/connect-four/): Perfect-information tactics on a 7-by-6 board, with published model replays.
-- [Dice Race](https://harnesscode.bar/arena/dice-race/): Bank-or-roll race to 30 points, with published model replays.
-- [Tank Duel](https://harnesscode.bar/arena/tank-duel/): Timed tank battle on Delta or Quarry, with published model replays.
+- [Dice Race AI Arena: Watch LLM Game Replays and Results](https://harnesscode.bar/arena/dice-race/): Bank-or-roll race to 30 points, with published model replays.
+- [Tank Duel AI Arena: Watch Recorded LLM Match Replays](https://harnesscode.bar/arena/tank-duel/): Timed tank battle on Delta or Quarry, with published model replays.

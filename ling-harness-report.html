@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/ling-harness-report.html">
 <link rel="icon" href="data:,">
-<title>Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes</title>
-<meta name="description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.">
+<title>Ling-Harness Review: Long-Running Tasks and Compaction</title>
+<meta name="description" content="Ling-Harness v1.0.0 builds on Pi with plugins for long-running tasks. See how compaction preserves the original task and why missing permissions matter.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/ling-harness-report.html">
-<meta property="og:title" content="Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes">
-<meta property="og:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.">
+<meta property="og:title" content="Ling-Harness Review: Long-Running Tasks and Compaction">
+<meta property="og:description" content="Ling-Harness v1.0.0 builds on Pi with plugins for long-running tasks. See how compaction preserves the original task and why missing permissions matter.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/ling-harness-report.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ling-Harness card: seven compact-guard touchpoints, a 600 second bash timeout, and no built-in permission system.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ling-Harness puts long-horizon discipline in default plugins | Ling-Harness | Harness Notes">
-<meta name="twitter:description" content="Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results.">
+<meta name="twitter:title" content="Ling-Harness Review: Long-Running Tasks and Compaction">
+<meta name="twitter:description" content="Ling-Harness v1.0.0 builds on Pi with plugins for long-running tasks. See how compaction preserves the original task and why missing permissions matter.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/ling-harness-report.png">
 <meta name="twitter:image:alt" content="Ling-Harness card: seven compact-guard touchpoints, a 600 second bash timeout, and no built-in permission system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ling-Harness puts long-horizon discipline in default plugins","description":"Ling-Harness v1.0.0 keeps pi’s agent loop and moves hours-long discipline into default plugins. The compaction plugin pins the original task and keeps both ends of tool results. The same release ships with no permission system.","articleSection":"Ling-Harness","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-29","citation":["https://github.com/inclusionAI/Ling-Harness","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md","https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/ling-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/ling-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Ling-Harness","item":"https://harnesscode.bar/#ling-harness"},{"@type":"ListItem","position":3,"name":"Ling-Harness puts long-horizon discipline in default plugins","item":"https://harnesscode.bar/ling-harness-report.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ling-Harness puts long-horizon discipline in default plugins","description":"Ling-Harness v1.0.0 builds on Pi with plugins for long-running tasks. See how compaction preserves the original task and why missing permissions matter.","articleSection":"Ling-Harness","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-30","citation":["https://github.com/inclusionAI/Ling-Harness","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/README.md","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode.md","https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0","https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/ling-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/ling-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"Ling-Harness","item":"https://harnesscode.bar/#ling-harness"},{"@type":"ListItem","position":3,"name":"Ling-Harness puts long-horizon discipline in default plugins","item":"https://harnesscode.bar/ling-harness-report.html"}]}]}</script>
 <style>
 .ling-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -585,7 +585,7 @@
 <thead>
 <tr>
 <th>Question</th>
-<th>MiniMax compaction note</th>
+<th>MiniMax Code context compaction</th>
 <th>Ling-Harness compaction plugin</th>
 <th>Agent-Venus report</th>
 <th>Verdict</th>
@@ -643,7 +643,7 @@
 <li>inclusionAI, <a class="link" href="https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0">Ling-Harness v1.0.0</a>. Published 24 December 2026, 07:11:54 UTC. First public release; self-contained binaries for macOS, Linux and Windows.</li>
 <li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/packages/coding-agent/docs/compaction.md">compaction and branch summarization</a>. English table of compaction touchpoints, head-plus-tail tool-result retention, and pinned task anchors.</li>
 <li>inclusionAI, <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-upstream.md">upstream baseline</a> and <a class="link" href="https://raw.githubusercontent.com/inclusionAI/Ling-Harness/main/docs/lingcode-divergence.md">divergence from upstream</a>. Pi fork dates and package-level change counts against pi v0.84.2.</li>
-<li>Harness Notes, <a class="link" href="part-3-prefix-freezing-compaction.html">compaction at 60% or 95%</a>. Threshold and retrieval experiment. Complementary to the compaction plugin’s fidelity rules.</li>
+<li>Harness Notes, <a class="link" href="part-3-prefix-freezing-compaction.html">MiniMax Code context compaction</a>. Threshold and retrieval experiment. Complementary to the compaction plugin’s fidelity rules.</li>
 <li>Harness Notes, <a class="link" href="agent-venus-report.html">Agent-Venus report</a>. Same organisation, different product: open-weight agent models, not this harness.</li>
 </ul>
 </details>
