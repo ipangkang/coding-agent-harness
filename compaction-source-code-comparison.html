@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/compaction-source-code-comparison.html">
 <link rel="icon" href="data:,">
-<title>How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes</title>
-<meta name="description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<title>Context Compaction in 5 Open-Source Coding Agent Harnesses</title>
+<meta name="description" content="Compare context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness: when each starts, what it keeps, and how it handles failed summaries.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/compaction-source-code-comparison.html">
-<meta property="og:title" content="How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes">
-<meta property="og:description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<meta property="og:title" content="Context Compaction in 5 Open-Source Coding Agent Harnesses">
+<meta property="og:description" content="Compare context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness: when each starts, what it keeps, and how it handles failed summaries.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How 5 Open-Source Coding Agents Actually Compact Context | Harness Notes">
-<meta name="twitter:description" content="Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.">
+<meta name="twitter:title" content="Context Compaction in 5 Open-Source Coding Agent Harnesses">
+<meta name="twitter:description" content="Compare context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness: when each starts, what it keeps, and how it handles failed summaries.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/index.png">
 <meta name="twitter:image:alt" content="Harness Notes card comparing 48.23 million versus 20.68 million raw tokens, a 2.33 times raw and 2.23 times cache-weighted ratio.">
 <link rel="stylesheet" href="assets/site.css?v=20261228-instrument2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How 5 Open-Source Coding Agents Actually Compact Context","description":"Source-code comparison of context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness at the commits inspected on 28 December 2026.","articleSection":"Context compaction","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://github.com/openai/codex/tree/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a","https://github.com/anomalyco/opencode/tree/9a16cb39c2575b981fc0405489862e27505d5e47","https://github.com/google-gemini/gemini-cli/tree/65067659da4db7a7f354379b7aa118b3cf2b749a","https://github.com/badlogic/pi-mono/tree/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb","https://github.com/inclusionAI/Ling-Harness/tree/de6a149549e595daeac21f257ad5bf703c0c9e1e"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/compaction-source-code-comparison.html","mainEntityOfPage":"https://harnesscode.bar/compaction-source-code-comparison.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How 5 Open-Source Coding Agents Actually Compact Context","item":"https://harnesscode.bar/compaction-source-code-comparison.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How 5 Open-Source Coding Agents Actually Compact Context","description":"Compare context compaction in Codex CLI, OpenCode, Gemini CLI, Pi, and Ling-Harness: when each starts, what it keeps, and how it handles failed summaries.","articleSection":"Context compaction","inLanguage":"en","datePublished":"2026-12-28","dateModified":"2026-12-30","citation":["https://github.com/openai/codex/tree/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a","https://github.com/anomalyco/opencode/tree/9a16cb39c2575b981fc0405489862e27505d5e47","https://github.com/google-gemini/gemini-cli/tree/65067659da4db7a7f354379b7aa118b3cf2b749a","https://github.com/badlogic/pi-mono/tree/d5c6ac060b2949b62a0ff274da7e27fb10ed0cbb","https://github.com/inclusionAI/Ling-Harness/tree/de6a149549e595daeac21f257ad5bf703c0c9e1e"],"author":{"@type":"Organization","name":"Harness Notes"},"url":"https://harnesscode.bar/compaction-source-code-comparison.html","mainEntityOfPage":"https://harnesscode.bar/compaction-source-code-comparison.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How 5 Open-Source Coding Agents Actually Compact Context","item":"https://harnesscode.bar/compaction-source-code-comparison.html"}]}]}</script>
 </head>
 <body>
 <header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
@@ -173,6 +173,8 @@
 </table>
 </div>
 <p>Two more constraints belong in the same design review. Do not delete history from the front if the next request is supposed to hit a prefix cache. And do not assume a 50% or 90% trigger will fire on a single-prompt tool marathon: Gemini CLI’s split rule can do nothing while the window is already full of function responses.</p>
+
+<p>MiniMax Code freezes the prompt prefix within a compaction window and can retrieve earlier material after compacting. See <a href="part-3-prefix-freezing-compaction.html">MiniMax Code context compaction and prefix caching</a>.</p>
 
 <details class="receipt" id="inspected">
 <summary>Sources and inspected commits</summary>

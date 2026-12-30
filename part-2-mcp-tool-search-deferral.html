@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html">
 <link rel="icon" href="data:,">
-<title>On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes</title>
-<meta name="description" content="With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.">
+<title>MiniMax Code MCP Tool Deferral: Search and Load on Demand</title>
+<meta name="description" content="MiniMax Code loads MCP tools on demand. With 162 tools, deferred loading cut estimated weighted cost by 43.8% per session but added 3.5 model requests.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/part-2-mcp-tool-search-deferral.html">
-<meta property="og:title" content="On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes">
-<meta property="og:description" content="With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.">
+<meta property="og:title" content="MiniMax Code MCP Tool Deferral: Search and Load on Demand">
+<meta property="og:description" content="MiniMax Code loads MCP tools on demand. With 162 tools, deferred loading cut estimated weighted cost by 43.8% per session but added 3.5 model requests.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="On-demand MCP tool loading cuts weighted session cost by 43.8% | MiniMax Code | Harness Notes">
-<meta name="twitter:description" content="With a large tool catalog, estimated weighted cost fell by 43.8% and input by 46.4%. Requests rose from 13.3 to 16.8 per session.">
+<meta name="twitter:title" content="MiniMax Code MCP Tool Deferral: Search and Load on Demand">
+<meta name="twitter:description" content="MiniMax Code loads MCP tools on demand. With 162 tools, deferred loading cut estimated weighted cost by 43.8% per session but added 3.5 model requests.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-2-mcp-tool-search-deferral.png">
 <meta name="twitter:image:alt" content="MCP tool search card: 1016 thousand versus 545 thousand input tokens, 46.4 percent less input and 43.8 percent lower weighted cost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"On-demand MCP tool loading cuts weighted session cost by 43.8%","description":"With 162 MCP tools, loading definitions on demand cut estimated weighted cost per session by 43.8% and mean input from 1,016k to 545k tokens. Requests rose from 13.3 to 16.8.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T3"},"url":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html","mainEntityOfPage":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"On-demand MCP tool loading cuts weighted session cost by 43.8%","item":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"On-demand MCP tool loading cuts weighted session cost by 43.8%","description":"MiniMax Code loads MCP tools on demand. With 162 tools, deferred loading cut estimated weighted cost by 43.8% per session but added 3.5 model requests.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T3"},"url":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html","mainEntityOfPage":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"On-demand MCP tool loading cuts weighted session cost by 43.8%","item":"https://harnesscode.bar/part-2-mcp-tool-search-deferral.html"}]}]}</script>
 <style>
 .minimax-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -265,7 +265,7 @@
 
 <p class="credit">All MiniMax Code benchmark data on this site comes from the MiniMax Code team’s published research, not our own tests.</p>
 
-<p class="lead">For an M4 agent with a large MCP tool catalog, loading tool definitions on demand cut estimated weighted cost per session by 43.8% in the MiniMax Code team’s study. Mean input fell by about 46.4%, even though the agent made 3.5 more model requests per session. The main comparison used direct calls, with 36 of 40 tasks drawing on a pool of 162 tools. The savings came largely from reading fewer cached tokens, not from finishing in fewer turns.</p>
+<p class="lead">MiniMax Code uses MCP tool deferral to load a tool's definition only when the agent needs it. For an M4 agent with a large MCP tool catalog, loading tool definitions on demand cut estimated weighted cost per session by 43.8% in the MiniMax Code team’s study. Mean input fell by about 46.4%, even though the agent made 3.5 more model requests per session. The main comparison used direct calls, with 36 of 40 tasks drawing on a pool of 162 tools. The savings came largely from reading fewer cached tokens, not from finishing in fewer turns.</p>
 
 <h2 id="prefix" data-num="01">The agent pays for unused schemas on every request</h2>
 <p>A developer asking an agent to look up one issue may have connected dozens of unrelated services. Through the Model Context Protocol, each service can expose tools with names, descriptions and rules for their arguments. The model needs enough information to choose a tool. It rarely needs every argument definition to make that first choice.</p>
@@ -314,6 +314,8 @@
   <figcaption><b>Fig. 1</b>Upfront injection puts the full 162-tool catalog on every request; deferred loading keeps a compact catalog and pays a search step before the full schema enters context.</figcaption>
 </figure>
 
+<p>Deferring tools is one way to reduce the catalog; another is to replace many tools with one. See <a href="ramp-browser-agent-report.html">Ramp's single-tool browser agent</a>.</p>
+
 <h2 id="gate" data-num="02">Discovery moves the first valid call later</h2>
 <p>The team compared inline declarations with on-demand loading using direct tool calls on the same M4 checkpoint. The main analysis covered 200 paired sessions across five repetitions of 40 gradable tasks. Four tasks used a smaller pool. These observations therefore describe a workload dominated by a large catalog, not 200 independent task designs.</p>
 <p>With every definition available, the first valid tool call occurred around request 2.9 on average. Discovery moved it to request 3.9. Total model requests rose from 13.3 to 16.8, and mean call errors increased from 0.13 to 0.26 per session. A developer concerned with how quickly the agent begins acting has a reason to care about these changes. Request counts alone cannot establish elapsed time.</p>
@@ -343,6 +345,8 @@
 </figure>
 
 <p>To recover the percentage change in cost, one would also need output in both conditions and the weighted baseline as the denominator. The team reports a 95% confidence interval of 25.8% to 64.3% lower estimated cost. The estimate is conditional on those prices. If a provider made repeated reads free, the largest source of savings in this comparison would disappear from the bill. The extra work of discovery would remain.</p>
+
+<p>For how these savings fit into whole-task usage, see <a href="coding-harness-token-cost.html">coding agent token costs across eight harnesses</a>.</p>
 
 <h2 id="quality" data-num="04">The quality gate was non-inferiority, not a proven gain</h2>
 <p>The team specified in advance that a pass-rate loss of five percentage points would be unacceptable. The observed pass rate moved from 88.5% to 93.0%. The 95% interval for the difference ran from a loss of 0.5 points to a gain of 10.5 points. The lower bound cleared the prespecified margin but did not clear zero. The experiment supports the narrower claim that deferral met this quality criterion, not that search improved accuracy.</p>
@@ -384,6 +388,9 @@
 
 <p>A short workflow that always calls the same service and needs nearly every tool it exposes is a counterexample to a blanket recommendation, not a measured crossover point. For a deployment decision, replay the same mix of tasks under both policies, including sessions that never need an extension. Record the first valid call, completed outcomes and usage by billing category. Keep a separate limit on time to first action.</p>
 <p>The same deferral gain persisted across models: weighted-token efficiency was 2.02 on MiniMax M3.1-Flash, 1.85 on DeepSeek-V4.1-Flash-1017, and 1.87 on M4.</p>
+
+<p>Tool loading and conversation history are separate ways to reduce context; see <a href="compaction-source-code-comparison.html">context compaction implementations in Codex CLI, OpenCode, and three other agents</a>.</p>
+<p>For a recorded example of models choosing actions with incomplete information, watch <a href="arena/texas-holdem/">the Texas Hold'em Arena replays</a>.</p>
 
 <details class="receipt" id="sources">
 <summary>Sources</summary>

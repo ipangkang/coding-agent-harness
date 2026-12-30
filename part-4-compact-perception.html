@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/part-4-compact-perception.html">
 <link rel="icon" href="data:,">
-<title>Compact browser perception cuts WebArena tokens per success to 1.44 million | MiniMax Code | Harness Notes</title>
-<meta name="description" content="On WebArena Verified’s 210-task hard subset, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million after browser programs and compact observations.">
+<title>MiniMax Code Browser Agent: Fewer Tokens on WebArena</title>
+<meta name="description" content="On 210 hard WebArena tasks, MiniMax Code browser programs cut tokens per success by about 41%, from 2.44 million to 1.44 million, counting failed attempts.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/part-4-compact-perception.html">
-<meta property="og:title" content="Compact browser perception cuts WebArena tokens per success to 1.44 million | MiniMax Code | Harness Notes">
-<meta property="og:description" content="On WebArena Verified’s 210-task hard subset, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million after browser programs and compact observations.">
+<meta property="og:title" content="MiniMax Code Browser Agent: Fewer Tokens on WebArena">
+<meta property="og:description" content="On 210 hard WebArena tasks, MiniMax Code browser programs cut tokens per success by about 41%, from 2.44 million to 1.44 million, counting failed attempts.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/part-4-compact-perception.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Browser programs card: 2.44 million versus 1.44 million tokens per success on WebArena Verified.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Compact browser perception cuts WebArena tokens per success to 1.44 million | MiniMax Code | Harness Notes">
-<meta name="twitter:description" content="On WebArena Verified, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million.">
+<meta name="twitter:title" content="MiniMax Code Browser Agent: Fewer Tokens on WebArena">
+<meta name="twitter:description" content="On 210 hard WebArena tasks, MiniMax Code browser programs cut tokens per success by about 41%, from 2.44 million to 1.44 million, counting failed attempts.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/part-4-compact-perception.png">
 <meta name="twitter:image:alt" content="Browser programs card: 2.44 million versus 1.44 million tokens per success on WebArena Verified.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Compact browser perception cuts WebArena tokens per success to 1.44 million","description":"On WebArena Verified’s 210-task hard subset, counting failed attempts as well as passes, token use per success fell from 2.44 million to 1.44 million after browser programs and compact observations.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T7"},"url":"https://harnesscode.bar/part-4-compact-perception.html","mainEntityOfPage":"https://harnesscode.bar/part-4-compact-perception.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Compact browser perception cuts WebArena tokens per success to 1.44 million","item":"https://harnesscode.bar/part-4-compact-perception.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Compact browser perception cuts WebArena tokens per success to 1.44 million","description":"On 210 hard WebArena tasks, MiniMax Code browser programs cut tokens per success by about 41%, from 2.44 million to 1.44 million, counting failed attempts.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-22","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S3.T7"},"url":"https://harnesscode.bar/part-4-compact-perception.html","mainEntityOfPage":"https://harnesscode.bar/part-4-compact-perception.html","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Compact browser perception cuts WebArena tokens per success to 1.44 million","item":"https://harnesscode.bar/part-4-compact-perception.html"}]}]}</script>
 <style>
 .minimax-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -302,10 +302,14 @@
   <figcaption><b>Fig. 1</b>A raw inspect dumps 40.5 thousand characters into history; compact perception keeps 4.2 thousand characters of actionable controls, and browser programs then cut WebArena requests from 31.8 to 17.5.</figcaption>
 </figure>
 
+<p>A different approach compresses visual frames rather than page structure; see <a href="astra-visual-token-compression.html">how GPT-6.3 Astra compresses visual tokens</a>.</p>
+
 <h2 id="filter" data-num="02">Programs help only if locators survive the next page</h2>
 <p>Wrapping single-step browser calls inside an outer program failed to cut request count in an earlier approach. Snapshot element references expire whenever a click navigates or re-renders the page, and prose receipts cannot be looped over, so most programs still issued a single browser call. The later browser programs resolve role, label, and text locators against the live page on each step. Intermediate reads remain inside the worker. Only the return value or failure point enters history.</p>
 <p>Consider a request to check the status of several orders. An agent might ask the model to interpret each search result before opening the next order. Where the relevant fields are consistent, a browser program can collect those fields for several orders and present them together. The combined report may take more tokens to read than any individual result, but the model sees the search instructions and earlier findings fewer times.</p>
 <p>On WebArena Verified, the average number of model requests per run fell from 31.8 to 17.5, a reduction of about 45%. At the same time, the authors report a 9.6% increase in tokens per request. The two measurements are compatible. Multiplying the request ratio of roughly 0.55 by a per-request token ratio of 1.096 gives about 0.60. A browser agent can use more context on each occasion it consults the model while consulting it much less often.</p>
+
+<p>Ramp chose a related code-based interface for web tasks; see <a href="ramp-browser-agent-report.html">how Ramp's browser agent moved from 13 click tools to one Playwright tool</a>.</p>
 
 <h2 id="budget" data-num="03">Tokens per success charge failures to the same budget</h2>
 <p>With programs off, the reported mean was 1.974 million tokens per run. Multiplying by 210 gives an estimated total of 414.54 million tokens. Dividing by the 170 passes gives about 2.44 million tokens per success. The total is approximate because the published mean is rounded.</p>
@@ -373,6 +377,9 @@
 <p>There is a further limit on generalization. The authors report that 92 of the 210 tasks shared templates with a smaller browser evaluation used during development. A new collection of websites could have a different mix of repeated layouts and unfamiliar transitions. The measured reduction is a useful reference for this workload, rather than a forecast for every site.</p>
 <p>On WA60, compact observations alone cut raw tokens by 1.38× to 1.63× across three models, while adding batched action programs pushed total raw-token reduction to 2.37× on DeepSeek-V4.1-Flash-1017, 3.31× on M4, and 3.58× on MiniMax M3.1-Flash.</p>
 <p>Suppose a different browser agent spends 100 million tokens on 100 tasks and passes 80. It uses 1.25 million tokens per success. A cheaper configuration spends only 80 million tokens but passes 60 tasks. Its token use per success rises to about 1.33 million tokens. In this hypothetical case, a lower budget per attempt conceals a higher budget per result. For a practical comparison, keep the task list fixed and record usage even when an attempt fails.</p>
+
+<p>Reducing the tokens spent on page observations does not solve access or permission problems; see <a href="ai-browser-reality-check.html">where AI browsers fail and where browser agents work</a>.</p>
+<p>For a recorded example of models acting on a changing environment, watch <a href="arena/tank-duel/">the Tank Duel AI Arena replays</a>.</p>
 
 <details class="receipt" id="sources">
 <summary>Sources</summary>

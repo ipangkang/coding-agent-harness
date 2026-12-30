@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/benchmark.html">
 <link rel="icon" href="data:,">
-<title>Cache weighting leaves a 2.23× cost gap on 230 M4 tasks | MiniMax Code | Harness Notes</title>
-<meta name="description" content="On 230 tasks with one M4 checkpoint, Claude Code used 2.33 times as many raw tokens per task as MiniMax Code. Weighting cache reads at 0.2 and output at 4 moved the ratio only to 2.23.">
+<title>MiniMax Code vs Claude Code: Token Use on 230 Tasks</title>
+<meta name="description" content="Claude Code used 2.33 times as many raw tokens as MiniMax Code on the same M4 model. See how cache weighting changes the ratio and what the scores show.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/benchmark.html">
-<meta property="og:title" content="Cache weighting leaves a 2.23× cost gap on 230 M4 tasks | MiniMax Code | Harness Notes">
-<meta property="og:description" content="On 230 tasks with one M4 checkpoint, Claude Code used 2.33 times as many raw tokens per task as MiniMax Code. Weighting cache reads at 0.2 and output at 4 moved the ratio only to 2.23.">
+<meta property="og:title" content="MiniMax Code vs Claude Code: Token Use on 230 Tasks">
+<meta property="og:description" content="Claude Code used 2.33 times as many raw tokens as MiniMax Code on the same M4 model. See how cache weighting changes the ratio and what the scores show.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/benchmark.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Benchmark overview card: 48.23 million versus 20.68 million raw tokens per assigned task, 2.33 times raw and 2.23 times cache-weighted.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cache weighting leaves a 2.23× cost gap on 230 M4 tasks | MiniMax Code | Harness Notes">
-<meta name="twitter:description" content="On 230 tasks with one M4 checkpoint, the raw token ratio was 2.33 to 1. Weighting cache reads and output changed it to 2.23 to 1.">
+<meta name="twitter:title" content="MiniMax Code vs Claude Code: Token Use on 230 Tasks">
+<meta name="twitter:description" content="Claude Code used 2.33 times as many raw tokens as MiniMax Code on the same M4 model. See how cache weighting changes the ratio and what the scores show.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/benchmark.png">
 <meta name="twitter:image:alt" content="Benchmark overview card: 48.23 million versus 20.68 million raw tokens per assigned task, 2.33 times raw and 2.23 times cache-weighted.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cache weighting leaves a 2.23× cost gap on 230 M4 tasks","description":"On 230 tasks with one M4 checkpoint, Claude Code used 2.33 times as many raw tokens per task as MiniMax Code. Weighting cache reads at 0.2 and output at 4 moved the ratio only to 2.23.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-23","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S6.T15"},"url":"https://harnesscode.bar/benchmark.html","mainEntityOfPage":"https://harnesscode.bar/benchmark.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Cache weighting leaves a 2.23× cost gap on 230 M4 tasks","item":"https://harnesscode.bar/benchmark.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MiniMax Code vs Claude Code: Token Use on 230 Tasks","description":"Claude Code used 2.33 times as many raw tokens as MiniMax Code on the same M4 model. See how cache weighting changes the ratio and what the scores show.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-23","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/html/2612.13801v1#S6.T15"},"url":"https://harnesscode.bar/benchmark.html","mainEntityOfPage":"https://harnesscode.bar/benchmark.html","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"MiniMax Code vs Claude Code: Token Use on 230 Tasks","item":"https://harnesscode.bar/benchmark.html"}]}]}</script>
 <style>
 .minimax-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -226,7 +226,7 @@
 </nav></aside>
 <article>
 <div class="tag"><a href="/#minimax">MiniMax Code</a> / Benchmark overview</div>
-<h1>Cache weighting leaves a 2.23× cost gap on 230 M4 tasks</h1>
+<h1>MiniMax Code vs Claude Code: Token Use on 230 Tasks</h1>
 <p class="published">Published <time datetime="2026-12-23">December 23, 2026</time></p>
 <aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Claude Code used 2.33 times as many raw M4 tokens per task as MiniMax Code, and weighting cache reads and output only moved that ratio to 2.23.</p></aside>
 <div class="prose">
@@ -280,12 +280,16 @@
 <p>The difference is 27.55 million tokens per task. Relative to Claude Code’s usage, moving to MiniMax Code would have removed about 57.1% of raw traffic in this sample. The same difference relative to MiniMax Code’s smaller total is about 133%. A percentage without its starting condition is ambiguous even before prices enter the comparison.</p>
 <p>The ratio divides one aggregate by another. It does not say that a typical individual task used 2.33 times as many tokens. A few very long sessions can dominate the aggregate. For a capacity plan, that influence is appropriate because long sessions consume real resources. For a claim about the median developer experience, the distribution of paired task ratios would be needed.</p>
 
+<p>For the raw and cache-weighted figures across all eight systems, see <a href="coding-harness-token-cost.html">coding agent token costs for MiniMax Code and seven other harnesses</a>.</p>
+
 <h2 id="weighted" data-num="03">Weighted cost reconstructs from published usage</h2>
 <p>The research team used ordinary input as the reference unit. Uncached input counts as one, a cached read as 0.2, and generated output as four. The resulting quantity is measured in equivalent ordinary input tokens.</p>
 <p>MiniMax Code provides a useful check on the arithmetic. Across the full assignment set, the team reports 152.73 million uncached input tokens, 4,582 million cached reads and 20.75 million output tokens. In millions of weighted units, the three contributions are 152.73, 916.4 and 83. Their sum is 1,152.13 million. Dividing by 230 gives about 5.01 million per assigned task.</p>
 <p>The corresponding weighted mean for Claude Code is 11.16 million. Dividing that value by the reconstructed mean gives the smaller ratio in the opening comparison. The mean weight per raw token can also be recovered by dividing each weighted mean by its raw counterpart. The implied weights are about 0.231 for Claude Code and 0.242 for MiniMax Code. Their quotient explains why weighting narrows the gap: each token in the larger workload costs slightly less on average. A reader estimating savings from the higher baseline would report about 55.1% lower weighted usage. This is a different claim from the raw reduction, even though both favor the same harness.</p>
 <p>Cache reads accounted for 97.7% of Claude Code’s raw candidate tokens and 96.4% of MiniMax Code’s. Gateway cache reads across all eight harnesses sat between 94.5% and 97.7%. A higher fraction of discounted reads tells us how the traffic is composed. It says nothing by itself about how much traffic there was. Here, even the discounted portion of the larger workload was substantial.</p>
 <p>A simple counterexample shows why the agreement in ranking should not become a rule. Under the study’s weights, ten cached tokens cost two ordinary input units. One generated token costs four. A workload consisting of the ten reads would have ten times the raw volume but half the weighted cost of the single output. This thought experiment isolates the effect of pricing. It is not a third benchmark result.</p>
+
+<p>The study weights are not an invoice. For production pricing behavior, see <a href="frames-prompt-cache-report.html">the Frames study of prompt cache writes and input costs</a>.</p>
 
 <h2 id="quality" data-num="04">The cheaper workload was not shown to be equal</h2>
 <p>Claude Code scored 58.18% and MiniMax Code 57.59%. For MiniMax Code minus Claude Code, the paired 95% confidence interval extended from −3.65 to +2.46 percentage points. The observed difference was small, but the interval includes both a loss and a gain. It does not establish equal performance. Scores among the top six harnesses spanned 1.31 points, from 56.87% to 58.18%.</p>
@@ -327,7 +331,10 @@
 
 <p>For a purchasing decision, first specify the largest quality loss the workload can tolerate. A team willing to lose at most one percentage point cannot rule out a larger loss from this interval. Then price each category separately under the intended contract. Keep the task set and accounting boundary fixed, and include auxiliary model calls if the budget covers them. The published comparison supports a narrower conclusion: for these assignments and these weights, most of the raw volume gap survived repricing.</p>
 
-<p>The same snapshot also places the other harnesses. MiniMax Code used 19.6% fewer raw tokens than OpenCode, 13.9% fewer than DeepSeek Harness, 13.2% fewer than oh-my-pi, 12.5% fewer than Hermes, and 3.0% fewer than Codex. Standalone Pi used 16.1% fewer raw tokens than MiniMax Code, at 17.35 million per task, but scored 54.19%, 3.40 points lower. No harness scored higher with fewer raw or weighted candidate tokens than MiniMax Code.</p>
+<p>The same snapshot also places the other harnesses. For the complete eight-harness cost register, see <a class="link" href="coding-harness-token-cost.html">coding agent token costs for MiniMax Code and seven other harnesses</a>.</p>
+
+<p>Other harnesses show similarly uncertain score differences; see <a href="does-the-harness-matter-same-model.html">whether the harness matters when the model stays the same</a>.</p>
+<p>For the workflow around the other harness in this comparison, read <a href="boris-cherny-claude-code-report.html">Boris Cherny's Claude Code workflow for verification and review</a>.</p>
 
 <details class="receipt" id="sources">
 <summary>Sources</summary>

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/coding-harness-token-cost.html">
 <link rel="icon" href="data:,">
-<title>On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost | Harness Notes</title>
-<meta name="description" content="On one M4 model and 230 tasks, raw tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness; weighted cost still left a large gap.">
+<title>Coding Agent Token Cost: MiniMax Code and Seven Peers</title>
+<meta name="description" content="Compare token costs across eight coding harnesses on one M4 model. MiniMax Code used 57.1% fewer raw tokens than Claude Code; pi used the fewest.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/coding-harness-token-cost.html">
-<meta property="og:title" content="On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost | Harness Notes">
-<meta property="og:description" content="On one M4 model and 230 tasks, raw tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness; weighted cost still left a large gap.">
+<meta property="og:title" content="Coding Agent Token Cost: MiniMax Code and Seven Peers">
+<meta property="og:description" content="Compare token costs across eight coding harnesses on one M4 model. MiniMax Code used 57.1% fewer raw tokens than Claude Code; pi used the fewest.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/coding-harness-token-cost.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="How coding harnesses differ in token cost: 17.35 million to 48.23 million raw M4 tokens per assigned task on the same model.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost | Harness Notes">
-<meta name="twitter:description" content="On one M4 model and 230 tasks, raw tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness; weighted cost still left a large gap.">
+<meta name="twitter:title" content="Coding Agent Token Cost: MiniMax Code and Seven Peers">
+<meta name="twitter:description" content="Compare token costs across eight coding harnesses on one M4 model. MiniMax Code used 57.1% fewer raw tokens than Claude Code; pi used the fewest.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/coding-harness-token-cost.png">
 <meta name="twitter:image:alt" content="How coding harnesses differ in token cost: 17.35 million to 48.23 million raw M4 tokens per assigned task on the same model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost","description":"On one M4 model and 230 tasks, raw tokens per assigned task ranged from 17.35 million to 48.23 million. Cache reads dominated every harness; weighted cost still left a large gap.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-24","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/coding-harness-token-cost.html","mainEntityOfPage":"https://harnesscode.bar/coding-harness-token-cost.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost","item":"https://harnesscode.bar/coding-harness-token-cost.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Coding Agent Token Cost Across Eight Harnesses","description":"Compare token costs across eight coding harnesses on one M4 model. MiniMax Code used 57.1% fewer raw tokens than Claude Code; pi used the fewest.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-30","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/coding-harness-token-cost.html","mainEntityOfPage":"https://harnesscode.bar/coding-harness-token-cost.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Coding Agent Token Cost Across Eight Harnesses","item":"https://harnesscode.bar/coding-harness-token-cost.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]}]}</script>
 <style>
 .cost-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -228,14 +228,14 @@
 </nav></aside>
 <article>
 <div class="tag">MiniMax Code / Token cost</div>
-<h1>On One M4 Model, Coding Harnesses Differ by Up to 2.8× in Token Cost</h1>
+<h1>Coding Agent Token Cost Across Eight Harnesses</h1>
 <p class="published">Published <time datetime="2026-12-24">December 24, 2026</time></p>
 <aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">On one M4 model and 230 tasks, raw tokens per assigned task ranged from 17.35 million for pi to 48.23 million for Claude Code, and cache reads made up 94.5% to 97.7% of recorded tokens.</p></aside>
 <div class="prose">
 
 <p class="credit">All benchmark figures on this page come from the MiniMax Code team’s published research, not from tests run by Harness Notes.</p>
 
-<p class="lead" id="spread">Coding harnesses on the same model can differ sharply in token cost. In the MiniMax Code team’s single-run comparison of eight harnesses on one M4 checkpoint and 230 tasks, raw M4 tokens per assigned task ranged from 17.35 million for pi 0.80.7 to 48.23 million for Claude Code 2.1.280. MiniMax Code 0.8.0 used 20.68 million. Cache reads made up 94.5% to 97.7% of recorded tokens, so a raw total and a weighted cost answer different questions. Neither figure is an invoice.</p>
+<p class="lead" id="spread">Coding harnesses on the same model can differ sharply in token cost. In the MiniMax Code team’s single-run comparison of eight harnesses on one M4 checkpoint and 230 tasks, raw M4 tokens per assigned task ranged from 17.35 million for pi 0.80.7 to 48.23 million for Claude Code 2.1.280. MiniMax Code 0.8.0 used 20.68 million. In this benchmark, MiniMax Code was a token-efficient coding harness: no harness scored higher while using fewer raw or weighted candidate tokens. Cache reads made up 94.5% to 97.7% of recorded tokens, so a raw total and a weighted cost answer different questions. Neither figure is an invoice.</p>
 
 <h2 id="table" data-num="01">Raw tokens and weighted cost, sorted by traffic</h2>
 <p>The study divided total M4 gateway usage — uncached input, cache reads, and output — by all 230 assigned tasks, including failed attempts. Weighted cost counts an uncached input token as 1, a cache read as 0.2, and an output token as 4.</p>
@@ -273,7 +273,7 @@
 
 <h2 id="raw" data-num="02">The raw count is a capacity question</h2>
 <p>Across all eight harnesses the raw-token spread reaches 2.8×. Relative to the other harnesses, MiniMax Code used 57.1% fewer raw tokens than Claude Code, 19.6% fewer than OpenCode, 13.9% fewer than DeepSeek Harness, 13.2% fewer than oh-my-pi, 12.5% fewer than Hermes Agent, and 3.0% fewer than Codex. Standalone pi used 16.1% fewer raw tokens than MiniMax Code, but scored 54.19%, 3.40 points lower.</p>
-<p>The raw count answers how much token traffic the M4 gateway recorded for each assigned task. It does not say that a typical individual task used that many tokens. A few long sessions can dominate an aggregate. The <a class="link" href="benchmark.html">benchmark overview</a> walks through that distinction for the Claude Code versus MiniMax Code pair, where the raw ratio is 2.33 to 1.</p>
+<p>The raw count answers how much token traffic the M4 gateway recorded for each assigned task. It does not say that a typical individual task used that many tokens. A few long sessions can dominate an aggregate. The <a class="link" href="benchmark.html">MiniMax Code versus Claude Code pair arithmetic</a> walks through that distinction, where the raw ratio is 2.33 to 1.</p>
 
 <h2 id="weighted" data-num="03">Weighting changes the ratio without reversing the picture</h2>
 <p>Cache reads dominated every harness, from 94.5% of recorded tokens in oh-my-pi to 97.7% in Claude Code. MiniMax Code’s recorded mix was 152.73 million uncached input tokens, 4,582 million cache reads, and 20.75 million output tokens, or about 5.01 million weighted units per assigned task. Claude Code’s weighted mean was 11.16 million. After weighting, MiniMax Code’s weighted cost was 55.1% lower than Claude Code’s, 18.5% lower than oh-my-pi’s, 17.0% lower than OpenCode’s, 16.9% lower than DeepSeek Harness’s, 10.8% lower than Hermes Agent’s, and 0.4% lower than Codex’s. Codex is the closest competitor on weighted cost.</p>
@@ -315,6 +315,18 @@
 <td data-label="Verdict">Closest on cost</td>
 </tr>
 <tr>
+<td data-label="Against MiniMax Code 0.8.0">DeepSeek Harness 0.2.0-rc.2</td>
+<td data-label="Raw-token difference" class="num">13.9% fewer</td>
+<td data-label="Weighted-cost difference" class="num">16.9% lower</td>
+<td data-label="Verdict">Clear gap</td>
+</tr>
+<tr>
+<td data-label="Against MiniMax Code 0.8.0">Hermes Agent 0.18.2</td>
+<td data-label="Raw-token difference" class="num">12.5% fewer</td>
+<td data-label="Weighted-cost difference" class="num">10.8% lower</td>
+<td data-label="Verdict">Clear gap</td>
+</tr>
+<tr>
 <td data-label="Against MiniMax Code 0.8.0">pi 0.80.7</td>
 <td data-label="Raw-token difference" class="num">16.1% more than pi</td>
 <td data-label="Weighted-cost difference" class="num">16.0% higher than pi</td>
@@ -323,11 +335,11 @@
 </tbody>
 </table>
 </div>
-<p class="caption">Table 1. MiniMax Code relative to the named harness, except the pi row. DeepSeek Harness and Hermes Agent sit between OpenCode and Codex on the same comparison: 13.9% and 12.5% fewer raw tokens, 16.9% and 10.8% lower weighted cost.</p>
+<p class="caption">Table 1. MiniMax Code relative to each of the other seven harnesses, except the pi row, which reports MiniMax Code against pi. All eight raw and weighted figures are in Fig. 1: pi 17.35 / 4.21, MiniMax Code 20.68 / 5.01, Codex 21.31 / 5.03, Hermes Agent 23.62 / 5.62, oh-my-pi 23.82 / 6.14, DeepSeek Harness 24.01 / 6.03, OpenCode 25.70 / 6.04, Claude Code 48.23 / 11.16.</p>
 
 <h2 id="boundary" data-num="04">What the token totals leave out</h2>
 <p>Candidate tokens sum M4 gateway uncached input, cache reads, and output. They exclude judge calls and non-M4 helper models. Because some harnesses route by role, the paper describes MiniMax Code’s token advantage against those setups as conservative. Task-level gateway totals include automatically retried attempts.</p>
-<p>Token cost is also not the whole bill. The same report treats developer attention as a separate scarce resource, and it reports that pairing an M4 coordinator with cheaper workers can cut API list-price cost even when the harness stays the same. Those are different comparisons. See <a class="link" href="part-5-model-routing-durability.html">the worker routing guide</a>.</p>
+<p>Token cost is also not the whole bill. The same report treats developer attention as a separate scarce resource, and it reports that pairing an M4 coordinator with cheaper workers can cut API list-price cost even when the harness stays the same. Those are different comparisons. See <a class="link" href="part-5-model-routing-durability.html">MiniMax Code model routing</a>.</p>
 <p>A cheaper token total is not enough to pick a harness. pi used the fewest tokens and scored below the top group. Score and cost have to be read together, which is the subject of <a class="link" href="does-the-harness-matter-same-model.html">the same-model comparison</a> and <a class="link" href="how-to-choose-coding-agent-harness.html">the harness-choice method</a>. The full comparison is <a class="link" href="best-agentic-harnesses-2026.html">the eight-harness benchmark</a>.</p>
 <p>This is a single run, on one model, in each harness’s native default configuration. Raw tokens and weighted cost are not customer invoices. Token totals exclude judge calls and non-M4 helper models. The study was carried out and published by the MiniMax Code team.</p>
 

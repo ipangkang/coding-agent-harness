@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://harnesscode.bar/does-the-harness-matter-same-model.html">
 <link rel="icon" href="data:,">
-<title>Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost | Harness Notes</title>
-<meta name="description" content="With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<title>Does the Harness Matter? Same Model, Eight Coding Agents</title>
+<meta name="description" content="Does a coding agent harness affect results? With one M4 model, the top six of eight harnesses scored within 1.31 points. See the setup and uncertainty.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harness Notes">
 <meta property="og:url" content="https://harnesscode.bar/does-the-harness-matter-same-model.html">
-<meta property="og:title" content="Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost | Harness Notes">
-<meta property="og:description" content="With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<meta property="og:title" content="Does the Harness Matter? Same Model, Eight Coding Agents">
+<meta property="og:description" content="Does a coding agent harness affect results? With one M4 model, the top six of eight harnesses scored within 1.31 points. See the setup and uncertainty.">
 <meta property="og:image" content="https://harnesscode.bar/assets/og/does-the-harness-matter-same-model.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Same model, different harness: top scores cluster; token use spreads by up to 2.8 times.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost | Harness Notes">
-<meta name="twitter:description" content="With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.">
+<meta name="twitter:title" content="Does the Harness Matter? Same Model, Eight Coding Agents">
+<meta name="twitter:description" content="Does a coding agent harness affect results? With one M4 model, the top six of eight harnesses scored within 1.31 points. See the setup and uncertainty.">
 <meta name="twitter:image" content="https://harnesscode.bar/assets/og/does-the-harness-matter-same-model.png">
 <meta name="twitter:image:alt" content="Same model, different harness: top scores cluster; token use spreads by up to 2.8 times.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261229-svgfig">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost","description":"With one M4 checkpoint on 230 tasks, the top six harness scores sat within 1.31 points, while token use per task varied by up to 2.8×.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-24","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/does-the-harness-matter-same-model.html","mainEntityOfPage":"https://harnesscode.bar/does-the-harness-matter-same-model.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost","item":"https://harnesscode.bar/does-the-harness-matter-same-model.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Does the Harness Matter When the Model Is the Same?","description":"Does a coding agent harness affect results? With one M4 model, the top six of eight harnesses scored within 1.31 points. See the setup and uncertainty.","articleSection":"MiniMax Code","inLanguage":"en","datePublished":"2026-12-24","dateModified":"2026-12-30","citation":{"@type":"ScholarlyArticle","name":"MiniMax Code: Harness Engineering for Agent Efficiency","url":"https://arxiv.org/abs/2612.13801"},"url":"https://harnesscode.bar/does-the-harness-matter-same-model.html","mainEntityOfPage":"https://harnesscode.bar/does-the-harness-matter-same-model.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"MiniMax Code","item":"https://harnesscode.bar/#minimax"},{"@type":"ListItem","position":3,"name":"Does the Harness Matter When the Model Is the Same?","item":"https://harnesscode.bar/does-the-harness-matter-same-model.html"}]},{"@type":"ItemList","name":"Eight coding-agent harnesses on one M4 checkpoint, 230 tasks","itemListOrder":"https://schema.org/ItemListUnordered","itemListElement":[{"@type":"ListItem","position":1,"name":"Claude Code 2.1.280"},{"@type":"ListItem","position":2,"name":"oh-my-pi 18.2.7"},{"@type":"ListItem","position":3,"name":"MiniMax Code 0.8.0"},{"@type":"ListItem","position":4,"name":"OpenCode 1.18.32"},{"@type":"ListItem","position":5,"name":"Codex 0.153.4"},{"@type":"ListItem","position":6,"name":"DeepSeek Harness 0.2.0-rc.2"},{"@type":"ListItem","position":7,"name":"pi 0.80.7"},{"@type":"ListItem","position":8,"name":"Hermes Agent 0.18.2"}]}]}</script>
 <style>
 .same-page figure.diagram-frame {
   margin: 36px 0 42px;
@@ -218,14 +218,14 @@
 </nav></aside>
 <article>
 <div class="tag">MiniMax Code / Same model, different harness</div>
-<h1>Holding the Model Fixed, the Harness Still Moves Pass Rate and Cost</h1>
+<h1>Does the Harness Matter When the Model Is the Same?</h1>
 <p class="published">Published <time datetime="2026-12-24">December 24, 2026</time></p>
-<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">With the same M4 model, the top six harnesses scored within 1.31 points while tokens per task still varied by up to 2.8×.</p></aside>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">With one M4 checkpoint on 230 tasks, the paired score intervals between MiniMax Code and each of the other top-tier harnesses included zero, so the clearest measured differences were in token use.</p></aside>
 <div class="prose">
 
 <p class="credit">All benchmark figures on this page come from the MiniMax Code team’s published research, not from tests run by Harness Notes.</p>
 
-<p class="lead" id="answer">The harness still matters when the model is the same. In the MiniMax Code team’s December 2026 comparison, one M4 checkpoint ran inside eight coding-agent harnesses on the same 230 tasks. The top six scores sat within 1.31 percentage points of each other, from 56.87% to 58.18%, and the confidence intervals overlap. Token use did not converge: those harnesses spent between 17.35 and 48.23 million M4 tokens per assigned task, a spread of up to 2.8×.</p>
+<p class="lead" id="answer">The harness still matters when the model is the same, but the score ranking is not settled. In the MiniMax Code team’s December 2026 comparison, one M4 checkpoint ran inside eight coding-agent harnesses on the same 230 tasks. The paired score intervals between MiniMax Code and the other top-tier harnesses included zero. Token use did not converge in the same way. The full score register is on <a class="link" href="best-agentic-harnesses-2026.html">the eight-harness comparison</a>, and the raw and weighted token register is on <a class="link" href="coding-harness-token-cost.html">the coding harness token cost comparison</a>.</p>
 
 <h2 id="fixed" data-num="01">What “the same model” actually held fixed</h2>
 <p>The study compared MiniMax Code 0.8.0 with Claude Code 2.1.280, oh-my-pi 18.2.7, OpenCode 1.18.32, Codex 0.153.4, DeepSeek Harness 0.2.0-rc.2, pi 0.80.7, and Hermes Agent 0.18.2. All eight shared the same M4 checkpoint, the same 230-task specification, the same timeouts, and the same frozen verifiers. The 230 tasks were drawn from public suites covering software engineering, terminal and collaborative workflows, computer and artifact use, cybersecurity, deep web search, tool-assisted reasoning, and multimodal understanding.</p>
@@ -262,8 +262,8 @@
   <figcaption><b>Fig. 1</b>Holding the M4 checkpoint fixed, score barely separates the top six harnesses, while raw tokens per assigned task still run from 17.35 million to 48.23 million.</figcaption>
 </figure>
 
-<p>Claude Code had the highest score at 58.18%. MiniMax Code scored 57.59%, a difference of −0.59 points, with a paired 95% interval from −3.65 to +2.46. MiniMax Code’s intervals against oh-my-pi, OpenCode, Codex, and DeepSeek Harness also span zero. pi scored 54.19% and Hermes Agent 53.89%, below that top group.</p>
-<p>On tokens, Claude Code used 48.23 million M4 tokens per assigned task and MiniMax Code 20.68 million. MiniMax Code used 57.1% fewer raw tokens than Claude Code, 19.6% fewer than OpenCode, 13.9% fewer than DeepSeek Harness, 13.2% fewer than oh-my-pi, 12.5% fewer than Hermes Agent, and 3.0% fewer than Codex. Standalone pi used 16.1% fewer raw tokens than MiniMax Code, but trailed it by 3.40 points. No harness in the test scored higher than MiniMax Code while using fewer tokens.</p>
+<p>MiniMax Code’s paired 95% interval against Claude Code ran from −3.65 to +2.46 percentage points. Its intervals against oh-my-pi, OpenCode, Codex, and DeepSeek Harness also span zero. Those intervals leave the score ranking unsettled. The individual snapshot scores are listed on <a class="link" href="best-agentic-harnesses-2026.html">the eight-harness comparison</a>.</p>
+<p>Token differences were larger than the score differences. Pairwise raw and weighted figures for all eight harnesses are on <a class="link" href="coding-harness-token-cost.html">the coding harness token cost comparison</a>. No harness in the test scored higher than MiniMax Code while using fewer raw or weighted candidate tokens.</p>
 
 <div class="table-wrap">
 <table>
