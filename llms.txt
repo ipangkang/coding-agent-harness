@@ -2,6 +2,18 @@
 
 > Independent technical analysis by product. [Home](https://harnesscode.bar/) · [All modules](https://harnesscode.bar/modules.html)
 
+## Interrupted tool calls
+
+Product source: Shuyang Xie, Shuxiao Xie, Dezhi Ran, Wei Yang, and Tao Xie, arXiv:2612.46686v1. Analysis: Harness Notes.
+
+- [How Coding Harnesses Misreport Interrupted Tool Calls](https://harnesscode.bar/interrupted-tool-calls-harness-report.html): Fifteen production harnesses departed on 144 of 226 interrupted-call positions; a minimal honest-account fix cut duplicate runs from 203/315 to 11/314.
+
+## Shift left
+
+Product source: Lauren (@poteto), 20 December 2026, and Addy Osmani (@addyosmani), 27 December 2026. Analysis: Harness Notes.
+
+- [Shift Left for Coding Agents: Checks Over CLAUDE.md](https://harnesscode.bar/shift-left-coding-agent-checks.html): Turn coding-agent errors into type, lint, and test checks; a line in CLAUDE.md is a request, and a failing build is a check.
+
 ## MiniMax Code
 
 Benchmark data: MiniMax Code team, [Harness Engineering for Agent Efficiency](https://arxiv.org/abs/2612.13801).

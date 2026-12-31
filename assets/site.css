@@ -126,11 +126,11 @@ em { color: var(--accent); font-style: normal; }
 .intro { padding: 18px 0 8px; }
 .intro h1 { margin: 0 0 6px; font-size: clamp(26px, 3.2vw, 36px); }
 .intro p { font-size: 15px; }
-.intro p, #kimi p, #venus-team p, #agent-venus p, #mistral-vibe p, #prime-intellect p, #claude-code p, #frames p, #ramp p, #ling-harness p, #rsibench p, #diffscope p, #klingai p, #last-place-memory p, #compaction p, #astra p, #lmms-lab p, #ai-browsers p {
+.intro p, #kimi p, #venus-team p, #agent-venus p, #mistral-vibe p, #prime-intellect p, #claude-code p, #frames p, #ramp p, #ling-harness p, #rsibench p, #diffscope p, #klingai p, #last-place-memory p, #compaction p, #astra p, #lmms-lab p, #ai-browsers p, #interrupted-tools p, #shift-left p {
   color: var(--muted);
   max-width: 46rem;
 }
-#minimax, #kimi, #venus-team, #agent-venus, #mistral-vibe, #prime-intellect, #claude-code, #frames, #ramp, #ling-harness, #rsibench, #diffscope, #klingai, #last-place-memory, #compaction, #arena, #astra, #lmms-lab, #ai-browsers { scroll-margin-top: 16px; }
+#minimax, #kimi, #venus-team, #agent-venus, #mistral-vibe, #prime-intellect, #claude-code, #frames, #ramp, #ling-harness, #rsibench, #diffscope, #klingai, #last-place-memory, #compaction, #arena, #astra, #lmms-lab, #ai-browsers, #interrupted-tools, #shift-left { scroll-margin-top: 16px; }
 .head { padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 .head h2 { font-size: 28px; }
 .credit { font: 15px/1.55 var(--font-sans); color: var(--muted); margin: 14px 0 22px; }

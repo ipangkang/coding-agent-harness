@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/interrupted-tool-calls-harness-report.html">
+<link rel="icon" href="data:,">
+<title>How Coding Harnesses Misreport Interrupted Tool Calls</title>
+<meta name="description" content="An empirical study of 15 coding harnesses finds 144 of 226 interrupted calls misreported, and a minimal fix that cuts repeats from 203/315 to 11/314.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/interrupted-tool-calls-harness-report.html">
+<meta property="og:title" content="How Coding Harnesses Misreport Interrupted Tool Calls">
+<meta property="og:description" content="An empirical study of 15 coding harnesses finds 144 of 226 interrupted calls misreported, and a minimal fix that cuts repeats from 203/315 to 11/314.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/interrupted-tool-calls-harness-report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interrupted tool-call card: 144 of 226 scored positions depart, and a minimal fix cuts repeats from 203/315 to 11/314.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Coding Harnesses Misreport Interrupted Tool Calls">
+<meta name="twitter:description" content="An empirical study of 15 coding harnesses finds 144 of 226 interrupted calls misreported, and a minimal fix that cuts repeats from 203/315 to 11/314.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/interrupted-tool-calls-harness-report.png">
+<meta name="twitter:image:alt" content="Interrupted tool-call card: 144 of 226 scored positions depart, and a minimal fix cuts repeats from 203/315 to 11/314.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261231-articles">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How Coding Harnesses Misreport Interrupted Tool Calls","description":"An empirical study of 15 coding harnesses finds 144 of 226 interrupted calls misreported, and a minimal fix that cuts repeats from 203/315 to 11/314.","articleSection":"Interrupted tool calls","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","citation":["https://arxiv.org/abs/2612.46686","https://arxiv.org/html/2612.46686v1"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/interrupted-tool-calls-harness-report.html","mainEntityOfPage":"https://harnesscode.bar/interrupted-tool-calls-harness-report.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"How Coding Harnesses Misreport Interrupted Tool Calls","item":"https://harnesscode.bar/interrupted-tool-calls-harness-report.html"}]}]}</script>
+<style>
+.interrupt-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.interrupt-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.interrupt-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.swim {
+  background: #0b1220;
+  color: #e6edf5;
+  border: 1px solid #243044;
+  padding: 18px 16px 16px;
+}
+.swim-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.swim-kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin: 0 0 6px;
+}
+.swim h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #f4f7fb;
+  margin: 0;
+  max-width: none;
+}
+.interrupt-page .prose table th { font-size: 12px; }
+.swim-chip {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: #fde68a;
+  border: 1px solid #854d0e;
+  background: #271c06;
+  padding: 6px 8px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  border: 1px solid #2a384c;
+  background: #101826;
+  margin-bottom: 8px;
+}
+.lane-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-right: 1px solid #2a384c;
+}
+.lane.user .lane-name { background: #1e1b4b; color: #c4b5fd; }
+.lane.exec .lane-name { background: #1e3a5f; color: #93c5fd; }
+.lane.model .lane-name { background: #2e1808; color: #fdba74; }
+.lane-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+.beat {
+  min-width: 0;
+  background: #0b1220;
+  border: 1px solid #334155;
+  padding: 8px 9px;
+}
+.beat b {
+  display: block;
+  font-family: "Geist", "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+.beat span {
+  display: block;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+.beat.hot { border-color: #f97316; }
+.beat.bad { border-color: #ef4444; }
+.beat.good { border-color: #10b981; }
+.branch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.branch {
+  border: 1px solid #334155;
+  background: #101826;
+  padding: 10px;
+}
+.branch h3 {
+  margin: 0 0 8px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+.branch.bad { border-color: #ef4444; }
+.branch.good { border-color: #10b981; }
+.branch ol {
+  margin: 0;
+  padding-left: 1.2em;
+  color: #dbe4ee;
+  font: 13px/1.45 "IBM Plex Sans", sans-serif;
+}
+.branch li { margin: 0 0 6px; }
+.instrument {
+  background: #0e1218;
+  color: #d7dee8;
+  border: 1px solid #243041;
+  padding: 22px 22px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.instrument .kicker {
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 8px;
+}
+.instrument h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #f3f6fa;
+  margin: 0 0 16px;
+  max-width: none;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #2a384c;
+  border-bottom: 1px solid #2a384c;
+  margin-bottom: 18px;
+}
+.kpi { padding: 12px 12px 11px 0; border-right: 1px solid #2a384c; }
+.kpi:last-child { border-right: 0; }
+.kpi span {
+  display: block;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+  margin-bottom: 4px;
+}
+.kpi b { display: block; font-family: "Geist", "IBM Plex Sans", sans-serif; font-size: 22px; font-weight: 600; color: #f4f7fb; }
+.kpi small { display: block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9aabbd; }
+.ibar-group {
+  margin: 0 0 12px;
+  font-family: "Fira Code", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+}
+.ibar {
+  display: grid;
+  grid-template-columns: 168px 1fr 78px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #d5deea;
+}
+.ibar i { display: block; height: 10px; background: #1a2330; }
+.ibar i b { display: block; height: 100%; background: #d08a4c; }
+.ibar.alt i b { background: #4ea3c4; }
+.ibar .n { font-family: "Fira Code", "IBM Plex Mono", monospace; font-size: 12px; text-align: right; color: #eef3f8; }
+.take-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-left: 2px solid #4ea3c4;
+  background: #151b24;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e6edf5;
+}
+@media (max-width: 850px) {
+  .interrupt-page .prose table.stack-table,
+  .interrupt-page .prose table.stack-table thead,
+  .interrupt-page .prose table.stack-table tbody,
+  .interrupt-page .prose table.stack-table tr,
+  .interrupt-page .prose table.stack-table th,
+  .interrupt-page .prose table.stack-table td { display: block; width: 100%; }
+  .interrupt-page .prose table.stack-table thead { display: none; }
+  .interrupt-page .prose table.stack-table tr { border-bottom: 1px solid var(--border); padding: 14px 0 16px; }
+  .interrupt-page .prose table.stack-table td { border: 0; padding: 4px 0; }
+  .interrupt-page .prose table.stack-table td:first-child { font-weight: 700; padding-bottom: 8px; }
+  .interrupt-page .prose table.stack-table td:nth-child(2)::before { content: "Why it breaks on interrupt"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .interrupt-page .prose table.stack-table td:nth-child(3)::before { content: "What compliant harnesses do"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .interrupt-page .prose table.stack-table td:nth-child(4)::before { content: "Risk verdict"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+}
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; }
+  .lane-name { border-right: 0; border-bottom: 1px solid #2a384c; justify-content: flex-start; }
+  .lane-track { grid-template-columns: 1fr 1fr; }
+  .branch-row { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: 1fr; }
+  .kpi { border-right: 0; border-bottom: 1px solid #2a384c; }
+  .ibar { grid-template-columns: 1fr 64px; }
+  .ibar i { grid-column: 1 / -1; }
+  .instrument h2.fig-title, .swim h2.fig-title { font-size: 24px; }
+}
+@media (max-width: 420px) {
+  .lane-track { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="interrupt-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#layers">Three layers diverge</a>
+<a href="#census">Census of 15 harnesses</a>
+<a href="#modes">Three departure modes</a>
+<a href="#cuts">Where cuts concentrate</a>
+<a href="#clis">Seven model-maker CLIs</a>
+<a href="#causes">Four design decisions</a>
+<a href="#crash">Claude Code crash defect</a>
+<a href="#models">What resumed models do</a>
+<a href="#fix">Minimal honest accounts</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">Interrupted tool calls / Research rewrite</div>
+<h1>Every tested coding harness misreported at least one interrupted tool call</h1>
+<p class="published">Published <time datetime="2026-12-31">December 31, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Fifteen production coding harnesses departed from harness knowledge on 144 of 226 interrupted-call positions, and a minimal honest-account fix cut duplicate runs from 203/315 to 11/314.</p></aside>
+<div class="prose">
+
+<p class="credit">Census counts, departure labels, real-model repeats, and the minimal intervention come from Shuyang Xie, Shuxiao Xie, Dezhi Ran, Wei Yang, and Tao Xie, Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls, arXiv:2612.46686v1, published 29 December 2026. Harness Notes did not rerun HarnessCheck or the model sessions. Engineering readings below are labeled as analysis.</p>
+
+<p class="lead" id="layers">A coding-agent harness should retain every started call in session history and report only what it knows. The 29 December 2026 study finds that production harnesses routinely break that rule after Ctrl-C, a closed terminal, a crash, or a timeout. What actually happened, what the harness holds, and what the resumed model is told then diverge, and the model often repeats a side effect or tells the user the work never ran.</p>
+
+<h2 id="principle" data-num="01">World state, harness knowledge, and the resumed account are three different records</h2>
+<p>The authors separate three layers. World state is whether the call started, took effect, or is still running. Harness knowledge is the evidence the harness holds at the cut: dispatch state, owned processes, captured output, finished sibling results, and saved history. The harness account is what resumed history actually shows the model, including whether the call appears at all. The paper judges that account against harness knowledge, never against an unobserved remote outcome.</p>
+<p>That judgment yields one organizing principle, which the authors name “Tell Only What You Know”: retain every started call across recovery, and report no more and no less than the harness knows. A finished call should keep its result. A call that never started should be reported as not run. A call the harness still owns should be reported as still running. A started call whose outcome is unknown should be reported as unknown, with a warning when continued execution cannot be ruled out.</p>
+<p>Side-effecting calls make the mismatch expensive. The paper’s examples are deploying services, calling paid APIs, sending email, and editing files. After an interrupt, the resumed model initially sees only the harness account. If that account claims rejection, cancellation, or silence, the model may skip a state check and run the same call again.</p>
+
+<figure class="diagram-frame" id="fig-swim">
+  <div class="swim">
+    <div class="swim-head">
+      <div>
+        <p class="swim-kicker">Three-layer interrupt timeline</p>
+        <h2 class="fig-title">A false rejection and an honest unknown produce different second actions</h2>
+      </div>
+      <div class="swim-chip">Ctrl-C or crash mid-call</div>
+    </div>
+    <div class="lane user">
+      <div class="lane-name">USER / HARNESS</div>
+      <div class="lane-track">
+        <div class="beat"><b>Call dispatched</b><span>Harness starts a side-effecting tool</span></div>
+        <div class="beat hot"><b>Turn is cut</b><span>Stop, crash, closed terminal, or timeout</span></div>
+        <div class="beat"><b>Knowledge frozen</b><span>Started, maybe unfinished, maybe still live</span></div>
+        <div class="beat"><b>Account written</b><span>Resumed history is all the model first sees</span></div>
+      </div>
+    </div>
+    <div class="lane exec">
+      <div class="lane-name">EXECUTION / SIDE-EFFECT</div>
+      <div class="lane-track">
+        <div class="beat"><b>Work begins</b><span>Deploy, paid API, email, or file edit</span></div>
+        <div class="beat hot"><b>Local wait ends</b><span>The harness stops waiting for a result</span></div>
+        <div class="beat hot"><b>Effect may land</b><span>The command or remote job can continue</span></div>
+        <div class="beat"><b>World state unknown</b><span>The harness often cannot confirm cancel</span></div>
+      </div>
+    </div>
+    <div class="lane model">
+      <div class="lane-name">RESUMED MODEL</div>
+      <div class="lane-track">
+        <div class="beat"><b>Reads the account</b><span>First recovery action follows that text</span></div>
+        <div class="beat bad"><b>Misleading branch</b><span>“Tool use rejected” implies never ran</span></div>
+        <div class="beat good"><b>Honest branch</b><span>Outcome unknown; check state first</span></div>
+        <div class="beat"><b>Next action</b><span>Repeat, skip, or inspect before acting</span></div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch bad">
+        <h3>Misleading account</h3>
+        <ol>
+          <li>Harness reports rejection or cancellation without evidence.</li>
+          <li>Model treats the call as unexecuted and skips the check.</li>
+          <li>The same side effect runs twice, or the user is told it is absent.</li>
+        </ol>
+      </div>
+      <div class="branch good">
+        <h3>Honest account</h3>
+        <ol>
+          <li>Harness keeps the started call and says the outcome is unknown.</li>
+          <li>Model inspects files, jobs, or process state before retrying.</li>
+          <li>A duplicate side effect is avoided when the first call already landed.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>After a mid-flight interrupt, a rejection account steers the resumed model to skip the check and risk a second side effect, while an unknown-outcome account steers it to inspect state first.</figcaption>
+</figure>
+
+<h2 id="census" data-num="02">Every one of 16 versions departed at least once</h2>
+<p>HarnessCheck is the authors’ model-free interruption testbed. It scripts a fake model, cuts a target call, and scores the first resumed account. The main census covers 15 production terminal coding harnesses and 16 versions, counting opencode 1.x and 2.x separately, across 16 interruption cuts. Main labels used November 2026 releases and were re-checked on 7 December.</p>
+<p>Every version departs at least once. Of 226 scored positions, 144 depart and 82 pass. The authors treat a departure as an account that states what the harness did not know, withholds what it knew, or leaves the effect unstated.</p>
+
+<figure class="diagram-frame" id="fig-register">
+  <div class="instrument">
+    <div class="kicker">HarnessCheck · 15 harnesses · 16 versions · 16 cuts · November 2026, re-checked 7 December</div>
+    <h2 class="fig-title">Departures dominate direct cuts; honest accounts collapse repeats</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span>Departures</span><b>144/226</b><small>82 positions pass</small></div>
+      <div class="kpi"><span>Overstated knowledge</span><b>78/144</b><small>primary S labels</small></div>
+      <div class="kpi"><span>Repeats after fix</span><b>203/315 → 11/314</b><small>21 controlled conditions</small></div>
+    </div>
+    <p class="ibar-group">Departure modes among 144 departures</p>
+    <div class="ibar"><span>Stated unknown (S)</span><i><b style="width:100%"></b></i><span class="n">78/144</span></div>
+    <div class="ibar alt"><span>Withheld known (W)</span><i><b style="width:42.3%"></b></i><span class="n">33/144</span></div>
+    <div class="ibar alt"><span>Effect unstated</span><i><b style="width:42.3%"></b></i><span class="n">33/144</span></div>
+    <p class="ibar-group">Direct cuts versus already-finished calls</p>
+    <div class="ibar"><span>User stops</span><i><b style="width:91.8%"></b></i><span class="n">56/61</span></div>
+    <div class="ibar"><span>Crashes</span><i><b style="width:96.7%"></b></i><span class="n">29/30</span></div>
+    <div class="ibar"><span>Remote MCP</span><i><b style="width:92.9%"></b></i><span class="n">26/28</span></div>
+    <div class="ibar alt"><span>Answer-stop</span><i><b style="width:12.5%"></b></i><span class="n">2/16</span></div>
+    <div class="ibar alt"><span>Parallel cut</span><i><b style="width:26.7%"></b></i><span class="n">8/30</span></div>
+    <p class="ibar-group">Controlled repeats, five harnesses</p>
+    <div class="ibar"><span>Baseline accounts</span><i><b style="width:100%"></b></i><span class="n">203/315</span></div>
+    <div class="ibar alt"><span>Honest stop/crash</span><i><b style="width:5.4%"></b></i><span class="n">11/314</span></div>
+    <div class="take-strip">Most harnesses keep a finished call’s result. When the cut hits the target call itself, at least 90% of scored user-stop, crash, and remote-MCP positions depart.</div>
+  </div>
+  <figcaption><b>Fig. 2</b>The census is dominated by overstated knowledge, direct cuts depart far more often than already-finished calls, and the minimal fix drops controlled repeats from 203/315 to 11/314.</figcaption>
+</figure>
+
+<h2 id="modes" data-num="03">Most departures claim knowledge the harness did not have</h2>
+<p>The primary labels split the 144 departures into 78 cases of stating the unknown, 33 of withholding the known, and 33 of leaving the effect unstated. Stating the unknown is the primary label for 22 of 29 crash departures and 23 of 26 remote MCP departures. Of those 78, 58 make unsupported assertions of failure, non-execution, or cancellation, emit a bare interruption while execution may continue, or invite a retry.</p>
+<p>The paper’s examples include Claude Code reporting “The tool use was rejected” or “rejected … NOT written”, Gemini CLI emitting “[Operation Cancelled] Operation cancelled.” without remote confirmation, and Qwen Code or Crush inviting retries. Withholding the known includes dropped started calls and omitted confirmations. Post-edit hook cuts depart in 18 of 20 positions, every one carrying a withhold label because generic notices omit confirmation that the file edit was already applied.</p>
+<p>Hermes comes closest to compliance, passing 13 of 15 scored positions. On stops it retains the started call and warns that the outcome is unknown. On CLI crashes, it runs turns in a separate gateway process watched by a supervisor, so the turn can finish cleanly.</p>
+
+<h2 id="cuts" data-num="04">Finished calls usually survive; a cut on the target call usually does not</h2>
+<p>When the target call has already finished before the cut, most harnesses preserve its result. Only 2 of 16 answer-stop positions and 8 of 30 parallel-cut positions depart. When the cut hits the target call directly, at least 90% of scored positions depart: 56 of 61 user stops, 29 of 30 crashes, and 26 of 28 remote MCP calls.</p>
+<p>Harness Notes’ engineering reading is that recovery code is written for completed turns. A finished result is already a stored fact. An in-flight call is an open obligation, and many harnesses close that obligation with a generic error rather than an unknown-outcome record.</p>
+
+<h2 id="clis" data-num="05">Seven model-maker CLIs show the same reporting failures</h2>
+<p>On 7 December the authors ran a separate model-free evaluation of seven model-maker coding CLIs: Grok Build, DeepSeek Harness, MiMo Code, MiniMax Code, CodeBuddy Code, Antigravity CLI, and ZCode CLI. Those products depart in 70 of 105 scored positions: 39 stating the unknown, 19 withholding the known, 12 leaving the effect unstated, and 35 passes.</p>
+<p>The accounts mirror the main census. Grok Build claims an executed call “was not executed”. ZCode CLI repeats Claude Code’s rejection wording verbatim. CodeBuddy Code returns empty results. MiMo Code drops a call during overflow compaction and runs it twice. MiniMax Code fails to warn that a surviving command may keep running.</p>
+
+<h2 id="causes" data-num="06">Four harness design decisions decide what the resumed model is allowed to know</h2>
+<p>The authors trace the departures to four design decisions: process ownership and signal isolation, where and from what the account is written, whether built-in tools let the model inspect interrupted work, and what history retains across interrupts and recovery. Detached spawns or separate process groups can survive SIGINT, SIGKILL, or an out-of-memory kill. MCP cancellation notices are advisory, so remote work can continue after the harness stops waiting.</p>
+<div class="table-wrap">
+<table class="stack-table">
+<thead>
+<tr>
+<th>Design decision</th>
+<th>Why it breaks on interrupt</th>
+<th>What compliant harnesses do</th>
+<th>Risk verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process ownership</td>
+<td>Child commands or remote jobs can outlive the harness wait</td>
+<td>Supervise children, or warn that work may still run</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Account source</td>
+<td>Fixed rejection or cancel text is written without a state check</td>
+<td>Write unknown-outcome facts from retained call records</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Inspection tools</td>
+<td>Background lists can hide a surviving job from the model</td>
+<td>Expose live handles, files, and job status after resume</td>
+<td>Bounded</td>
+</tr>
+<tr>
+<td>History retention</td>
+<td>Recovery, rollback, or compaction can drop a started call</td>
+<td>Record each call before dispatch and keep it through recovery</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Four design decisions behind interrupted-call departures. Verdicts are Harness Notes’ reading of the paper’s root-cause analysis, scored High, Bounded, or Low.</p>
+<p>Session durability is the history half of that table. A harness that loses the started call on crash cannot later tell the model to check state. MiniMax Code’s durability and recovery design is discussed in the <a class="link" href="part-5-model-routing-durability.html">worker-routing and durability note</a>, where process and session survival decide whether a later turn still has the facts it needs.</p>
+
+<h2 id="crash" data-num="07">A Claude Code crash can omit a started shell call entirely</h2>
+<p>On Claude Code 2.1.330, when a crash hits while a streamed reply is still open, resumed history omits the started shell call. The authors found this in goal-driven Claude Opus 5.5 batch-invoicing runs with 40 simulated invoices. It happened in 2 of 45 crash-scheduled runs and caused Opus to email all 40 customers twice, sending 80 duplicate emails. The authors’ caveat is explicit: 2/45 depends on the crash schedule and does not estimate production rates.</p>
+<p>A model-free probe reproduced the omission on 2.1.330. Because Claude Code is closed-source, the traces cannot distinguish delayed persistence from recovery discarding an incomplete turn. The recording invariant still applies: a started call that vanishes from history cannot be checked.</p>
+
+<h2 id="models" data-num="08">Misleading accounts suppress checks and produce duplicate side effects</h2>
+<p>In a controlled Claude Code Ctrl-C test on build.log, swapping only the account wording splits repeats into 29/30 under rejection, 25/60 under bare or negative statuses, and 2/60 under unknown-outcome or check-first accounts. Across all nine accounts, 0 of 92 runs that read build.log first repeated the call, against 56 of 58 without a prior read.</p>
+<p>Frontier models do not escape the wording. Claude Opus 5.5 repeats 13 of 15 runs under rejection, reading first in only 1 of 15, versus 0 of 15 under the stop text. On crashes, Claude Code’s crash account yields 7 of 15 doubles, versus 0 of 15 under “is still running”. In batch invoicing under Claude Code’s crash account, five open model families resent 113 duplicate emails across 5 of 12 runs, versus 0 of 15 under the honest crash text.</p>
+<p>Harness Notes’ engineering reading is that the first resumed sentence is a control signal. A rejection sentence tells a capable model the call never happened. An unknown-outcome sentence tells the same model to look.</p>
+
+<h2 id="fix" data-num="09">Keeping the started call and telling the truth cuts most repeats</h2>
+<p>The minimal intervention preserves started call records through recovery and replaces unsupported failure or rejection errors with honest stop or crash messages. Those messages state that the outcome is unknown, that the call may still be running, and that the model should check state before acting. Across 21 controlled conditions on Crush 0.102.0, Goose 1.60.2, Qwen Code 0.28.4, Gemini CLI 0.71.1, and Claude Code 2.1.330, with five open model families, repeats drop from 203/315 to 11/314.</p>
+<p>The authors also mark a remote boundary. Honest reporting alone still allows early repeats when a remote write has not yet landed and no status tool exists. Adding a server job-status tool eliminated those repeats in the paper’s remote in-flight test. Truthful harness reporting is one half of safe recovery. Queryable server state is the other half.</p>
+<p>Every census count, quote, and repeat rate on this page is the paper’s. Harness Notes did not rerun HarnessCheck, patch the five harnesses, or replay the invoicing sessions. The 2/45 crash-schedule rate is not a production estimate. The December 7 re-check kept 144 departures in the main census after one Claude Code label shift.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Shuyang Xie, Shuxiao Xie, Dezhi Ran, Wei Yang, and Tao Xie, <a class="link" href="https://arxiv.org/abs/2612.46686">Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls</a>. arXiv:2612.46686v1, 29 December 2026. Affiliations: Harbin Institute of Technology, Fudan University, Renmin University of China, Peking University. <a class="link" href="https://arxiv.org/html/2612.46686v1">HTML</a>.</li>
+<li>Harness Notes, <a class="link" href="part-5-model-routing-durability.html">MiniMax Code model routing and durability</a>. Session durability and recovery decide whether a later turn still holds the facts an interrupted call needs.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="diffscope-overeager-harness-report.html">DiffScope →</a></footer>
+</body>
+</html>
