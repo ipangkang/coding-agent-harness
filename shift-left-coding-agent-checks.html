@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/shift-left-coding-agent-checks.html">
+<link rel="icon" href="data:,">
+<title>Shift Left for Coding Agents: Checks Over CLAUDE.md</title>
+<meta name="description" content="Why Addy Osmani and Lauren (@poteto) urge turning coding-agent errors into type, lint, and test checks instead of bloating CLAUDE.md with soft rules.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/shift-left-coding-agent-checks.html">
+<meta property="og:title" content="Shift Left for Coding Agents: Checks Over CLAUDE.md">
+<meta property="og:description" content="Why Addy Osmani and Lauren (@poteto) urge turning coding-agent errors into type, lint, and test checks instead of bloating CLAUDE.md with soft rules.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/shift-left-coding-agent-checks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shift-left card: a line in CLAUDE.md is a request, and a failing build is a check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shift Left for Coding Agents: Checks Over CLAUDE.md">
+<meta name="twitter:description" content="Why Addy Osmani and Lauren (@poteto) urge turning coding-agent errors into type, lint, and test checks instead of bloating CLAUDE.md with soft rules.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/shift-left-coding-agent-checks.png">
+<meta name="twitter:image:alt" content="Shift-left card: a line in CLAUDE.md is a request, and a failing build is a check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261231-articles">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Shift Left for Coding Agents: Checks Over CLAUDE.md","description":"Why Addy Osmani and Lauren (@poteto) urge turning coding-agent errors into type, lint, and test checks instead of bloating CLAUDE.md with soft rules.","articleSection":"Shift left","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","citation":["https://x.com/poteto/status/2134680206749352047","https://x.com/addyosmani/status/2137071457217786299"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/shift-left-coding-agent-checks.html","mainEntityOfPage":"https://harnesscode.bar/shift-left-coding-agent-checks.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"Shift Left for Coding Agents: Checks Over CLAUDE.md","item":"https://harnesscode.bar/shift-left-coding-agent-checks.html"}]}]}</script>
+<style>
+.shift-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.shift-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.shift-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.editorial {
+  background: #FAF8F5;
+  color: #2d3142;
+  border: 1px solid #d8d1c5;
+  padding: 22px 20px 16px;
+}
+.editorial .eyebrow {
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b4533a;
+  margin: 0 0 8px;
+}
+.editorial h2.fig-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.12;
+  color: #2d3142;
+  margin: 0 0 8px;
+  max-width: none;
+}
+.editorial .sub {
+  margin: 0 0 16px;
+  font: 14px/1.45 "Geist", "IBM Plex Sans", sans-serif;
+  color: #4f5d75;
+  max-width: 46rem;
+}
+.shift-page .prose table th { font-size: 12px; }
+.ladder-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 22px minmax(0, 1.15fr) 22px minmax(0, 1.15fr) 22px minmax(0, 1.15fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.ladder-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2d6a56;
+  font: 700 16px/1 "Geist", sans-serif;
+}
+.zones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.zone {
+  border: 1.3px dashed #8a8175;
+  padding: 12px;
+  background: #fffdf9;
+}
+.zone.prompt { background: rgba(180, 83, 58, 0.06); border-color: #b4533a; }
+.zone.gates { background: rgba(45, 106, 86, 0.06); border-color: #2d6a56; }
+.zone h3 {
+  margin: 0 0 10px;
+  font-family: "Geist Mono", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.zone.prompt h3 { color: #b4533a; }
+.zone.gates h3 { color: #2d6a56; }
+.ladder {
+  display: contents;
+}
+.rung {
+  background: #ffffff;
+  border: 1.3px solid #4f5d75;
+  padding: 12px 10px;
+  min-width: 0;
+  min-height: 92px;
+}
+.rung b {
+  display: block;
+  font: 600 13px/1.3 "Geist", "IBM Plex Sans", sans-serif;
+  color: #2d3142;
+  margin-bottom: 4px;
+}
+.rung span {
+  display: block;
+  font: 12px/1.4 "IBM Plex Sans", sans-serif;
+  color: #4f5d75;
+}
+.rung.late { border-color: #b4533a; }
+.rung.mid { border-color: #33598a; }
+.rung.early { border-color: #2d6a56; }
+.prompt-note {
+  background: #ffffff;
+  border: 1.3px solid #b4533a;
+  padding: 10px;
+  font: 13px/1.45 "IBM Plex Sans", sans-serif;
+  color: #2d3142;
+}
+.loop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.loop div {
+  background: #ffffff;
+  border: 1.3px solid #33598a;
+  padding: 10px 8px;
+  font: 13px/1.4 "Geist", "IBM Plex Sans", sans-serif;
+  color: #2d3142;
+}
+.loop b { display: block; margin-bottom: 3px; }
+.loop span { display: block; font: 12px/1.4 "IBM Plex Sans", sans-serif; color: #4f5d75; }
+.summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.summary-strip p {
+  margin: 0;
+  padding: 10px 12px;
+  font: 12px/1.4 "Geist Mono", "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+.summary-strip .left { background: rgba(180, 83, 58, 0.1); color: #b4533a; }
+.summary-strip .right { background: rgba(45, 106, 86, 0.1); color: #2d6a56; }
+@media (max-width: 850px) {
+  .shift-page .prose table.stack-table,
+  .shift-page .prose table.stack-table thead,
+  .shift-page .prose table.stack-table tbody,
+  .shift-page .prose table.stack-table tr,
+  .shift-page .prose table.stack-table th,
+  .shift-page .prose table.stack-table td { display: block; width: 100%; }
+  .shift-page .prose table.stack-table thead { display: none; }
+  .shift-page .prose table.stack-table tr { border-bottom: 1px solid var(--border); padding: 14px 0 16px; }
+  .shift-page .prose table.stack-table td { border: 0; padding: 4px 0; }
+  .shift-page .prose table.stack-table td:first-child { font-weight: 700; padding-bottom: 8px; }
+  .shift-page .prose table.stack-table td:nth-child(2)::before { content: "What it catches best"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .shift-page .prose table.stack-table td:nth-child(3)::before { content: "When agent sees failure"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .shift-page .prose table.stack-table td:nth-child(4)::before { content: "What to remove from CLAUDE.md"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .shift-page .prose table.stack-table td:nth-child(5)::before { content: "Durability verdict"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+}
+@media (max-width: 720px) {
+  .zones, .loop, .summary-strip { grid-template-columns: 1fr; }
+  .ladder-flow { grid-template-columns: 1fr; }
+  .ladder-arrow { transform: rotate(90deg); height: 18px; }
+  .editorial h2.fig-title { font-size: 26px; }
+}
+</style>
+</head>
+<body class="shift-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#rule">The correction rule</a>
+<a href="#meaning">What shift left means</a>
+<a href="#example">Permission-check example</a>
+<a href="#ladder">Enforcement ladder</a>
+<a href="#hygiene">Prompt-doc hygiene</a>
+<a href="#decay">Why soft rules decay</a>
+<a href="#boundary">Where checks stop</a>
+<a href="#workflow">Four-step workflow</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">Shift left / Engineering principle</div>
+<h1>Shift left turns a coding-agent correction into a check that can fail</h1>
+<p class="published">Published <time datetime="2026-12-31">December 31, 2026</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">After an agent error, the durable repair is a type, lint, test, or formal check that fails on its own, while CLAUDE.md keeps only the context a deterministic check cannot express.</p></aside>
+<div class="prose">
+
+<p class="credit">The correction rule is from Lauren (@poteto), 20 December 2026. The operational breakdown, permission-check example, CLAUDE.md hygiene, and verification prompt are from Addy Osmani (@addyosmani), 27 December 2026. Later sections labeled as analysis are Harness Notes’ engineering reading. No new measurements are claimed.</p>
+
+<p class="lead" id="rule">Whenever you find yourself correcting a coding agent, the useful next instruction is to shift left. Lauren (@poteto) posted that rule on 20 December 2026: “whenever you find yourself correcting your agent, tell it to ‘shift left’”. The post drew 17.8K likes, 6.6K bookmarks, and 1.8M views. A week later, Addy Osmani turned the phrase into a development-loop procedure.</p>
+
+<h2 id="meaning" data-num="01">Shift left means catching the bug at the earliest moment it could have been caught</h2>
+<p>Osmani’s definition is operational. “Shift left” means moving a check as early in the development loop as possible, to the earliest moment a bug could be caught. The sequence is fix the error, then fix the process that let it slip through. A correction that only patches today’s diff leaves next week’s identical mistake free to travel to human review again.</p>
+<p>Osmani’s core thesis is the enforcement distinction: “A line in CLAUDE.md is a request. A failing build is a check.” CLAUDE.md, or AGENTS.md, is the instruction file a coding agent reads as project guidance. A request can be missed. A check fails in the agent’s own loop.</p>
+
+<h2 id="example" data-num="02">A missing permission check is repaired once in review and forever by a test</h2>
+<p>Osmani’s concrete example is an agent that adds an endpoint and omits a permission check. Catching it in code review fixes one endpoint. The same agent can omit the check next week on another endpoint. Asking the agent to shift left produces an automated test that fails for any endpoint missing a permission check. That test runs in CI, so the agent sees the failure and repairs the code before human review.</p>
+<p>The example is about recurrence. Review is a late, human gate. A CI test is an earlier, mechanical gate that fires on every later endpoint, including endpoints the reviewer has not opened yet.</p>
+
+<figure class="diagram-frame" id="fig-ladder">
+  <div class="editorial">
+    <p class="eyebrow">Shift-left enforcement ladder</p>
+    <h2 class="fig-title">Move the catch left, then prune the prompt</h2>
+    <p class="sub">A correction that stays in CLAUDE.md remains a request. A check that fails in the agent loop becomes the process fix.</p>
+    <div class="zones">
+      <div class="zone prompt">
+        <h3>Probabilistic prompt space (CLAUDE.md)</h3>
+        <div class="prompt-note">Keep project context and subjective architecture decisions. Delete a line once a check already enforces it.</div>
+      </div>
+      <div class="zone gates">
+        <h3>Deterministic harness gates</h3>
+        <div class="ladder-flow">
+          <div class="rung early"><b>Pre-code TLA+</b><span>Design check before concurrency code exists.</span></div>
+          <div class="ladder-arrow" aria-hidden="true">←</div>
+          <div class="rung early"><b>Linter / type checker</b><span>Fails as soon as the agent runs the checker.</span></div>
+          <div class="ladder-arrow" aria-hidden="true">←</div>
+          <div class="rung mid"><b>CI test</b><span>Fails any later endpoint that repeats the miss.</span></div>
+          <div class="ladder-arrow" aria-hidden="true">←</div>
+          <div class="rung late"><b>Human review</b><span>Latest catch. Fixes one instance.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="loop">
+      <div><b>1. Verify red</b><span>See the new check fail without the fix.</span></div>
+      <div><b>2. Fix</b><span>Repair the error the check now names.</span></div>
+      <div><b>3. Prune CLAUDE.md</b><span>Remove the request the check replaced.</span></div>
+    </div>
+    <div class="summary-strip">
+      <p class="left">REQUESTS LIVE IN THE PROMPT FILE</p>
+      <p class="right">CHECKS FAIL BEFORE HUMAN REVIEW</p>
+    </div>
+  </div>
+  <figcaption><b>Fig. 1</b>Shift left moves an agent error from human review toward CI, lint or types, and pre-code formal checks, then verifies the new check fails and removes the replaced CLAUDE.md line.</figcaption>
+</figure>
+
+<h2 id="ladder" data-num="03">A type or lint rule beats a test when the agent can see it immediately</h2>
+<p>Osmani’s enforcement hierarchy is explicit. A type rule or lint rule beats a test when possible, because the agent sees the failure immediately upon running the type checker or linter. A CI test still runs earlier than human review, and later than a local checker the agent already invokes. For tricky concurrency, Osmani shifts even further left to a pre-code design check in TLA+, a formal specification language used to check a design before implementation.</p>
+<div class="table-wrap">
+<table class="stack-table">
+<thead>
+<tr>
+<th>Enforcement layer</th>
+<th>What it catches best</th>
+<th>When agent sees failure</th>
+<th>What to remove from CLAUDE.md</th>
+<th>Durability verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human review</td>
+<td>Taste and one-off misses</td>
+<td>After a person reads the diff</td>
+<td>Nothing yet</td>
+<td>Fragile</td>
+</tr>
+<tr>
+<td>CI test</td>
+<td>Repeated behavioral misses</td>
+<td>When the suite runs</td>
+<td>The matching reminder line</td>
+<td>Durable</td>
+</tr>
+<tr>
+<td>Linter or type rule</td>
+<td>Local structural mistakes</td>
+<td>As soon as the checker runs</td>
+<td>The matching reminder line</td>
+<td>Durable</td>
+</tr>
+<tr>
+<td>Pre-code TLA+</td>
+<td>Tricky concurrency design</td>
+<td>Before implementation starts</td>
+<td>The matching design warning</td>
+<td>Durable</td>
+</tr>
+<tr>
+<td>CLAUDE.md note</td>
+<td>Context a check cannot express</td>
+<td>Only if the model attends</td>
+<td>Keep only uncovered context</td>
+<td>Fragile</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Enforcement layers for a coding-agent correction. Durability verdicts are Harness Notes’ reading of Osmani’s hierarchy, scored Fragile or Durable.</p>
+
+<h2 id="hygiene" data-num="04">CLAUDE.md should keep only what a deterministic check cannot express</h2>
+<p>Osmani’s prompt-doc hygiene rule is to write to CLAUDE.md, or AGENTS.md, only for what a check cannot do, such as project context or subjective decisions, and to delete lines from CLAUDE.md once they are covered by a check. The instruction file then stays a map of intent. The repository’s checkers become the memory of past corrections.</p>
+<p>The verification rule is equally strict: “A check is only a check when you’ve seen it fail.” Osmani’s prompt template is: “Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.” The last clause is the acceptance test for the new gate. A green check that was never observed failing is an untrusted claim.</p>
+
+<h2 id="decay" data-num="05">Soft prompt rules decay because they compete with the rest of the session</h2>
+<p>Harness Notes’ analysis: a line in CLAUDE.md is loaded as text, then competes for attention across dozens of later tool calls. Long sessions also compact history. After compaction, a soft rule can survive as a paraphrase, a dropped sentence, or a line the model no longer treats as binding. That is why a request decays even when the file on disk is unchanged.</p>
+<p>Prompt prefix stability and compaction behavior are covered in the <a class="link" href="part-3-prefix-freezing-compaction.html">MiniMax Code compaction note</a>. Harness-level behavioral guardrails, scored by effect rather than by instruction text, are covered in the <a class="link" href="diffscope-overeager-harness-report.html">DiffScope overeager-testing note</a>. Those pages address adjacent machinery. Shift left is the workflow that turns a human correction into one of those mechanical gates.</p>
+
+<h2 id="boundary" data-num="06">Deterministic checks stop where intent, tradeoffs, and taste begin</h2>
+<p>Harness Notes’ analysis: cross-repo architectural intent, product tradeoffs, and taste cannot be compiled into a linter. A check can require a permission test on every endpoint. It cannot decide whether the product should expose that endpoint at all. Over-engineering brittle lint rules can also slow the agent loop without catching real bugs, especially when the rule encodes a preference rather than a defect.</p>
+<p>The practical boundary is expressibility. If a later agent run can be judged by a deterministic yes or no, the correction belongs in a check. If the judgment needs project history, a product choice, or a subjective architecture call, the correction belongs in a lean prompt note.</p>
+
+<h2 id="workflow" data-num="07">Decide the layer, add the check, watch it fail, then prune the prompt</h2>
+<p>Harness Notes’ analysis yields a four-step workflow for the next correction:</p>
+<ol>
+<li>Fix the error in the current change so the immediate defect is gone.</li>
+<li>Ask what could have caught the same class of mistake earlier: a type or lint rule, a test, a formal spec, or only a prompt note.</li>
+<li>Add that gate at the earliest layer that can express it, preferring a type or lint rule when the mistake is locally checkable.</li>
+<li>Require the agent to show the check failing without the fix, then delete the CLAUDE.md line the check now covers.</li>
+</ol>
+<p>The fourth step is the one teams skip. Without a witnessed failure, the new check may be pointed at the wrong file, the wrong assertion, or a path the agent never runs. Osmani’s rule still holds after the workflow is written down: a check is only a check when you have seen it fail.</p>
+<p>The primary claims on this page are Lauren’s one-line rule and Osmani’s operational breakdown. Engagement counts are from the public posts on 31 December 2026. Harness Notes did not measure how often CLAUDE.md rules are followed, and this page reports no such rate.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Lauren (@poteto), 20 December 2026, “whenever you find yourself correcting your agent, tell it to ‘shift left’”: <a class="link" href="https://x.com/poteto/status/2134680206749352047">https://x.com/poteto/status/2134680206749352047</a>. Public counts at fetch: 17.8K likes, 6.6K bookmarks, 1.8M views.</li>
+<li>Addy Osmani (@addyosmani), 27 December 2026, shift-left operational breakdown, permission-check example, CLAUDE.md hygiene, and verification prompt: <a class="link" href="https://x.com/addyosmani/status/2137071457217786299">https://x.com/addyosmani/status/2137071457217786299</a>. Public counts at fetch: 3.1K likes, 3.8K bookmarks.</li>
+<li>Harness Notes, <a class="link" href="part-3-prefix-freezing-compaction.html">MiniMax Code context compaction and prefix caching</a>. Soft prompt rules compete with later tool output and compaction.</li>
+<li>Harness Notes, <a class="link" href="diffscope-overeager-harness-report.html">DiffScope overeager-testing note</a>. Harness behavior is judged by effects and gates, not by instruction text alone.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="boris-cherny-claude-code-report.html">Claude Code workflow →</a></footer>
+</body>
+</html>
