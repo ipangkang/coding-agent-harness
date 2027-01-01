@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/evimap-apparent-harness-fixes.html">
+<link rel="icon" href="data:,">
+<title>EviMap: A Later Success Is Not Proof of a Harness Fix</title>
+<meta name="description" content="Yan Zhan and colleagues retest 63 apparent harness fixes. Even after all prior attempts failed, the original harness still passed 31.9% of new trials.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/evimap-apparent-harness-fixes.html">
+<meta property="og:title" content="EviMap: A Later Success Is Not Proof of a Harness Fix">
+<meta property="og:description" content="Yan Zhan and colleagues retest 63 apparent harness fixes. Even after all prior attempts failed, the original harness still passed 31.9% of new trials.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/evimap-apparent-harness-fixes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EviMap retest card: parent harnesses still passed 31.9% after exclusive prior failure, and the edit won 12 of 23 comparisons.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EviMap: A Later Success Is Not Proof of a Harness Fix">
+<meta name="twitter:description" content="Yan Zhan and colleagues retest 63 apparent harness fixes. Even after all prior attempts failed, the original harness still passed 31.9% of new trials.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/evimap-apparent-harness-fixes.png">
+<meta name="twitter:image:alt" content="EviMap retest card: parent harnesses still passed 31.9% after exclusive prior failure, and the edit won 12 of 23 comparisons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20270101-articles">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"A later success after a harness edit is not evidence that the edit caused a fix","description":"Yan Zhan and colleagues retest 63 apparent harness fixes. Even after all prior attempts failed, the original harness still passed 31.9% of new trials.","articleSection":"EviMap","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","citation":["https://arxiv.org/abs/2612.48915","https://arxiv.org/html/2612.48915"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/evimap-apparent-harness-fixes.html","mainEntityOfPage":"https://harnesscode.bar/evimap-apparent-harness-fixes.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"A later success after a harness edit is not evidence that the edit caused a fix","item":"https://harnesscode.bar/evimap-apparent-harness-fixes.html"}]}]}</script>
+<style>
+.evimap-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.evimap-page figure.diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0e1218;
+  border: 1px solid #243041;
+}
+.evimap-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.evimap-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.evimap-page .prose table th { font-size: 12px; }
+.evimap-page figure.diagram-frame svg.fig-mob { display: none; }
+@media (max-width: 720px) {
+  .evimap-page figure.diagram-frame svg.fig-desk { display: none; }
+  .evimap-page figure.diagram-frame svg.fig-mob { display: block; }
+}
+@media (max-width: 850px) {
+  .evimap-page .prose table.stack-table,
+  .evimap-page .prose table.stack-table thead,
+  .evimap-page .prose table.stack-table tbody,
+  .evimap-page .prose table.stack-table tr,
+  .evimap-page .prose table.stack-table th,
+  .evimap-page .prose table.stack-table td { display: block; width: 100%; }
+  .evimap-page .prose table.stack-table thead { display: none; }
+  .evimap-page .prose table.stack-table tr { border-bottom: 1px solid var(--border); padding: 14px 0 16px; }
+  .evimap-page .prose table.stack-table td { border: 0; padding: 4px 0; }
+  .evimap-page .prose table.stack-table td:first-child { font-weight: 700; padding-bottom: 8px; }
+  .evimap-page .prose table.stack-table td:nth-child(2)::before { content: "Parent pass rate"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .evimap-page .prose table.stack-table td:nth-child(3)::before { content: "Edited pass rate"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .evimap-page .prose table.stack-table td:nth-child(4)::before { content: "Strict wins"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+}
+</style>
+</head>
+<body class="evimap-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#question">The credit question</a>
+<a href="#retest">Independent retests</a>
+<a href="#map">What the map stores</a>
+<a href="#results">Search results</a>
+<a href="#guidance">Map versus diary</a>
+<a href="#limits">Author limitations</a>
+<a href="#takeaways">Engineering takeaways</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">EviMap / Research rewrite</div>
+<h1>A later success after a harness edit is not evidence that the edit caused a fix</h1>
+<p class="published">Published <time datetime="2027-01-01">January 1, 2027</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">When an agent first solves a task after a harness edit, the original harness may still succeed on a fresh trial, so overall gain and individual fixes have to be judged separately.</p></aside>
+<div class="prose">
+
+<p class="credit">Retest counts, pass rates, optimizer comparisons, and stated limitations come from Yan Zhan, Ziteng Feng, Yuxiang Xie, and colleagues, EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses, arXiv:2612.48915v1, 30 December 2026. Affiliations listed on the paper are Peking University, University of Science and Technology of China, Southeast University, Institute of Science Tokyo, National University of Singapore, Shenzhen University, and BYD Company Limited. Harness Notes did not rerun the searches or the OfficeQA retests. Engineering readings below are labeled as analysis.</p>
+
+<p class="lead" id="question">When an agent solves a task after an edit to its harness, the useful question is whether it would have succeeded anyway. Zhan and colleagues treat that as a credit-assignment problem. A later success can raise the overall score. The same success does not, by itself, show that the edit fixed the earlier failure.</p>
+
+<h2 id="credit" data-num="01">A diary that records an apparent fix can send later edits down a false path</h2>
+<p>The paper’s running example is a retrieval miss. The agent retrieves the wrong report. The proposer revises the search instructions, and the agent finds the answer. A diary that credits the edit encourages reuse. The original instructions might still have worked on a second attempt. A trace shows how the agent found the answer. A rerun tests whether it succeeds again. Neither reveals how often the original harness would succeed.</p>
+<p>If the proposer keeps the edit, the next round starts from the revised instructions, and the diary reports them as effective. Later edits then extend those instructions because they carry an apparent fix. A failure that keeps recurring draws fewer proposals, because the diary already shows it as resolved. If the original instructions sometimes succeed, a round goes to an unhelpful edit, and the false belief passes forward.</p>
+<p>RSIBench also studies agents revising their own harness: frozen models inherit a harness, revise it, and score held-out tasks. That page is the <a class="link" href="rsibench-harness-report.html">RSIBench harness-revision note</a>. EviMap asks a different question. It asks whether an apparent fix would have happened anyway, and it keeps overall gain separate from credit for an individual task.</p>
+
+<h2 id="retest" data-num="02">Independent retests show the parent harness still solves many “fixed” questions</h2>
+<p>The authors independently retest 63 apparent fixes from edits retained on OfficeQA. Each case pairs an edit with a question that the parent harness missed and the edited harness answered correctly. Each version then runs six more times per case. In 23 cases, all prior attempts had failed. Even in that group, the original harnesses achieve a mean pass rate of 31.9% over those six new trials.</p>
+<p>In the same 23-case group, mean pass rate rises from 31.9% to 50.0%, yet the edit wins only 12 of the 23 comparisons. A strict win requires more correct answers with the edit than with the parent. The mixed-history group of 40 cases moves from 51.7% to 64.2%, and the edit wins 18 of those 40 comparisons. Across all 63 pairs, the edited harness wins 30 comparisons. In 18 of those wins, the agent had already solved the question at least once.</p>
+<p>The authors’ reading is that edits can raise the mean pass rate in both history groups while still losing many paired comparisons. A mixed history also blocks individual credit even when an edit makes success more frequent. Overall gain and a confirmed fix are different records.</p>
+
+<figure class="diagram-frame" id="fig-retest">
+  <svg class="fig-desk" viewBox="0 0 840 420" role="img" aria-labelledby="fig2-title fig2-desc">
+    <title id="fig2-title">OfficeQA retest pass rates for parent and edited harnesses</title>
+    <desc id="fig2-desc">Dark instrument chart. In 23 all-failed cases, parent pass rate is 31.9 percent and edited is 50.0 percent, with 12 of 23 strict wins. In 40 mixed cases, parent is 51.7 percent and edited is 64.2 percent, with 18 of 40 strict wins.</desc>
+    <rect width="840" height="420" fill="#0e1218"/>
+    <text x="28" y="32" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.6">OFFICEQA RETEST · 63 APPARENT FIXES · SIX NEW TRIALS</text>
+    <text x="28" y="64" fill="#f3f6fa" font-family="Instrument Serif, Georgia, serif" font-size="26">Parent harnesses still pass after exclusive failure</text>
+
+    <rect x="28" y="84" width="250" height="70" fill="#151b24" stroke="#2a384c"/>
+    <text x="42" y="108" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">ALL-FAILED PARENT</text>
+    <text x="42" y="138" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="26" font-weight="600">31.9%</text>
+    <rect x="294" y="84" width="250" height="70" fill="#151b24" stroke="#2a384c"/>
+    <text x="308" y="108" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">ALL-FAILED EDITED</text>
+    <text x="308" y="138" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="26" font-weight="600">50.0%</text>
+    <rect x="560" y="84" width="252" height="70" fill="#151b24" stroke="#2a384c"/>
+    <text x="574" y="108" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">STRICT WINS</text>
+    <text x="574" y="138" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="26" font-weight="600">12/23</text>
+
+    <text x="28" y="182" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">MEAN PASS RATE, SIX NEW TRIALS</text>
+
+    <text x="28" y="214" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">All failed, parent</text>
+    <rect x="210" y="202" width="500" height="16" fill="#1a2330"/>
+    <rect x="210" y="202" width="159.5" height="16" fill="#d08a4c"/>
+    <text x="724" y="215" fill="#eef3f8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="13">31.9%</text>
+
+    <text x="28" y="246" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">All failed, edited</text>
+    <rect x="210" y="234" width="500" height="16" fill="#1a2330"/>
+    <rect x="210" y="234" width="250" height="16" fill="#4ea3c4"/>
+    <text x="724" y="247" fill="#eef3f8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="13">50.0%</text>
+
+    <text x="28" y="278" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">Mixed, parent</text>
+    <rect x="210" y="266" width="500" height="16" fill="#1a2330"/>
+    <rect x="210" y="266" width="258.5" height="16" fill="#d08a4c"/>
+    <text x="724" y="279" fill="#eef3f8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="13">51.7%</text>
+
+    <text x="28" y="310" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">Mixed, edited</text>
+    <rect x="210" y="298" width="500" height="16" fill="#1a2330"/>
+    <rect x="210" y="298" width="321" height="16" fill="#4ea3c4"/>
+    <text x="724" y="311" fill="#eef3f8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="13">64.2%</text>
+
+    <rect x="28" y="338" width="784" height="58" fill="#151b24" stroke="#243041"/>
+    <rect x="28" y="338" width="3" height="58" fill="#4ea3c4"/>
+    <text x="46" y="362" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">Mean pass rate rises in both groups. The edit still wins only 12 of 23 all-failed</text>
+    <text x="46" y="382" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">comparisons, and 18 of 40 mixed comparisons.</text>
+  </svg>
+  <svg class="fig-mob" viewBox="0 0 360 640" role="img" aria-labelledby="fig2-title fig2-desc">
+    <rect width="360" height="640" fill="#0e1218"/>
+    <text x="16" y="28" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">OFFICEQA RETEST · 63 FIXES</text>
+    <text x="16" y="56" fill="#f3f6fa" font-family="Instrument Serif, Georgia, serif" font-size="22">Parent still passes after failure</text>
+    <rect x="16" y="74" width="328" height="58" fill="#151b24" stroke="#2a384c"/>
+    <text x="28" y="96" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12">ALL-FAILED PARENT</text>
+    <text x="28" y="120" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="24" font-weight="600">31.9%</text>
+    <rect x="16" y="140" width="328" height="58" fill="#151b24" stroke="#2a384c"/>
+    <text x="28" y="162" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12">ALL-FAILED EDITED</text>
+    <text x="28" y="186" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="24" font-weight="600">50.0%</text>
+    <rect x="16" y="206" width="328" height="58" fill="#151b24" stroke="#2a384c"/>
+    <text x="28" y="228" fill="#8aa0b8" font-family="Fira Code, IBM Plex Mono, monospace" font-size="12">STRICT WINS</text>
+    <text x="28" y="252" fill="#f4f7fb" font-family="Geist, IBM Plex Sans, sans-serif" font-size="24" font-weight="600">12/23</text>
+    <text x="16" y="292" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">All failed, parent · 31.9%</text>
+    <rect x="16" y="302" width="328" height="16" fill="#1a2330"/>
+    <rect x="16" y="302" width="105" height="16" fill="#d08a4c"/>
+    <text x="16" y="342" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">All failed, edited · 50.0%</text>
+    <rect x="16" y="352" width="328" height="16" fill="#1a2330"/>
+    <rect x="16" y="352" width="164" height="16" fill="#4ea3c4"/>
+    <text x="16" y="392" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">Mixed, parent · 51.7%</text>
+    <rect x="16" y="402" width="328" height="16" fill="#1a2330"/>
+    <rect x="16" y="402" width="170" height="16" fill="#d08a4c"/>
+    <text x="16" y="442" fill="#d5deea" font-family="IBM Plex Sans, sans-serif" font-size="14">Mixed, edited · 64.2%</text>
+    <rect x="16" y="452" width="328" height="16" fill="#1a2330"/>
+    <rect x="16" y="452" width="211" height="16" fill="#4ea3c4"/>
+    <rect x="16" y="488" width="328" height="132" fill="#151b24" stroke="#243041"/>
+    <rect x="16" y="488" width="3" height="132" fill="#4ea3c4"/>
+    <text x="32" y="516" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">Mean pass rate rises in both</text>
+    <text x="32" y="538" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">groups. The edit still wins only</text>
+    <text x="32" y="560" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">12 of 23 all-failed comparisons,</text>
+    <text x="32" y="582" fill="#e6edf5" font-family="IBM Plex Sans, sans-serif" font-size="14">and 18 of 40 mixed comparisons.</text>
+  </svg>
+  <figcaption><b>Fig. 1</b>After exclusive prior failure, the original harness still passed 31.9% of new trials, and the edited harness won only 12 of 23 paired comparisons even though mean pass rate rose to 50.0%.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table class="stack-table">
+<thead>
+<tr>
+<th>Prior history</th>
+<th>Parent pass rate</th>
+<th>Edited pass rate</th>
+<th>Strict wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All failed, 23 cases</td>
+<td>31.9%</td>
+<td>50.0%</td>
+<td>12/23</td>
+</tr>
+<tr>
+<td>Mixed, 40 cases</td>
+<td>51.7%</td>
+<td>64.2%</td>
+<td>18/40</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Independent OfficeQA retests, six new trials per version. A strict win means the edited harness answered correctly more often than the parent.</p>
+
+<h2 id="map" data-num="03">EviMap stores task histories and scores overall gain apart from individual fixes</h2>
+<p>EviMap is a shared memory for optimizing prompts, tools, and control logic. The executor stays fixed. In each round a proposer drafts edits to the current harness. The map stores the history of each task, including repeats, and a record of each evaluated edit. Tasks are grouped as stable passes, stable failures, or unstable when outcomes mix.</p>
+<p>For unstable tasks, the system seeks one success and one failure on the current harness and highlights the first tool call at which the two runs diverge. The proposer drafts three edits from those paired traces and from a summary of past edits. The third edit is guided toward the failure mode with the largest expected remaining failures, through components tried least often for that mode.</p>
+<p>Screening uses a shared sample drawn from all three stability groups. Gain is the edited outcome minus the historical success estimate on those tasks. If the leading edit has positive gain, it is rerun with the same tasks and estimates. Acceptance requires a positive rerun gain and a mean gain that clears a heuristic threshold. Individual credit is stricter: at least two prior outcomes must agree, and both runs of the edit must reverse that outcome. A success on an unstable task can add to overall gain and still receive no confirmed-fix credit.</p>
+<p>The paper’s theoretical notes stay inside one screening round with complete outcomes and a fresh rerun. Averaging the first screening score with a fresh rerun halves selection bias under those assumptions. Across tasks, a second success can favor questions the parent often solves, so reliable credit depends on how well past runs estimate the parent’s success rate.</p>
+
+<h2 id="results" data-num="04">EviMap leads the two question-answering benchmarks in mean accuracy</h2>
+<p>All optimizers start from the same harness in VERSE. The executor is a frozen 27B model in thinking mode. A separate model proposes edits. Meta-Harness, the edit-ledger baseline, and EviMap each propose up to three edits per round for 12 rounds. Each method runs three independent searches. Each selected harness is evaluated three times, and the search score is the mean of those three test runs.</p>
+<p>Across three searches per method, EviMap improves mean test accuracy over the Meta-Harness baseline by 6.3 percentage points on OfficeQA and 8.6 on BrowseComp-Plus. The two methods perform similarly on AppWorld. OfficeQA means are 58.5% for Meta-Harness and 64.8% for EviMap, against 54.9% for No Search. BrowseComp-Plus means are 33.1% and 41.7%, against 22.0% for No Search.</p>
+<p>GEPA has the highest single OfficeQA score, 66.7%, but its mean, 62.9%, trails all three EviMap scores. On BrowseComp-Plus, the edit-ledger baseline ranks second at 39.6% versus 41.7%, with overlapping ranges. On AppWorld, all six optimizers beat No Search on Challenge, the split used for selection, but trail it on Normal. No Search scores 85.8% on Challenge and 96.2% on Normal. Reflexion comes closest to No Search on Normal, at 96.1% versus 96.2%.</p>
+<p>The authors note that gains are largest where No Search is weak and smallest where it already scores highly. When the baseline is strong, the optimizers differ the least. That pattern is a ceiling observation, not a claim that harness search is useless.</p>
+
+<h2 id="guidance" data-num="05">The map still helps the proposer when the evaluator already uses the histories</h2>
+<p>The authors then hold screening, confirmation, acceptance, and edit limits fixed, and vary only the proposer’s input: a diary, an edit ledger, or the evidence map. Even when the evaluator uses these histories, replacing the proposer’s diary with the map and its guidance raises mean OfficeQA accuracy from 62.6% to 64.8%. The lowest score with the map, 64.3%, exceeds the highest score with the diary, 63.6%.</p>
+<p>Relative to the ledger control, the map improves mean accuracy by 9.2 percentage points on OfficeQA and 4.8 on BrowseComp-Plus. On BrowseComp-Plus, however, the best ledger search outperforms two of the three searches with the map. The OfficeQA gain in that comparison is the combined effect of paired traces and guidance for the third proposal.</p>
+<p>A later OfficeQA case study shows why acceptance and credit can split. In one round, an edit that adds statistical definitions and discourages repeated tool calls passes both screening checks, yet only two of its five apparent fixes recur. On one question the parent had already found the correct negative value; the edited harness answers correctly once, then drops the minus sign. On another question the edit succeeds twice, but the agent had already solved it in earlier attempts, so EviMap withholds confirmed-fix credit while still counting the successes toward gain.</p>
+
+<h2 id="limits" data-num="06">The authors bound the claim to one screening round and one executor</h2>
+<p>The limitations section is short and specific. The analysis covers one screening round with complete outcomes and a fresh rerun. The historical-evidence bound depends on how closely past runs track the current parent. Pooling versions can underestimate the parent’s success rate after a useful edit. Later evaluations can also change which fixes receive credit.</p>
+<p>The experimental limits are equally explicit. Search settings were fixed after the OfficeQA experiments. Each method ran three searches with the same executor. The OfficeQA diary-versus-map gain reflects paired traces and third-proposal guidance together. Harness Notes adds one reading on top of those limits: a higher mean score after search is evidence about overall gain under this protocol. It is not evidence that every retained edit caused the later successes that followed it.</p>
+<p>EviMap does not show that harness self-improvement is useless. Edits raised mean pass rates in both retest groups. The paper’s point is credit assignment. A later success is not by itself evidence that the edit caused a fix, and overall gain should be judged separately from individual apparent fixes.</p>
+
+<h2 id="takeaways" data-num="07">Engineering takeaways</h2>
+<ol>
+<li>Retest the parent harness on the same task before crediting an edit. Exclusive prior failure still left a 31.9% parent pass rate on six new OfficeQA trials.</li>
+<li>Keep two records: overall gain on a shared task sample, and confirmed fixes that reverse a stable prior outcome on two fresh runs.</li>
+<li>Treat a mixed history as a bar on individual credit. A later success can still count toward the decision to keep an edit.</li>
+<li>Give the proposer the same task histories the evaluator uses, including paired success and failure traces, rather than a diary of apparent fixes alone.</li>
+<li>Report search means across repeated searches. A single high score, such as GEPA’s 66.7% OfficeQA run, can hide a weaker mean.</li>
+</ol>
+<p>Every retest rate, search mean, and limitation on this page is the paper’s. Harness Notes did not rerun VERSE, OfficeQA, BrowseComp-Plus, or AppWorld. The 31.9% parent rate is a mean over six new trials in the 23-case group, not a production failure rate.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Yan Zhan, Ziteng Feng, Yuxiang Xie, Zhenyu Cui, Mengkai Hou, Wanting Zhang, Tingyuan Zhu, Xin Wang, Yunze Song, Shaobo Liu, and Zhijun Gao, <a class="link" href="https://arxiv.org/abs/2612.48915">EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses</a>. arXiv:2612.48915v1, 30 December 2026. Affiliations: Peking University, University of Science and Technology of China, Southeast University, Institute of Science Tokyo, National University of Singapore, Shenzhen University, and BYD Company Limited. <a class="link" href="https://arxiv.org/html/2612.48915">HTML</a>.</li>
+<li>Harness Notes, <a class="link" href="rsibench-harness-report.html">RSIBench harness-revision note</a>. RSIBench studies agents revising their own harness. EviMap asks whether an apparent fix would have happened anyway.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="rsibench-harness-report.html">RSIBench →</a></footer>
+</body>
+</html>

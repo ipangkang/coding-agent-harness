@@ -2,6 +2,18 @@
 
 > Independent technical analysis by product. [Home](https://harnesscode.bar/) · [All modules](https://harnesscode.bar/modules.html)
 
+## EviMap
+
+Product source: Yan Zhan, Ziteng Feng, Yuxiang Xie, and colleagues, arXiv:2612.48915v1. Analysis: Harness Notes.
+
+- [EviMap: A Later Success Is Not Proof of a Harness Fix](https://harnesscode.bar/evimap-apparent-harness-fixes.html): Even after all prior OfficeQA attempts failed, the original harness still passed 31.9% of new trials; the edit won 12 of 23 comparisons.
+
+## Shared harness memory
+
+Product source: Kevin Theo (@kevintheo), 31 December 2026. Analysis: Harness Notes.
+
+- [One Shared Memory for Claude Code, Codex, Antigravity](https://harnesscode.bar/shared-memory-across-coding-harnesses.html): Keep one Markdown folder for the three harnesses, with separate homes for rules, working style, corrected traps, and architecture choices.
+
 ## Interrupted tool calls
 
 Product source: Shuyang Xie, Shuxiao Xie, Dezhi Ran, Wei Yang, and Tao Xie, arXiv:2612.46686v1. Analysis: Harness Notes.
