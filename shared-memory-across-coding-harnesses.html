@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://harnesscode.bar/shared-memory-across-coding-harnesses.html">
+<link rel="icon" href="data:,">
+<title>One Shared Memory for Claude Code, Codex, Antigravity</title>
+<meta name="description" content="Kevin Theo argues Claude Code, Codex, and Antigravity should share one Markdown memory, with separate homes for rules, style, traps, and decisions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harness Notes">
+<meta property="og:url" content="https://harnesscode.bar/shared-memory-across-coding-harnesses.html">
+<meta property="og:title" content="One Shared Memory for Claude Code, Codex, Antigravity">
+<meta property="og:description" content="Kevin Theo argues Claude Code, Codex, and Antigravity should share one Markdown memory, with separate homes for rules, style, traps, and decisions.">
+<meta property="og:image" content="https://harnesscode.bar/assets/og/shared-memory-across-coding-harnesses.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shared-memory card: one Markdown folder, four note homes, three coding harnesses reading the same files.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Shared Memory for Claude Code, Codex, Antigravity">
+<meta name="twitter:description" content="Kevin Theo argues Claude Code, Codex, and Antigravity should share one Markdown memory, with separate homes for rules, style, traps, and decisions.">
+<meta name="twitter:image" content="https://harnesscode.bar/assets/og/shared-memory-across-coding-harnesses.png">
+<meta name="twitter:image:alt" content="Shared-memory card: one Markdown folder, four note homes, three coding harnesses reading the same files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20270101-articles">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"One shared on-disk memory works only if different notes have different homes","description":"Kevin Theo argues Claude Code, Codex, and Antigravity should share one Markdown memory, with separate homes for rules, style, traps, and decisions.","articleSection":"Shared harness memory","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","citation":["https://x.com/kevintheo/status/2138626711298212288","https://github.com/mem0ai/mem0/issues/4573","https://github.com/openai/codex/issues/13386"],"author":{"@type":"Organization","name":"Harness Notes"},"publisher":{"@type":"Organization","name":"Harness Notes","url":"https://harnesscode.bar/"},"url":"https://harnesscode.bar/shared-memory-across-coding-harnesses.html","mainEntityOfPage":"https://harnesscode.bar/shared-memory-across-coding-harnesses.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Harness Notes","item":"https://harnesscode.bar/"},{"@type":"ListItem","position":2,"name":"All modules","item":"https://harnesscode.bar/modules.html"},{"@type":"ListItem","position":3,"name":"One shared on-disk memory works only if different notes have different homes","item":"https://harnesscode.bar/shared-memory-across-coding-harnesses.html"}]}]}</script>
+<style>
+.memory-share-page figure.diagram-frame {
+  margin: 36px 0 42px;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+.memory-share-page figure.diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FAF8F5;
+  border: 1px solid #d8d1c5;
+}
+.memory-share-page figure.diagram-frame figcaption {
+  margin-top: 12px;
+  max-width: var(--measure);
+  font: 14px/1.68 var(--font-sans);
+  color: var(--muted);
+}
+.memory-share-page figure.diagram-frame figcaption b {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.65em;
+}
+.memory-share-page .prose table th { font-size: 12px; }
+.memory-share-page figure.diagram-frame svg.fig-mob { display: none; }
+@media (max-width: 720px) {
+  .memory-share-page figure.diagram-frame svg.fig-desk { display: none; }
+  .memory-share-page figure.diagram-frame svg.fig-mob { display: block; }
+}
+@media (max-width: 850px) {
+  .memory-share-page .prose table.stack-table,
+  .memory-share-page .prose table.stack-table thead,
+  .memory-share-page .prose table.stack-table tbody,
+  .memory-share-page .prose table.stack-table tr,
+  .memory-share-page .prose table.stack-table th,
+  .memory-share-page .prose table.stack-table td { display: block; width: 100%; }
+  .memory-share-page .prose table.stack-table thead { display: none; }
+  .memory-share-page .prose table.stack-table tr { border-bottom: 1px solid var(--border); padding: 14px 0 16px; }
+  .memory-share-page .prose table.stack-table td { border: 0; padding: 4px 0; }
+  .memory-share-page .prose table.stack-table td:first-child { font-weight: 700; padding-bottom: 8px; }
+  .memory-share-page .prose table.stack-table td:nth-child(2)::before { content: "Home"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .memory-share-page .prose table.stack-table td:nth-child(3)::before { content: "Update rule"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+  .memory-share-page .prose table.stack-table td:nth-child(4)::before { content: "Lifecycle"; display: block; color: var(--muted); font: 700 12px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+}
+</style>
+</head>
+<body class="memory-share-page">
+<header><a class="brand" href="/"><b class="mark"></b>Harness Notes</a><div class="products"><a href="/#minimax">MiniMax Code</a><a href="/#kimi">Kimi Code</a><a href="/#venus-team">Venus Team</a><a href="/#mistral-vibe">Mistral Vibe</a><a href="/#prime-intellect">Prime Intellect</a><a href="/#claude-code">Claude Code</a><a href="/arena/">Arena</a><a href="/modules.html">All modules</a></div><a class="github-sources" href="https://github.com/ipangkang/coding-agent-harness">GitHub sources</a></header>
+<main class="layout">
+<aside><nav>
+<a href="/modules.html">← All modules</a>
+<a href="#premise">Wrong sync premise</a>
+<a href="#silos">Vendor memory silos</a>
+<a href="#cutoffs">Startup cutoffs</a>
+<a href="#extractors">Extractor audits</a>
+<a href="#homes">Four note homes</a>
+<a href="#scales">Two operating scales</a>
+<a href="#triggers">Update triggers</a>
+<a href="#limits">Limits the author states</a>
+<a href="#takeaways">Engineering takeaways</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<article>
+<div class="tag">Shared harness memory / Practitioner note</div>
+<h1>One shared on-disk memory works only if different notes have different homes</h1>
+<p class="published">Published <time datetime="2027-01-01">January 1, 2027</time></p>
+<aside class="takeaway" aria-label="Key takeaway"><p class="takeaway-label">Key takeaway</p><p class="takeaway-text">Claude Code, Codex, and Antigravity stay aligned when they read and update one Markdown folder, and when rules, working style, corrected mistakes, and architecture choices live in separate files with separate update rules.</p></aside>
+<div class="prose">
+
+<p class="credit">The shared-folder argument, vendor-silo description, four-home layout, two operating scales, update triggers, and stated limits come from Kevin Theo (@kevintheo), “How to share one memory across Claude Code, Codex, and Antigravity,” an X Article published 31 December 2026 at 13:21 UTC. Harness Notes did not inspect Theo’s repositories or rerun his workspace. Secondary GitHub issues and vendor docs are cited where they confirm or fail to confirm a named claim. Later readings labeled as analysis are Harness Notes’.</p>
+
+<p class="lead" id="premise">Syncing three vendor memories, or adding an automatic extractor, starts from the wrong premise. Kevin Theo’s 31 December 2026 article argues that Claude Code, Codex, and Antigravity should keep one plain-Markdown source of truth on disk that all three tools read and update. The rest of the design follows from that choice: different kinds of notes have different lifetimes, so they need different homes.</p>
+
+<h2 id="silos" data-num="01">Vendor memories drift because they are separate copies</h2>
+<p>Theo’s opening claim is operational. Switching among Claude Code, Codex, and Antigravity while trying to keep three built-in memories in sync, he writes, “guarantees you’ll spend half your week re-explaining old decisions to agents that contradict each other.” Static project rules already travel well: build commands and code conventions can sit in a checked-in AGENTS.md that all three tools read. What falls apart is everything explained along the way: working taste, mistakes already corrected, and why one tool was chosen over another.</p>
+<p>He describes three local silos. Claude Code writes project notes under its projects memory folder. Codex has an optional memories pipeline that is off by default. Antigravity’s rules system loads AGENTS.md plus global Gemini rule files, while cross-session conversation memory sits outside the official rules docs. Two copies eventually disagree on which rule is current.</p>
+<p>Harness Notes checked the Antigravity half of that description against Google’s rules documentation. The docs say workspace AGENTS.md and GEMINI.md files load automatically, and that global rules live under the Gemini home directory, including AGENTS.md and GEMINI.md. Those pages describe persistent rules. They do not document a shared cross-session conversation memory that Claude Code or Codex would also read. Theo’s silo claim matches that public rules surface.</p>
+
+<h2 id="cutoffs" data-num="02">Each harness clips startup files at a different size</h2>
+<p>Theo says the copies also fail because startup clipping differs. He writes that Claude Code drops MEMORY.md past 200 lines or 25 KB, silently cutting the newest notes appended at the bottom. He writes that Codex truncates its AGENTS.md chain at 32 KiB by default, and he points to openai/codex#13386, titled “AGENTS.md is silently truncated and instructions near the end ignored.”</p>
+<p>Anthropic’s memory documentation, fetched for this note, states that while auto memory is on, the first 200 lines or 25KB of MEMORY.md, whichever comes first, load at session start. The same page says that if the file is over a limit, the write still succeeds, but everything past the limit is dropped on the next load. That confirms the load window. The word “silently” is Theo’s description of the user-facing failure. Current docs also describe a rewrite error after an over-limit write, so a later session may still start without the dropped tail.</p>
+<p>Issue 13386 exists and is open. The original report says Codex silently truncates AGENTS.md at 32 KB and drops instructions past that limit with no warning in the TUI, stats, exec, or VS Code extension. Later comments on the same issue describe a shared 32 KiB budget across the AGENTS.md chain, consumed from the repository root toward the startup directory, so the most specific file is the one clipped. Theo’s 32 KiB figure matches those later comments. The issue title matches the silent-drop claim.</p>
+<p>Harness Notes’ engineering reading is that a shared folder still fails if the always-loaded file grows past the smallest startup window among the three tools. A note that lives only at the bottom of a long MEMORY.md or AGENTS.md is a note one harness may never see.</p>
+
+<figure class="diagram-frame" id="fig-homes">
+  <svg class="fig-desk" viewBox="0 0 840 420" role="img" aria-labelledby="fig1-title fig1-desc">
+    <title id="fig1-title">One shared folder, four note homes, three harnesses</title>
+    <desc id="fig1-desc">Claude Code, Codex, and Antigravity read one Markdown folder. Hard rules, working style, corrected traps, and architecture decisions sit in separate homes. Vendor memory copies sit outside a dashed boundary.</desc>
+    <rect width="840" height="420" fill="#FAF8F5"/>
+    <text x="28" y="32" fill="#b4533a" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.6">SHARED ON-DISK MEMORY</text>
+    <text x="28" y="62" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="26">Three harnesses read one folder</text>
+    <text x="28" y="86" fill="#4f5d75" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14">Four note types stay apart because their lifetimes differ.</text>
+
+    <rect x="28" y="112" width="168" height="52" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="112" y="143" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Claude Code</text>
+    <rect x="28" y="176" width="168" height="52" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="112" y="207" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Codex</text>
+    <rect x="28" y="240" width="168" height="52" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="112" y="271" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Antigravity</text>
+
+    <path d="M196 138 H248" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <path d="M196 202 H248" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <path d="M196 266 H248" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <path d="M248 138 V266" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <path d="M248 202 H292" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <polygon points="292,196 304,202 292,208" fill="#33598a"/>
+
+    <rect x="312" y="108" width="500" height="196" fill="#fffdf9" stroke="#8a8175" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="328" y="132" fill="#4f5d75" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.2">ONE MARKDOWN FOLDER</text>
+
+    <rect x="328" y="146" width="468" height="34" fill="rgba(180,83,58,0.10)" stroke="#b4533a" stroke-width="1.2"/>
+    <text x="342" y="168" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Hard rules</text>
+    <text x="780" y="168" text-anchor="end" fill="#b4533a" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Always loaded</text>
+
+    <rect x="328" y="186" width="468" height="34" fill="rgba(51,89,138,0.10)" stroke="#33598a" stroke-width="1.2"/>
+    <text x="342" y="208" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Working style</text>
+    <text x="780" y="208" text-anchor="end" fill="#33598a" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Living file</text>
+
+    <rect x="328" y="226" width="468" height="34" fill="rgba(45,106,86,0.10)" stroke="#2d6a56" stroke-width="1.2"/>
+    <text x="342" y="248" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Corrected traps</text>
+    <text x="780" y="248" text-anchor="end" fill="#2d6a56" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Updated in place</text>
+
+    <rect x="328" y="266" width="468" height="34" fill="rgba(79,93,117,0.10)" stroke="#4f5d75" stroke-width="1.2"/>
+    <text x="342" y="288" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Architecture choices</text>
+    <text x="780" y="288" text-anchor="end" fill="#4f5d75" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Supersede old ADR</text>
+
+    <rect x="28" y="324" width="784" height="76" fill="#fffdf9" stroke="#8a8175" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="44" y="348" fill="#b4533a" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">VENDOR COPIES, OUTSIDE THE SHARED FOLDER</text>
+    <rect x="44" y="360" width="230" height="26" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="159" y="378" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Claude project notes</text>
+    <rect x="304" y="360" width="230" height="26" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="419" y="378" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Codex memories, off</text>
+    <rect x="564" y="360" width="230" height="26" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="679" y="378" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Gemini global rules</text>
+  </svg>
+  <svg class="fig-mob" viewBox="0 0 360 620" role="img" aria-labelledby="fig1-title fig1-desc">
+    <rect width="360" height="620" fill="#FAF8F5"/>
+    <text x="16" y="28" fill="#b4533a" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.2">SHARED ON-DISK MEMORY</text>
+    <text x="16" y="56" fill="#2d3142" font-family="Instrument Serif, Georgia, serif" font-size="22">Three harnesses, one folder</text>
+    <rect x="16" y="76" width="100" height="40" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="66" y="101" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Claude Code</text>
+    <rect x="130" y="76" width="100" height="40" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="180" y="101" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Codex</text>
+    <rect x="244" y="76" width="100" height="40" fill="#ffffff" stroke="#4f5d75" stroke-width="1.3"/>
+    <text x="294" y="101" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Antigravity</text>
+    <path d="M66 116 V140 H294 V116" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <path d="M180 140 V162" stroke="#33598a" stroke-width="1.6" fill="none"/>
+    <polygon points="174,162 180,172 186,162" fill="#33598a"/>
+    <rect x="16" y="180" width="328" height="250" fill="#fffdf9" stroke="#8a8175" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="28" y="204" fill="#4f5d75" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="1.1">ONE MARKDOWN FOLDER</text>
+    <rect x="28" y="218" width="304" height="46" fill="rgba(180,83,58,0.10)" stroke="#b4533a" stroke-width="1.2"/>
+    <text x="40" y="238" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Hard rules</text>
+    <text x="40" y="256" fill="#b4533a" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Always loaded</text>
+    <rect x="28" y="272" width="304" height="46" fill="rgba(51,89,138,0.10)" stroke="#33598a" stroke-width="1.2"/>
+    <text x="40" y="292" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Working style</text>
+    <text x="40" y="310" fill="#33598a" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Living file</text>
+    <rect x="28" y="326" width="304" height="46" fill="rgba(45,106,86,0.10)" stroke="#2d6a56" stroke-width="1.2"/>
+    <text x="40" y="346" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Corrected traps</text>
+    <text x="40" y="364" fill="#2d6a56" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Updated in place</text>
+    <rect x="28" y="380" width="304" height="46" fill="rgba(79,93,117,0.10)" stroke="#4f5d75" stroke-width="1.2"/>
+    <text x="40" y="400" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Architecture choices</text>
+    <text x="40" y="418" fill="#4f5d75" font-family="Geist, IBM Plex Sans, sans-serif" font-size="13">Supersede old ADR</text>
+    <rect x="16" y="446" width="328" height="156" fill="#fffdf9" stroke="#8a8175" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="28" y="470" fill="#b4533a" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="12" letter-spacing="0.8">VENDOR COPIES, OUTSIDE</text>
+    <rect x="28" y="484" width="304" height="32" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="180" y="505" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14">Claude project notes</text>
+    <rect x="28" y="524" width="304" height="32" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="180" y="545" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14">Codex memories, off</text>
+    <rect x="28" y="564" width="304" height="32" fill="#ffffff" stroke="#b4533a" stroke-width="1.1"/>
+    <text x="180" y="585" text-anchor="middle" fill="#2d3142" font-family="Geist, IBM Plex Sans, sans-serif" font-size="14">Gemini global rules</text>
+  </svg>
+  <figcaption><b>Fig. 1</b>Claude Code, Codex, and Antigravity stay on one memory only when they read the same Markdown folder, and when rules, style, traps, and decisions occupy separate homes with different lifetimes.</figcaption>
+</figure>
+
+<h2 id="extractors" data-num="03">Automatic extractors store noise that later turns treat as fact</h2>
+<p>Theo’s second objection is to automatic LLM memory extractors. He cites a March 2026 Mem0 audit, mem0ai/mem0#4573, titled “What we found after auditing 10,134 mem0 entries: 97.8% were junk.” The issue itself reports 10,134 entries collected over 32 days. After triage and review, 224 entries survived. Of those 224, 186 had to be rewritten, and 38 were clean enough to keep as-is. Those sub-numbers match the issue text, so they are not only Theo’s citation.</p>
+<p>The same issue describes hallucinated user profiles and a feedback loop in which a stored false preference was extracted again in later sessions. Theo uses that audit as evidence that an extractor pointed at raw transcripts turns temporary debug state into permanent false facts.</p>
+<p>He also cites Honcho issue plastic-labs/honcho#817 and claude-mem issue thedotmack/claude-mem#2837. Issue 817 documents misattributed AI replies: the deriver stored an agent’s instruction as if the human user had said it. Theo also writes that Honcho returned silent empty results after an SDK version mismatch. Issue 817 does not document that empty-result failure. A later Honcho issue, #1376, does describe a self-hosted search filter that returned an empty list with no error, but Theo cited #817. This note treats the silent-empty claim as the author’s citation and does not attach it to #817 as a verified finding.</p>
+<p>Issue 2837 reports that claude-mem 13.4.0 still appended a generated memory block into the repository-root AGENTS.md, dirtying a tracked instruction file with session context. That matches Theo’s claim that a memory plugin can blur stable rules with transient chat.</p>
+
+<h2 id="homes" data-num="04">Four kinds of memory need four homes and four update rules</h2>
+<p>Theo’s central design rule is that rules, personal taste, bug workarounds, and architectural history have different lifecycles. Lumping them into one bloated file, he writes, is why agents start ignoring half of it within a month.</p>
+<p>Hard rules belong in one short AGENTS.md at the repo root: non-negotiable boundaries, build and test commands, and pointers to the other memory files. He wants that file compact enough to stay well below both the 25 KB and 32 KiB cutoffs. He also flags a Claude Code loading trap: by default, Claude Code loads a project’s AGENTS.md only when no CLAUDE.md sits in that folder or higher in the tree. His remedy is a user-level setting so Claude Code reads AGENTS.md even when CLAUDE.md exists, plus a tiny global CLAUDE.md that imports the shared rules.</p>
+<p>Working style belongs in one living working-style.md of about 60 lines, linked near the top of the root index. A project-local preference becomes one line in that project’s file. A global habit becomes one line in working-style.md. Always-loaded rules change only after an explicit yes.</p>
+<p>Corrected mistakes belong in a living agent-traps.md, updated in place. Theo retired an append-only failure ledger after it grew to 98 rows of historical postmortems and turned into noise. Recurring environment and tooling gotchas now live as topic-grouped one-liners that any agent revises when tools change. Multi-step fixes that repeat often move into shared skills, reached from one canonical folder so all three harnesses run the same procedure.</p>
+<p>Architecture choices belong in short ADRs with a revisit trigger, plus a one-line decision index. Theo specifies 19-line records with context, options considered, the decision, consequences, and the exact trigger that justifies revisiting. Replaced ADRs are marked superseded the same day the course changes. Without the reasoning and an expiry condition, he writes, agents rigidly enforce last quarter’s workarounds.</p>
+<div class="table-wrap">
+<table class="stack-table">
+<thead>
+<tr>
+<th>Note type</th>
+<th>Home</th>
+<th>Update rule</th>
+<th>Lifecycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hard rules</td>
+<td>Short AGENTS.md</td>
+<td>Change only after a yes</td>
+<td>Always loaded</td>
+</tr>
+<tr>
+<td>Working style</td>
+<td>working-style.md</td>
+<td>One line on correction</td>
+<td>Living file</td>
+</tr>
+<tr>
+<td>Corrected mistakes</td>
+<td>agent-traps.md</td>
+<td>Rewrite the trap in place</td>
+<td>Current gotchas</td>
+</tr>
+<tr>
+<td>Architecture choices</td>
+<td>Short ADRs plus index</td>
+<td>Write before coding</td>
+<td>Supersede when stale</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Table 1. Four note types, four homes, and the update rule Theo assigns to each. Homes and lifetimes are the author’s. The table is a compact restatement, not a new measurement.</p>
+
+<h2 id="scales" data-num="05">One product repo and a hundred-folder workspace need different search layers</h2>
+<p>Theo runs the three harnesses on two scales and warns against copying either setup onto the other. The standalone software product repo uses Git and plain Markdown only: no vector database, no memory MCP server, and no background daemon. He reports a 36-line, 7.2 KB AGENTS.md, two tiny active-context files, a 26-line tools runbook, an in-place traps file, and 23 ADRs. Code changes run in isolated git worktrees so parallel sessions do not collide on branches. Pure documentation edits go straight to main. The pull-request body, capped at 10 lines, is the only build log.</p>
+<p>The second scale is a multi-project business workspace of roughly a hundred folders. There, Markdown remains the master: a 92-line, 12.1 KB routing MEMORY.md points into more than 200 topic files and project AGENTS.md files. Search is a local hybrid CLI, dense vectors plus BM25, invoked as a shell command. Theo rejects an MCP memory server for this setup because startup prompts would carry tool-schema overhead, the three CLIs can already call the same shell commands, and every write can enforce deduplication first. He reports that a new fact matching an existing memory above 0.7 similarity is updated with an explicit supersede, and that similarity above 0.93 supersedes automatically.</p>
+<p>His operating counts, which this note treats as author-reported inventory and not as an independent benchmark, are 4,319 active memories, 1,290 superseded entries, and 467,435 indexed Markdown chunks refreshed every 30 minutes. If the index manifest is older than 48 hours, every query prints a stale-index banner. Backend outages return a nonzero exit instead of pretending there were zero results. A 30-minute auto-saver commits and pushes workspace and memory repos, checking each file against secret scanners and a 2 MB new-file limit.</p>
+
+<h2 id="triggers" data-num="06">Three write triggers keep the shared folder current</h2>
+<p>Theo says full autopilot on every raw chat turn fails, and that three workflow triggers capture most of the benefit. First, write the correction on the same turn. Waiting until the end of a long session loses mid-chat corrections to compaction. The AGENTS.md rule he wants is: when the user corrects how the agent works, add one line to working-style.md or the project file in that same reply, and do not edit AGENTS.md itself without asking.</p>
+<p>Second, write the ADR before coding the choice. Once a trade-off is settled, the current tool drops a short ADR and appends one pointer row to the decision index. The next harness then reads the rationale and the revisit condition.</p>
+<p>Third, pass a short handoff brief when switching tools or hitting a context limit. Theo’s brief is a 20-line file: current goal, decisions made and why, files touched, and the exact next step. He writes that an open-source handoff skill automates that loop when a Claude session nears 85% context. This note does not reproduce his setup prompt, templates, or command blocks.</p>
+<p>He also lists four patterns to leave out: always-on transcript extractors feeding an opaque vector store; MCP memory servers for local solo setups; memory plugins that auto-edit tracked AGENTS.md files or keep an append-only failure log forever; and Notion or a shared cloud wiki as live coding-agent memory. His reasons are noise, skipped tool calls, dirty Git trees, latency, credential blast radius, and drift from local worktrees.</p>
+
+<h2 id="limits" data-num="07">The author names four limits the shared folder does not solve</h2>
+<p>Theo’s limits are explicit. Zero-effort automatic capture across all three tools still does not exist, because background transcript extractors generate too much noise. Durable memory still depends on explicit writes after a correction, a decision, or a handoff.</p>
+<p>Global home-directory rule files still split by vendor. Even with Claude Code configured to load AGENTS.md, global rules still sit in three home directories. Without a tiny sync from one master file, those global directives drift.</p>
+<p>Claude Code can create subdirectory memory silos. Theo writes that launching Claude inside a nested subfolder can spawn a separate private memory folder that Codex and Antigravity never load, even when the workspace-root memory folder is linked to the shared directory. His guards are turning Claude auto-memory off completely, or auditing the projects memory folders regularly.</p>
+<p>Markdown still bloats without size caps. Even inside his lean software repo, the living decisions table grew past 1,200 lines and the traps file crossed 400 lines. Plain text removes vendor lock-in and extractor hallucinations. It does not remove gradual drift. Hard size ceilings and periodic trims remain necessary.</p>
+<p>Harness Notes’ engineering reading is that the four homes are a load-budget design as much as a filing design. The always-loaded file stays short because startup clipping is real. The other three homes can grow, but only if each has a rewrite or supersede rule. An append-only log recreates the failure ledger Theo already retired.</p>
+
+<h2 id="takeaways" data-num="08">Engineering takeaways</h2>
+<ol>
+<li>Point Claude Code, Codex, and Antigravity at one Markdown folder, and turn off or redirect competing vendor memories so the three tools stop editing separate copies.</li>
+<li>Keep always-loaded rules short enough to survive the smallest startup window among the tools you actually run, and put pointers to the other homes in that short file.</li>
+<li>Give working style, corrected traps, and architecture choices separate files. Update traps in place, and mark replaced ADRs superseded on the day the decision changes.</li>
+<li>Write the correction on the same turn, write the ADR before coding the choice, and pass a short handoff brief when switching tools.</li>
+<li>Treat author-reported workspace counts as operating inventory. Cap file size, trim on a schedule, and audit nested Claude memory folders so a subdirectory silo cannot hide from the other harnesses.</li>
+</ol>
+<p>Every vendor-silo description, four-home rule, operating count, trigger, and stated limit on this page is Theo’s unless a sentence says otherwise. The Mem0 survival counts match issue 4573. Codex issue 13386 confirms silent AGENTS.md truncation. Claude Code’s 200-line or 25KB MEMORY.md load window is in Anthropic’s current memory docs. Honcho issue 817 confirms misattributed AI replies; the silent-empty claim was not verified on that issue. Harness Notes did not run Theo’s three harnesses against his folders.</p>
+
+<details class="receipt" id="sources">
+<summary>Sources</summary>
+<ul>
+<li>Kevin Theo (@kevintheo), 31 December 2026, 13:21 UTC, “How to share one memory across Claude Code, Codex, and Antigravity”: <a class="link" href="https://x.com/kevintheo/status/2138626711298212288">https://x.com/kevintheo/status/2138626711298212288</a>. Article id 2138614891095166976. Public counts at fetch: 13 likes, 8 bookmarks, 760 views.</li>
+<li>mem0ai/mem0 issue 4573, “What we found after auditing 10,134 mem0 entries: 97.8% were junk”: <a class="link" href="https://github.com/mem0ai/mem0/issues/4573">https://github.com/mem0ai/mem0/issues/4573</a>. 224 survivors, 186 rewritten, 38 clean.</li>
+<li>openai/codex issue 13386, “AGENTS.md is silently truncated and instructions near the end ignored”: <a class="link" href="https://github.com/openai/codex/issues/13386">https://github.com/openai/codex/issues/13386</a>.</li>
+<li>plastic-labs/honcho issue 817, deriver misattributes AI agent speech to the human user: <a class="link" href="https://github.com/plastic-labs/honcho/issues/817">https://github.com/plastic-labs/honcho/issues/817</a>. Silent empty results were not documented on this issue.</li>
+<li>thedotmack/claude-mem issue 2837, generated context appended into tracked AGENTS.md: <a class="link" href="https://github.com/thedotmack/claude-mem/issues/2837">https://github.com/thedotmack/claude-mem/issues/2837</a>.</li>
+<li>Anthropic, How Claude remembers your project: <a class="link" href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a>. First 200 lines or 25KB of MEMORY.md load at session start.</li>
+<li>Google Antigravity Docs, Rules: <a class="link" href="https://antigravity.google/docs/rules">https://antigravity.google/docs/rules</a>. Workspace AGENTS.md and global Gemini rule files.</li>
+</ul>
+</details>
+
+</div>
+</article>
+</main>
+<footer><a href="/">Harness Notes</a><a href="modules.html">All modules →</a><a href="shift-left-coding-agent-checks.html">Shift left →</a></footer>
+</body>
+</html>
